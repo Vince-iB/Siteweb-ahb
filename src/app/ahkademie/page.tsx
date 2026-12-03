@@ -104,7 +104,7 @@ export default async function AhKademiePage() {const data=await getSite();const 
 
                   <ul className="flex flex-wrap gap-3 mt-6">
                     {stage.categories.map((category) => (
-                      <li key=<Link href={category.href}>{category.name}</Link> className="clip-corner min-w-[150px] bg-club-blue-mid px-4 py-3">
+                      <li key={category.href} className="clip-corner min-w-[150px] bg-club-blue-mid px-4 py-3">
                         <p className="font-subtitle text-sm font-semibold uppercase tracking-wide text-white">
                           <Link href={category.href}>{category.name}</Link>
                         </p>
