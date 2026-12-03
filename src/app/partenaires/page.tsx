@@ -7,12 +7,14 @@ import { PartnerLogo } from "@/components/partners/PartnerLogo";
 import {getSite,partnerItems,pageOf,safeImage} from "@/lib/site";
 import {PageContent} from "@/components/site/PageContent";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Nos partenaires",
   description:
     "Les entreprises et partenaires qui soutiennent l'Avignon Handball saison après saison.",
   alternates: { canonical: "/partenaires" },
 };
+export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite(),"partenaires");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
+
 
 export default async function PartenairesPage() {const data=await getSite();const partners=partnerItems(data);const page=pageOf(data,"partenaires");
   return (
@@ -43,16 +45,16 @@ export default async function PartenairesPage() {const data=await getSite();cons
           <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
             Ils nous soutiennent
           </span>
-          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">
+          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">{page?.title&&page.title!=='Nos partenaires'?page.title:<> 
             NOS PARTENAIRES
-          </h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">
+           </>}</h1>
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">{page?.intro||<>
             Le club avance aussi grâce à eux. Un grand merci aux entreprises et commerçants qui
             soutiennent l&apos;Avignon Handball saison après saison.
-          </p>
+          </>}</p>
         </Container>
       </section>
-      <PageContent page={page}/>
+      <PageContent page={page} bodyOnly/>
 
       <div className="relative overflow-hidden py-20 sm:py-28">
         <DotPattern />

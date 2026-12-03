@@ -13,7 +13,7 @@ import {safeLink,safeImage} from './sitePresentation';
 export {safeLink,safeImage} from './sitePresentation';
 export const pageOf=(d:SiteData,slug:string)=>d.pages.find(p=>p.slug===slug);
 export const newsItems=(d:SiteData):NewsItem[]=>d.posts.map(p=>({slug:p.slug,title:p.title,excerpt:p.excerpt||'',date:p.published_at||p.created_at,imageUrl:safeImage(p.cover_url)}));
-export const partnerItems=(d:SiteData):Partner[]=>d.partners.map(p=>({name:p.name,logoUrl:p.logo_url?safeImage(p.logo_url):undefined,website:p.website?safeLink(p.website):undefined}));
+export const partnerItems=(d:SiteData):Partner[]=>d.partners.map(p=>({id:p.id,name:p.name,logoUrl:p.logo_url?safeImage(p.logo_url):undefined,website:p.website?safeLink(p.website):undefined}));
 export const isSenior=(t:SiteTeam)=>/s[ée]nior|loisir/i.test(`${t.group||''} ${t.category||''}`);
 export const teamItems=(teams:SiteTeam[]):TeamSummary[]=>teams.map(t=>({slug:t.id,name:t.name||'Équipe',level:t.category||t.group||'',group:/loisir/i.test(`${t.group} ${t.category}`)?'loisirs':/f[ée]m/i.test(`${t.name} ${t.category}`)?'feminines':'masculins',isFlagship:t.flagship,photoUrl:t.photo_url?safeImage(t.photo_url):undefined,shieldUrl:isSenior(t)?'/images/logo-cat-seniors.png':'/images/logo-cat-ahkademie.png',summary:t.description,href:`/equipes/${t.id}`}));
 export const dateLabel=(date:string)=>new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'}).format(new Date(date.length===10?`${date}T12:00:00Z`:date));

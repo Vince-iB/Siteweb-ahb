@@ -80,6 +80,7 @@ export interface NewsItem {
 }
 
 export interface Partner {
+  id?: string;
   name: string;
   website?: string;
   /** Not every partner has a logo file yet — falls back to a text badge with the name. */

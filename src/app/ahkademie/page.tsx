@@ -9,12 +9,14 @@ import { ahKademieStages as stageDesign } from "@/data/ahkademie";
 import {getSite,isSenior,pageOf,safeImage} from "@/lib/site";
 import {PageContent} from "@/components/site/PageContent";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Ah'Kademie",
   description:
     "De nos Louveteaux aux Chasseurs, l'Ah'Kademie forme les jeunes handballeurs de l'Avignon Handball, de 3 à 17 ans.",
   alternates: { canonical: "/ahkademie" },
 };
+export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite(),"ahkademie");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
+
 
 const QUICK_LINKS = stageDesign.map((stage) => ({ href: `#${stage.slug}`, label: stage.name }));
 
@@ -47,14 +49,14 @@ export default async function AhKademiePage() {const data=await getSite();const 
           <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
             Saison 2026 / 2027
           </span>
-          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">
+          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">{page?.title&&page.title!=='Ah’Kademie'?page.title:<> 
             L&apos;AH&apos;<span className="text-club-yellow">KADEMIE</span>
-          </h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">
+           </>}</h1>
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">{page?.intro||<>
             De nos Louveteaux aux Chasseurs, l&apos;Ah&apos;Kademie est le cœur battant du club. Chaque
             catégorie est encadrée par des éducateurs passionnés qui transmettent bien plus que du
             handball&nbsp;: des valeurs, une ambition, un caractère.
-          </p>
+          </>}</p>
 
           <nav className="flex flex-wrap gap-x-6 gap-y-2 mt-10 border-t border-white/10 pt-6 max-w-2xl">
             {QUICK_LINKS.map((link) => (
@@ -69,7 +71,7 @@ export default async function AhKademiePage() {const data=await getSite();const 
           </nav>
         </Container>
       </section>
-      <PageContent page={page}/>
+      <PageContent page={page} bodyOnly/>
       <div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="KADEMIE" />
         <DotPattern />

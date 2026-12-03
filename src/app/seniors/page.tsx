@@ -9,12 +9,14 @@ import { TeamCard } from "@/components/team/TeamCard";
 import {getSite,teamItems,isSenior,pageOf,safeImage} from "@/lib/site";
 import {PageContent} from "@/components/site/PageContent";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Les Séniors",
   description:
     "Les 6 équipes séniors de l'Avignon Handball : Nationale 3, Excellence Région, Départementale et Loisirs, féminines et masculines.",
   alternates: { canonical: "/seniors" },
 };
+export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite(),"seniors");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
+
 
 export default async function SeniorsPage() {const data=await getSite();const seniorsTeams=teamItems(data.teams.filter(isSenior));const page=pageOf(data,"seniors");
   return (
@@ -45,16 +47,16 @@ export default async function SeniorsPage() {const data=await getSite();const se
           <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
             6 équipes, un seul état d&apos;esprit
           </span>
-          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">
+          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">{page?.title&&page.title!=='Les Séniors'?page.title:<> 
             LES <span className="text-club-yellow">SÉNIORS</span>
-          </h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">
+           </>}</h1>
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">{page?.intro||<>
             De la Départementale à la Nationale 3, nos équipes seniors portent haut les couleurs
             d&apos;Avignon chaque week-end.
-          </p>
+          </>}</p>
         </Container>
       </section>
-      <PageContent page={page}/>
+      <PageContent page={page} bodyOnly/>
       <div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="SÉNIORS" />
         <DotPattern />

@@ -6,12 +6,14 @@ import { DotPattern } from "@/components/ui/DotPattern";
 import { Watermark } from "@/components/ui/Watermark";
 import { ContactForm } from "@/components/contact/ContactForm";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Contact",
   description:
     "Une question, une demande de renseignement ou envie de rejoindre l'Avignon Handball ? Contactez le club, Gymnase André Gimard à Avignon.",
   alternates: { canonical: "/contact" },
 };
+export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite(),"contact");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
+
 
 const INFO_ITEMS = [
   {
@@ -74,16 +76,16 @@ export default async function ContactPage() {const data=await getSite();const pa
           <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
             On vous répond sous 48h
           </span>
-          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">
+          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">{page?.title&&page.title!=='Contact'?page.title:<> 
             NOUS <span className="text-club-yellow">CONTACTER</span>
-          </h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">
+           </>}</h1>
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">{page?.intro||<>
             Une question, une demande de renseignement ou l&apos;envie de rejoindre le club&nbsp;?
             Notre équipe est à votre disposition.
-          </p>
+          </>}</p>
         </Container>
       </section>
-      <PageContent page={page}/>
+      <PageContent page={page} bodyOnly/>
       <div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="CONTACT" />
         <DotPattern />

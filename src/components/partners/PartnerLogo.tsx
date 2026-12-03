@@ -1,8 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Partner } from "@/data/types";
 
 export function PartnerLogo({ partner, className = "" }: { partner: Partner; className?: string }) {
-  return (
+  const logo = (
     <div
       className={`clip-corner flex w-full items-center justify-center bg-white p-4 drop-shadow-[0_8px_20px_rgba(0,0,0,0.15)] ${className}`}
     >
@@ -21,4 +22,5 @@ export function PartnerLogo({ partner, className = "" }: { partner: Partner; cla
       )}
     </div>
   );
+  return partner.id ? <Link href={`/partenaires/${encodeURIComponent(partner.id)}`} className="block focus-visible:outline-2 focus-visible:outline-club-gold" aria-label={`Découvrir ${partner.name}`}>{logo}</Link> : logo;
 }

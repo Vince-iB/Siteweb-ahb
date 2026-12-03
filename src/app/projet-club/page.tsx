@@ -9,12 +9,14 @@ import { clubHistory } from "@/data/club";
 import {getSite,pageOf,safeImage} from "@/lib/site";
 import {PageContent} from "@/components/site/PageContent";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Le Projet Club",
   description:
     "Histoire, projet technique et valeurs de l'Avignon Handball : la force d'un clan depuis 1971.",
   alternates: { canonical: "/projet-club" },
 };
+export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite(),"projet-club");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
+
 
 const QUICK_LINKS = [
   { href: "#histoire", label: "Histoire" },
@@ -52,18 +54,18 @@ export default async function ProjetClubPage() {const data=await getSite();const
           <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
             Histoire · Projet · Valeurs
           </span>
-          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">
+          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">{page?.title&&page.title!=='Le Projet Club'?page.title:<> 
             LE PROJET
             <br />
             <span className="text-club-yellow">CLUB</span>
-          </h1>
+           </>}</h1>
           <p className="font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase mt-4">
             La Force d&apos;un Clan
           </p>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">{page?.intro||<>
             Du cœur du Vaucluse aux parquets de France — l&apos;histoire d&apos;un club qui grandit
             sans jamais oublier ses valeurs.
-          </p>
+          </>}</p>
 
           <nav className="flex flex-wrap gap-x-6 gap-y-2 mt-10 border-t border-white/10 pt-6 max-w-2xl">
             {QUICK_LINKS.map((link) => (
@@ -78,7 +80,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
           </nav>
         </Container>
       </section>
-      <PageContent page={page}/>
+      <PageContent page={page} bodyOnly/>
       <div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="CLUB" />
         <DotPattern />

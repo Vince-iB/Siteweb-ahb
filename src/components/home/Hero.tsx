@@ -11,7 +11,7 @@ import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 import {useEffect,useState} from 'react';
 import type {SiteSettings,SiteBanner} from '@/lib/site';
 import {safeImage,safeLink} from '@/lib/sitePresentation';
-export function Hero({settings={},banners=[],teamCount=0}:{settings?:SiteSettings;banners?:SiteBanner[];teamCount?:number}) {
+export function Hero({settings={},banners=[],teamCount=0,coverPosition}:{settings?:SiteSettings;banners?:SiteBanner[];teamCount?:number;coverPosition?:string}) {
   const [index,setIndex]=useState(0);
   const STATS=[...(settings.statsMembers?[{value:settings.statsMembers,label:'Licenciés'}]:[]),{value:String(teamCount),label:'Équipes'},...(settings.statsFounded?[{value:settings.statsFounded,label:'Fondé en'}]:[])];
   const banner=banners.length?banners[index%banners.length]:undefined;
@@ -32,9 +32,9 @@ export function Hero({settings={},banners=[],teamCount=0}:{settings?:SiteSetting
           fill
           priority
           sizes="100vw"
-          className={`object-cover ${mobile?"hidden sm:block":""}`}
+          className={`object-cover ${mobile?"hidden sm:block":""}`} style={{objectPosition:coverPosition}}
         />
-        {mobile&&<Image src={safeImage(mobile)} alt="" fill sizes="100vw" className="object-cover sm:hidden"/>}
+        {mobile&&<Image src={safeImage(mobile)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:coverPosition}}/>}
         <div
           aria-hidden
           className="absolute inset-0 bg-gradient-to-r from-club-blue-darkest/80 via-club-blue-darkest/45 to-transparent"

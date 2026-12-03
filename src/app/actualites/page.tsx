@@ -9,11 +9,13 @@ import {getSite,newsItems,pageOf,safeImage} from "@/lib/site";
 import {PageContent} from "@/components/site/PageContent";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Actualités",
   description: "Toute l'actualité de l'Avignon Handball : vie du club, équipes et événements.",
   alternates: { canonical: "/actualites" },
 };
+export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite(),"actualites");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
+
 
 const dateFormatter = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
@@ -46,16 +48,16 @@ export default async function ActualitesPage() {const data=await getSite();const
           <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
             Le club en action
           </span>
-          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">
+          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">{page?.title&&page.title!=='Actualités'?page.title:<> 
             ACTUALITÉS
-          </h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">
+           </>}</h1>
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">{page?.intro||<>
             Vie du club, équipes, événements&nbsp;: tout ce qui se passe à l&apos;Avignon Handball,
             saison après saison.
-          </p>
+          </>}</p>
         </Container>
       </section>
-      <PageContent page={page}/>
+      <PageContent page={page} bodyOnly/>
 
       <div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="ACTUS" />

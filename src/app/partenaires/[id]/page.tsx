@@ -1,0 +1,10 @@
+import {notFound} from 'next/navigation';
+import type {Metadata} from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import {getSite,safeImage} from '@/lib/site';
+import {SectionHero} from '@/components/site/SectionHero';
+import {Container} from '@/components/ui/Container';
+type Props={params:Promise<{id:string}>};
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {id}=await params;const p=(await getSite()).partners.find(x=>x.id===id);return {title:p?.name||'Partenaire',description:p?.description,alternates:{canonical:`/partenaires/${id}`}};}
+export default async function PartnerPage({params}:Props){const {id}=await params;const d=await getSite();const p=d.partners.find(x=>x.id===id);if(!p)notFound();const website=p.website&&/^https?:\/\//i.test(p.website)?p.website:undefined;const teams=d.teams.filter(t=>p.team_refs.includes(t.id));return <main id="main-content"><SectionHero title={p.name} subtitle="Partenaire Avignon Handball" image="/images/slider2.jpg"/><Container className="py-12 sm:py-20"><Link href="/partenaires" className="text-club-gold font-semibold">← Tous nos partenaires</Link><div className="grid md:grid-cols-[1fr_2fr] gap-8 mt-8"><div className="bg-white border border-club-blue/10 p-8 flex items-center justify-center min-h-40">{p.logo_url?<Image src={safeImage(p.logo_url)} alt={p.name} width={280} height={180} className="w-full max-w-[280px] object-contain"/>:<h2 className="font-display text-3xl">{p.name}</h2>}</div><div>{p.description&&<p className="whitespace-pre-wrap leading-relaxed text-lg">{p.description}</p>}{website&&<a href={website} target="_blank" rel="noopener noreferrer" className="inline-block mt-6 rounded-full bg-club-yellow text-club-blue-darkest px-6 py-3 font-semibold">Visiter le site du partenaire ↗</a>}{teams.length>0&&<div className="mt-8"><h2 className="font-display text-3xl">ÉQUIPES SOUTENUES</h2>{teams.map(t=><Link className="block text-club-gold mt-3" key={t.id} href={`/equipes/${t.id}`}>{t.name} →</Link>)}</div>}</div></div></Container></main>}
