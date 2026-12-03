@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  /* Club brand colors */
+  --color-club-blue-darkest: #060e30;
+  --color-club-blue-dark: #081235;
+  --color-club-blue: #0a1444;
+  --color-club-blue-bg: #0d1b4c;
+  --color-club-blue-mid: #132363;
+  --color-club-blue-accent: #1a2a7a;
+
+  --color-club-yellow: #f5c800;
+  --color-club-yellow-alt: #f7c948;
+  --color-club-yellow-hover: #d4a800;
+  /* Darker gold for yellow-family text on the light page background —
+     club-yellow-hover itself is a hover-state background, not readable
+     as text there (≈2.1:1); this clears WCAG AA (≈5.7:1). */
+  --color-club-gold: #7a5e00;
+
+  /* Light text — used on dark surfaces (hero, cards, header, footer) */
+  --color-club-text: #c8cde8;
+  --color-club-text-muted: #8a9ac8;
+
+  /* Dark text — used on the light page background */
+  --color-ink: #0f1635;
+  --color-ink-muted: #5b6188;
+
+  --background: #f6f7fa;
+  --foreground: var(--color-ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-club-blue-darkest: var(--color-club-blue-darkest);
+  --color-club-blue-dark: var(--color-club-blue-dark);
+  --color-club-blue: var(--color-club-blue);
+  --color-club-blue-bg: var(--color-club-blue-bg);
+  --color-club-blue-mid: var(--color-club-blue-mid);
+  --color-club-blue-accent: var(--color-club-blue-accent);
+
+  --color-club-yellow: var(--color-club-yellow);
+  --color-club-yellow-alt: var(--color-club-yellow-alt);
+  --color-club-yellow-hover: var(--color-club-yellow-hover);
+  --color-club-gold: var(--color-club-gold);
+
+  --color-club-text: var(--color-club-text);
+  --color-club-text-muted: var(--color-club-text-muted);
+
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+
+  --font-display: var(--font-display);
+  --font-subtitle: var(--font-subtitle);
+  --font-sans: var(--font-sans);
+}
+
+/*
+ * Angular "cut corner" shape used on photo cards instead of plain rounded
+ * rectangles — cuts the top-left and bottom-right corners diagonally.
+ * Pair with a `filter: drop-shadow(...)` (not `box-shadow`, which would
+ * still render as a rectangle) on the same element for depth.
+ */
+@utility clip-corner {
+  clip-path: polygon(
+    0 22px,
+    22px 0,
+    100% 0,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    0 100%
+  );
+}
+
+/*
+ * Shared dark-navy surface — flat base color, used on sections without a
+ * background photo (the Hero now uses a real photo instead, see Hero.tsx).
+ */
+@utility stripes-dark {
+  background-color: #0a1444;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}

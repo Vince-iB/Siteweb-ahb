@@ -1,0 +1,55 @@
+export function SectionTitle({
+  eyebrow,
+  title,
+  subtitle,
+  text,
+  punchline,
+  align = "center",
+  theme = "light",
+}: {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  text?: string;
+  punchline?: string;
+  align?: "center" | "left";
+  theme?: "light" | "dark";
+}) {
+  const eyebrowColor = theme === "dark" ? "text-club-yellow" : "text-club-gold";
+  const titleColor = theme === "dark" ? "text-white" : "text-ink";
+  const textColor = theme === "dark" ? "text-club-text" : "text-ink-muted";
+
+  return (
+    <div className={align === "center" ? "text-center" : "text-left"}>
+      {eyebrow && align === "left" && (
+        <p className={`flex items-center gap-3 font-subtitle text-sm tracking-[0.3em] ${eyebrowColor} uppercase`}>
+          <span className={`h-4 w-0.5 ${theme === "dark" ? "bg-club-yellow" : "bg-club-yellow-hover"}`} aria-hidden />
+          {eyebrow}
+        </p>
+      )}
+      {eyebrow && align === "center" && (
+        <p className={`font-subtitle text-sm tracking-[0.3em] ${eyebrowColor} uppercase`}>
+          {eyebrow}
+        </p>
+      )}
+      <h2 className={`font-display text-5xl sm:text-6xl tracking-wide ${titleColor} mt-1`}>{title}</h2>
+      {subtitle && (
+        <p className={`font-subtitle text-xl sm:text-2xl ${textColor} mt-2`}>{subtitle}</p>
+      )}
+      {text && (
+        <p className={`font-sans ${textColor} mt-4 max-w-2xl ${align === "center" ? "mx-auto" : ""} leading-relaxed`}>
+          {text}
+        </p>
+      )}
+      {punchline && (
+        <p
+          className={`font-subtitle text-lg mt-4 max-w-2xl mx-auto italic font-semibold ${
+            theme === "dark" ? "text-club-yellow" : "text-club-gold"
+          }`}
+        >
+          {punchline}
+        </p>
+      )}
+    </div>
+  );
+}

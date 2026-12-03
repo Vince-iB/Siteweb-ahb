@@ -1,0 +1,110 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Container } from "@/components/ui/Container";
+import { CircleScribble } from "@/components/ui/CircleScribble";
+import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
+
+const NAV_LINKS = [
+  { label: "Accueil", href: "/" },
+  { label: "Le Projet Club", href: "/projet-club" },
+  { label: "Ah'Kademie", href: "/ahkademie" },
+  { label: "Seniors", href: "/seniors" },
+  { label: "Actualités", href: "/actualites" },
+  { label: "Matchs", href: "/matchs" },
+  { label: "Partenaires", href: "/partenaires" },
+  { label: "Contact", href: "/contact" },
+];
+
+function isActivePath(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+import {safeImage,safeLink} from "@/lib/sitePresentation";
+export function Header({navigation=[],logo}:{navigation?:{title:string;href:string}[];logo?:string}) {
+const links=navigation.length?navigation.map(n=>({label:n.title,href:safeLink(n.href)})):NAV_LINKS;
+  const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const pathname = usePathname();
+  const prefersReducedMotion = useSafeReducedMotion();
+
+  const activeHref = links.find((link) => isActivePath(pathname, link.href))?.href;
+  const highlightedHref = hovered ?? activeHref;
+
+  return (
+    <header className="sticky top-0 z-50 border-b-2 border-club-yellow/80 bg-club-blue-darkest/95 backdrop-blur">
+      <Container className="flex h-20 items-center justify-between">
+        <Link href="/" className="flex items-center gap-2">
+          <Image src={safeImage(logo,"/images/logo-club.png")} alt="Avignon Handball" width={176} height={70} className="h-11 w-auto" priority />
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-1" onMouseLeave={() => setHovered(null)}>
+          {links.map((link) => {
+            const active = isActivePath(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onMouseEnter={() => setHovered(link.href)}
+                aria-current={active ? "page" : undefined}
+                className="relative px-3 py-2 font-subtitle text-sm uppercase tracking-wide"
+              >
+                {highlightedHref === link.href && (
+                  <CircleScribble
+                    animate={!prefersReducedMotion}
+                    className="pointer-events-none absolute inset-0 scale-110 text-club-yellow"
+                  />
+                )}
+                <span
+                  className={`relative transition-colors ${
+                    active ? "text-club-yellow" : "text-club-text hover:text-club-yellow"
+                  }`}
+                >
+                  {link.label}
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          className="md:hidden flex h-10 w-10 items-center justify-center text-white"
+        >
+          <i className={`fa-solid ${open ? "fa-xmark" : "fa-bars"} text-xl`} aria-hidden="true" />
+        </button>
+      </Container>
+
+      {open && (
+        <nav id="mobile-nav" className="md:hidden border-t border-white/5 bg-club-blue-darkest">
+          <Container className="flex flex-col py-4">
+            {links.map((link) => {
+              const active = isActivePath(pathname, link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-md px-3 py-3 font-subtitle text-base uppercase tracking-wide transition-colors ${
+                    active ? "bg-club-yellow/15 text-club-yellow" : "text-club-text hover:text-club-yellow"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </Container>
+        </nav>
+      )}
+    </header>
+  );
+}

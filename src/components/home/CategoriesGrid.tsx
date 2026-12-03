@@ -1,0 +1,64 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
+
+const CATEGORIES = [
+  {
+    name: "Ah'Kademie",
+    description: "Les jeunes pousses du club, de l'initiation à la compétition.",
+    href: "/ahkademie",
+    shield: "/images/logo-cat-ahkademie.png",
+  },
+  {
+    name: "Seniors",
+    description: "Nos équipes séniors, féminines et masculines, en championnat.",
+    href: "/seniors",
+    shield: "/images/logo-cat-seniors.png",
+  },
+  {
+    name: "Loisirs",
+    description: "Le handball pour le plaisir, sans la pression du classement.",
+    href: "/loisirs",
+    shield: "/images/logo-cat-loisirs.png",
+  },
+  {
+    name: "Beach'Hand",
+    description: "La version estivale du handball, sable et soleil.",
+    href: "/beach-hand",
+    shield: "/images/logo-cat-beachhand.png",
+  },
+];
+
+import type {SiteSettings} from "@/lib/site";
+import {safeImage} from "@/lib/sitePresentation";
+export function CategoriesGrid({settings={}}:{settings?:SiteSettings}) {
+const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.categoryLoisirs,settings.categoryBeach];
+  return (
+    <section id="categories" className="scroll-mt-24 py-20 sm:py-28">
+      <Container>
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 sm:gap-6">
+          {CATEGORIES.map((category, i) => (
+            <Reveal key={category.name} delay={i * 0.08}>
+              <Link href={category.href} className="group flex flex-col items-center text-center">
+                <Image
+                  src={safeImage(visuals[i],category.shield)}
+                  alt=""
+                  width={320}
+                  height={370}
+                  className="h-48 w-auto drop-shadow-[0_15px_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-105 sm:h-72"
+                />
+                <p className="font-display text-2xl uppercase tracking-wide text-ink mt-4 transition-colors group-hover:text-club-gold">
+                  {category.name}
+                </p>
+                <p className="font-sans text-ink-muted mt-2 text-sm leading-relaxed">
+                  {category.description}
+                </p>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}

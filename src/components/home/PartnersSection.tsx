@@ -1,0 +1,85 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Container } from "@/components/ui/Container";
+import { SectionTitle } from "@/components/ui/SectionTitle";
+import { PartnerLogo } from "@/components/partners/PartnerLogo";
+import type {Partner} from "@/data/types";
+import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
+
+const BATCH_SIZE = 4;
+
+
+function chunk<T>(items: T[], size: number): T[][] {
+  const chunks: T[][] = [];
+  for (let i = 0; i < items.length; i += size) chunks.push(items.slice(i, i + size));
+  return chunks;
+}
+
+export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds?:number}) {
+  const batches = chunk(partners, BATCH_SIZE);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const prefersReducedMotion = useSafeReducedMotion();
+
+  useEffect(() => {
+    if (batches.length <= 1 || paused || prefersReducedMotion) return;
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % batches.length);
+    }, Math.max(1,Number(seconds)||4)*1000);
+    return () => clearInterval(timer);
+  }, [batches.length, paused, prefersReducedMotion,seconds]);
+
+  if (partners.length === 0) return null;
+
+  const current = batches[index] ?? batches[0];
+
+  return (
+    <section className="py-20 sm:py-28">
+      <Container>
+        <SectionTitle eyebrow="Ils nous soutiennent" title="NOS PARTENAIRES" />
+
+        <div
+          className="relative mt-12"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          {prefersReducedMotion ? (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+              {current.map((partner) => (
+                <PartnerLogo key={partner.name} partner={partner} className="h-24" />
+              ))}
+            </div>
+          ) : (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={index}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                className="grid grid-cols-2 sm:grid-cols-4 gap-6"
+              >
+                {current.map((partner) => (
+                  <PartnerLogo key={partner.name} partner={partner} className="h-24" />
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          )}
+        </div>
+
+        <div className="text-center mt-8">
+          <Link
+            href="/partenaires"
+            className="inline-flex items-center gap-2 rounded-full border border-club-blue/20 px-6 py-3 font-subtitle text-sm font-semibold uppercase tracking-wide text-ink transition-colors hover:border-club-gold hover:text-club-gold"
+          >
+            Découvrir nos partenaires
+            <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
+          </Link>
+        </div>
+      </Container>
+    </section>
+  );
+}

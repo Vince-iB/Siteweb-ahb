@@ -1,0 +1,55 @@
+import type { TeamSummary } from "../types";
+
+export const seniorsTeams: TeamSummary[] = [
+  {
+    slug: "n3-feminine",
+    name: "N3 Féminine",
+    level: "Nationale 3",
+    group: "feminines",
+    isFlagship: true,
+    photoUrl: "/images/10346b48-7c03-46b1-9207-cf1f17979774.jpg",
+    summary: "Le collectif N3 féminin d'Avignon.",
+  },
+  {
+    slug: "departementale-feminine",
+    name: "Départementale Féminine",
+    level: "Départementale",
+    group: "feminines",
+    isFlagship: false,
+  },
+  {
+    slug: "n3-masculine",
+    name: "N3 Masculine",
+    level: "Nationale 3",
+    group: "masculins",
+    isFlagship: true,
+    photoUrl: "/images/Equipe-N3.jpg",
+    summary: "Le groupe seniors masculins d'Avignon.",
+    href: "/seniors/n3-masculine",
+  },
+  {
+    slug: "excellence-region",
+    name: "Excellence Région",
+    level: "Excellence Région",
+    group: "masculins",
+    isFlagship: true,
+    shieldUrl: "/images/logo-cat-seniors.png",
+    summary: "Un collectif masculin au niveau régional.",
+  },
+  {
+    slug: "departementale-masculine",
+    name: "Départementale Masculine",
+    level: "Départementale",
+    group: "masculins",
+    isFlagship: false,
+  },
+  {
+    slug: "loisirs",
+    name: "Loisirs",
+    level: "Loisirs",
+    group: "loisirs",
+    isFlagship: false,
+    shieldUrl: "/images/logo-cat-loisirs.png",
+    hoverTagline: "Toujours présents pour la troisième mi-temps",
+  },
+];
