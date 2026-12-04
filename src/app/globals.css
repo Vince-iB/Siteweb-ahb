@@ -86,3 +86,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
+
+/* Optional native section backdrop; no extra wrapper when unset. */
+.ah-native-surface{background-image:var(--ah-native-bg,none);background-size:cover;background-repeat:no-repeat;}
+@media(max-width:639px){.ah-native-surface{background-image:var(--ah-native-mobile,var(--ah-native-bg,none));}}

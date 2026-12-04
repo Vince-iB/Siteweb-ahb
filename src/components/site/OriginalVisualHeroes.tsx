@@ -1,4 +1,5 @@
 "use client";
+import {cleanPosition} from '@/lib/visualPageModel';
 import Image from 'next/image';
 import {Container} from '@/components/ui/Container';
 import {safeImage} from '@/lib/sitePresentation';
@@ -16,9 +17,9 @@ export function ProjetClubVisualHero(){const page=useVisualPage();return (<secti
             fill
             priority
             sizes="100vw"
-            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}
+            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:cleanPosition(page?.cover_position)}}
           />
-          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}/>}
+          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:cleanPosition(page?.cover_position)}}/>}
           <div
             aria-hidden
             className="absolute inset-0 bg-gradient-to-t from-club-blue-darkest via-club-blue-darkest/85 to-club-blue-darkest/40"
@@ -69,9 +70,9 @@ export function AhkademieVisualHero(){const page=useVisualPage();return (<sectio
             fill
             priority
             sizes="100vw"
-            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}
+            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:cleanPosition(page?.cover_position)}}
           />
-          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}/>}
+          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:cleanPosition(page?.cover_position)}}/>}
           <div
             aria-hidden
             className="absolute inset-0 bg-gradient-to-t from-club-blue-darkest via-club-blue-darkest/85 to-club-blue-darkest/40"
@@ -118,9 +119,9 @@ export function SeniorsVisualHero(){const page=useVisualPage();return (<section 
             fill
             priority
             sizes="100vw"
-            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}
+            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:cleanPosition(page?.cover_position)}}
           />
-          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}/>}
+          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:cleanPosition(page?.cover_position)}}/>}
           <div
             aria-hidden
             className="absolute inset-0 bg-gradient-to-t from-club-blue-darkest via-club-blue-darkest/85 to-club-blue-darkest/40"
@@ -154,9 +155,9 @@ export function ActualitesVisualHero(){const page=useVisualPage();return (<secti
             fill
             priority
             sizes="100vw"
-            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}
+            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:cleanPosition(page?.cover_position)}}
           />
-          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}/>}
+          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:cleanPosition(page?.cover_position)}}/>}
           <div
             aria-hidden
             className="absolute inset-0 bg-gradient-to-t from-club-blue-darkest via-club-blue-darkest/85 to-club-blue-darkest/40"
@@ -190,9 +191,9 @@ export function PartenairesVisualHero(){const page=useVisualPage();return (<sect
             fill
             priority
             sizes="100vw"
-            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}
+            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:cleanPosition(page?.cover_position)}}
           />
-          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}/>}
+          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:cleanPosition(page?.cover_position)}}/>}
           <div
             aria-hidden
             className="absolute inset-0 bg-gradient-to-t from-club-blue-darkest via-club-blue-darkest/85 to-club-blue-darkest/40"
@@ -226,9 +227,9 @@ export function ContactVisualHero(){const page=useVisualPage();return (<section 
             fill
             priority
             sizes="100vw"
-            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}
+            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:cleanPosition(page?.cover_position)}}
           />
-          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}/>}
+          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:cleanPosition(page?.cover_position)}}/>}
           <div
             aria-hidden
             className="absolute inset-0 bg-gradient-to-t from-club-blue-darkest via-club-blue-darkest/85 to-club-blue-darkest/40"
