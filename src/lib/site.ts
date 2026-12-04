@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import type { NewsItem, Partner, TeamSummary } from '@/data/types';
-export type SitePage={id:string;slug:string;title:string;intro?:string;body?:string;cover_url?:string;mobile_cover_url?:string;cover_position?:string;seo_title?:string;seo_description?:string};
+export type SitePage={id:string;slug:string;title:string;intro?:string;body?:string;cover_url?:string;mobile_cover_url?:string;cover_position?:string;seo_title?:string;seo_description?:string;layout?:unknown};
 export type SitePost={id:string;slug:string;title:string;excerpt?:string;body?:string;cover_url?:string;created_at:string;published_at?:string;team_refs:string[]};
 export type SiteTeam={id:string;name:string;category?:string;group?:string;description?:string;photo_url?:string;flagship:boolean};
 export type SiteMatch={id:string;team_id:string;match_date:string;match_time?:string;home_name:string;away_name:string;home_score:number|null;away_score:number|null;venue?:string;city?:string;match_status?:string};

@@ -1,3 +1,5 @@
+"use client";
+import {useNativeValue} from "@/components/site/VisualPage";
 export function SectionTitle({
   eyebrow,
   title,
@@ -6,6 +8,7 @@ export function SectionTitle({
   punchline,
   align = "center",
   theme = "light",
+  visualTitle, visualEyebrow, visualText,
 }: {
   eyebrow?: string;
   title: string;
@@ -14,7 +17,10 @@ export function SectionTitle({
   punchline?: string;
   align?: "center" | "left";
   theme?: "light" | "dark";
+  visualTitle?:string; visualEyebrow?:string; visualText?:string;
 }) {
+  const customTitle=useNativeValue(visualTitle||'',title),customEyebrow=useNativeValue(visualEyebrow||'',eyebrow),customText=useNativeValue(visualText||'',text);
+  title=customTitle;eyebrow=customEyebrow;text=customText;
   const eyebrowColor = theme === "dark" ? "text-club-yellow" : "text-club-gold";
   const titleColor = theme === "dark" ? "text-white" : "text-ink";
   const textColor = theme === "dark" ? "text-club-text" : "text-ink-muted";

@@ -12,7 +12,7 @@ export function NewsSection({latestNews}:{latestNews:NewsItem[]}) {
     <section className="py-20 sm:py-28">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionTitle eyebrow="Le club en action" title="ACTUALITÉS" align="left" />
+          <SectionTitle visualTitle="newsTitle" visualEyebrow="newsEyebrow" eyebrow="Le club en action" title="ACTUALITÉS" align="left" />
           <Link
             href="/actualites"
             className="shrink-0 font-subtitle text-sm font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-club-gold"

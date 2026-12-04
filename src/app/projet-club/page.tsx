@@ -1,3 +1,7 @@
+import {NativeText} from "@/components/site/VisualPage";
+import {NativeImage} from "@/components/site/NativeImage";
+import {VisualPage} from '@/components/site/VisualPage';
+import {ProjetClubVisualHero} from '@/components/site/OriginalVisualHeroes';
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
@@ -7,7 +11,6 @@ import { DotPattern } from "@/components/ui/DotPattern";
 import { Watermark } from "@/components/ui/Watermark";
 import { clubHistory } from "@/data/club";
 import {getSite,pageOf,safeImage} from "@/lib/site";
-import {PageContent} from "@/components/site/PageContent";
 
 const defaultMetadata: Metadata = {
   title: "Le Projet Club",
@@ -27,67 +30,13 @@ const QUICK_LINKS = [
 
 export default async function ProjetClubPage() {const data=await getSite();const page=pageOf(data,"projet-club");const ffhbLabels=data.labels.map(x=>x.title);const clubStaff=data.people.map(x=>x.name);
   return (
-    <main id="main-content">
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={safeImage(page?.cover_url,"/images/slider4.jpg")}
-            alt=""
-            aria-hidden
-            fill
-            priority
-            sizes="100vw"
-            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}
-          />
-          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}/>}
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-club-blue-darkest via-club-blue-darkest/85 to-club-blue-darkest/40"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-r from-club-blue-darkest/90 via-club-blue-darkest/40 to-transparent"
-          />
-        </div>
-
-        <Container className="relative py-28 sm:py-40">
-          <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
-            Histoire · Projet · Valeurs
-          </span>
-          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">{page?.title&&page.title!=='Le Projet Club'?page.title:<> 
-            LE PROJET
-            <br />
-            <span className="text-club-yellow">CLUB</span>
-           </>}</h1>
-          <p className="font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase mt-4">
-            La Force d&apos;un Clan
-          </p>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">{page?.intro||<>
-            Du cœur du Vaucluse aux parquets de France — l&apos;histoire d&apos;un club qui grandit
-            sans jamais oublier ses valeurs.
-          </>}</p>
-
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 mt-10 border-t border-white/10 pt-6 max-w-2xl">
-            {QUICK_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="font-subtitle text-xs uppercase tracking-[0.15em] text-club-text-muted transition-colors hover:text-club-yellow"
-              >
-                {link.label} →
-              </a>
-            ))}
-          </nav>
-        </Container>
-      </section>
-      <PageContent page={page} bodyOnly/>
-      <div className="relative overflow-hidden py-20 sm:py-28">
+    <VisualPage slug="projet-club" page={page} hero={<ProjetClubVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="CLUB" />
         <DotPattern />
 
         <Container className="relative space-y-24 sm:space-y-32">
           <div id="histoire" className="scroll-mt-24">
-            <SectionTitle eyebrow="Depuis 1971" title="NOTRE HISTOIRE" align="left" />
+            <SectionTitle visualTitle="historyTitle" eyebrow="Depuis 1971" title="NOTRE HISTOIRE" align="left" />
 
             <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 mt-14 items-start">
               <div className="relative border-l-2 border-club-yellow-hover/30 pl-8 sm:pl-10 space-y-10">
@@ -109,7 +58,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
 
               <Reveal delay={0.15} className="lg:sticky lg:top-24">
                 <div className="clip-corner relative aspect-[4/3] w-full overflow-hidden drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]">
-                  <Image
+                  <NativeImage field="historyImage"
                     src="/images/1-scaled.jpg"
                     alt="Entrée du gymnase André Gimard, salle historique de l'Avignon Handball"
                     fill
@@ -118,14 +67,14 @@ export default async function ProjetClubPage() {const data=await getSite();const
                   />
                 </div>
                 <p className="font-subtitle text-xs uppercase tracking-[0.15em] text-ink-muted mt-3">
-                  Gymnase André Gimard — notre salle historique
+                  <NativeText field="historyCaption">Gymnase André Gimard — notre salle historique</NativeText>
                 </p>
               </Reveal>
             </div>
           </div>
 
           <div id="projet-technique" className="scroll-mt-24">
-            <SectionTitle
+            <SectionTitle visualTitle="projectTitle"
               eyebrow="Formation · Excellence · Engagement"
               title="NOTRE PROJET TECHNIQUE"
               align="left"
@@ -202,11 +151,10 @@ export default async function ProjetClubPage() {const data=await getSite();const
             </Reveal>
           </div>
         </Container>
-      </div>
-
-      <section id="staff" className="stripes-dark relative overflow-hidden py-20 sm:py-28 scroll-mt-24">
+      </div>),
+'native-2':(<section id="staff" className="stripes-dark relative overflow-hidden py-20 sm:py-28 scroll-mt-24">
         <Container className="relative">
-          <SectionTitle
+          <SectionTitle visualTitle="staffTitle" visualText="staffText"
             eyebrow="Engagement · Expertise · Transmission"
             title="LE STAFF"
             text="Au cœur du club, une équipe experte mobilise son savoir-faire et son engagement pour accompagner les équipes et développer les activités."
@@ -237,12 +185,11 @@ export default async function ProjetClubPage() {const data=await getSite();const
             })}
           </div>
         </Container>
-      </section>
-      
-      <div id="installations" className="relative overflow-hidden py-20 sm:py-28 scroll-mt-24">
+      </section>),
+'native-3':(<div id="installations" className="relative overflow-hidden py-20 sm:py-28 scroll-mt-24">
         <DotPattern />
         <Container className="relative">
-          <SectionTitle eyebrow="Nos terrains" title="LES INSTALLATIONS" />
+          <SectionTitle visualTitle="facilitiesTitle" eyebrow="Nos terrains" title="LES INSTALLATIONS" />
 
           <div className="grid sm:grid-cols-2 gap-6 mt-12">
             <Reveal className="sm:row-span-2">
@@ -281,9 +228,8 @@ export default async function ProjetClubPage() {const data=await getSite();const
             ))}
           </div>
         </Container>
-      </div>
-
-      <section className="relative overflow-hidden py-20 sm:py-28">
+      </div>),
+'native-4':(<section className="relative overflow-hidden py-20 sm:py-28">
         <div className="absolute inset-0">
           <Image src="/images/fond2.png" alt="" aria-hidden fill sizes="100vw" className="object-cover" />
           <div
@@ -297,7 +243,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
             <p className="font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase">
               Rejoignez l&apos;aventure
             </p>
-            <h2 className="font-display text-4xl sm:text-5xl text-white mt-3">REJOIGNEZ LA MEUTE</h2>
+            <h2 className="font-display text-4xl sm:text-5xl text-white mt-3"><NativeText field="projectCtaTitle">REJOIGNEZ LA MEUTE</NativeText></h2>
             <p className="font-sans text-club-text mt-4 leading-relaxed">
               Partenaire ou bénévole, vous faites partie de la meute. Votre engagement nous permet de
               former, de compétir et de faire grandir le handball avignonnais saison après saison.
@@ -320,7 +266,6 @@ export default async function ProjetClubPage() {const data=await getSite();const
             </div>
           </Reveal>
         </Container>
-      </section>
-    </main>
+      </section>)}}/>
   );
 }

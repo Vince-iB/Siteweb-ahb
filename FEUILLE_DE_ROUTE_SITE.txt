@@ -1,0 +1,70 @@
+Phase 1 — Construction du CMS professionnel
+
+
+v0.23.4 — Éditeur visuel de pages
+- Prévisualisation en temps réel.
+- Modification des textes et des images.
+- Gestion des sections.
+- Réorganisation des blocs.
+- Aperçu PC et smartphone.
+- Paramétrage des fonds et des couleurs.
+
+
+v0.23.5 — Médiathèque et identité graphique
+- Connexion à la médiathèque de la Régie.
+- Bibliothèque des visuels du site.
+- Import et recadrage des images.
+- Gestion des fonds par page et section.
+- Gestion des logos et des écussons.
+- Contrôle de l'utilisation des images.
+
+
+v0.23.6 — Communication et actualités
+- Véritable éditeur de texte enrichi.
+- Actualités et galeries photos.
+- Carrousels et bannières.
+- Publications programmées.
+- Intégration des paroles des coachs.
+- Association aux équipes.
+
+
+
+Phase 2 — Exploitation des données de la Régie
+
+
+v0.23.7 — Équipes et compétitions
+- Fiches équipes personnalisables.
+- Photos collectives.
+- Présentation des entraîneurs.
+- Calendriers et résultats automatiques.
+- Classements.
+- Conventions sportives.
+
+
+v0.23.8 — Partenaires
+- Connexion complète au CRM.
+- Hiérarchisation des partenaires.
+- Prévisualisation des fiches.
+- Carrousels de logos.
+- Publication et dépublication.
+- Associations aux équipes.
+
+
+v0.23.9 — Vie du club
+- Organigramme graphique.
+- Planning hebdomadaire des entraînements.
+- Gestion des gymnases.
+- Cartographie.
+- Labels.
+- Beach'Hand et loisirs.
+
+
+
+Phase 3 — Finalisation professionnelle
+Version prévisionnelle	Développement
+v0.23.10	Formulaires, contacts, messages et notifications
+v0.23.11	Droits utilisateurs, sécurité et historique
+v0.23.12	SEO, référencement Google, performances et migration WordPress
+v0.24.0	Version complète validée pour la production
+
+Ces numéros sont indicatifs. Nous pourrons regrouper plusieurs développements dans une même livraison pour t'éviter de multiplier les déploiements.

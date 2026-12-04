@@ -1,3 +1,5 @@
+import {VisualPage} from '@/components/site/VisualPage';
+import {ActualitesVisualHero} from '@/components/site/OriginalVisualHeroes';
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
@@ -6,7 +8,6 @@ import { DotPattern } from "@/components/ui/DotPattern";
 import { Watermark } from "@/components/ui/Watermark";
 import type {NewsItem} from "@/data/types";
 import {getSite,newsItems,pageOf,safeImage} from "@/lib/site";
-import {PageContent} from "@/components/site/PageContent";
 import Link from "next/link";
 
 const defaultMetadata: Metadata = {
@@ -21,45 +22,7 @@ const dateFormatter = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: 
 
 export default async function ActualitesPage() {const data=await getSite();const page=pageOf(data,"actualites");const latestNews=newsItems(data);
   return (
-    <main id="main-content">
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={safeImage(page?.cover_url,"/images/slider3.jpg")}
-            alt=""
-            aria-hidden
-            fill
-            priority
-            sizes="100vw"
-            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}
-          />
-          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}/>}
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-club-blue-darkest via-club-blue-darkest/85 to-club-blue-darkest/40"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-r from-club-blue-darkest/90 via-club-blue-darkest/40 to-transparent"
-          />
-        </div>
-
-        <Container className="relative py-28 sm:py-40">
-          <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
-            Le club en action
-          </span>
-          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">{page?.title&&page.title!=='Actualités'?page.title:<> 
-            ACTUALITÉS
-           </>}</h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">{page?.intro||<>
-            Vie du club, équipes, événements&nbsp;: tout ce qui se passe à l&apos;Avignon Handball,
-            saison après saison.
-          </>}</p>
-        </Container>
-      </section>
-      <PageContent page={page} bodyOnly/>
-
-      <div className="relative overflow-hidden py-20 sm:py-28">
+    <VisualPage slug="actualites" page={page} hero={<ActualitesVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="ACTUS" />
         <DotPattern />
 
@@ -97,7 +60,6 @@ export default async function ActualitesPage() {const data=await getSite();const
             ))}
           </div>
         </Container>
-      </div>
-    </main>
+      </div>)}}/>
   );
 }

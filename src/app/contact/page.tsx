@@ -1,3 +1,5 @@
+import {VisualPage} from '@/components/site/VisualPage';
+import {ContactVisualHero} from '@/components/site/OriginalVisualHeroes';
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
@@ -46,47 +48,9 @@ const INFO_ITEMS = [
 ];
 
 import {getSite,pageOf,safeImage} from "@/lib/site";
-import {PageContent} from "@/components/site/PageContent";
 export default async function ContactPage() {const data=await getSite();const page=pageOf(data,"contact");const info=INFO_ITEMS.map(i=>i.label==="Email"&&data.settings.contactEmail?{...i,lines:[data.settings.contactEmail],href:`mailto:${data.settings.contactEmail}`}:i);
   return (
-    <main id="main-content">
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={safeImage(page?.cover_url,"/images/slider7.jpg")}
-            alt=""
-            aria-hidden
-            fill
-            priority
-            sizes="100vw"
-            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}
-          />
-          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}/>}
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-club-blue-darkest via-club-blue-darkest/85 to-club-blue-darkest/40"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-r from-club-blue-darkest/90 via-club-blue-darkest/40 to-transparent"
-          />
-        </div>
-
-        <Container className="relative py-28 sm:py-40">
-          <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
-            On vous répond sous 48h
-          </span>
-          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">{page?.title&&page.title!=='Contact'?page.title:<> 
-            NOUS <span className="text-club-yellow">CONTACTER</span>
-           </>}</h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">{page?.intro||<>
-            Une question, une demande de renseignement ou l&apos;envie de rejoindre le club&nbsp;?
-            Notre équipe est à votre disposition.
-          </>}</p>
-        </Container>
-      </section>
-      <PageContent page={page} bodyOnly/>
-      <div className="relative overflow-hidden py-20 sm:py-28">
+    <VisualPage slug="contact" page={page} hero={<ContactVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="CONTACT" />
         <DotPattern />
 
@@ -143,7 +107,6 @@ export default async function ContactPage() {const data=await getSite();const pa
             />
           </Reveal>
         </Container>
-      </div>
-    </main>
+      </div>)}}/>
   );
 }

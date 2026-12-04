@@ -1,3 +1,4 @@
+import {NativeText} from "@/components/site/VisualPage";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -19,11 +20,11 @@ export function FlagshipTeams({seniorsTeams}:{seniorsTeams:TeamSummary[]}) {
   return (
     <section className="stripes-dark relative overflow-hidden py-20 sm:py-28">
       <Container className="relative">
-        <SectionTitle eyebrow="Les équipes phares" title="AVIGNON JOUE COLLECTIF." align="left" theme="dark" />
+        <SectionTitle visualTitle="teamsTitle" visualEyebrow="teamsEyebrow" eyebrow="Les équipes phares" title="AVIGNON JOUE COLLECTIF." align="left" theme="dark" />
 
         <div className="flex flex-wrap items-end justify-between gap-6 mt-4">
           <p className="font-sans text-club-text max-w-xl leading-relaxed">
-            Des équipes, les mêmes couleurs.
+            <NativeText field="teamsText">Des équipes, les mêmes couleurs.</NativeText>
           </p>
           <Link
             href="/seniors"

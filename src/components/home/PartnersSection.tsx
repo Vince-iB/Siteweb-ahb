@@ -39,7 +39,7 @@ export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds
   return (
     <section className="py-20 sm:py-28">
       <Container>
-        <SectionTitle eyebrow="Ils nous soutiennent" title="NOS PARTENAIRES" />
+        <SectionTitle visualTitle="partnersTitle" visualEyebrow="partnersEyebrow" eyebrow="Ils nous soutiennent" title="NOS PARTENAIRES" />
 
         <div
           className="relative mt-12"

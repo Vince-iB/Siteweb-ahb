@@ -1,3 +1,4 @@
+import {NativeText} from "@/components/site/VisualPage";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import {today,dateLabel,type SiteMatch} from "@/lib/site";
@@ -11,7 +12,7 @@ export function NextMatchTeaser({matches}:{matches:SiteMatch[]}) {const nextMatc
           <div className="stripes-dark clip-corner relative overflow-hidden p-8 sm:p-12 text-center drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]">
             <p className="font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase flex items-center justify-center gap-2">
               <i className="fa-solid fa-calendar-days" aria-hidden="true" />
-              Prochain match
+              <NativeText field="matchTitle">Prochain match</NativeText>
             </p>
             {nextMatch ? (
               <>

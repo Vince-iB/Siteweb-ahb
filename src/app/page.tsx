@@ -1,5 +1,6 @@
+import {VisualPage} from '@/components/site/VisualPage';
 import type { Metadata } from "next";
-import { Hero } from "@/components/home/Hero";
+import {HomeVisualHero} from "@/components/site/HomeVisualHero";
 import { CategoriesGrid } from "@/components/home/CategoriesGrid";
 import { FlagshipTeams } from "@/components/home/FlagshipTeams";
 import { NewsSection } from "@/components/home/NewsSection";
@@ -14,21 +15,16 @@ const defaultMetadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-import {PageContent} from "@/components/site/PageContent";
 import {getSite,newsItems,partnerItems,teamItems,pageOf} from "@/lib/site";
 export async function generateMetadata():Promise<Metadata>{const p=pageOf(await getSite(),"accueil");return {...defaultMetadata,title:p?.seo_title||defaultMetadata.title,description:p?.seo_description||defaultMetadata.description};}
 export default async function Home() {
   const data=await getSite();const page=pageOf(data,"accueil");
   return (
-    <main id="main-content">
-      <Hero settings={{...data.settings,heroImage:page?.cover_url||data.settings.heroImage,heroMobileImage:page?.mobile_cover_url||data.settings.heroMobileImage,publicIntro:page?.intro||data.settings.publicIntro}} banners={data.banners} teamCount={data.teams.length} coverPosition={page?.cover_position} />
-      <PageContent page={page} bodyOnly/>
-      <CategoriesGrid settings={data.settings} />
-      <NewsSection latestNews={newsItems(data).slice(0,3)} />
-      <NextMatchTeaser matches={data.matches} />
-      <FlagshipTeams seniorsTeams={teamItems(data.teams)} />
-      <PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />
-      <CtaBanner />
-    </main>
+    <VisualPage slug="accueil" page={page} hero={<HomeVisualHero settings={data.settings} banners={data.banners} teamCount={data.teams.length}/>} slots={{'native-1':(<CategoriesGrid settings={data.settings} />),
+'native-2':(<NewsSection latestNews={newsItems(data).slice(0,3)} />),
+'native-3':(<NextMatchTeaser matches={data.matches} />),
+'native-4':(<FlagshipTeams seniorsTeams={teamItems(data.teams)} />),
+'native-5':(<PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />),
+'native-6':(<CtaBanner />)}}/>
   );
 }

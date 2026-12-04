@@ -1,3 +1,6 @@
+"use client";
+import {useVisualPage} from "@/components/site/VisualPage";
+import {normalizeLayout} from "@/lib/visualPageModel";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -33,6 +36,7 @@ const CATEGORIES = [
 import type {SiteSettings} from "@/lib/site";
 import {safeImage} from "@/lib/sitePresentation";
 export function CategoriesGrid({settings={}}:{settings?:SiteSettings}) {
+const page=useVisualPage(), edits=normalizeLayout(page?.layout,'accueil').nativeEdits as Record<string,string>;
 const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.categoryLoisirs,settings.categoryBeach];
   return (
     <section id="categories" className="scroll-mt-24 py-20 sm:py-28">
@@ -42,17 +46,17 @@ const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.cate
             <Reveal key={category.name} delay={i * 0.08}>
               <Link href={category.href} className="group flex flex-col items-center text-center">
                 <Image
-                  src={safeImage(visuals[i],category.shield)}
+                  src={safeImage(edits[`cat${i}Image`]||visuals[i],category.shield)}
                   alt=""
                   width={320}
                   height={370}
                   className="h-48 w-auto drop-shadow-[0_15px_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-105 sm:h-72"
                 />
                 <p className="font-display text-2xl uppercase tracking-wide text-ink mt-4 transition-colors group-hover:text-club-gold">
-                  {category.name}
+                  {edits[`cat${i}Title`]||category.name}
                 </p>
                 <p className="font-sans text-ink-muted mt-2 text-sm leading-relaxed">
-                  {category.description}
+                  {edits[`cat${i}Text`]||category.description}
                 </p>
               </Link>
             </Reveal>

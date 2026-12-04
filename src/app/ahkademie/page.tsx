@@ -1,3 +1,6 @@
+import {NativeText} from "@/components/site/VisualPage";
+import {VisualPage} from '@/components/site/VisualPage';
+import {AhkademieVisualHero} from '@/components/site/OriginalVisualHeroes';
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +10,6 @@ import { DotPattern } from "@/components/ui/DotPattern";
 import { Watermark } from "@/components/ui/Watermark";
 import { ahKademieStages as stageDesign } from "@/data/ahkademie";
 import {getSite,isSenior,pageOf,safeImage} from "@/lib/site";
-import {PageContent} from "@/components/site/PageContent";
 
 const defaultMetadata: Metadata = {
   title: "Ah'Kademie",
@@ -22,57 +24,7 @@ const QUICK_LINKS = stageDesign.map((stage) => ({ href: `#${stage.slug}`, label:
 
 export default async function AhKademiePage() {const data=await getSite();const page=pageOf(data,"ahkademie");const ahKademieStages=stageDesign.map(stage=>({...stage,categories:data.teams.filter(t=>{if(isSenior(t))return false;const g=`${t.group||''} ${t.category||''} ${t.name}`;const target=/louveteau|baby/i.test(g)?'louveteaux':/chasseur|(?:U|-|M)\s*(15|17|18)/i.test(g)?'chasseurs':'eclaireurs';return stage.slug===target;}).map(t=>({name:t.name,detail:t.category||'',href:`/equipes/${t.id}`}))}));
   return (
-    <main id="main-content">
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={safeImage(page?.cover_url,"/images/slider6.jpg")}
-            alt=""
-            aria-hidden
-            fill
-            priority
-            sizes="100vw"
-            className={`object-cover ${page?.mobile_cover_url?"hidden sm:block":""}`} style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}
-          />
-          {page?.mobile_cover_url&&<Image src={safeImage(page.mobile_cover_url)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:["center","top","bottom","left","right"].includes(page?.cover_position||"")?page?.cover_position:"center"}}/>}
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-club-blue-darkest via-club-blue-darkest/85 to-club-blue-darkest/40"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-r from-club-blue-darkest/90 via-club-blue-darkest/40 to-transparent"
-          />
-        </div>
-
-        <Container className="relative py-28 sm:py-40">
-          <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
-            Saison 2026 / 2027
-          </span>
-          <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5">{page?.title&&page.title!=='Ah’Kademie'?page.title:<> 
-            L&apos;AH&apos;<span className="text-club-yellow">KADEMIE</span>
-           </>}</h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed">{page?.intro||<>
-            De nos Louveteaux aux Chasseurs, l&apos;Ah&apos;Kademie est le cœur battant du club. Chaque
-            catégorie est encadrée par des éducateurs passionnés qui transmettent bien plus que du
-            handball&nbsp;: des valeurs, une ambition, un caractère.
-          </>}</p>
-
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 mt-10 border-t border-white/10 pt-6 max-w-2xl">
-            {QUICK_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="font-subtitle text-xs uppercase tracking-[0.15em] text-club-text-muted transition-colors hover:text-club-yellow"
-              >
-                {link.label} →
-              </a>
-            ))}
-          </nav>
-        </Container>
-      </section>
-      <PageContent page={page} bodyOnly/>
-      <div className="relative overflow-hidden py-20 sm:py-28">
+    <VisualPage slug="ahkademie" page={page} hero={<AhkademieVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="KADEMIE" />
         <DotPattern />
 
@@ -121,12 +73,11 @@ export default async function AhKademiePage() {const data=await getSite();const 
             ))}
           </div>
         </Container>
-      </div>
-
-      <section className="stripes-dark relative overflow-hidden py-20 sm:py-24">
+      </div>),
+'native-2':(<section className="stripes-dark relative overflow-hidden py-20 sm:py-24">
         <Container className="relative text-center max-w-2xl">
           <p className="font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase">Rejoindre le club</p>
-          <h2 className="font-display text-4xl sm:text-5xl text-white mt-3">REJOIGNEZ L&apos;AH&apos;KADEMIE</h2>
+          <h2 className="font-display text-4xl sm:text-5xl text-white mt-3"><NativeText field="academyCtaTitle">REJOIGNEZ L&apos;AH&apos;KADEMIE</NativeText></h2>
           <p className="font-sans text-club-text mt-4 leading-relaxed">
             Une question sur les inscriptions, les horaires d&apos;entraînement ou la catégorie de votre
             enfant&nbsp;? Notre équipe vous répond sous 48h.
@@ -139,7 +90,6 @@ export default async function AhKademiePage() {const data=await getSite();const 
             Nous contacter
           </Link>
         </Container>
-      </section>
-    </main>
+      </section>)}}/>
   );
 }
