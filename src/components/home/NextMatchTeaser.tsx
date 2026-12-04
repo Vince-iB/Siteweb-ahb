@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import {today,dateLabel,type SiteMatch} from "@/lib/site";
 import Link from "next/link";
 
-export function NextMatchTeaser({matches}:{matches:SiteMatch[]}) {const nextMatch=matches.find(m=>m.match_date>=today()&&m.home_score==null&&m.away_score==null);
+export function NextMatchTeaser({matches}:{matches:SiteMatch[]}) {const nextMatch=matches.find(m=>!!m.match_date&&m.match_date>=today()&&m.home_score==null&&m.away_score==null);
   return (
     <section className="py-20 sm:py-28">
       <Container>
