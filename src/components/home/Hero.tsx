@@ -12,18 +12,19 @@ import {useEffect,useState} from 'react';
 import type {SiteSettings,SiteBanner} from '@/lib/site';
 import {safeImage,safeLink} from '@/lib/sitePresentation';
 export function Hero({settings={},banners=[],teamCount=0,coverPosition}:{settings?:SiteSettings;banners?:SiteBanner[];teamCount?:number;coverPosition?:string}) {
-  const [index,setIndex]=useState(0);
+  const [index,setIndex]=useState(0);const [paused,setPaused]=useState(false);const [focused,setFocused]=useState(false);const [hovered,setHovered]=useState(false);
   const STATS=[...(settings.statsMembers?[{value:settings.statsMembers,label:'Licenciés'}]:[]),{value:String(teamCount),label:'Équipes'},...(settings.statsFounded?[{value:settings.statsFounded,label:'Fondé en'}]:[])];
   const banner=banners.length?banners[index%banners.length]:undefined;
   const prefersReducedMotion = useSafeReducedMotion();
-  useEffect(()=>{if(banners.length<2||prefersReducedMotion)return;const t=setInterval(()=>setIndex(i=>(i+1)%banners.length),Math.max(1,Number(settings.heroSeconds)||4)*1000);return()=>clearInterval(t)},[banners.length,settings.heroSeconds,prefersReducedMotion]);
+  useEffect(()=>{if(banners.length<2||prefersReducedMotion||paused||focused||hovered)return;const t=setTimeout(()=>setIndex(i=>(i+1)%banners.length),Math.max(1,Math.min(60,Number(banner?.duration||settings.heroSeconds)||4))*1000);return()=>clearTimeout(t)},[banners.length,index,banner?.duration,settings.heroSeconds,prefersReducedMotion,paused,focused,hovered]);
+  const pos=banner?.position||coverPosition;const position=pos&&/^(center|top|bottom|left|right|(?:100|[0-9]{1,2})% (?:100|[0-9]{1,2})%)$/.test(pos)?pos:"center";const overlay=typeof banner?.overlay==='number'?Math.min(90,Math.max(0,banner.overlay))/100:undefined;
   const image=safeImage(banner?.image_url||settings.heroImage,'/images/pont-avignon-coucher-soleil.jpg');
   const mobile=banner?.mobile_image_url||settings.heroMobileImage;
   const initial = prefersReducedMotion ? undefined : { opacity: 0, y: 24 };
   const animate = prefersReducedMotion ? undefined : { opacity: 1, y: 0 };
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
       <div className="absolute inset-0">
         <Image
           src={image}
@@ -32,12 +33,12 @@ export function Hero({settings={},banners=[],teamCount=0,coverPosition}:{setting
           fill
           priority
           sizes="100vw"
-          className={`object-cover ${mobile?"hidden sm:block":""}`} style={{objectPosition:coverPosition}}
+          className={`object-cover ${mobile?"hidden sm:block":""}`} style={{objectPosition:position}}
         />
-        {mobile&&<Image src={safeImage(mobile)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:coverPosition}}/>}
+        {mobile&&<Image src={safeImage(mobile)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:position}}/>}
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-r from-club-blue-darkest/80 via-club-blue-darkest/45 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-club-blue-darkest/80 via-club-blue-darkest/45 to-transparent" style={overlay===undefined?undefined:{background:`linear-gradient(90deg,rgba(8,18,53,${overlay}),rgba(8,18,53,${overlay*.45}),transparent)`}}
         />
         <div
           aria-hidden
@@ -91,7 +92,7 @@ export function Hero({settings={},banners=[],teamCount=0,coverPosition}:{setting
               </div>
             ))}
           </dl>}
-          {banners.length>1&&<div className="flex gap-3 mt-4"><button onClick={()=>setIndex(i=>(i+banners.length-1)%banners.length)} aria-label="Bannière précédente" className="text-white">←</button><button onClick={()=>setIndex(i=>(i+1)%banners.length)} aria-label="Bannière suivante" className="text-white">→</button></div>}
+          {banners.length>1&&<div className="flex gap-3 mt-4"><button onClick={()=>setIndex(i=>(i+banners.length-1)%banners.length)} aria-label="Bannière précédente" className="text-white">←</button><button onClick={()=>setIndex(i=>(i+1)%banners.length)} aria-label="Bannière suivante" className="text-white">→</button><button type="button" onClick={()=>setPaused(v=>!v)} className="text-white">{paused?"Reprendre":"Pause"}</button><span className="text-white" aria-live="off">{index%banners.length+1} / {banners.length}</span></div>}
         </motion.div>
       </Container>
 
