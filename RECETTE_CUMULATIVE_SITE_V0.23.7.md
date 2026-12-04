@@ -1,0 +1,67 @@
+# Recette cumulative — Régie / Site Avignon Handball
+État au 04/12/2026, étape v0.23.7 / site v1.0.6. Ce document est à compléter jusqu'à la v0.24.0.
+
+**État initial communiqué par le club :** déploiements Régie v0.23.6 et site v1.0.5 réussis, SQL et imports sans erreur, actualités accessibles. Cela ne vaut pas validation des parcours ci-dessous. Toutes les cases restent à tester sauf l'installation des versions précédentes. Utiliser une Preview et, si possible, une base de recette isolée : la Preview ne protège pas la base de production.
+
+## 1. Infrastructure, intégration initiale v0.21–v0.23.3
+- [ ] Les deux dépôts GitHub sont indépendants ; Vercel affiche la bonne version dans chaque projet ; la branche main reste stable.
+- [ ] Les deux applications utilisent le même Supabase, aucune clé privilégiée dans le navigateur, URL VITE_PUBLIC_SITE_URL configurée dans le projet Régie.
+- [ ] Studio Web accessible aux administrateurs et managers, non accessible aux rôles non autorisés ; lien Voir le site public correct.
+- [ ] Site public consultable sans connexion ; aucune donnée de CRM privée ou de brouillon dans les réponses RPC publiques.
+- [ ] Design d'origine et visuels, menu, pages accueil, Projet Club, AH'Kademie, Seniors, actualités, partenaires, contact, version desktop et mobile ; vérifier les liens et images absentes.
+- [ ] Catalogue des pages existantes : aucune recréation nécessaire ; catalogue équipes/partenaires alimenté par référentiels ; droits de publication et contenu éditorial distincts.
+- [ ] Création d'une nouvelle page et menu ; modifier le menu sans perdre les entrées existantes ; brouillons invisibles ; suppression/dépublication contrôlée.
+
+## 2. v0.23.4 — Pages et éditeur visuel
+- [ ] Ouvrir Accueil dans l'éditeur et afficher le vrai site dans l'aperçu. Vérifier origine iframe et absence de modification publique avant publication.
+- [ ] Basculer PC/mobile, modifier texte, image, fonds, couleur ; déplacer/masquer/restaurer une section native ; ajouter, déplacer et supprimer un bloc libre.
+- [ ] Enregistrer un brouillon d'une page déjà publiée ; recharger, retrouver le brouillon ; site public inchangé. Publier, contrôler le résultat ; dépublier une page de test.
+- [ ] Contrôler les cartes de catégories, Projet Club, Seniors, AH'Kademie, Partenaires ; vérifier la cohérence graphique et les limites des sections natives encore statiques.
+
+## 3. v0.23.5 — Médiathèque / AH'Assets
+- [ ] Serveur regie-assets.avignonhandball.fr HTTPS ; configuration PHP hors racine ; répertoires non listables ; API sans authentification refuse l'écriture.
+- [ ] Test de connexion depuis la Régie ; GD/WebP et écriture ; sélection du fournisseur par défaut seulement après succès.
+- [ ] Import d'une photo publique de test vers o2switch : original, miniature, Web ; vérifier poids, dimensions, transparence PNG, téléchargement et affichage dans les deux studios.
+- [ ] Import multiple : progression, succès/erreur par fichier, doublon ; dossiers, recherche, tags, crédits ; recadrage et point focal desktop/mobile.
+- [ ] Bibliothèque historique Supabase toujours disponible, photos du prototype disponibles, Nextcloud/questionnaires inchangés.
+- [ ] Coffre privé : accès restreint, lien temporaire ; aucun accès anonyme et pas de sélection comme image publique.
+- [ ] Copie non destructive d'une image Supabase vers o2switch ; anciens liens et affiches intacts. Archivage sans suppression physique ; contrôle des usages.
+- [ ] Fond de page et de section desktop/mobile ; absence de masquage indésirable par les aplats du composant d'origine.
+
+## 4. v0.23.6 — Communication et actualités
+- [ ] Créer article, titre, chapô, mise en forme, image et galerie ; ajouter légende/crédit, réordonner ; sélectionner plusieurs équipes/partenaires et vérifier les liens.
+- [ ] Sauvegarde/reprise brouillon indépendant ; publier, modifier puis re-publier, archiver ; vérifier absence d'accès anonyme au brouillon.
+- [ ] Programmer un article de test quelques minutes plus tard ; vérifier invisibilité avant et visibilité après rechargement ; vérifier le fuseau Europe/Paris.
+- [ ] Actualités publiques : filtre équipe, catégories, mots-clés, mise à la une, page individuelle, SEO, mobile.
+- [ ] Bannière : visuel desktop/mobile, ordre, durée, point focal, opacité, bouton, pause et navigation ; programmation et expiration.
+- [ ] Paroles des coachs : une contribution existante publiée et validée avec texte site ; archives, filtres, fiche équipe, accueil, article référencé. Ne pas dupliquer la contribution.
+
+## 5. v0.23.7 — Équipes, compétitions, moteur fédéral
+- [ ] Sauvegarde préalable, SQL V0.23.7 appliqué ; anciennes RPC toujours opérationnelles. Déployer site v1.0.6 puis Régie v0.23.7.
+- [ ] Dans Sources FFHandball, sélectionner N3M. Contrôler la source existante et son identifiant externe de poule 190856 ; renseigner la poule dans Modifier si elle ne se détecte pas automatiquement, sans remplacer le lien d'équipe.
+- [ ] Lancer Classements seul. Le tableau doit être identique à la page /poule-190856/classements/ : nombre d'équipes, rangs, points, matchs joués, G/N/P, buts et différence selon colonnes disponibles ; nom/logo et surbrillance corrects. Aucun calcul local du classement.
+- [ ] Lancer Synchroniser sur cette seule source. Vérifier calendrier et résultats J9/J10, pas de doublon, progression des sous-opérations et nombre d'anomalies. Vérifier mode Calendriers seuls et mode Cumuls sportifs.
+- [ ] Fiche future 2640411 : gymnase CARBONEL, adresse, arbitres (selon extraction), latitude 43.53538 / longitude 6.46373 si présentes dans le HTML, destination Maps correcte. Aucun score final fantôme.
+- [ ] Fiche jouée 2640406 : comparer salle, arbitres, score final, mi-temps, joueurs et numéros avec FFH ; lien PDF WAGRQCS.pdf valide. Compositions = usage interne sauf autorisations explicites.
+- [ ] Dans Matchs importés, Actualiser la fiche FFH seule. Vérifier que les scores corrigés manuellement restent intacts et que les champs absents ne sont pas effacés.
+- [ ] AH'Matchs : salle et adresse ; AH'Mobilité : préremplissage de la destination, itinéraire ; AH'Convivialité : lieu et itinéraire ; fiche familles : bouton vers gymnase. Ne pas modifier des réservations existantes ni les affectations locales d'arbitres.
+- [ ] AH'Arbitrage : désignation fédérale distincte des volontaires/assignations club.
+- [ ] Statistiques : comparer cumuls buts, arrêts, matchs à la page équipe 2121903/statistiques/ et onglet gardiens ; contrôler que les adversaires ne sont pas affectés à l'équipe Avignon. Lancer les détails par joueur dans Stats club / joueurs et comparer trois joueurs dont un gardien sur plusieurs matchs ; préserver les corrections manuelles.
+- [ ] Site public : fiches équipes (photo, présentation, coach publié, actualités, conventions, calendrier, résultats), classement par poule et compétition, fiche match, logo, score MT, itinéraire mobile.
+- [ ] Vérifier absence initiale des noms de joueurs/arbitres et lien PDF. Autoriser une personne de test avec accord valable dans la fiche Joueurs, puis activer l'option correspondante dans Fiches équipes et publier. Vérifier absence des autres joueurs, des adversaires et de toute donnée interne. Désactiver : vérifier disparition après rechargement. Statistiques match par match uniquement si détails liés et disponibles.
+- [ ] Simuler une extraction non reconnue (en recette) : dernier classement et anciennes données conservés ; message clair, diagnostic copiable. Transmettre uniquement le diagnostic structurel (sans données personnelles), pas les secrets du serveur.
+- [ ] Une fois N3M validée, tester une équipe d'entente et un championnat à plusieurs phases ; ne lancer Tout synchroniser qu'après ces contrôles.
+
+## 6. Non-régression Régie existante
+- [ ] Studios annonce matchs, résultats et parole de coach : génération, export, modèles et textes ; date début/fin automatique maintenue.
+- [ ] Synchronisation FFH historique, logos/alias de clubs, doublons, équipe d'entente ; corrections manuelles protégées.
+- [ ] AH'Matchs, convocations, brouillons/publication, numéros, familles, transports, goûters, arbitrage et vestiaires.
+- [ ] CRM partenaires, questionnaires Nextcloud, commandes et droits ; ne pas lancer de transaction réelle pour les essais.
+
+## 7. Suite à compléter au fur et à mesure des livraisons
+- [ ] v0.23.8 : partenaires, hiérarchie, publication, carrousels, association équipes et retrait automatique des partenaires désactivés.
+- [ ] v0.23.9 : organigramme, entraînements, installations, labels, conventions, Beach'Hand et loisirs.
+- [ ] v0.23.10 : formulaires, contacts, messages, notifications, antispam.
+- [ ] v0.23.11 : droits fins, sécurité, journal des actions, confidentialité et autorisations.
+- [ ] v0.23.12 : SEO, performances, redirections, sitemap, robots, migration du domaine WordPress et réversibilité.
+- [ ] v0.24.0 : compilation, tests automatiques et fonctionnels, sécurité, recette cumulative terminée avant bascule production.

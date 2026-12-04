@@ -21,7 +21,7 @@ export function NextMatchTeaser({matches}:{matches:SiteMatch[]}) {const nextMatc
                 </p>
                 <p className="font-subtitle text-club-text-muted mt-2">
                   {dateLabel(nextMatch.match_date)} · {nextMatch.match_time?.slice(0,5)||"Horaire à confirmer"} · {nextMatch.venue||nextMatch.city}
-                </p>
+                </p><Link href={`/matchs/${nextMatch.id}`} className="inline-block mt-3 text-club-yellow underline">Fiche du match →</Link>
               </>
             ) : (
               <p className="font-sans text-club-text-muted mt-3 max-w-md mx-auto">
