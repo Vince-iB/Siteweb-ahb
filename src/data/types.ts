@@ -80,6 +80,8 @@ export interface NewsItem {
 }
 
 export interface Partner {
+  tier?: "major"|"premium"|"standard";
+  featured?: boolean;
   id?: string;
   name: string;
   website?: string;

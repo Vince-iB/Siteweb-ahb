@@ -65,3 +65,17 @@
 - [ ] v0.23.11 : droits fins, sécurité, journal des actions, confidentialité et autorisations.
 - [ ] v0.23.12 : SEO, performances, redirections, sitemap, robots, migration du domaine WordPress et réversibilité.
 - [ ] v0.24.0 : compilation, tests automatiques et fonctionnels, sécurité, recette cumulative terminée avant bascule production.
+
+## Complément v0.23.8 / site v1.0.9 — Partenaires, horaires, calendrier et cartographie (5 décembre 2026)
+
+- [ ] Installer `supabase/V0.23.8_PARTNERS_TRAVEL.sql` après hotfix.2, puis le site 1.0.9 et la Régie 0.23.8 ; aucune modification d'AH’Assets ni des variables.
+- [ ] N3M : comparer les 22 journées FFH, J10–J22 dans la même liste, dont les J13–15 et J17–22 si non datées. Vérifier les dates, les statuts, les scores, la mention Date à confirmer, l'absence de doublon et l'ordre des journées. Même contrôle sur une autre équipe et une entente.
+- [ ] Refaire la synchronisation N3M, puis Actualiser la fiche FFH J9. Comparer l'heure affichée à la FFH ; heures UTC converties Europe/Paris (hiver +1, été +2), heures locales explicites non décalées. Contrôler une date autour de minuit. Ne pas modifier massivement les heures en SQL.
+- [ ] Studio Web → Partenaires : total CRM actif, filtres À publier / En ligne / Brouillons, recherche, fiche préremplie, logo CRM, équipes CRM et compléments. Choisir niveau, ordre, photo, site web, mise en avant, enregistrer brouillon et vérifier que la publication ancienne est inchangée. Publier, modifier, dépublier. Désactiver un partenaire CRM : il disparaît du site sans perdre sa fiche. Réactiver : vérifier le comportement attendu (publication conservée).
+- [ ] Site : grille avec majeurs et premium visibles, carrousel avec tous les partenaires publiés, pause/reprise, fiche individuelle avec photo, lien et actualités associées, page équipe liée au CRM. Aucune donnée commerciale ou coordonnée privée exposée.
+- [ ] Studio Web → Gymnases : renseigner/publier le gymnase André Gimard et ses coordonnées GPS vérifiées. Studio Web → Gymnases et départs : choisir la référence club puis un départ différent par équipe ; vérifier la priorité match > équipe > club. Sans GPS : pas de distance ou tracé fictif.
+- [ ] Communication → Matchs importés → Carte / trajet : domicile = salle seule ; extérieur = départ + arrivée. Choisir Calculer et partager le trajet IGN ; vérifier le kilométrage, la durée estimée et le tracé par rapport à Google Maps. Refaire le calcul : utiliser le cache (30 jours). Changer le départ de cette rencontre : ancien cache non réutilisé.
+- [ ] Resynchroniser la fiche fédérale d'un match extérieur après configuration : calcul automatique si coordonnées disponibles ; si IGN est indisponible, la synchronisation FFH reste réussie et le lien Google Maps est proposé.
+- [ ] Site public et AH’Matchs / AH’Mobilité / fiche familles : même trajet de référence, affichage de la carte OpenStreetMap sur demande, zoom, déplacements, recentrage, attribution, liens Maps/Waze. Waze part de la position réelle du conducteur. Dans Mobilité les rendez-vous modifiés manuellement restent prioritaires pour l'organisation.
+- [ ] Vérifier que les coachs / familles ne peuvent ni écrire dans le cache ni modifier les départs publics sans les droits CMS ; aucun brouillon partenaire accessible anonymement.
+- [ ] Exécuter les builds Vercel et tester sur mobile et PC ; vérifier en particulier les tuiles OSM, l'API IGN réelle et l'exécution de la nouvelle migration.

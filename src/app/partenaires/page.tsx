@@ -26,8 +26,8 @@ export default async function PartenairesPage() {const data=await getSite();cons
         <Container className="relative">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
             {!partners.length&&<p>Aucun partenaire publié.</p>}{partners.map((partner, i) => (
-              <Reveal key={partner.name} delay={i * 0.05}>
-                <PartnerLogo partner={partner} className="h-32" />
+              <Reveal key={partner.id||partner.name} delay={i * 0.05} className={partner.tier==='major'?'col-span-2':''}>
+                <PartnerLogo partner={partner} className={partner.tier==='major'?'h-40 border-2 border-club-gold':partner.tier==='premium'?'h-36 border border-club-gold/60':'h-32'} />
               </Reveal>
             ))}
           </div>

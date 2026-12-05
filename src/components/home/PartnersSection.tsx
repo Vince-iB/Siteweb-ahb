@@ -19,7 +19,8 @@ function chunk<T>(items: T[], size: number): T[][] {
 }
 
 export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds?:number}) {
-  const batches = chunk(partners, BATCH_SIZE);
+  const ordered=[...partners].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));
+  const batches = chunk(ordered, BATCH_SIZE);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const prefersReducedMotion = useSafeReducedMotion();
@@ -70,7 +71,7 @@ export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds
           )}
         </div>
 
-        <div className="text-center mt-8">
+        {batches.length>1&&<div className="flex justify-center gap-3 mt-4"><button type="button" aria-label="Précédent" onClick={()=>{setPaused(true);setIndex(i=>(i-1+batches.length)%batches.length)}}>←</button><button type="button" onClick={()=>setPaused(v=>!v)}>{paused?"Reprendre":"Pause"}</button><button type="button" aria-label="Suivant" onClick={()=>{setPaused(true);setIndex(i=>(i+1)%batches.length)}}>→</button></div>}<div className="text-center mt-8">
           <Link
             href="/partenaires"
             className="inline-flex items-center gap-2 rounded-full border border-club-blue/20 px-6 py-3 font-subtitle text-sm font-semibold uppercase tracking-wide text-ink transition-colors hover:border-club-gold hover:text-club-gold"
