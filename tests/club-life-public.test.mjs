@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {sessionTeamIds} from '../src/lib/clubLifeModel.js';
+const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('Séances multi-équipes et compatibilité des données antérieures',()=>{assert.deepEqual(sessionTeamIds({team_refs:['a','b'],team_id:'a'}),['a','b']);assert.deepEqual(sessionTeamIds({team_id:'a'}),['a']);assert.deepEqual(sessionTeamIds({session_kind:'activity'}),[]);});
+test('Les fiches publiques et les filtres prennent les créneaux communs',()=>{assert.match(read('src/components/site/TrainingList.tsx'),/sessionTeamIds\(s\).includes\(teamId\)/);assert.match(read('src/app/equipes/[id]/page.tsx'),/s.team_refs\?\.includes\(id\)/);assert.match(read('src/components/site/ClubLife.tsx'),/sessionTeamIds\(s\).some/);});
+test('RPC vie du club et cartes des seules installations locales',()=>{assert.match(read('src/lib/site.ts'),/ah_site_club_life/);assert.match(read('src/components/site/ClubLife.tsx'),/f.facility_type!=='opponent'/);assert.match(read('src/app/[slug]/page.tsx'),/<TrainingList data=\{clubLifeData\(data\)\} activity=/);});

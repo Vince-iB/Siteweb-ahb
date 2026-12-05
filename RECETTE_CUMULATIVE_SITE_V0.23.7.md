@@ -79,3 +79,21 @@
 - [ ] Site public et AH’Matchs / AH’Mobilité / fiche familles : même trajet de référence, affichage de la carte OpenStreetMap sur demande, zoom, déplacements, recentrage, attribution, liens Maps/Waze. Waze part de la position réelle du conducteur. Dans Mobilité les rendez-vous modifiés manuellement restent prioritaires pour l'organisation.
 - [ ] Vérifier que les coachs / familles ne peuvent ni écrire dans le cache ni modifier les départs publics sans les droits CMS ; aucun brouillon partenaire accessible anonymement.
 - [ ] Exécuter les builds Vercel et tester sur mobile et PC ; vérifier en particulier les tuiles OSM, l'API IGN réelle et l'exécution de la nouvelle migration.
+
+
+## Correctif v0.23.8-hotfix.1
+- [ ] Désactiver les trois sources Coupe de France ; confirmer leur conservation et celle de leurs matchs.
+- [ ] Vérifier exclusion dans les trois modes globaux et dans les stats, réactivation possible.
+- [ ] Vérifier que le bilan et la copie restent accessibles après actualisation interne.
+- [ ] Distinguer une fiche à compléter d’un vrai 404 ; contrôler U13F, poules U11/U13 et stats absentes.
+
+## v0.23.9 / site v1.0.10 — Vie du club, planning de saison
+- [ ] Sauvegarde Supabase ; appliquer `V0.23.9_CLUB_LIFE.sql` après hotfix.1, vérifier le retour SQL ; déployer les deux ZIP différentiels sur les branches prévues. Builds Vercel réussis.
+- [ ] Studio Web → Gymnases : vérifier que les trois gymnases d'Avignon sont uniques ; compléter les noms, adresses et GPS des installations des conventions (Mazan, Sorgues, Cavaillon, Carpentras). Les salles fédérales restent privées, ne figurent ni sur la carte publique ni dans les lieux de départ. Resynchroniser une fiche adverse : contrôler la création/actualisation et l'absence de doublon.
+- [ ] Entraînements : comparer les 35 cellules du PDF saison 2026-2027 aux brouillons préchargés (ou séances existantes déjà identiques) ; vérifier les couleurs, les horaires, les créneaux fusionnés, les séances transversales, les coaches rattachés, les groupes et les salles non résolues. Vérifier édition, ajout, suppression, filtres, publication groupée et exceptions. La réexécution du SQL ne doit pas écraser les séances déjà modifiées ni les doubler. Un nom ambigu ne doit pas générer une équipe/coach fictif.
+- [ ] Confirmer groupes U15 et U18, U13 masculin, U15/U17 F, U17 France F, Joris Bertrand, vendredi U18, lieu du Beach, lieux des conventions ; désactiver le drapeau de vérification uniquement après validation. Vérifier les alertes de chevauchement (non bloquantes ; partage volontaire de salle possible).
+- [ ] Publier les gymnases et profils équipes nécessaires ; contrôler /installations, /entrainements et fiches équipes/conventions, filtres et liens. Une séance commune apparaît une fois dans le planning général, sur chaque équipe associée ; nom public des coaches uniquement si profil organigramme publié. Aucun brouillon, donnée interne ou salle adverse ne doit être visible.
+- [ ] Organigramme : fonctions et sections, photos autorisées ; conventions : clubs/équipes/gymnases associés ; labels, Beach’Hand, loisirs : pages administrables et séances liées.
+- [ ] AH’Mobilité : choisir un gymnase de convention comme départ et une autre adresse libre, contrôler les offres familles et le trajet de référence d'une rencontre, vérifier le cache IGN existant. Les rendez-vous individuels ne modifient pas le trajet de référence de la rencontre.
+- [ ] U11/U13 : comparer les calendriers numérotés réellement synchronisés, vérifier le garde-fou prospectif, ne pas supprimer les données historiques sans contrôle. Tester les sources non numérotées et les anciennes coupes désactivées.
+- [ ] Contrôle des droits admin/manager vs coach/famille/anon ; vérifier RPC publication, import, route et lecture publique. Tests sur smartphone et desktop, build complet, affichage réel des cartes et liens GPS.
