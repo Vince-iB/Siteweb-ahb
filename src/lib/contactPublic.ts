@@ -1,0 +1,6 @@
+import {cache} from 'react';
+export type ContactDirectoryItem={id:string;title:string;email?:string;phone?:string};
+export type ContactPublic={intro:string;retentionDays:number;directory:ContactDirectoryItem[]};
+export const getContactPublic=cache(async ():Promise<ContactPublic>=>{const fallback={intro:'Une question ? Écrivez-nous.',retentionDays:365,directory:[]};const base=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL;const key=process.env.SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;if(!base||!key)return fallback;try{const r=await fetch(`${base.replace(/\/$/,'')}/rest/v1/rpc/ah_site_contact_public`,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)return fallback;const d=await r.json();return {intro:typeof d.intro==='string'?d.intro:fallback.intro,retentionDays:Number.isInteger(d.retentionDays)?d.retentionDays:365,directory:Array.isArray(d.directory)?d.directory:[]};}catch{return fallback;}});
+export const publicEmail=(v?:string)=>typeof v==='string'&&v.length<=254&&/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(v)?v:'';
+export const publicPhone=(v?:string)=>typeof v==='string'&&/^\+?[\d ().-]{6,30}$/.test(v)?v.replace(/[^+\d]/g,''):'';

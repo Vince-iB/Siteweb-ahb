@@ -125,3 +125,16 @@
 - [ ] Comparer le bilan sportif aux résultats domicile/extérieur, nuls inclus, vérifier les rencontres non attribuables.
 - [ ] Vérifier les encarts matchs sur PC/mobile, icône de fiche match, absence du lien redondant fiche équipe ; vérifier la page match v1.0.11 inchangée.
 - [ ] Vérifier la version v1.0.12 du pied de page et les builds Vercel des deux applications.
+
+
+## v0.23.10 / site v1.0.13 — Formulaires, contacts et notifications
+- [ ] Sauvegarde Supabase ; migration `V0.23.10_CONTACT.sql` exécutée après hotfix éditorial, conservation des anciennes demandes/motifs ; builds Vercel des deux applications.
+- [ ] Configurer/vérifier `REGIE_URL`, `SITE_CONTACT_TOKEN` commun et, côté Régie seulement, `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` vérifié et adresse de secours. Ne jamais exposer les clés privilégiées sur le site.
+- [ ] Créer/publier deux motifs, destinataire privé et copies ; publier un contact de commission autorisé, vérifier que les brouillons et les adresses de routage restent invisibles.
+- [ ] Visiteur sans compte : saisir nom, e-mail, motif, message et prise de connaissance de la confidentialité. Vérifier enregistrement et réception par le destinataire/copies, statut « Accepté par le fournisseur » ; confirmer avec la boîte e-mail réelle.
+- [ ] Envoyer sans motif : vérifier la destination de secours. Tester honeypot, e-mail invalide, message trop court/long, absence de case cochée, limites anti-spam, double-clic.
+- [ ] En Preview, tester fournisseur non configuré/erreur : demande enregistrée, statut explicite, puis relance avec configuration rétablie. Tester concurrence de deux relances et accès non autorisé. Vérifier absence de doublon après relance contrôlée.
+- [ ] Régie : compteur de nouveaux messages, recherche, filtres, pagination, affectation au référentiel, note, passage Nouveau → En cours → Traité, historique, export CSV (ouvrir Excel), lien de réponse mailto. Vérifier suppression et purge sur données fictives uniquement.
+- [ ] Tester droits : anon/contributeur/coach sans accès à la boîte, aux copies ou à l'historique ; admin/manager actif habilité. Vérifier que les colonnes d'envoi ne peuvent pas être modifiées directement par un navigateur.
+- [ ] Vérifier page Confidentialité, coordonnées publiques, règles de conservation et texte validés par le club. Purge manuelle des demandes traitées uniquement.
+- [ ] Site : fiche N3M avec bilan bleu nuit, répartition 3/1/6 et différence -38 sur l'exemple fourni (les vrais chiffres suivent les résultats actuels). Comparer PC/mobile, les quatre onglets, photo et staff autorisés, entraînements, articles, galeries. Vérifier la fiche match inchangée, partenaires, menu entraînements et pied de page v1.0.13.

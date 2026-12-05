@@ -1,3 +1,19 @@
+# Site v1.0.13 — Contact public et identité sportive des fiches équipes
+
+Base v1.0.12 ; Régie v0.23.10 et migration `V0.23.10_CONTACT.sql` requises. Mettre à jour les deux applications ensemble. Pas de nouvelle dépendance ni intervention o2switch. Le pied de page affiche automatiquement la version depuis package.json.
+
+- Contact : présentation bleu nuit/or, formulaire plus accessible, motifs administrables, coordonnées publiques des commissions, contrôle de prise de connaissance de la confidentialité, compteur de caractères, prévention double-clic, confirmation uniquement après enregistrement. Les messages sont envoyés à la Régie via le proxy serveur existant ; aucune clé privilégiée sur le site. L'e-mail est un traitement secondaire suivi en Régie. Pas de promesse de réception effective de l'e-mail. La page confidentialité comporte un texte de base dédié au formulaire lorsqu'aucun contenu CMS n'est déjà publié ; le club doit compléter et valider sa politique générale.
+- Paramétrer dans Vercel site `REGIE_URL` et `SITE_CONTACT_TOKEN` (identique au secret serveur de la Régie). Ne pas mettre RESEND_API_KEY ni SUPABASE_SECRET_KEY dans le site. Les coordonnées générales restent modifiables depuis Studio Web. Les horaires de bureau et le délai de réponse auparavant statiques ne sont plus annoncés ; adresse de la salle issue du référentiel lorsqu'elle est publiée.
+- Fiche équipe : bilan bleu nuit avec couleurs sémantiques, barre de répartition victoires/nuls/défaites et différence de buts ; photo collective en grand sans changement du média en base ; encadrement sur fond sombre, actualités plus contrastées. Les styles sont limités à `.ah-team-page`. Les quatre onglets, la fiche match v1.0.11, les encarts matchs et les partenaires restent fonctionnellement inchangés.
+- Tests : 40/40 site, 85 fichiers analysés syntaxiquement et CSS valide. Aperçu HTML reproduisant les styles vérifié sur Chromium aux largeurs 1280/390/320 px, pas de débordement. Compilation Next non exécutée (dépendances indisponibles), rendu Next réel et intégration Supabase/Resend à vérifier en Preview.
+
+Commit : `v1.0.13 - Contact public et identité sportive des fiches équipes`.
+
+
+---
+
+Versions précédentes (historique) :
+
 # Site public v1.0.11 — Refonte des fiches de rencontre (5 décembre 2026)
 
 Correctif autonome côté site, préparé sur la v1.0.10. La prochaine évolution fonctionnelle de la Régie reste v0.23.10 (formulaires, contacts, messages, notifications). Ne pas confondre la version du site et celle de la Régie. Aucune nouvelle migration Supabase ni variable Vercel ; si la v0.23.9 n'est pas encore déployée, appliquer d'abord son SQL et son différentiel selon le guide ci-dessous.
