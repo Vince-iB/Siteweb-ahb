@@ -21,7 +21,7 @@ const SOCIAL_LINKS = [
   },
 ];
 
-export function Footer({slogan,footer}:{slogan?:string;footer?:string}) {
+export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;version:string}) {
   const [hoveredSocial, setHoveredSocial] = useState<string | null>(null);
   const prefersReducedMotion = useSafeReducedMotion();
 
@@ -30,7 +30,7 @@ export function Footer({slogan,footer}:{slogan?:string;footer?:string}) {
       <Container className="py-10 grid gap-8 sm:grid-cols-3">
         <div>
           <p className="font-display text-2xl text-white">
-            AVIGNON <span className="text-club-yellow">HANDBALL</span>
+            AVIGNON <span className="text-club-yellow">HANDBALL</span> <small className="font-sans text-[10px] font-normal text-club-text-muted tracking-normal whitespace-nowrap align-baseline">v{version}</small>
           </p>
           <p className="font-subtitle text-club-text-muted mt-2">{slogan||"La Force d’un Clan"}</p>
         </div>

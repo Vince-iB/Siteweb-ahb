@@ -1,4 +1,19 @@
-# Version actuelle v0.23.9 / site v1.0.10 — 5 décembre 2026
+# Site public v1.0.11 — Refonte des fiches de rencontre (5 décembre 2026)
+
+Correctif autonome côté site, préparé sur la v1.0.10. La prochaine évolution fonctionnelle de la Régie reste v0.23.10 (formulaires, contacts, messages, notifications). Ne pas confondre la version du site et celle de la Régie. Aucune nouvelle migration Supabase ni variable Vercel ; si la v0.23.9 n'est pas encore déployée, appliquer d'abord son SQL et son différentiel selon le guide ci-dessous.
+
+- Une fiche compacte sans grand bandeau redondant : score, mi-temps, compétition, équipe et retour calendrier en haut. Navigation vers l'équipe dans un lien identifié par son nom.
+- Lieu de rencontre : adresse, miniature OSM visible (tuiles chargées paresseusement), agrandissement dans une fenêtre modale, commandes de zoom/déplacement/recentrage. Attribution OSM visible dans les deux tailles. Les installations conservent leur carte à la demande.
+- Google Maps et Waze : actions nommées avec icônes, liens distincts ; à l'extérieur Google Maps reprend le départ de référence du trajet, Waze démarre à la position actuelle. Pas de GPS ou de trajet inventé. Si la RPC trajet est indisponible, la fiche publique existante fournit l'adresse et le GPS disponibles ; une adresse sans coordonnées conserve les liens de navigation mais pas de faux repère.
+- Arbitrage : noms ou « Arbitres à confirmer », accès PDF et fiche fédérale dans la même section, sans modifier les règles de publication des liens. Les liens non disponibles ne sont pas cliquables. L'icône FFH reprend le coq extrait du visuel Ligue déjà présent (emblème partagé, pas le bloc-marque national complet) ; remplacer par le fichier officiel autorisé si disponible.
+- Footer : version du **site** lue dans `package.json` au build et transmise depuis le layout, affichée en petit à côté d'AVIGNON HANDBALL ; aucun commentaire de commit ni numéro de Régie supposé.
+- Diagnostic v0.23.8-hotfix.1 transmis : 2 sources complètes, 15 avec réserves, 0 échec de source, 3 désactivées ignorées, 179 avertissements et 16 échecs complémentaires. U11 : 22 identifiants de fiches en commun entre #1 et #2 ; U13 mixtes : 20. Ne pas supprimer les données existantes sur ce seul constat ; contrôler l'identité fédérale et les rattachements. U13F : 8 fiches HTTP 404, 1 classement HTTP 404 et 1 extraction de statistiques sans bloc reconnu. Les U11 et U13 mixtes totalisent les 6 autres échecs complémentaires. Le moteur fédéral n'a pas été modifié dans ce correctif visuel.
+
+Validation locale : 31/31 tests de logique/contrat, 78 sources JS/JSX/TS/TSX/MJS analysées sans erreur de syntaxe. Build Next non exécuté (binaire/dépendances absents). Vérifier sur Vercel : J9 à domicile, match extérieur avec trajet, match sans GPS/date, liens réels, version du footer, affichage mobile, ouverture/fermeture de la carte. Pas de validation live de Supabase ou des tuiles dans cet environnement.
+
+---
+
+# Historique v0.23.9 / site v1.0.10 — 5 décembre 2026
 
 Base : Régie v0.23.8-hotfix.1, site v1.0.9. Sauvegarder la base. Exécuter `supabase/V0.23.9_CLUB_LIFE.sql` après les migrations 0.23.8 et hotfix.1. Déployer le site v1.0.10, puis la Régie v0.23.9 sur dev. Aucun changement de variables Vercel, aucune dépendance nouvelle et aucune modification o2switch.
 

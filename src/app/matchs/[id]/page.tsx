@@ -1,4 +1,27 @@
-import TravelMap from '@/components/site/TravelMap';
-import {notFound} from 'next/navigation';import Link from 'next/link';import type {Metadata} from 'next';import {getSite,dateLabel,getTravel} from '@/lib/site';import {SectionHero} from '@/components/site/SectionHero';import {Container} from '@/components/ui/Container';import {Crest,MatchFacts,competitionLabel} from '@/components/site/FederalSport';
+import {notFound} from 'next/navigation';
+import Link from 'next/link';
+import type {Metadata} from 'next';
+import {getSite,dateLabel,getTravel} from '@/lib/site';
+import {Container} from '@/components/ui/Container';
+import {Crest,MatchFacts,competitionLabel} from '@/components/site/FederalSport';
+
 export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{const {id}=await params;const m=(await getSite()).matches.find(m=>m.id===id);return {title:m?`${m.home_name} – ${m.away_name}`:'Rencontre'};}
-export default async function MatchPage({params}:{params:Promise<{id:string}>}){const {id}=await params;const data=await getSite();const m=data.matches.find(m=>m.id===id);if(!m)notFound();const travel=await getTravel(id);const team=data.teams.find(t=>t.id===m.team_id);return <main id="main-content"><SectionHero title={m.home_name+' – '+m.away_name} subtitle={[team?.name,m.round_name,dateLabel(m.match_date)].filter(Boolean).join(' · ')}/><Container className="py-12 space-y-8"><Link className="underline" href={`/matchs?team=${m.team_id}`}>← Calendrier et résultats</Link><article className="clip-corner bg-club-blue-darkest text-white p-6 sm:p-10 text-center"><p className="text-club-yellow font-subtitle">{dateLabel(m.match_date)} · {m.match_time?.slice(0,5)||'Horaire à confirmer'}</p><div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-3 items-center my-7"><div><Crest url={m.home_logo} name={m.home_name}/><h2 className="font-display text-xl sm:text-4xl break-words">{m.home_name}</h2></div><div><b className="font-display text-3xl sm:text-6xl text-club-yellow whitespace-nowrap">{m.home_score!=null&&m.away_score!=null?`${m.home_score} – ${m.away_score}`:'VS'}</b>{m.half_time_home_score!=null&&m.half_time_away_score!=null&&<p className="text-xs sm:text-base whitespace-nowrap">MT : {m.half_time_home_score} – {m.half_time_away_score}</p>}</div><div><Crest url={m.away_logo} name={m.away_name}/><h2 className="font-display text-xl sm:text-4xl break-words">{m.away_name}</h2></div></div><p className="text-sm sm:text-base">{[m.match_status,competitionLabel(m.competition_name),m.pool_name,m.round_name].filter(Boolean).join(' · ')}</p></article><MatchFacts match={m} hasTravel={!!travel}/>{travel&&<TravelMap travel={travel}/> }</Container></main>}
+export default async function MatchPage({params}:{params:Promise<{id:string}>}){
+  const {id}=await params;const data=await getSite();const m=data.matches.find(m=>m.id===id);if(!m)notFound();
+  const travel=await getTravel(id),team=data.teams.find(t=>t.id===m.team_id);
+  const scored=m.home_score!=null&&m.away_score!=null;
+  return <main id="main-content" className="ah-match-page"><Container className="py-6 sm:py-10 space-y-5">
+    <nav className="ah-match-breadcrumb" aria-label="Navigation de la rencontre"><Link href={`/matchs?team=${encodeURIComponent(m.team_id)}`}><i className="fa-solid fa-arrow-left" aria-hidden="true"/> Calendrier et résultats</Link>{team&&<Link className="ah-match-team-link" href={`/equipes/${encodeURIComponent(team.id)}`}><i className="fa-solid fa-shield-halved" aria-hidden="true"/> {team.name} <i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link>}</nav>
+    <article className="ah-match-score clip-corner" aria-labelledby="match-heading">
+      <h1 id="match-heading" className="sr-only">{m.home_name} – {m.away_name}</h1>
+      <p className="ah-match-date"><i className="fa-regular fa-calendar" aria-hidden="true"/> {dateLabel(m.match_date)} <span aria-hidden="true">·</span> {m.match_time?.slice(0,5)||'Horaire à confirmer'}</p>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-5 items-center my-5 sm:my-7">
+        <div><Crest url={m.home_logo} name={m.home_name}/><h2 className="font-display text-lg sm:text-4xl break-words leading-tight">{m.home_name}</h2></div>
+        <div><span className="ah-match-score-caption">{scored?'Score final':'Rencontre'}</span><b className="block font-display text-4xl sm:text-7xl text-club-yellow whitespace-nowrap">{scored?`${m.home_score} – ${m.away_score}`:'VS'}</b>{m.half_time_home_score!=null&&m.half_time_away_score!=null&&<p className="text-xs sm:text-base whitespace-nowrap">MT : {m.half_time_home_score} – {m.half_time_away_score}</p>}</div>
+        <div><Crest url={m.away_logo} name={m.away_name}/><h2 className="font-display text-lg sm:text-4xl break-words leading-tight">{m.away_name}</h2></div>
+      </div>
+      <p className="ah-match-competition">{[m.match_status,competitionLabel(m.competition_name),m.pool_name,m.round_name].filter(Boolean).join(' · ')}</p>
+    </article>
+    <MatchFacts match={m} travel={travel}/>
+  </Container></main>;
+}

@@ -97,3 +97,15 @@
 - [ ] AH’Mobilité : choisir un gymnase de convention comme départ et une autre adresse libre, contrôler les offres familles et le trajet de référence d'une rencontre, vérifier le cache IGN existant. Les rendez-vous individuels ne modifient pas le trajet de référence de la rencontre.
 - [ ] U11/U13 : comparer les calendriers numérotés réellement synchronisés, vérifier le garde-fou prospectif, ne pas supprimer les données historiques sans contrôle. Tester les sources non numérotées et les anciennes coupes désactivées.
 - [ ] Contrôle des droits admin/manager vs coach/famille/anon ; vérifier RPC publication, import, route et lecture publique. Tests sur smartphone et desktop, build complet, affichage réel des cartes et liens GPS.
+
+
+## Complément site v1.0.11 — Fiche rencontre et version
+
+- [ ] En ouvrant un match joué, le score, les écussons, la mi-temps et la compétition restent visibles. Le lien équipe porte son nom dans la navigation haute.
+- [ ] À domicile, adresse et miniature de la salle côte à côte sur PC ; affichage empilé sur mobile. Aucun départ fictif.
+- [ ] À l'extérieur, le départ et le trajet IGN existant sont visibles, distance/durée conservées ; agrandir la carte, zoomer, déplacer et fermer (Échap et bouton).
+- [ ] Sans GPS, carte indisponible ; adresse et liens de navigation restent disponibles lorsqu'ils sont connus. Sans adresse ni GPS, aucun lien actif vers une destination supposée.
+- [ ] Google Maps et Waze ouvrent le bon lieu ; Google Maps conserve le départ de référence à l'extérieur, Waze la position actuelle.
+- [ ] Les deux actions PDF / FFHandball sont dans l'arbitrage et respectent les liens publiés. Aucun lien non disponible n'est cliquable. Vérifier emblème fédéral et autorisation d'usage.
+- [ ] Le footer affiche v1.0.11 à côté d'Avignon Handball sur toutes les pages, sans commentaire de commit.
+- [ ] Contrôle à poursuivre sur les sources U11/U13 (#1/#2) et les 16 échecs complémentaires signalés par le diagnostic.

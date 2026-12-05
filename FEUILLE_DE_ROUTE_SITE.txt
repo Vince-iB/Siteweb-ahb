@@ -69,3 +69,5 @@ v0.24.0	Version complète validée pour la production
 
 Ces numéros sont indicatifs. Nous pourrons regrouper plusieurs développements dans une même livraison pour t'éviter de multiplier les déploiements.
 Suivi 5 décembre 2026 : v0.23.8 / site 1.0.9 — développé, à recetter. Inclut partenaires, calendrier complet, heures Europe/Paris et trajets IGN/OSM. Prochaine étape : v0.23.9.
+
+Suivi 5 décembre 2026 : site v1.0.11 — refonte de la fiche match et numéro de version du site dans le footer ; partie visuelle livrée en avance de v0.23.10. Les formulaires, contacts, messages et notifications restent à développer.
