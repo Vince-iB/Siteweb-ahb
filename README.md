@@ -91,3 +91,12 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+## Correctif éditorial v0.23.9-hotfix.1 / site v1.0.12
+
+- Entraînements : ouverture depuis le planning, enregistrement explicite (conserve le statut), validation détaillée des références avant publication. Les valeurs d'origine du PDF restent consultables ; sélection des coachs Régie, noms supplémentaires saisis individuellement, sélection des gymnases du référentiel. Les noms supplémentaires restent réservés au planning, jamais au staff. Les coordonnées du staff public nécessitent une autorisation distincte.
+- Partenaires : nom public personnalisable, logo conservé, photo existante conservée, jusqu'à 12 images supplémentaires, mise en gras du texte. Les rattachements d'équipes restent gérés dans le CRM pour la priorisation des logos ; aucune liste publique des équipes soutenues.
+- Site : accès Entraînements dans la navigation, pages partenaires avec galerie agrandissable, fiches équipes à quatre onglets, bilan sportif calculé sur les résultats attribuables, encarts matchs plus compacts et icône de fiche match. La fiche match v1.0.11 est conservée.
+- Migration additive `supabase/V0.23.9_HOTFIX1_EDITORIAL.sql` à exécuter après v0.23.9, avant les deux déploiements. Ne pas réimporter les créneaux existants. Aucun paramètre Vercel ni changement o2switch supplémentaire.
+- Tests locaux : 36 tests ciblés Régie et 37 tests site réussis ; suite globale Régie 160 réussis, 22 échecs de chargement (dépendances manquantes). Builds Vite/Next et exécution réelle de la migration non validés localement. Vérifier le rendu et la réduction visuelle des encarts sur Vercel.

@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: "Le Projet Club", href: "/projet-club" },
   { label: "Ah'Kademie", href: "/ahkademie" },
   { label: "Seniors", href: "/seniors" },
+  { label: "Entraînements", href: "/entrainements" },
   { label: "Actualités", href: "/actualites" },
   { label: "Matchs", href: "/matchs" },
   { label: "Partenaires", href: "/partenaires" },
@@ -26,7 +27,8 @@ function isActivePath(pathname: string, href: string) {
 
 import {safeImage,safeLink} from "@/lib/sitePresentation";
 export function Header({navigation=[],logo}:{navigation?:{title:string;href:string}[];logo?:string}) {
-const links=navigation.length?navigation.map(n=>({label:n.title,href:safeLink(n.href)})):NAV_LINKS;
+const links=navigation.length?navigation.map(n=>({label:n.title,href:safeLink(n.href)})):[...NAV_LINKS];
+if(!links.some(n=>n.href==='/entrainements')){const i=links.findIndex(n=>n.href==='/seniors');links.splice(i<0?links.length:i+1,0,{label:'Entraînements',href:'/entrainements'});}
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const pathname = usePathname();
@@ -42,7 +44,7 @@ const links=navigation.length?navigation.map(n=>({label:n.title,href:safeLink(n.
           <Image src={safeImage(logo,"/images/logo-club.png")} alt="Avignon Handball" width={176} height={70} className="h-11 w-auto" priority />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1" onMouseLeave={() => setHovered(null)}>
+        <nav className="hidden min-[1100px]:flex items-center gap-1" onMouseLeave={() => setHovered(null)}>
           {links.map((link) => {
             const active = isActivePath(pathname, link.href);
             return (
@@ -51,7 +53,7 @@ const links=navigation.length?navigation.map(n=>({label:n.title,href:safeLink(n.
                 href={link.href}
                 onMouseEnter={() => setHovered(link.href)}
                 aria-current={active ? "page" : undefined}
-                className="relative px-3 py-2 font-subtitle text-sm uppercase tracking-wide"
+                className="relative px-2 xl:px-3 py-2 font-subtitle text-sm uppercase tracking-wide"
               >
                 {highlightedHref === link.href && (
                   <CircleScribble
@@ -77,14 +79,14 @@ const links=navigation.length?navigation.map(n=>({label:n.title,href:safeLink(n.
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-          className="md:hidden flex h-10 w-10 items-center justify-center text-white"
+          className="min-[1100px]:hidden flex h-10 w-10 items-center justify-center text-white"
         >
           <i className={`fa-solid ${open ? "fa-xmark" : "fa-bars"} text-xl`} aria-hidden="true" />
         </button>
       </Container>
 
       {open && (
-        <nav id="mobile-nav" className="md:hidden border-t border-white/5 bg-club-blue-darkest">
+        <nav id="mobile-nav" className="min-[1100px]:hidden border-t border-white/5 bg-club-blue-darkest">
           <Container className="flex flex-col py-4">
             {links.map((link) => {
               const active = isActivePath(pathname, link.href);

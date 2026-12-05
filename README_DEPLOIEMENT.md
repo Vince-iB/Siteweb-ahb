@@ -59,3 +59,12 @@ Base : Régie v0.23.7-hotfix.2, site v1.0.8. Migration additive `supabase/V0.23.
 
 ### Limites
 Pas de build Vite/Next ni de SQL exécuté ici : npm inaccessible (DNS), Cheerio et PGlite absents. Tests de logique/sources uniquement ; tests de navigateur, réponse IGN réelle, RLS en base et rendu des tuiles à valider. Le premier calcul d'un trajet nécessite les coordonnées des deux salles et un import détaillé ou une action admin. Pas de géocodage inventé ni de trafic en temps réel ; l'affichage du trajet ne modifie pas les lieux de rendez-vous d'un événement déjà enregistré. La prochaine phase v0.23.9 complètera les installations/organigramme/entraînements.
+
+
+## Correctif éditorial v0.23.9-hotfix.1 / site v1.0.12
+
+- Entraînements : ouverture depuis le planning, enregistrement explicite (conserve le statut), validation détaillée des références avant publication. Les valeurs d'origine du PDF restent consultables ; sélection des coachs Régie, noms supplémentaires saisis individuellement, sélection des gymnases du référentiel. Les noms supplémentaires restent réservés au planning, jamais au staff. Les coordonnées du staff public nécessitent une autorisation distincte.
+- Partenaires : nom public personnalisable, logo conservé, photo existante conservée, jusqu'à 12 images supplémentaires, mise en gras du texte. Les rattachements d'équipes restent gérés dans le CRM pour la priorisation des logos ; aucune liste publique des équipes soutenues.
+- Site : accès Entraînements dans la navigation, pages partenaires avec galerie agrandissable, fiches équipes à quatre onglets, bilan sportif calculé sur les résultats attribuables, encarts matchs plus compacts et icône de fiche match. La fiche match v1.0.11 est conservée.
+- Migration additive `supabase/V0.23.9_HOTFIX1_EDITORIAL.sql` à exécuter après v0.23.9, avant les deux déploiements. Ne pas réimporter les créneaux existants. Aucun paramètre Vercel ni changement o2switch supplémentaire.
+- Tests locaux : 36 tests ciblés Régie et 37 tests site réussis ; suite globale Régie 160 réussis, 22 échecs de chargement (dépendances manquantes). Builds Vite/Next et exécution réelle de la migration non validés localement. Vérifier le rendu et la réduction visuelle des encarts sur Vercel.

@@ -109,3 +109,19 @@
 - [ ] Les deux actions PDF / FFHandball sont dans l'arbitrage et respectent les liens publiés. Aucun lien non disponible n'est cliquable. Vérifier emblème fédéral et autorisation d'usage.
 - [ ] Le footer affiche v1.0.11 à côté d'Avignon Handball sur toutes les pages, sans commentaire de commit.
 - [ ] Contrôle à poursuivre sur les sources U11/U13 (#1/#2) et les 16 échecs complémentaires signalés par le diagnostic.
+
+
+## Recette du correctif éditorial (v0.23.9-hotfix.1 / v1.0.12)
+
+- [ ] Migration additive exécutée sans erreur ; 35 créneaux historiques conservés, photos et publications partenaires conservées.
+- [ ] Cliquer sur un créneau, changer jour/heure/gymnase/coachs, enregistrer, recharger : valeurs conservées.
+- [ ] Enregistrer un brouillon incomplet ; tentative de publication : liste précise des champs manquants.
+- [ ] Valider un créneau du PDF avec équipe et installation publiées ; publier puis vérifier le site.
+- [ ] Ajouter un coach libre : visible dans le planning seulement ; vérifier le staff et le consentement aux contacts.
+- [ ] Accéder aux entraînements depuis le menu sur ordinateur et mobile.
+- [ ] Modifier le nom public d'un partenaire, mettre en gras du texte, ajouter trois photos ; vérifier agrandissement, navigation, fermeture et mise en page sans photo.
+- [ ] Vérifier que la photo historique et les associations CRM restent présentes et que les équipes soutenues ne sont pas affichées publiquement.
+- [ ] Fiche N3M : onglets fiche, prochains matchs, résultats, classement ; photo, coachs et contenus publics associés ; pas de stats individuelles.
+- [ ] Comparer le bilan sportif aux résultats domicile/extérieur, nuls inclus, vérifier les rencontres non attribuables.
+- [ ] Vérifier les encarts matchs sur PC/mobile, icône de fiche match, absence du lien redondant fiche équipe ; vérifier la page match v1.0.11 inchangée.
+- [ ] Vérifier la version v1.0.12 du pied de page et les builds Vercel des deux applications.
