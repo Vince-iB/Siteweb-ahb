@@ -1,3 +1,16 @@
+# Livraison cosmétique — Régie v0.23.10-hotfix.5 / Site v1.0.14
+
+La livraison unique remplace les instructions de déploiement des hotfix précédents. À partir de la Régie v0.23.10 ou hotfix.2/4 et du site v1.0.13 : sauvegarder la base puis appliquer le SQL unique fourni dans le paquet, et déployer les deux différentiels. Les réparations des horaires et des trois paroles déjà effectuées ne sont pas à rejouer. Publication des paroles exclusivement depuis le Studio, à la dernière image confirmée (hotfix.4 conservé).
+
+- Interviews : cartes et pages détaillées, questions/réponses, photo collective publiée, portrait du coach autorisé dans l'organigramme ; pas de diffusion des réponses privées. Les textes restaurés restent inchangés.
+- Studio Web → Apparence → Identité → Logo principal (en-tête du site). Nouveaux imports du CMS public dirigés vers AH’Assets o2switch sans repli silencieux ; aucun déplacement des anciennes images. Les circuits spécialisés hérités hors CMS peuvent encore utiliser Supabase. Aucun changement PHP o2switch.
+- Studio Web → Organigramme : Bureau, CA, Coach niveau 1 (salariés/BPJEPS/service civique), Coach niveau 2 (bénévoles), Bénévoles. Titre facultatif, même personne dans plusieurs catégories. Les anciens statuts génériques staff/coaches restent à classer, sans déduction de leur niveau ; non affichés publiquement tant que non reclassés. Le staff public groupe les deux niveaux, cartes plus grandes pour niveau 1. Les catégories vides sont masquées.
+- Installations : suppression de la carte héritée en dur ; liens vers les fiches du référentiel public et carte pour les coordonnées enregistrées. Entraînements : planning compact coloré par gymnase, créneaux repliables, vues Semaine et Liste conservées. Pas de modification de la fiche match publique.
+- Comptes : contrôle de l'identité Auth réelle et du mot de passe temporaire ; communication du véritable identifiant de connexion. Vérification du password grant si SUPABASE_PUBLISHABLE_KEY ou VITE_SUPABASE_PUBLISHABLE_KEY côté serveur est disponible ; sinon vérification effective à réaliser manuellement. Aucun changement des identités existantes. Cause réelle du compte signalé non confirmée.
+- Recette locale : Régie 36/36 ciblés, suite globale 211 réussites et 22 échecs de chargement (pglite/cheerio manquants) ; site 45/45. Analyse syntaxique réussie. Aperçu Chromium isolé du planning avec 37 créneaux aux largeurs 1280, 768, 390 et 320 px : pas de débordement, détails ouvrables. Ce n'est pas un rendu complet Next. Compilations Vite/Next non validées (dépendances indisponibles, npm ci hors ligne impossible). SQL, stockage o2switch et connexion Auth réels à vérifier sur l'environnement de déploiement. Aucun déploiement réalisé.
+
+> Les instructions historiques ci-dessous ne sont pas des étapes supplémentaires pour cette livraison.
+
 # Site v1.0.13 — Contact public et identité sportive des fiches équipes
 
 Base v1.0.12 ; Régie v0.23.10 et migration `V0.23.10_CONTACT.sql` requises. Mettre à jour les deux applications ensemble. Pas de nouvelle dépendance ni intervention o2switch. Le pied de page affiche automatiquement la version depuis package.json.
