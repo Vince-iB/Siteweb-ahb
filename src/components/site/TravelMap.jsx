@@ -5,6 +5,8 @@ import {point,pointLabel,travelLinks,mapGeometry} from '../../lib/travelModel.js
 const W=760,H=420,S=256;
 const project=([lon,lat],z)=>{const n=S*2**z,r=lat*Math.PI/180;return [(lon+180)/360*n,(1-Math.asinh(Math.tan(r))/Math.PI)/2*n];};
 function fit(coords){for(let z=15;z>=2;z--){const a=coords.map(p=>project(p,z)),xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);if((maxX-minX<W-120&&maxY-minY<H-120)||z===2)return {z,x:(minX+maxX)/2,y:(minY+maxY)/2};}}
+const controlPaths={plus:'M12 5v14M5 12h14',minus:'M5 12h14',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',up:'M5 15l7-7 7 7',down:'M5 9l7 7 7-7',center:'M12 2v3m0 14v3M2 12h3m14 0h3'};
+function ControlIcon({kind}){return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={controlPaths[kind]}/>{kind==='center'&&<><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></>}</svg>;}
 function Attribution({route}){return <small className="ah-map-attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>{route?' · Itinéraire IGN Géoplateforme':''}</small>}
 function MapCanvas({v,origin,dest,line,markers,preview=false}){
   const tiles=[];const n=2**v.z;
@@ -24,7 +26,7 @@ export default function TravelMap({travel=null,locations=[],compact=false,initia
   function open(){if(!base)return;setView(null);setExpanded(true);}
   useEffect(()=>{if(expanded&&dialog.current&&!dialog.current.open)dialog.current.showModal();},[expanded]);
   function close(){setExpanded(false);setView(null);trigger.current?.focus();}
-  const controls=<div className="ah-map-controls">{[['+',()=>zoom(1),'Zoom avant'],['−',()=>zoom(-1),'Zoom arrière'],['←',()=>pan(-120,0),'Gauche'],['→',()=>pan(120,0),'Droite'],['↑',()=>pan(0,-120),'Haut'],['↓',()=>pan(0,120),'Bas'],['Recentrer',()=>setView(null),'Recentrer']].map(([label,fn,title])=><button type="button" key={title} aria-label={title} onClick={fn}>{label}</button>)}</div>;
+  const controls=<div className="ah-map-controls" role="group" aria-label="Commandes de la carte">{[['plus',()=>zoom(1),'Zoom avant'],['minus',()=>zoom(-1),'Zoom arrière'],['left',()=>pan(-120,0),'Gauche'],['right',()=>pan(120,0),'Droite'],['up',()=>pan(0,-120),'Haut'],['down',()=>pan(0,120),'Bas'],['center',()=>setView(null),'Recentrer']].map(([kind,fn,title])=><button type="button" key={title} aria-label={title} title={title} onClick={fn} className={kind==='center'?'ah-map-center':''}><ControlIcon kind={kind}/>{kind==='center'&&<span>Recentrer</span>}</button>)}</div>;
   const mapProps={origin,dest,line,markers};
   const route=travel?.route;
   const hasRoute=line.length>1&&Number.isFinite(Number(route?.distance_km))&&Number.isFinite(Number(route?.duration_min))&&route?.distance_km!=null&&route?.duration_min!=null;

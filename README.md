@@ -1,3 +1,14 @@
+# Site v1.0.15 — Retouches staff, organigramme, installations et carte
+
+Base site v1.0.14 / Régie v0.23.10-hotfix.5. **Uniquement le dépôt du site** : appliquer le ZIP différentiel décompressé dans le dossier local sur la branche Preview, commit `v1.0.15 - Retouches staff, organigramme et installations`, puis pousser. Aucun SQL, changement Régie, o2switch ou paramètre Vercel. Le ZIP complet est une solution de secours, non une seconde étape.
+
+- Organigramme : Bureau directeur (intitulé usuel choisi, à confirmer selon les statuts du club), Conseil d’Administration, Coachs, Bénévoles ; catégories vides masquées. Niveaux 1 et 2 dans une seule catégorie, rangées séparées sans intitulé de niveau ; cartes et portraits plus grands pour le niveau 1. Titres facultatifs conservés, sans libellé administratif de niveau. Photo publique autorisée depuis Studio Web → Organigramme ; sinon silhouette neutre, même en cas d’image indisponible. Aucun changement de confidentialité.
+- Lien Organigramme ajouté à la navigation sur ordinateur et mobile, sans doublon avec une entrée CMS existante. Les autres liens sont conservés ; refonte globale des menus non incluse.
+- Installations : photo principale carrée à gauche dans le cartouche bleu nuit sur la page Projet club et les fiches installations. Aucun média inventé. Commandes de carte en SVG bleu nuit et or ; comportement du zoom et des déplacements conservé.
+- Vérifications : 50/50 tests, syntaxe de 80 fichiers source et 212 imports internes validés. Contrôle Chromium isolé des styles de cartes et boutons à 1280, 768, 390 et 320 px : pas de débordement, photo carrée à gauche, portrait niveau 1 plus grand. Ce n’est pas un rendu complet Next. Build Next non validé, npm ci hors ligne bloqué par les dépendances absentes. Tester la Preview avant fusion.
+
+> Les notes ci-dessous sont historiques ; elles ne sont pas des étapes supplémentaires.
+
 # Livraison cosmétique — Régie v0.23.10-hotfix.5 / Site v1.0.14
 
 La livraison unique remplace les instructions de déploiement des hotfix précédents. À partir de la Régie v0.23.10 ou hotfix.2/4 et du site v1.0.13 : sauvegarder la base puis appliquer le SQL unique fourni dans le paquet, et déployer les deux différentiels. Les réparations des horaires et des trois paroles déjà effectuées ne sont pas à rejouer. Publication des paroles exclusivement depuis le Studio, à la dernière image confirmée (hotfix.4 conservé).
