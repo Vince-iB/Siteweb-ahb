@@ -1,3 +1,4 @@
+import {CoachInterview} from '@/components/site/CoachInterview';
 import {VisualPage} from '@/components/site/VisualPage';
 import type { Metadata } from "next";
 import {HomeVisualHero} from "@/components/site/HomeVisualHero";
@@ -21,7 +22,7 @@ export default async function Home() {
   const data=await getSite();const page=pageOf(data,"accueil");
   return (
     <VisualPage slug="accueil" page={page} hero={<HomeVisualHero settings={data.settings} banners={data.banners} teamCount={data.teams.length}/>} slots={{'native-1':(<CategoriesGrid settings={data.settings} />),
-'native-2':(<><NewsSection latestNews={newsItems(data).slice(0,3)} />{data.quotes.length>0&&<section className="max-w-6xl mx-auto px-6 pb-12"><h2 className="font-display text-4xl mb-5">PAROLES DES COACHS</h2><div className="grid gap-4 md:grid-cols-3">{data.quotes.slice(0,3).map(q=><blockquote key={q.id} className="border-l-4 border-club-yellow p-4"><b>{data.teams.find(t=>t.id===q.team_id)?.name}</b><p className="line-clamp-4 whitespace-pre-wrap">{q.text}</p></blockquote>)}</div><a className="text-club-gold underline" href="/paroles-coachs">Toutes les paroles des coachs →</a></section>}</>),
+'native-2':(<><NewsSection latestNews={newsItems(data).slice(0,3)} />{data.quotes.length>0&&<section className="max-w-6xl mx-auto px-6 pb-12"><h2 className="font-display text-4xl mb-5">PAROLES DES COACHS</h2><div className="grid gap-4 md:grid-cols-3">{data.quotes.slice(0,3).map(q=><CoachInterview key={q.id} quote={q} team={data.teams.find(t=>t.id===q.team_id)}/>)}</div><a className="text-club-gold underline" href="/paroles-coachs">Toutes les paroles des coachs →</a></section>}</>),
 'native-3':(<NextMatchTeaser matches={data.matches} />),
 'native-4':(<FlagshipTeams seniorsTeams={teamItems(data.teams)} />),
 'native-5':(<PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />),

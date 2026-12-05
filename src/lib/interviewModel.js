@@ -1,0 +1,2 @@
+// Paragraphs of the published carousel: first line of a block is a question when it ends in ?.
+export function interviewBlocks(text){return String(text||'').trim().split(/\n[\t ]*\n+/).map(x=>x.trim()).filter(Boolean).map(block=>{const [first,...rest]=block.split('\n');return /[?？]\s*$/.test(first.trim())&&rest.length?{question:first.trim(),answer:rest.join('\n').trim()}:{question:'',answer:block};});}

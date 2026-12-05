@@ -10,7 +10,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { DotPattern } from "@/components/ui/DotPattern";
 import { Watermark } from "@/components/ui/Watermark";
 import { clubHistory } from "@/data/club";
-import {getSite,pageOf,safeImage} from "@/lib/site";
+import Link from 'next/link';
+import {CoachGroups,Facilities} from '@/components/site/ClubLife';
+import {getSite,pageOf,safeImage,clubLifeData} from "@/lib/site";
 
 const defaultMetadata: Metadata = {
   title: "Le Projet Club",
@@ -28,7 +30,7 @@ const QUICK_LINKS = [
   { href: "#installations", label: "Installations" },
 ];
 
-export default async function ProjetClubPage() {const data=await getSite();const page=pageOf(data,"projet-club");const ffhbLabels=data.labels.map(x=>x.title);const clubStaff=data.people.map(x=>x.name);
+export default async function ProjetClubPage() {const data=await getSite();const page=pageOf(data,"projet-club");const ffhbLabels=data.labels.map(x=>x.title);
   return (
     <VisualPage slug="projet-club" page={page} hero={<ProjetClubVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="CLUB" />
@@ -162,28 +164,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
             theme="dark"
           />
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 mt-12">
-            {clubStaff.map((name, i) => {
-              const [first, ...rest] = name.split(" ");
-              const last = rest.join(" ");
-              return (
-                <Reveal key={name} delay={i * 0.06}>
-                  <div className="clip-corner relative aspect-[3/4] overflow-hidden bg-club-blue-mid p-4 flex flex-col justify-end drop-shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
-                    <span
-                      aria-hidden
-                      className="absolute left-4 top-4 bottom-4 w-0.5 bg-club-yellow/40"
-                    />
-                    <p className="font-subtitle text-xs uppercase tracking-[0.2em] text-club-yellow-alt">
-                      {first}
-                    </p>
-                    <p className="font-display text-2xl sm:text-3xl leading-none text-white mt-1">
-                      {last.toUpperCase()}
-                    </p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
+          <div className="mt-8"><CoachGroups data={clubLifeData(data)} dark/><Link href="/organigramme" className="inline-block mt-6 text-club-yellow underline">Voir l’organigramme du club →</Link></div>
         </Container>
       </section>),
 'native-3':(<div id="installations" className="relative overflow-hidden py-20 sm:py-28 scroll-mt-24">
@@ -191,42 +172,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
         <Container className="relative">
           <SectionTitle visualTitle="facilitiesTitle" eyebrow="Nos terrains" title="LES INSTALLATIONS" />
 
-          <div className="grid sm:grid-cols-2 gap-6 mt-12">
-            <Reveal className="sm:row-span-2">
-              <div className="clip-corner relative aspect-[4/3] sm:aspect-auto sm:h-full w-full overflow-hidden drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]">
-                <Image
-                  src="/images/1-scaled.jpg"
-                  alt="Façade du gymnase André Gimard à Avignon"
-                  fill
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  className="object-cover"
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-club-blue-darkest/90 to-transparent"
-                />
-                <p className="absolute bottom-5 left-5 font-display text-2xl sm:text-3xl text-white tracking-wide flex items-center gap-3">
-                  <i className="fa-solid fa-location-dot text-club-yellow text-xl" aria-hidden="true" />
-                  GYMNASE ANDRÉ GIMARD
-                </p>
-              </div>
-            </Reveal>
-
-            {data.facilities.map(f=>f.name).map((venue, i) => (
-              <Reveal key={venue} delay={0.08 + i * 0.06}>
-                <div className="clip-corner relative flex aspect-[16/9] w-full items-end overflow-hidden bg-gradient-to-br from-club-blue-accent via-club-blue to-club-blue-darkest p-5">
-                  <div
-                    aria-hidden
-                    className="absolute inset-0 opacity-20 mix-blend-screen bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent_60%)]"
-                  />
-                  <p className="relative font-display text-xl sm:text-2xl text-white tracking-wide flex items-center gap-3">
-                    <i className="fa-solid fa-location-dot text-club-yellow text-lg" aria-hidden="true" />
-                    {venue.toUpperCase()}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <div className="mt-8"><Facilities data={clubLifeData(data)} overview/></div>
         </Container>
       </div>),
 'native-4':(<section className="relative overflow-hidden py-20 sm:py-28">

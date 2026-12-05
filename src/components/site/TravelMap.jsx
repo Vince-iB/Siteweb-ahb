@@ -13,10 +13,10 @@ function MapCanvas({v,origin,dest,line,markers,preview=false}){
   return <div className="ah-map-canvas" style={{aspectRatio:`${W}/${H}`}}>{tiles.map((t,i)=><img key={t.url+':'+i} src={t.url} referrerPolicy="strict-origin-when-cross-origin" loading={preview?'lazy':'eager'} alt="" draggable={false} style={{position:'absolute',left:`${100*t.x/W}%`,top:`${100*t.y/H}%`,width:`${100*S/W}%`,height:`${100*S/H}%`,maxWidth:'none'}}/>)}<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Carte de la rencontre" style={{position:'absolute',inset:0,width:'100%',height:'100%',display:'block'}}>{line.length>1&&<><polyline points={line.map(p=>xy(p).join(',')).join(' ')} fill="none" stroke="white" strokeWidth="9" strokeLinejoin="round"/><polyline points={line.map(p=>xy(p).join(',')).join(' ')} fill="none" stroke="#234c91" strokeWidth="5" strokeLinejoin="round"/></>}{[origin,dest].map((p,i)=>{if(!p)return null;const [x,y]=xy(p);return <g key={i}><circle cx={x} cy={y} r={preview?22:14} stroke="white" strokeWidth="3" fill={i?'#b45309':'#234c91'}/><text x={x} y={y+(preview?6:4)} textAnchor="middle" fill="white" fontSize={preview?20:13} fontWeight="bold">{i?'A':'D'}</text></g>})}{markers.map(({location,coords:p},i)=>{const [x,y]=xy(p);return <g key={location.id||i}><title>{location.name}</title><circle cx={x} cy={y} r={12} stroke='white' strokeWidth={3} fill={location.facility_type==='convention'?'#b45309':'#234c91'}/><text x={x} y={y+4} textAnchor='middle' fontSize={11} fontWeight='bold' fill='white'>{i+1}</text></g>})}</svg></div>;
 }
 
-/** @param {{travel?: any,locations?: any[],compact?: boolean}} props */
-export default function TravelMap({travel=null,locations=[],compact=false}){
+/** @param {{travel?: any,locations?: any[],compact?: boolean,initialShown?: boolean}} props */
+export default function TravelMap({travel=null,locations=[],compact=false,initialShown=false}){
   const dest=point(travel?.destination),origin=dest?point(travel?.origin):null,line=mapGeometry(travel),links=travelLinks(travel),markers=locations.map(l=>({location:l,coords:point(l)})).filter(l=>l.coords),coords=[origin,dest,...line,...markers.map(l=>l.coords)].filter(Boolean);
-  const [view,setView]=useState(null),[shown,setShown]=useState(false),[expanded,setExpanded]=useState(false);
+  const [view,setView]=useState(null),[shown,setShown]=useState(initialShown),[expanded,setExpanded]=useState(false);
   const dialog=useRef(null),trigger=useRef(null);
   const base=coords.length?fit(coords):null,v=view||base;
   function zoom(delta){setView(old=>{const a=old||base,z=Math.max(2,Math.min(18,a.z+delta)),k=2**(z-a.z);return {z,x:a.x*k,y:a.y*k};});}

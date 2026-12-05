@@ -1,3 +1,4 @@
+import {CoachInterview} from '@/components/site/CoachInterview';
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
 import {getSite,today,safeLink,dateLabel,clubLifeData} from '@/lib/site';
@@ -20,7 +21,7 @@ export default async function TeamPage({params,searchParams}:{params:Promise<{id
  {d.training.some(s=>s.team_id===id||s.team_refs?.includes(id))&&<section className="ah-match-panel ah-team-training"><h2><i className="fa-solid fa-calendar-days" aria-hidden="true"/> ENTRAÎNEMENTS</h2><TrainingList data={clubLifeData(d)} teamId={id}/></section>}
  {posts.length>0&&<section className="ah-team-section"><h2>ACTUALITÉS DE L’ÉQUIPE</h2><div className="ah-team-news">{posts.map(p=><Link href={`/actualites/${p.slug}`} key={p.id} className="ah-news-card">{p.cover_url&&safeLink(p.cover_url,'')&&<img src={safeLink(p.cover_url,'')} alt="" loading="lazy"/>}<div><small>{dateLabel(p.published_at||p.created_at)} {p.category&&` · ${p.category}`}</small><h3>{p.title}</h3>{p.excerpt&&<p>{p.excerpt}</p>}<span>Lire l’article <i className="fa-solid fa-chevron-right" aria-hidden="true"/></span></div></Link>)}</div></section>}
  {photos.length>0&&<section className="ah-match-panel"><h2>GALERIE PHOTOS</h2><div className="ah-team-gallery"><PhotoGallery images={photos} label={`Galerie ${t.name}`}/></div></section>}
- {quotes.length>0&&<section className="ah-match-panel ah-team-quotes"><h2><i className="fa-solid fa-quote-left" aria-hidden="true"/> PAROLES DE COACHS</h2>{quotes.map(c=><blockquote key={c.id} className="border-l-4 border-club-yellow p-4 whitespace-pre-wrap"><small className="block mb-2 text-ink-muted">{dateLabel(c.date)}</small>{c.text}</blockquote>)}</section>}
+ {quotes.length>0&&<section className="ah-match-panel ah-team-quotes"><h2><i className="fa-solid fa-quote-left" aria-hidden="true"/> PAROLES DE COACHS</h2>{quotes.map(c=><CoachInterview key={c.id} quote={c} team={t}/>)}</section>}
 
  {d.conventions.some(c=>c.team_refs.includes(id))&&<section className="ah-match-panel"><h2>CONVENTIONS SPORTIVES</h2><ConventionList data={clubLifeData(d)} teamId={id}/></section>}
  </div>}

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -41,7 +40,7 @@ if(!links.some(n=>n.href==='/entrainements')){const i=links.findIndex(n=>n.href=
     <header className="sticky top-0 z-50 border-b-2 border-club-yellow/80 bg-club-blue-darkest/95 backdrop-blur">
       <Container className="flex h-20 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <Image src={safeImage(logo,"/images/logo-club.png")} alt="Avignon Handball" width={176} height={70} className="h-11 w-auto" priority />
+          <img src={safeImage(logo,"/images/logo-club.png")} alt="Avignon Handball" className="h-12 w-auto max-w-[220px] object-contain" onError={e=>{if(!e.currentTarget.src.endsWith("/images/logo-club.png"))e.currentTarget.src="/images/logo-club.png"}}/>
         </Link>
 
         <nav className="hidden min-[1100px]:flex items-center gap-1" onMouseLeave={() => setHovered(null)}>
