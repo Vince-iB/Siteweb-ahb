@@ -1,5 +1,5 @@
 "use client";
-import {useVisualPage} from "@/components/site/VisualPage";
+import {useVisualPage,StudioText} from "@/components/site/VisualPage";
 import {normalizeLayout} from "@/lib/visualPageModel";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,10 +53,10 @@ const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.cate
                   className="h-48 w-auto drop-shadow-[0_15px_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-105 sm:h-72"
                 />
                 <p style={{color:edits[`cat${i}TitleColor`]||undefined}} className="font-display text-2xl uppercase tracking-wide text-ink mt-4 transition-colors group-hover:text-club-gold ah-category-title">
-                  {edits[`cat${i}Title`]||category.name}
+                  <StudioText id="native-1" field={`cat${i}Title`}>{edits[`cat${i}Title`]||category.name}</StudioText>
                 </p>
                 <p style={{color:edits[`cat${i}TextColor`]||undefined}} className="font-sans text-ink-muted mt-2 text-sm leading-relaxed">
-                  {edits[`cat${i}Text`]||category.description}
+                  <StudioText id="native-1" field={`cat${i}Text`}>{edits[`cat${i}Text`]||category.description}</StudioText>
                 </p>
               </Link>
             </Reveal>

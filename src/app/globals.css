@@ -246,3 +246,11 @@ body {
 
 /* 1.0.19 : couleurs personnalisées et installations. */
 .ah-custom-titles :is(h1,h2,h3,h4,.ah-category-title):not([style*="color"]){color:var(--ah-section-title)!important}.ah-custom-text :is(p,li,address):not(.ah-category-title):not([style*="color"]){color:var(--ah-section-text)!important}.ah-facility-heading{min-height:145px}.ah-facility-detail>summary{cursor:pointer;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:#234c91;list-style:none}.ah-facility-detail[open]>summary i{transform:rotate(180deg)}.ah-facility-gallery .ah-photo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.ah-facility-gallery .ah-photo-grid figure:not(:first-child) img{aspect-ratio:1;object-fit:cover}.ah-facility-gallery .ah-photo-grid figure:first-child{grid-column:1/-1}.ah-partner-card-logo{border:1px solid #b7a16a!important;height:144px!important;width:100%;box-sizing:border-box}.ah-person-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* v1.0.20 — partner cards and real-time editor. */
+.ah-partner-card-logo{transition:box-shadow .2s ease,border-color .2s ease,background-color .2s ease,transform .2s ease;filter:none}
+@media(hover:hover){.ah-partner-card-logo:hover{border-color:#ddb32c!important;box-shadow:0 8px 24px #d99b2b55,0 0 0 2px #ddb32c55;background:#fffcf4;transform:translateY(-2px)}}
+a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:0 0 0 3px #ddb32c66;background:#fffcf4}
+@media(prefers-reduced-motion:reduce){.ah-partner-card-logo{transition:none}.ah-partner-card-logo:hover{transform:none}}
+.ah-contact-form{display:block;min-width:0;visibility:visible;opacity:1}.ah-contact-form fieldset{border:0;margin:0;width:100%;visibility:visible;opacity:1}.ah-contact-form fieldset:disabled{opacity:.7}.ah-contact-form header{position:static}.ah-contact-form label{overflow-wrap:anywhere}
+.ah-studio-editable{cursor:text;border-radius:3px}.ah-studio-editable:hover{outline:2px dashed #ddb32c;outline-offset:3px}.ah-studio-editable[contenteditable=true]{outline:2px solid #ddb32c;outline-offset:3px;white-space:pre-wrap;min-width:1em;display:inline-block}

@@ -1,3 +1,14 @@
+# v1.0.20 — Édition directe, partenaires et contact (base v1.0.19)
+
+Régie associée : v0.24.2. Aucun SQL supplémentaire, aucune intervention o2switch. Déployer les deux applications avant de publier les nouvelles compositions.
+
+- Studio : suppression persistante/restauration des sections d’origine, édition textuelle directe dans l’aperçu authentifié par les contrôles d’origine et de source du protocole existant ; les modifications restent dans le brouillon. Les champs non équipés restent modifiables depuis leur panneau ou référentiel habituel. Aucun HTML édité n’est enregistré.
+- Partenaires : dimensions de logos inchangées ; survol et focus clavier avec fond ivoire, liseré/ombre dorés et léger déplacement sur ordinateur (mouvement désactivé si demandé).
+- Contact : les champs ne sont plus désactivés à cause d'un contrôle de santé initial ni de l'indisponibilité des autres données du site. Le diagnostic de réception est asynchrone, l'envoi reste contrôlé par l'API ; les erreurs sont explicites, la confirmation dépend de l'enregistrement. Une section masquée ou supprimée doit être restaurée dans la Régie. La réception réelle dépend toujours de `REGIE_URL`, `SITE_CONTACT_TOKEN`, des clés serveur Supabase et de la migration existante. Resend est requis pour la notification email, pas pour l'enregistrement. Aucun secret à transmettre ni placer dans une variable publique.
+- Contrôles : 66/66 tests ; vérification syntaxique des sources modifiées commune aux deux applications ; CSS de l'éditeur vérifié sur DOM isolé Chromium. Build Next non exécuté (dépendances absentes, cache npm incomplet) ; aucun déploiement ni message réel envoyé. Vérifier la recette sur Vercel.
+
+> Les notes ci-dessous concernent des versions antérieures.
+
 # Site v1.0.16 — Audit public et carrousel multimédia
 
 Base site v1.0.15 / Régie v0.23.10-hotfix.5 ; livrer avec la Régie v0.23.11, son SQL unique et le connecteur AH’Assets 1.1.0 pour importer les vidéos. Voir le guide de livraison unique. Branches preview avant main.

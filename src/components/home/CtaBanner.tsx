@@ -1,5 +1,5 @@
 "use client";
-import {useNativeValue} from "@/components/site/VisualPage";
+import {useNativeValue,StudioText} from "@/components/site/VisualPage";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -20,10 +20,10 @@ export function CtaBanner() {
       <Container className="relative text-center max-w-2xl">
         <Reveal>
           <h2 className="font-display text-4xl sm:text-6xl uppercase leading-[0.95] tracking-wide text-white">
-            {title||<>Envie de rejoindre<br/><span className="text-club-yellow">la meute ?</span></>}
+            <StudioText id="native-6" field="ctaTitle">{title||<>Envie de rejoindre<br/><span className="text-club-yellow">la meute ?</span></>}</StudioText>
           </h2>
           <p className="font-sans text-club-text mt-6 leading-relaxed">
-            {text||<>Nouveau joueur, parent ou futur partenaire&nbsp;: viens rencontrer la meute directement sur le parquet, à l&apos;entraînement comme en match.</>}
+            <StudioText id="native-6" field="ctaText">{text||<>Nouveau joueur, parent ou futur partenaire&nbsp;: viens rencontrer la meute directement sur le parquet, à l&apos;entraînement comme en match.</>}</StudioText>
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
             <a

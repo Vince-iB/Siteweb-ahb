@@ -1,5 +1,5 @@
 "use client";
-import {useNativeValue} from "@/components/site/VisualPage";
+import {useNativeValue,NativeText} from "@/components/site/VisualPage";
 export function SectionTitle({
   eyebrow,
   title,
@@ -30,21 +30,21 @@ export function SectionTitle({
       {eyebrow && align === "left" && (
         <p className={`flex items-center gap-3 font-subtitle text-sm tracking-[0.3em] ${eyebrowColor} uppercase`}>
           <span className={`h-4 w-0.5 ${theme === "dark" ? "bg-club-yellow" : "bg-club-yellow-hover"}`} aria-hidden />
-          {eyebrow}
+          {visualEyebrow?<NativeText field={visualEyebrow}>{eyebrow}</NativeText>:eyebrow}
         </p>
       )}
       {eyebrow && align === "center" && (
         <p className={`font-subtitle text-sm tracking-[0.3em] ${eyebrowColor} uppercase`}>
-          {eyebrow}
+          {visualEyebrow?<NativeText field={visualEyebrow}>{eyebrow}</NativeText>:eyebrow}
         </p>
       )}
-      <h2 className={`font-display text-5xl sm:text-6xl tracking-wide ${titleColor} mt-1`}>{title}</h2>
+      <h2 className={`font-display text-5xl sm:text-6xl tracking-wide ${titleColor} mt-1`}>{visualTitle?<NativeText field={visualTitle}>{title}</NativeText>:title}</h2>
       {subtitle && (
         <p className={`font-subtitle text-xl sm:text-2xl ${textColor} mt-2`}>{subtitle}</p>
       )}
       {text && (
         <p className={`font-sans ${textColor} mt-4 max-w-2xl ${align === "center" ? "mx-auto" : ""} leading-relaxed`}>
-          {text}
+          {visualText?<NativeText field={visualText}>{text}</NativeText>:text}
         </p>
       )}
       {punchline && (
