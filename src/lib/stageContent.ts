@@ -1,0 +1,9 @@
+import {cache} from 'react';
+export type StageCoach={name:string;photo?:string|null};
+export type Stage={id:string;slug:string;title:string;season?:string;intro?:string;description?:string;programme?:string;audience?:string;equipment?:string;conditions?:string;report?:string;starts_on:string;ends_on:string;hours?:string;facility?:string;facility_id?:string;cover_url?:string;gallery:string[];capacity?:number|null;registration_open:boolean;registration_token?:string;payment_mode?:string;tariffs:{name:string;price?:number|null}[];coaches:StageCoach[]};
+export type Engagement={id:string;slug:string;title:string;season?:string;category?:string;establishment?:string;location?:string;action_date?:string;description?:string;objectives?:string;report?:string;children_count?:number|null;sessions_count?:number|null;hours_count?:number|null;cover_url?:string;gallery:string[];coaches:StageCoach[]};
+export const getStageContent=cache(async():Promise<{available:boolean;stages:Stage[];engagements:Engagement[]}>=>{
+ const base=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+ if(base&&key)try{const r=await fetch(base.replace(/\/$/,'')+'/rest/v1/rpc/ah_site_stage_engagement_snapshot',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:AbortSignal.timeout(10000)});if(r.ok){const d=await r.json();if(Array.isArray(d.stages)&&Array.isArray(d.engagements))return {...d,available:true};}}catch{/* do not fabricate data */}
+ return {available:false,stages:[],engagements:[]};
+});

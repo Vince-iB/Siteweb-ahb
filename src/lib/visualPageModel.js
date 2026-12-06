@@ -5,7 +5,7 @@ export const nativeCatalog={
  ahkademie:[['native-1','Catégories et équipes jeunes'],['native-2','Appel à rejoindre le club']],
  seniors:[['native-1','Équipes seniors'],['native-2','Appel à rejoindre le club']],
  actualites:[['native-1','Liste des actualités']], partenaires:[['native-1','Logos des partenaires'],['native-2','Devenir partenaire']], contact:[['native-1','Coordonnées et formulaire']], matchs:[['native-1','Calendrier et résultats']],
- installations:[['native-1','Gymnases']], entrainements:[['native-1','Planning']], labels:[['native-1','Labels']], 'beach-hand':[['native-1','Équipes Beach’Hand']], loisirs:[['native-1','Équipes loisirs']], organigramme:[['native-1','Personnes du club']], conventions:[['native-1','Conventions']], 'paroles-coachs':[['native-1','Paroles publiées']], 'mentions-legales':[['native-1','Message de préparation']], confidentialite:[['native-1','Message de préparation']]
+ 'stages-performance':[['native-1','Stages de la saison']],'un-club-engage':[['native-1','Actions citoyennes']],installations:[['native-1','Gymnases']], entrainements:[['native-1','Planning']], labels:[['native-1','Labels']], 'beach-hand':[['native-1','Équipes Beach’Hand']], loisirs:[['native-1','Équipes loisirs']], organigramme:[['native-1','Personnes du club']], conventions:[['native-1','Conventions']], 'paroles-coachs':[['native-1','Paroles publiées']], 'mentions-legales':[['native-1','Message de préparation']], confidentialite:[['native-1','Message de préparation']]
 };
 export const blockTypes={text:'Texte',image:'Image',split:'Texte + image',cta:'Appel à l’action'};
 export const positions=['center','top','bottom','left','right'];
