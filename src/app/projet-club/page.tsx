@@ -1,3 +1,4 @@
+import {ProjectHistory,ProjectGallery,ProjectTechnical} from '@/components/site/ProjectContent';
 import {PhotoGallery} from '@/components/site/PhotoGallery';
 import {NativeText} from "@/components/site/VisualPage";
 import {NativeImage} from "@/components/site/NativeImage";
@@ -42,23 +43,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
             <SectionTitle visualTitle="historyTitle" eyebrow="Depuis 1971" title="NOTRE HISTOIRE" align="left" />
 
             <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 mt-14 items-start">
-              <div className="relative border-l-2 border-club-yellow-hover/30 pl-8 sm:pl-10 space-y-10">
-                {history.map((milestone, i) => (
-                  <Reveal key={i} delay={i * 0.07} className="relative">
-                    <span
-                      aria-hidden
-                      className="absolute -left-[41px] sm:-left-[49px] top-1.5 h-3.5 w-3.5 rounded-full bg-club-yellow-hover ring-4 ring-background"
-                    />
-                    <p className="font-display text-4xl sm:text-5xl text-club-blue tracking-wide">
-                      {milestone.year}
-                    </p>
-                    <p className="font-sans text-ink-muted mt-1 max-w-xl leading-relaxed">
-                      {milestone.text}
-                    </p>
-                  </Reveal>
-                ))}
-              </div>
-
+              <ProjectHistory fallback={history}/>
               <Reveal delay={0.15} className="lg:sticky lg:top-24">
                 <div className="clip-corner relative aspect-[4/3] w-full overflow-hidden drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]">
                   <NativeImage field="historyImage"
@@ -71,7 +56,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
                 </div>
                 <p className="font-subtitle text-xs uppercase tracking-[0.15em] text-ink-muted mt-3">
                   <NativeText field="historyCaption">Gymnase André Gimard — notre salle historique</NativeText>
-                </p><PhotoGallery images={(data.settings.historyGallery||[]).map(url=>({url}))} label="Histoire du club"/>
+                </p><ProjectGallery fallback={data.settings.historyGallery}/>
               </Reveal>
             </div>
           </div>
@@ -83,7 +68,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
               align="left"
             />
 
-            {technical!==undefined?<div className="grid sm:grid-cols-2 gap-6 mt-10">{technical.map((t,i)=><article className="ah-project-block" key={i}><small>{String(i+1).padStart(2,'0')}</small><h3 className="font-display text-3xl">{t.title}</h3><p className="whitespace-pre-wrap mt-3">{t.text}</p></article>)}</div>:<div className="grid sm:grid-cols-2 gap-10 mt-12">
+            <ProjectTechnical fallback={technical}><div className="grid sm:grid-cols-2 gap-10 mt-12">
               <Reveal className="relative">
                 <span
                   aria-hidden
@@ -117,7 +102,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
                   enrichissant ainsi son expérience et sa vision du jeu collectif.
                 </p>
               </Reveal>
-            </div>}
+            </div></ProjectTechnical>
 
             <Reveal delay={0.16} className="mt-14">
               <p className="font-subtitle text-sm tracking-[0.2em] text-club-gold uppercase mb-4">
@@ -165,7 +150,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
             theme="dark"
           />
 
-          <div className="mt-8"><CoachGroups data={clubLifeData(data)} dark/><Link href="/organigramme" className="ah-action mt-6">Voir l’organigramme du club</Link></div>
+          <div className="mt-8"><CoachGroups data={clubLifeData(data)} dark staff/><Link href="/organigramme" className="ah-action mt-6">Voir l’organigramme du club</Link></div>
         </Container>
       </section>),
 'native-3':(<div id="installations" className="relative overflow-hidden py-20 sm:py-28 scroll-mt-24">

@@ -138,3 +138,7 @@
 - [ ] Tester droits : anon/contributeur/coach sans accès à la boîte, aux copies ou à l'historique ; admin/manager actif habilité. Vérifier que les colonnes d'envoi ne peuvent pas être modifiées directement par un navigateur.
 - [ ] Vérifier page Confidentialité, coordonnées publiques, règles de conservation et texte validés par le club. Purge manuelle des demandes traitées uniquement.
 - [ ] Site : fiche N3M avec bilan bleu nuit, répartition 3/1/6 et différence -38 sur l'exemple fourni (les vrais chiffres suivent les résultats actuels). Comparer PC/mobile, les quatre onglets, photo et staff autorisés, entraînements, articles, galeries. Vérifier la fiche match inchangée, partenaires, menu entraînements et pied de page v1.0.13.
+
+
+## Site v1.0.18 — Recette du 6 décembre 2026
+Base v1.0.17. Partenaires : contours et logo contenu, coordonnées publiques optionnelles. Calendrier : dernière semaine de résultats, rencontres non datées dans la semaine prévue, réinitialisation. Référentiel : display_name prioritaire, dates Studio et identité des coachs. Projet club et organigramme : édition directe, fonds personnalisés, portraits autorisés, tailles et ordre. Contact : diagnostic de la liaison serveur. Dépend de la migration Régie v0.23.13.
