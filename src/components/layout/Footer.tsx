@@ -27,7 +27,7 @@ export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;ve
 
   return (
     <footer className="mt-auto border-t-2 border-club-yellow bg-club-blue-darkest">
-      <Container className="py-10 grid gap-8 sm:grid-cols-3">
+      <Container className="py-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-display text-2xl text-white">
             AVIGNON <span className="text-club-yellow">HANDBALL</span>
@@ -41,6 +41,7 @@ export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;ve
             <li><Link href="/projet-club" className="hover:text-club-yellow">Le Projet Club</Link></li>
             <li><Link href="/ahkademie" className="hover:text-club-yellow">Ah&apos;Kademie</Link></li>
             <li><Link href="/seniors" className="hover:text-club-yellow">Seniors</Link></li>
+            <li><Link href="/organigramme" className="hover:text-club-yellow">Organigramme</Link></li>
             <li><Link href="/partenaires" className="hover:text-club-yellow">Nos partenaires</Link></li>
           </ul>
         </div>
@@ -52,10 +53,13 @@ export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;ve
             <li><Link href="/contact" className="hover:text-club-yellow">Contact</Link></li>
             <li><Link href="/installations" className="hover:text-club-yellow">Installations</Link></li>
             <li><Link href="/entrainements" className="hover:text-club-yellow">Entraînements</Link></li>
-            <li><Link href="/organigramme" className="hover:text-club-yellow">Organigramme</Link></li>
+            
             <li><Link href="/conventions" className="hover:text-club-yellow">Conventions</Link></li>
             <li><Link href="/labels" className="hover:text-club-yellow">Labels</Link></li>
-            <li><Link href="/paroles-coachs" className="hover:text-club-yellow">Paroles de coachs</Link></li>
+            
+          </ul>
+        </div>
+        <div className="font-subtitle text-sm text-club-text"><p className="uppercase tracking-wide text-club-yellow mb-2">Informations</p><ul className="space-y-1">
             <li><Link href="/mentions-legales" className="hover:text-club-yellow">Mentions légales</Link></li>
             <li><Link href="/confidentialite" className="hover:text-club-yellow">Confidentialité</Link></li>
           </ul>

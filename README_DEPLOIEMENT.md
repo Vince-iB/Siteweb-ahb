@@ -1,3 +1,12 @@
+# v1.0.21 — Actualités, dégradés et organigramme (base v1.0.20)
+
+Régie associée v0.24.3 et migration `V0.24.3_VIE_DU_CLUB_ORGANIGRAMME.sql`. Déployer sur recette avant main.
+
+- Accueil : actualités et paroles des coachs dans le même flux, 3 contenus récents triés, dédoublonnage par coach_ref. Pied de page 4 colonnes sur grand écran, retrait du lien Paroles de coachs ; archive toujours accessible par les liens existants.
+- Dégradés : 8 directions, fonds natifs et libres, réglages compatibles avec les anciennes pages.
+- Organigramme : catégories, titres et ordre configurables depuis la Régie, lignes distinctes, catégories vides masquées, niveaux de coachs conservés. Les portraits restent soumis aux autorisations existantes.
+- Site : 68/68 tests, syntaxe vérifiée ; build Next non validé, migration non exécutée, pas de déploiement.
+
 # v1.0.20 — Édition directe, partenaires et contact (base v1.0.19)
 
 Régie associée : v0.24.2. Aucun SQL supplémentaire, aucune intervention o2switch. Déployer les deux applications avant de publier les nouvelles compositions.
