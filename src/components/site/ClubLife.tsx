@@ -1,5 +1,5 @@
-import {organisationCategories} from '@/lib/orgCategories';
 'use client';
+import {organisationCategories} from '@/lib/orgCategories';
 import {useState} from 'react';
 import Link from 'next/link';
 import type {ClubLifeData,SiteFacility} from '@/lib/site';

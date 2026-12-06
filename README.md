@@ -191,3 +191,6 @@ Base v1.0.16 ; migration Régie v0.23.12 obligatoire. Les routes `/stages-perfor
 - Site : intitulés de compétition issus de l'engagement, noms des entraîneurs issus du référentiel, scores centrés, cartes gymnases dépliables et partenaires de dimensions identiques.
 - Migration additive V0.24.1_RECETTE.sql. Aucun écrasement massif, pas de réinstallation des médias.
 - Contrôles : 250 tests Régie et 64 tests site réussis ; 22 suites Régie impossibles à charger (13 pglite, 9 cheerio), un test d'intégration SQL ignoré. 822 imports internes et 32 sources modifiées vérifiés. Contrôle de rendu isolé avec Chromium à 360/390/768/1440 px, sans défilement horizontal. Compilation Vite/Next et tests réels Supabase/Billetweb non effectués. Pas de paiement minibus activé ; contact et PDF fédéraux à contrôler sur l'environnement réel.
+
+### v1.0.23 — Organigramme
+Les catégories de base manquantes sont restaurées dans la liste d’affichage, sans modifier les affectations. Les catégories historiques de coachs restent compatibles. La configuration des catégories est visible dans Studio Web → Vie sportive → Organigramme. Aucune nouvelle migration ; les migrations v0.24.3 et v0.24.4 restent nécessaires.

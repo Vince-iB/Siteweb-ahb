@@ -127,3 +127,6 @@ Pas de build Vite/Next ni de SQL exécuté ici : npm inaccessible (DNS), Cheerio
 
 ### v1.0.19
 Déployer après la migration V0.24.1_RECETTE.sql de la Régie. La compétition publique utilise le libellé de l'engagement. Les logos sont homogènes et les portraits nécessitent une affectation publiée avec autorisation. Vérifier REGIE_URL et SITE_CONTACT_TOKEN dans les environnements Vercel.
+
+## v0.24.6 / site v1.0.23 — Correctif organigramme
+Catégories de base restaurées dans le modèle sans écriture sur les personnes ; alias coach1/coach2 compatibles. Gestion des catégories visible, raccourci depuis l’éditeur de page, compteurs de fiches publiées, sauvegarde sans dépublication. Directive Next.js use client replacée au début du module ClubLife. Aucun SQL supplémentaire, les migrations v0.24.3 et v0.24.4 restent nécessaires. Tests : 265 réussis Régie, 22 échecs de chargement PGlite/Cheerio, 1 ignoré ; 74/74 site. Syntaxe des trois composants modifiés vérifiée. Builds non exécutables (Vite et Next absents). Cause réelle en production non vérifiée.
