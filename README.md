@@ -194,3 +194,8 @@ Base v1.0.16 ; migration Régie v0.23.12 obligatoire. Les routes `/stages-perfor
 
 ### v1.0.23 — Organigramme
 Les catégories de base manquantes sont restaurées dans la liste d’affichage, sans modifier les affectations. Les catégories historiques de coachs restent compatibles. La configuration des catégories est visible dans Studio Web → Vie sportive → Organigramme. Aucune nouvelle migration ; les migrations v0.24.3 et v0.24.4 restent nécessaires.
+
+
+## v1.0.24 — Organigramme : fonctions dorées et liens équipes
+
+Base v1.0.23. Les noms restent blancs sur les cartes foncées ; titres et fonctions affichés en or. Les équipes affectées et présentes dans le référentiel public sont des liens individuels vers `/equipes/[id]`, avec encodage de l'identifiant et focus visible. Composant partagé avec le Staff : liens bleus sur fond clair, sans changement des catégories, lignes, positions ou autorisations photo. Hauteur uniforme de 216 px dans l'organigramme pour accueillir les liens. Aucun SQL, dépendance ou variable supplémentaire. 76/76 tests réussis, dont contrôle de toutes les directives client/serveur dans `src`. Compilation Next non validée (dépendances absentes) ; vérifier sur Vercel Ready puis cliquer les liens des coachs multi-équipes. Commit proposé : `v1.0.24 - Organigramme titres or et liens équipes`.

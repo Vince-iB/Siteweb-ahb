@@ -130,3 +130,8 @@ Déployer après la migration V0.24.1_RECETTE.sql de la Régie. La compétition 
 
 ## v0.24.6 / site v1.0.23 — Correctif organigramme
 Catégories de base restaurées dans le modèle sans écriture sur les personnes ; alias coach1/coach2 compatibles. Gestion des catégories visible, raccourci depuis l’éditeur de page, compteurs de fiches publiées, sauvegarde sans dépublication. Directive Next.js use client replacée au début du module ClubLife. Aucun SQL supplémentaire, les migrations v0.24.3 et v0.24.4 restent nécessaires. Tests : 265 réussis Régie, 22 échecs de chargement PGlite/Cheerio, 1 ignoré ; 74/74 site. Syntaxe des trois composants modifiés vérifiée. Builds non exécutables (Vite et Next absents). Cause réelle en production non vérifiée.
+
+
+## v1.0.24 — Organigramme : fonctions dorées et liens équipes
+
+Base v1.0.23. Les noms restent blancs sur les cartes foncées ; titres et fonctions affichés en or. Les équipes affectées et présentes dans le référentiel public sont des liens individuels vers `/equipes/[id]`, avec encodage de l'identifiant et focus visible. Composant partagé avec le Staff : liens bleus sur fond clair, sans changement des catégories, lignes, positions ou autorisations photo. Hauteur uniforme de 216 px dans l'organigramme pour accueillir les liens. Aucun SQL, dépendance ou variable supplémentaire. 76/76 tests réussis, dont contrôle de toutes les directives client/serveur dans `src`. Compilation Next non validée (dépendances absentes) ; vérifier sur Vercel Ready puis cliquer les liens des coachs multi-équipes. Commit proposé : `v1.0.24 - Organigramme titres or et liens équipes`.

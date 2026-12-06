@@ -257,3 +257,14 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 
 /* v1.0.22: same card width and portrait size at every hierarchy level; rows are explicit. */
 .ah-person-rows{display:grid;gap:12px;--person-width:160px;--portrait-width:76px}.ah-person-row{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;justify-content:center}.ah-person-uniform{width:min(100%,var(--person-width));flex:0 0 min(100%,var(--person-width));height:190px;flex-direction:column;text-align:center;padding:12px 8px;gap:8px}.ah-person-uniform .ah-person-portrait{width:var(--portrait-width);height:var(--portrait-width);flex:0 0 var(--portrait-width)}.ah-person-copy{width:100%;min-width:0;min-height:0;flex:1;overflow:auto;scrollbar-width:thin}.ah-person-uniform .ah-person-teams{font-weight:650;color:#f3cb4a;opacity:1}.ah-person-uniform:not(.ah-person-dark) .ah-person-teams{color:#234c91}.ah-staff-uniform{--person-width:220px;--portrait-width:190px}.ah-staff-uniform .ah-person-uniform{padding:10px;height:320px}.ah-staff-uniform .ah-person-portrait{border-radius:8px;width:100%;height:auto;aspect-ratio:1;flex:none}.ah-staff-uniform .ah-person-uniform h3{font-size:1.04rem}.ah-staff-uniform .ah-person-uniform p{font-size:.84rem}@media(max-width:480px){.ah-person-rows{--person-width:calc((100% - 12px)/2);--portrait-width:64px}.ah-staff-uniform .ah-person-uniform{height:270px;min-height:0}.ah-staff-uniform .ah-person-uniform h3{font-size:.88rem}}
+
+/* v1.0.24 — liens d’équipes et hiérarchie des titres publics */
+.ah-person-uniform.ah-person-dark .ah-person-copy h3{color:#fff}
+.ah-person-uniform.ah-person-dark .ah-person-copy .ah-person-role{color:#f3cb4a;opacity:1;font-weight:650}
+.ah-person-uniform .ah-person-teams{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:5px;font-size:.78rem;line-height:1.3}
+.ah-person-uniform .ah-person-team-link{color:#234c91;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;max-width:100%}
+.ah-person-uniform.ah-person-dark .ah-person-team-link{color:#fff}
+.ah-person-uniform .ah-person-team-link:hover,.ah-person-uniform .ah-person-team-link:focus-visible{color:#9a6814}
+.ah-person-uniform.ah-person-dark .ah-person-team-link:hover,.ah-person-uniform.ah-person-dark .ah-person-team-link:focus-visible{color:#f3cb4a}
+.ah-person-uniform .ah-person-team-link:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+.ah-org-uniform .ah-person-uniform{height:216px}
