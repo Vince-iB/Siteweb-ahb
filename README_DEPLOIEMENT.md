@@ -95,3 +95,7 @@ Pas de build Vite/Next ni de SQL exécuté ici : npm inaccessible (DNS), Cheerio
 - Site : accès Entraînements dans la navigation, pages partenaires avec galerie agrandissable, fiches équipes à quatre onglets, bilan sportif calculé sur les résultats attribuables, encarts matchs plus compacts et icône de fiche match. La fiche match v1.0.11 est conservée.
 - Migration additive `supabase/V0.23.9_HOTFIX1_EDITORIAL.sql` à exécuter après v0.23.9, avant les deux déploiements. Ne pas réimporter les créneaux existants. Aucun paramètre Vercel ni changement o2switch supplémentaire.
 - Tests locaux : 36 tests ciblés Régie et 37 tests site réussis ; suite globale Régie 160 réussis, 22 échecs de chargement (dépendances manquantes). Builds Vite/Next et exécution réelle de la migration non validés localement. Vérifier le rendu et la réduction visuelle des encarts sur Vercel.
+
+
+### v1.0.19
+Déployer après la migration V0.24.1_RECETTE.sql de la Régie. La compétition publique utilise le libellé de l'engagement. Les logos sont homogènes et les portraits nécessitent une affectation publiée avec autorisation. Vérifier REGIE_URL et SITE_CONTACT_TOKEN dans les environnements Vercel.

@@ -154,3 +154,12 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ### v1.0.17 — Stages Performance et Un club engagé
 Base v1.0.16 ; migration Régie v0.23.12 obligatoire. Les routes `/stages-performance` et `/un-club-engage` présentent les contenus publiés depuis le Studio Web, avec pages détaillées et galeries. Les stages terminés restent consultables. L'inscription est le formulaire existant de la Régie intégré dans la fiche (lien externe de secours), avec paiement Billetweb si configuré. `REGIE_URL` doit être l'origine HTTPS de la Régie. Aucune clé Billetweb côté site. 57 tests réussis ; compilation Next et test réel de paiement à réaliser sur preview.
+
+
+## v1.0.19 — Recette site Internet / Régie 0.24.1
+- Entraînements : filtre coach/équipe, édition et création des séances hebdomadaires, révision des disponibilités en cas de changement, lien collectif après activation individuelle.
+- Familles : portail compact, véhicules SVG interactifs avec réservation contextuelle, covoiturage intégré, fermeture explicite des rencontres passées, contributions facultatives illustrées, récapitulatif sans noms publics et feuille de match compacte.
+- Studio Web : fonds dégradés, couleurs par module et champ textuel déclaré, autorisation explicite des portraits dans Coachs, diagnostic d'import et publication des PDF/arbitres.
+- Site : intitulés de compétition issus de l'engagement, noms des entraîneurs issus du référentiel, scores centrés, cartes gymnases dépliables et partenaires de dimensions identiques.
+- Migration additive V0.24.1_RECETTE.sql. Aucun écrasement massif, pas de réinstallation des médias.
+- Contrôles : 250 tests Régie et 64 tests site réussis ; 22 suites Régie impossibles à charger (13 pglite, 9 cheerio), un test d'intégration SQL ignoré. 822 imports internes et 32 sources modifiées vérifiés. Contrôle de rendu isolé avec Chromium à 360/390/768/1440 px, sans défilement horizontal. Compilation Vite/Next et tests réels Supabase/Billetweb non effectués. Pas de paiement minibus activé ; contact et PDF fédéraux à contrôler sur l'environnement réel.

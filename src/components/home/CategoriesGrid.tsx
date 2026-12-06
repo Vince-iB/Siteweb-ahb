@@ -52,10 +52,10 @@ const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.cate
                   height={370}
                   className="h-48 w-auto drop-shadow-[0_15px_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-105 sm:h-72"
                 />
-                <p className="font-display text-2xl uppercase tracking-wide text-ink mt-4 transition-colors group-hover:text-club-gold">
+                <p style={{color:edits[`cat${i}TitleColor`]||undefined}} className="font-display text-2xl uppercase tracking-wide text-ink mt-4 transition-colors group-hover:text-club-gold ah-category-title">
                   {edits[`cat${i}Title`]||category.name}
                 </p>
-                <p className="font-sans text-ink-muted mt-2 text-sm leading-relaxed">
+                <p style={{color:edits[`cat${i}TextColor`]||undefined}} className="font-sans text-ink-muted mt-2 text-sm leading-relaxed">
                   {edits[`cat${i}Text`]||category.description}
                 </p>
               </Link>
