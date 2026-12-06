@@ -142,3 +142,8 @@
 
 ## Site v1.0.18 — Recette du 6 décembre 2026
 Base v1.0.17. Partenaires : contours et logo contenu, coordonnées publiques optionnelles. Calendrier : dernière semaine de résultats, rencontres non datées dans la semaine prévue, réinitialisation. Référentiel : display_name prioritaire, dates Studio et identité des coachs. Projet club et organigramme : édition directe, fonds personnalisés, portraits autorisés, tailles et ordre. Contact : diagnostic de la liaison serveur. Dépend de la migration Régie v0.23.13.
+
+
+## v1.0.25 — Organigramme premium et avatars du clan
+
+Base v1.0.24 ; Régie v0.24.10. La carte conserve la catégorie, la ligne, la position, le nom blanc et la fonction or. Portrait rond cerclé d’or dans l’organigramme, portrait carré plus grand dans le Staff du Projet Club ; 10 avatars locaux et fallback h1. Les équipes sont accessibles via un bouton doré « Voir N équipes » ouvrant une boîte de dialogue native indépendante de la carte (clavier/Échap, fermeture explicite, liens vers les fiches). Plus de défilement dans la carte ; une liste très longue peut défiler dans le panneau. Le fond global et le logo officiel sont inchangés. Appliquer le SQL `V0.24.10_STAFF_AVATARS.sql` livré côté Régie avant déploiement. 78/78 tests réussis, compilation Next non validée (dépendances absentes), contrôler Vercel Ready et la recette réelle.
