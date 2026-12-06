@@ -1,3 +1,11 @@
+# v1.0.22 — Organigramme, staff et calendrier (base v1.0.21)
+
+Régie associée v0.24.4, migration `V0.24.4_ORGANIGRAMME_COACHS.sql` requise pour l’ordre des lignes et l’affichage des équipes. Site public : cartes de largeur et hauteur uniformes, staff du Projet Club avec portraits carrés plus grands et nom/fonction/équipes en dessous. Les rangées se replient sur petit écran ; les anciens réglages de taille ne sont plus utilisés. Un membre avec plusieurs titres au sein d’une catégorie apparaît une seule fois (premier placement retenu). Les équipes actives sont reprises des affectations Staff. Les catégories vides restent masquées.
+
+- Calendrier et fiche match : écusson de handball générique si logo absent, invalide ou non chargé ; journée à confirmer triée numériquement, y compris en mode saison complète.
+- Paroles de coach : photo récupérée via le rattachement au référentiel et l'autorisation de publication existante, sans recréer la contribution.
+- Tests : 71/71 réussis, syntaxe valide. Build Next non validé, SQL non exécuté, recette visuelle à réaliser.
+
 # v1.0.21 — Actualités, dégradés et organigramme (base v1.0.20)
 
 Régie associée v0.24.3 et migration `V0.24.3_VIE_DU_CLUB_ORGANIGRAMME.sql`. Déployer sur recette avant main.

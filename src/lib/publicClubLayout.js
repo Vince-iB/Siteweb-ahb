@@ -4,3 +4,11 @@ export function trainingColor(f){if(/^#[0-9a-f]{6}$/i.test(f?.color||'')){const 
 
 // The administrative levels control layout, not public job titles.
 export function publicTitles(titles){return [...new Set((titles||[]).map(t=>String(t).trim().replace(/\bcoach(?:s)?\s*(?:[·–—-]\s*)?(?:niveau|niv\.?)\s*[12]\b/gi,'Coach')).filter(t=>t&&!/^(?:niveau|niv\.?)\s*[12]$/i.test(t)))];}
+
+export function organisationRows(people,section){
+ const keys=section==='coaches'?['coaches','coach1','coach2']: [section];
+ const sorted=people.filter(p=>keys.includes(p.section)).map(p=>({...p,org_row:p.org_row??(p.section==='coach2'?2:1),sort_order:p.sort_order??0})).sort((a,b)=>a.org_row-b.org_row||a.sort_order-b.sort_order||String(a.name).localeCompare(String(b.name),'fr')||String(a.id).localeCompare(String(b.id)));
+ const unique=new Map();
+ for(const p of sorted){const key=p.staff_id||p.id;const member=unique.get(key);if(!member){unique.set(key,{...p,titles:p.role?[p.role]:[],team_refs:[...new Set(p.team_refs||[])]});continue;}if(p.role&&!member.titles.includes(p.role))member.titles.push(p.role);member.team_refs=[...new Set([...member.team_refs,...(p.team_refs||[])])];if(!member.photo_url&&p.photo_url)member.photo_url=p.photo_url;}
+ const rows=new Map();for(const p of unique.values()){if(!rows.has(p.org_row))rows.set(p.org_row,[]);rows.get(p.org_row).push(p);}return [...rows].map(([row,members])=>({row,members}));
+}

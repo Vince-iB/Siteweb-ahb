@@ -1,3 +1,5 @@
+v1.0.22 — Organigramme et staff uniformes, lignes et positions, réassociation des paroles de coach, logos génériques et tri des journées à confirmer. Migration Régie v0.24.4 requise.
+
 Phase 1 — Construction du CMS professionnel
 
 
