@@ -9,7 +9,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { DotPattern } from "@/components/ui/DotPattern";
 import { Watermark } from "@/components/ui/Watermark";
 import { ahKademieStages as stageDesign } from "@/data/ahkademie";
-import {getSite,isSenior,pageOf,safeImage} from "@/lib/site";
+import {academyStage} from '@/lib/academyStage';
+import {TeamCard} from '@/components/team/TeamCard';
+import {getSite,isSenior,pageOf,teamItems} from "@/lib/site";
 
 const defaultMetadata: Metadata = {
   title: "Ah'Kademie",
@@ -22,7 +24,7 @@ export async function generateMetadata():Promise<Metadata>{const page=pageOf(awa
 
 const QUICK_LINKS = stageDesign.map((stage) => ({ href: `#${stage.slug}`, label: stage.name }));
 
-export default async function AhKademiePage() {const data=await getSite();const page=pageOf(data,"ahkademie");const ahKademieStages=stageDesign.map(stage=>({...stage,categories:data.teams.filter(t=>{if(isSenior(t))return false;const g=`${t.group||''} ${t.category||''} ${t.name}`;const target=/louveteau|baby/i.test(g)?'louveteaux':/chasseur|(?:U|-|M)\s*(15|17|18)/i.test(g)?'chasseurs':'eclaireurs';return stage.slug===target;}).map(t=>({name:t.name,detail:t.category||'',href:`/equipes/${t.id}`}))}));
+export default async function AhKademiePage() {const data=await getSite();const page=pageOf(data,"ahkademie");const ahKademieStages=stageDesign.map(stage=>({...stage,categories:[...data.teams.filter(t=>!isSenior(t)&&stage.slug===academyStage(t)),...data.activities.filter(a=>a.category===stage.slug&&!data.teams.some(t=>/baby/i.test(t.name)&&/baby/i.test(a.name)))].map(t=>({...teamItems([t])[0],shieldUrl:stage.icon,href:t.activity?`/activites/${t.id}`:`/equipes/${t.id}`}))}));
   return (
     <VisualPage slug="ahkademie" page={page} hero={<AhkademieVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="KADEMIE" />
@@ -56,18 +58,7 @@ export default async function AhKademiePage() {const data=await getSite();const 
                     {stage.description}
                   </p>
 
-                  <ul className="flex flex-wrap gap-3 mt-6">
-                    {stage.categories.map((category) => (
-                      <li key={category.href} className="clip-corner min-w-[150px] bg-club-blue-mid px-4 py-3">
-                        <p className="font-subtitle text-sm font-semibold uppercase tracking-wide text-white">
-                          <Link href={category.href}>{category.name}</Link>
-                        </p>
-                        <p className="font-subtitle text-xs uppercase tracking-wide text-club-yellow-alt mt-0.5">
-                          {category.detail}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">{stage.categories.map(category=><TeamCard key={category.slug} team={category} badge={false}/>)}</div>
                 </Reveal>
               </div>
             ))}

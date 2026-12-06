@@ -30,7 +30,7 @@ export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;ve
       <Container className="py-10 grid gap-8 sm:grid-cols-3">
         <div>
           <p className="font-display text-2xl text-white">
-            AVIGNON <span className="text-club-yellow">HANDBALL</span> <small className="font-sans text-[10px] font-normal text-club-text-muted tracking-normal whitespace-nowrap align-baseline">v{version}</small>
+            AVIGNON <span className="text-club-yellow">HANDBALL</span>
           </p>
           <p className="font-subtitle text-club-text-muted mt-2">{slogan||"La Force d’un Clan"}</p>
         </div>
@@ -89,7 +89,7 @@ export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;ve
       <div className="border-t border-white/5 py-4">
         <Container>
           <p className="font-subtitle text-xs text-club-text-muted text-center">
-            {footer||`© ${new Date().getFullYear()} Avignon Handball. Tous droits réservés.`}
+            {footer||`© ${new Date().getFullYear()} Avignon Handball. Tous droits réservés.`} · v{version}
           </p>
         </Container>
       </div>

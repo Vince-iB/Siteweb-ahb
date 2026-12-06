@@ -1,3 +1,4 @@
+import {teamSummary} from '@/lib/teamOverview';
 import {CoachInterview} from '@/components/site/CoachInterview';
 import {VisualPage} from '@/components/site/VisualPage';
 import type { Metadata } from "next";
@@ -19,10 +20,10 @@ const defaultMetadata: Metadata = {
 import {getSite,newsItems,partnerItems,teamItems,pageOf} from "@/lib/site";
 export async function generateMetadata():Promise<Metadata>{const p=pageOf(await getSite(),"accueil");return {...defaultMetadata,title:p?.seo_title||defaultMetadata.title,description:p?.seo_description||defaultMetadata.description};}
 export default async function Home() {
-  const data=await getSite();const page=pageOf(data,"accueil");
+  const data=await getSite();const page=pageOf(data,"accueil");const totals=teamSummary(data.matches);
   return (
-    <VisualPage slug="accueil" page={page} hero={<HomeVisualHero settings={data.settings} banners={data.banners} teamCount={data.teams.length}/>} slots={{'native-1':(<CategoriesGrid settings={data.settings} />),
-'native-2':(<><NewsSection latestNews={newsItems(data).slice(0,3)} />{data.quotes.length>0&&<section className="max-w-6xl mx-auto px-6 pb-12"><h2 className="font-display text-4xl mb-5">PAROLES DES COACHS</h2><div className="grid gap-4 md:grid-cols-3">{data.quotes.slice(0,3).map(q=><CoachInterview key={q.id} quote={q} team={data.teams.find(t=>t.id===q.team_id)}/>)}</div><a className="text-club-gold underline" href="/paroles-coachs">Toutes les paroles des coachs →</a></section>}</>),
+    <VisualPage slug="accueil" page={page} hero={<HomeVisualHero settings={data.settings} banners={data.banners} teamCount={data.teams.length} coachCount={data.coach_count} wins={data.calendarComplete?totals.wins:undefined} goals={data.calendarComplete?totals.goalsFor:undefined}/>} slots={{'native-1':(<CategoriesGrid settings={data.settings} />),
+'native-2':(<><NewsSection latestNews={newsItems(data).slice(0,3)} />{data.quotes.length>0&&<section className="max-w-6xl mx-auto px-6 pb-12"><h2 className="font-display text-4xl mb-5">PAROLES DES COACHS</h2><div className="grid gap-4 md:grid-cols-3">{data.quotes.slice(0,3).map(q=><CoachInterview key={q.id} quote={q} team={data.teams.find(t=>t.id===q.team_id)}/>)}</div><a className="ah-action mt-4" href="/paroles-coachs">Toutes les paroles des coachs</a></section>}</>),
 'native-3':(<NextMatchTeaser matches={data.matches} />),
 'native-4':(<FlagshipTeams seniorsTeams={teamItems(data.teams)} />),
 'native-5':(<PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />),

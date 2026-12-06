@@ -11,7 +11,7 @@ const VisualContext=createContext<{page?:SitePage}|null>(null);
 export function useVisualPage(fallback?:SitePage){const c=useContext(VisualContext);return c?c.page:fallback;}
 export function useNativeValue(key:string,fallback:string=''):string{const page=useVisualPage();const edits=normalizeLayout(page?.layout,page?.slug||'').nativeEdits as Record<string,string>;return edits[key]||fallback;}
 export function EditorialPlaceholder(){const page=useVisualPage();const layout=normalizeLayout(page?.layout,page?.slug||'');return !page?.body&&!layout.blocks.some(b=>!layout.hidden.includes(b.id))?<p>Contenu en cours de préparation.</p>:null;}
-export function NativeText({field,children}:{field:string;children:ReactNode}){const value=useNativeValue(field);return value||children;}
+export function NativeText({field,children}:{field:string;children:ReactNode}){const value=useNativeValue(field);return value&&/^(les )?équipes phares$/i.test(String(value).trim())&&field==='teamsEyebrow'?'Les équipes fanions':value||children;}
 function blockStyle(block:Block):CSSProperties{
  const image=safeAsset(block.background);
  return {backgroundColor:block.bg||undefined,color:block.fg||undefined,textAlign:block.align as CSSProperties['textAlign'],backgroundImage:image?`linear-gradient(90deg,rgba(6,14,48,.65),rgba(6,14,48,.38)),url(${JSON.stringify(image)})`:undefined,backgroundPosition:block.position,backgroundSize:'cover',...(image&&!block.fg?{color:'#fff'}:{})};

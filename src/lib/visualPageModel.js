@@ -1,6 +1,6 @@
 // Shared public/editor contract. Keep the two copies identical.
 export const nativeCatalog={
- accueil:[['native-1','Catégories'],['native-2','Actualités'],['native-3','Prochains matchs'],['native-4','Équipes phares'],['native-5','Partenaires'],['native-6','Appel à rejoindre le club']],
+ accueil:[['native-1','Catégories'],['native-2','Actualités'],['native-3','Prochains matchs'],['native-4','Équipes fanions'],['native-5','Partenaires'],['native-6','Appel à rejoindre le club']],
  'projet-club':[['native-1','Histoire et projet technique'],['native-2','Staff'],['native-3','Installations'],['native-4','Bandeau final']],
  ahkademie:[['native-1','Catégories et équipes jeunes'],['native-2','Appel à rejoindre le club']],
  seniors:[['native-1','Équipes seniors'],['native-2','Appel à rejoindre le club']],

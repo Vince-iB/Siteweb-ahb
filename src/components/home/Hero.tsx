@@ -2,21 +2,29 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
+import { AnimatePresence,motion } from "motion/react";
 import { Container } from "@/components/ui/Container";
 import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 
 
 
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import type {SiteSettings,SiteBanner} from '@/lib/site';
+import {resolveEffect,durationMs,bannerVideo,bannerTime} from '@/lib/bannerTransitions';
 import {safeImage,safeLink} from '@/lib/sitePresentation';
-export function Hero({settings={},banners=[],teamCount=0,coverPosition}:{settings?:SiteSettings;banners?:SiteBanner[];teamCount?:number;coverPosition?:string}) {
+export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,coverPosition}:{settings?:SiteSettings;banners?:SiteBanner[];teamCount?:number;coachCount?:number;wins?:number;goals?:number;coverPosition?:string}) {
   const [index,setIndex]=useState(0);const [paused,setPaused]=useState(false);const [focused,setFocused]=useState(false);const [hovered,setHovered]=useState(false);
-  const STATS=[...(settings.statsMembers?[{value:settings.statsMembers,label:'Licenciés'}]:[]),{value:String(teamCount),label:'Équipes'},...(settings.statsFounded?[{value:settings.statsFounded,label:'Fondé en'}]:[])];
+  const [mobileView,setMobileView]=useState(false),[ready,setReady]=useState(false),[ended,setEnded]=useState<number|null>(null),[saveData,setSaveData]=useState(false),[sound,setSound]=useState(false),[videoFailed,setVideoFailed]=useState(false),[playing,setPlaying]=useState(false);const videoRef=useRef<HTMLVideoElement>(null);
+  const STATS=[{value:settings.statsOverrides?.teams??teamCount,label:'Équipes'},{value:settings.statsOverrides?.coaches??coachCount,label:'Coachs'},{value:settings.statsOverrides?.wins??wins,label:'Victoires'},{value:settings.statsOverrides?.goals??goals,label:'Buts marqués'},...(settings.statsMembers?[{value:settings.statsMembers,label:'Licenciés'}]:[]),...(settings.statsFounded?[{value:settings.statsFounded,label:'Fondé en'}]:[])];
   const banner=banners.length?banners[index%banners.length]:undefined;
   const prefersReducedMotion = useSafeReducedMotion();
-  useEffect(()=>{if(banners.length<2||prefersReducedMotion||paused||focused||hovered)return;const t=setTimeout(()=>setIndex(i=>(i+1)%banners.length),Math.max(1,Math.min(60,Number(banner?.duration||settings.heroSeconds)||4))*1000);return()=>clearTimeout(t)},[banners.length,index,banner?.duration,settings.heroSeconds,prefersReducedMotion,paused,focused,hovered]);
+  useEffect(()=>{const q=window.matchMedia('(max-width: 639px)');const sync=()=>{setMobileView(q.matches);setReady(true);setSaveData(Boolean((navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData));};sync();q.addEventListener('change',sync);return()=>q.removeEventListener('change',sync)},[]);
+  const video=(ready&&!prefersReducedMotion&&!saveData&&!videoFailed)?bannerVideo(mobileView?banner?.mobile_video_url||banner?.video_url:banner?.video_url):'';
+  const stopped=paused||focused||hovered||prefersReducedMotion;
+  useEffect(()=>{setVideoFailed(false);setPlaying(false);setEnded(null);setSound(false)},[index,mobileView]);
+  useEffect(()=>{const el=videoRef.current;if(!el)return;if(paused)el.pause();else el.play().catch(()=>setVideoFailed(true));},[video,paused]);
+  useEffect(()=>{if(banners.length<2||stopped)return;if(ended===index){setIndex(i=>i+1);return;}if(video&&playing&&banner?.play_full!==false)return;const t=setTimeout(()=>setIndex(i=>i+1),bannerTime(banner,settings));return()=>clearTimeout(t)},[banners.length,index,banner?.duration,banner?.play_full,settings.heroSeconds,stopped,video,playing,ended]);
+  const effect=resolveEffect(banner,settings,index);const variants= {fade:{initial:{opacity:0},exit:{opacity:0}},slide:{initial:{x:'100%'},exit:{x:'-100%'}},vertical:{initial:{y:'100%'},exit:{y:'-100%'}},zoom:{initial:{scale:1.15,opacity:0},exit:{opacity:0}},crosszoom:{initial:{scale:.8,opacity:0},exit:{scale:1.2,opacity:0}},diagonal:{initial:{clipPath:'polygon(0 0,0 0,0 0)'},exit:{opacity:0}},blur:{initial:{filter:'blur(18px)',opacity:0},exit:{filter:'blur(12px)',opacity:0}},curtain:{initial:{clipPath:'inset(0 50%)'},exit:{opacity:0}}};const v=variants[effect as keyof typeof variants]||variants.fade;const target={opacity:1,x:0,y:0,scale:1,filter:'blur(0px)',clipPath:effect==='diagonal'?'polygon(0 0,200% 0,0 200%)':'inset(0 0)'};
   const pos=banner?.position||coverPosition;const position=pos&&/^(center|top|bottom|left|right|(?:100|[0-9]{1,2})% (?:100|[0-9]{1,2})%)$/.test(pos)?pos:"center";const overlay=typeof banner?.overlay==='number'?Math.min(90,Math.max(0,banner.overlay))/100:undefined;
   const image=safeImage(banner?.image_url||settings.heroImage,'/images/pont-avignon-coucher-soleil.jpg');
   const mobile=banner?.mobile_image_url||settings.heroMobileImage;
@@ -26,16 +34,11 @@ export function Hero({settings={},banners=[],teamCount=0,coverPosition}:{setting
   return (
     <section className="relative overflow-hidden" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
       <div className="absolute inset-0">
-        <Image
-          src={image}
-          alt=""
-          aria-hidden
-          fill
-          priority
-          sizes="100vw"
-          className={`object-cover ${mobile?"hidden sm:block":""}`} style={{objectPosition:position}}
-        />
+        <AnimatePresence initial={false}><motion.div key={banner?.id||'fixed'} className="absolute inset-0" initial={prefersReducedMotion?false:v.initial} animate={target} exit={prefersReducedMotion?{opacity:0}:v.exit} transition={{duration:prefersReducedMotion?0:durationMs(banner,settings)/1000,ease:'easeInOut'}}>
+        <Image src={image} alt="" aria-hidden fill priority={index===0} sizes="100vw" className={`object-cover ${mobile?'hidden sm:block':''}`} style={{objectPosition:position}}/>
         {mobile&&<Image src={safeImage(mobile)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:position}}/>}
+        {video&&<video key={video} ref={videoRef} className="ah-hero-media" src={video} muted={!sound} playsInline autoPlay preload="metadata" loop={banners.length<2} onPlaying={()=>setPlaying(true)} onError={()=>setVideoFailed(true)} onEnded={()=>{if(banners.length>1&&banner?.play_full!==false)setEnded(index)}} style={{objectPosition:position}}/>}
+        </motion.div></AnimatePresence>
         <div
           aria-hidden
           className="absolute inset-0 bg-gradient-to-r from-club-blue-darkest/80 via-club-blue-darkest/45 to-transparent" style={overlay===undefined?undefined:{background:`linear-gradient(90deg,rgba(8,18,53,${overlay}),rgba(8,18,53,${overlay*.45}),transparent)`}}
@@ -48,13 +51,14 @@ export function Hero({settings={},banners=[],teamCount=0,coverPosition}:{setting
 
       <Container className="relative py-24 sm:py-32 md:py-40">
         <motion.div
-          initial={initial}
+          key={settings.heroAnimateText===false?'fixed-text':banner?.id||'fixed-text'}
+          initial={settings.heroAnimateText===false?false:initial}
           animate={animate}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-xl"
         >
           <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
-            Saison 2026 / 2027 · Avignon
+            Saison {settings.season||`${new Date().getFullYear()-(new Date().getMonth()<6?1:0)}-${new Date().getFullYear()+(new Date().getMonth()<6?0:1)}`} · Avignon
           </span>
           <h1 className="font-display text-6xl sm:text-7xl md:text-8xl leading-[0.95] text-white mt-5">
             {banner?.title|| (settings.title&&settings.title!=='Avignon Handball'?settings.title:null)||<>AVIGNON<br/><span className="text-club-yellow">HANDBALL</span></>}
@@ -81,21 +85,12 @@ export function Hero({settings={},banners=[],teamCount=0,coverPosition}:{setting
             </Link>
           </div>
 
-          {settings.showStats!==false&&<dl className="flex gap-8 mt-12">
-            {STATS.map((stat) => (
-              <div key={stat.label}>
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-display text-4xl text-club-yellow">{stat.value}</dd>
-                <dd className="font-subtitle text-sm text-club-text-muted uppercase tracking-wide">
-                  {stat.label}
-                </dd>
-              </div>
-            ))}
-          </dl>}
-          {banners.length>1&&<div className="flex gap-3 mt-4"><button onClick={()=>setIndex(i=>(i+banners.length-1)%banners.length)} aria-label="Bannière précédente" className="text-white">←</button><button onClick={()=>setIndex(i=>(i+1)%banners.length)} aria-label="Bannière suivante" className="text-white">→</button><button type="button" onClick={()=>setPaused(v=>!v)} className="text-white">{paused?"Reprendre":"Pause"}</button><span className="text-white" aria-live="off">{index%banners.length+1} / {banners.length}</span></div>}
+          {settings.showStats!==false&&<><p className="ah-home-season">SAISON {settings.season||`${new Date().getFullYear()-(new Date().getMonth()<6?1:0)}-${new Date().getFullYear()+(new Date().getMonth()<6?0:1)}`}</p><div className="ah-home-stats">{STATS.map(stat=><div key={stat.label}><strong>{stat.value??'—'}</strong><span>{stat.label}</span></div>)}</div></>}
+          {(banners.length>1||video)&&<div className="flex gap-3 mt-4"><button disabled={banners.length<2} onClick={()=>setIndex(i=>i+banners.length-1)} aria-label="Bannière précédente" className="ah-round-control"><i className="fa-solid fa-chevron-left"/></button><button disabled={banners.length<2} onClick={()=>setIndex(i=>i+1)} aria-label="Bannière suivante" className="ah-round-control"><i className="fa-solid fa-chevron-right"/></button><button type="button" onClick={()=>setPaused(v=>!v)} className="ah-action ah-action-outline">{paused?"Reprendre":"Pause"}</button><span className="text-white" aria-live="off">{index%banners.length+1} / {banners.length}</span></div>}
         </motion.div>
       </Container>
 
+      {video&&<button type="button" className="ah-round-control ah-hero-video-toggle" aria-label={sound?'Couper le son':'Activer le son'} onClick={()=>setSound(v=>!v)}><i className={`fa-solid ${sound?'fa-volume-high':'fa-volume-xmark'}`}/></button>}
       {image==="/images/pont-avignon-coucher-soleil.jpg"&&<p className="absolute bottom-2 right-3 rounded bg-club-blue-darkest/70 px-2 py-0.5 font-sans text-xs text-club-text-muted">
         Photo : Morin Gwendal (Wikimedia Commons, CC BY-SA 3.0)
       </p>}

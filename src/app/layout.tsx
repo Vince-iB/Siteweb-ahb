@@ -96,7 +96,7 @@ export default async function RootLayout({ children }: {children:ReactNode}) {co
         >
           Aller au contenu
         </a>
-        <Header navigation={data.navigation} logo={data.settings.logo}/>
+        <Header navigation={data.navigation} logo={data.settings.logo} configured={data.settings.menuConfigured}/>
         {!data.available&&<p role="status" className="bg-club-blue text-white text-center px-4 py-3 text-sm">Les données du club sont temporairement indisponibles.</p>}
         {children}
         <Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion}/>

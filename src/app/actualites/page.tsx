@@ -24,7 +24,7 @@ export default async function ActualitesPage() {const data=await getSite();const
         <DotPattern />
 
         <Container className="relative">
-          <EditorialNews posts={data.posts} teams={data.teams}/>
+          <EditorialNews posts={data.posts} teams={data.teams} quotes={data.quotes}/>
         </Container>
       </div>)}}/>
   );

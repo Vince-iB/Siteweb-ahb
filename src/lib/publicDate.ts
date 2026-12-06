@@ -1,0 +1,1 @@
+export const publicDateLabel=(date:string|null|undefined)=>{if(!date)return 'Date à confirmer';const parsed=new Date(date.length===10?`${date}T12:00:00Z`:date);return Number.isFinite(parsed.getTime())?new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'}).format(parsed):'Date à confirmer';};

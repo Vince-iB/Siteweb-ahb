@@ -19,7 +19,7 @@ export function SectionTitle({
   theme?: "light" | "dark";
   visualTitle?:string; visualEyebrow?:string; visualText?:string;
 }) {
-  const customTitle=useNativeValue(visualTitle||'',title),customEyebrow=useNativeValue(visualEyebrow||'',eyebrow),customText=useNativeValue(visualText||'',text);
+  const customTitle=useNativeValue(visualTitle||'',title),rawEyebrow=useNativeValue(visualEyebrow||'',eyebrow),customEyebrow=visualEyebrow==='teamsEyebrow'&&/^(les )?équipes phares$/i.test(String(rawEyebrow||'').trim())?'Les équipes fanions':rawEyebrow,customText=useNativeValue(visualText||'',text);
   title=customTitle;eyebrow=customEyebrow;text=customText;
   const eyebrowColor = theme === "dark" ? "text-club-yellow" : "text-club-gold";
   const titleColor = theme === "dark" ? "text-white" : "text-ink";

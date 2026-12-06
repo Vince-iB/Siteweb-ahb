@@ -1,3 +1,4 @@
+import {PhotoGallery} from '@/components/site/PhotoGallery';
 import {NativeText} from "@/components/site/VisualPage";
 import {NativeImage} from "@/components/site/NativeImage";
 import {VisualPage} from '@/components/site/VisualPage';
@@ -30,7 +31,7 @@ const QUICK_LINKS = [
   { href: "#installations", label: "Installations" },
 ];
 
-export default async function ProjetClubPage() {const data=await getSite();const page=pageOf(data,"projet-club");const ffhbLabels=data.labels.map(x=>x.title);
+export default async function ProjetClubPage() {const data=await getSite();const page=pageOf(data,"projet-club");const ffhbLabels=data.labels;const history=data.settings.historyMilestones??clubHistory;const technical=data.settings.technicalSections;
   return (
     <VisualPage slug="projet-club" page={page} hero={<ProjetClubVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="CLUB" />
@@ -42,8 +43,8 @@ export default async function ProjetClubPage() {const data=await getSite();const
 
             <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 mt-14 items-start">
               <div className="relative border-l-2 border-club-yellow-hover/30 pl-8 sm:pl-10 space-y-10">
-                {clubHistory.map((milestone, i) => (
-                  <Reveal key={milestone.year} delay={i * 0.07} className="relative">
+                {history.map((milestone, i) => (
+                  <Reveal key={i} delay={i * 0.07} className="relative">
                     <span
                       aria-hidden
                       className="absolute -left-[41px] sm:-left-[49px] top-1.5 h-3.5 w-3.5 rounded-full bg-club-yellow-hover ring-4 ring-background"
@@ -70,19 +71,19 @@ export default async function ProjetClubPage() {const data=await getSite();const
                 </div>
                 <p className="font-subtitle text-xs uppercase tracking-[0.15em] text-ink-muted mt-3">
                   <NativeText field="historyCaption">Gymnase André Gimard — notre salle historique</NativeText>
-                </p>
+                </p><PhotoGallery images={(data.settings.historyGallery||[]).map(url=>({url}))} label="Histoire du club"/>
               </Reveal>
             </div>
           </div>
 
-          <div id="projet-technique" className="scroll-mt-24">
+          <div id="projet-technique" className="scroll-mt-24 ah-project-technical">
             <SectionTitle visualTitle="projectTitle"
               eyebrow="Formation · Excellence · Engagement"
               title="NOTRE PROJET TECHNIQUE"
               align="left"
             />
 
-            <div className="grid sm:grid-cols-2 gap-10 mt-12">
+            {technical!==undefined?<div className="grid sm:grid-cols-2 gap-6 mt-10">{technical.map((t,i)=><article className="ah-project-block" key={i}><small>{String(i+1).padStart(2,'0')}</small><h3 className="font-display text-3xl">{t.title}</h3><p className="whitespace-pre-wrap mt-3">{t.text}</p></article>)}</div>:<div className="grid sm:grid-cols-2 gap-10 mt-12">
               <Reveal className="relative">
                 <span
                   aria-hidden
@@ -116,7 +117,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
                   enrichissant ainsi son expérience et sa vision du jeu collectif.
                 </p>
               </Reveal>
-            </div>
+            </div>}
 
             <Reveal delay={0.16} className="mt-14">
               <p className="font-subtitle text-sm tracking-[0.2em] text-club-gold uppercase mb-4">
@@ -125,10 +126,10 @@ export default async function ProjetClubPage() {const data=await getSite();const
               <ul className="flex flex-wrap gap-3">
                 {ffhbLabels.map((label) => (
                   <li
-                    key={label}
+                    key={label.id}
                     className="clip-corner bg-club-blue-darkest px-4 py-2 font-subtitle text-sm font-semibold uppercase tracking-wide text-club-yellow"
                   >
-                    {label}
+                    {label.image_url&&<img src={label.image_url} alt="" className="h-24 w-24 object-contain bg-white rounded p-2 mx-auto mb-2"/>}{label.title}
                   </li>
                 ))}
               </ul>
@@ -164,7 +165,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
             theme="dark"
           />
 
-          <div className="mt-8"><CoachGroups data={clubLifeData(data)} dark/><Link href="/organigramme" className="inline-block mt-6 text-club-yellow underline">Voir l’organigramme du club →</Link></div>
+          <div className="mt-8"><CoachGroups data={clubLifeData(data)} dark/><Link href="/organigramme" className="ah-action mt-6">Voir l’organigramme du club</Link></div>
         </Container>
       </section>),
 'native-3':(<div id="installations" className="relative overflow-hidden py-20 sm:py-28 scroll-mt-24">

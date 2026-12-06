@@ -1,3 +1,14 @@
+# Site v1.0.16 — Audit public et carrousel multimédia
+
+Base site v1.0.15 / Régie v0.23.10-hotfix.5 ; livrer avec la Régie v0.23.11, son SQL unique et le connecteur AH’Assets 1.1.0 pour importer les vidéos. Voir le guide de livraison unique. Branches preview avant main.
+
+- Navigation hiérarchique administrable, ordinateur/mobile ; adoption explicite de la nouvelle arborescence pour les menus CMS existants. Pied de page : version sur la dernière ligne. Accueil : chiffres de saison avec valeurs manuelles facultatives, noms courts des clubs liés dans le référentiel, navigation précédent/suivant, équipes fanions, carrousel mixte photos/vidéos avec huit effets, réglages par défaut et par bannière, pause/son à la demande, image de secours et réduction des animations selon préférences. Les vidéos doivent être encodées avant import (pas de transcodage serveur).
+- Projet club : frise, galerie et rubriques techniques éditables, labels, staff et installations ; cartes numérotées et colorées, photo principale et galerie agrandissable, carte, itinéraires. Organigramme bleu nuit, catégories multiples, portraits autorisés. AH’KADÉMIE : Babyhand et U9, U11/U13, U15/U17/U18 ; carte et fiche des activités indépendantes. Les noms courts non renseignés utilisent le nom fédéral. Photos et coordonnées privées restent protégées par les autorisations existantes.
+- Entraînements : filtres équipe/activité, trois vues et couleurs de gymnases. Fiches équipes : logo redondant retiré, galerie indépendante, actualités et paroles. Actualités : fil chronologique avec paroles de coach (date de publication Studio si disponible). Matchs : semaine, dates libres ou saison, résultats séparés ; rencontres non datées conservées. Page partenaires et structure de la fiche match préservées.
+- 53/53 tests réussis ; 83 fichiers source analysés syntaxiquement et 219 imports internes résolus. Build Next non vérifié (dépendances absentes, registre npm inaccessible) ; pas de recette graphique complète ni accès aux données réelles. Tester la Preview et les autorisations avant main.
+
+> Les notes historiques ci-dessous ne sont pas des instructions supplémentaires.
+
 # Site v1.0.13 — Contact public et identité sportive des fiches équipes
 
 Base v1.0.12 ; Régie v0.23.10 et migration `V0.23.10_CONTACT.sql` requises. Mettre à jour les deux applications ensemble. Pas de nouvelle dépendance ni intervention o2switch. Le pied de page affiche automatiquement la version depuis package.json.

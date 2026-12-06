@@ -20,7 +20,7 @@ export function FlagshipTeams({seniorsTeams}:{seniorsTeams:TeamSummary[]}) {
   return (
     <section className="stripes-dark relative overflow-hidden py-20 sm:py-28">
       <Container className="relative">
-        <SectionTitle visualTitle="teamsTitle" visualEyebrow="teamsEyebrow" eyebrow="Les équipes phares" title="AVIGNON JOUE COLLECTIF." align="left" theme="dark" />
+        <SectionTitle visualTitle="teamsTitle" visualEyebrow="teamsEyebrow" eyebrow="Les équipes fanions" title="AVIGNON JOUE COLLECTIF." align="left" theme="dark" />
 
         <div className="flex flex-wrap items-end justify-between gap-6 mt-4">
           <p className="font-sans text-club-text max-w-xl leading-relaxed">

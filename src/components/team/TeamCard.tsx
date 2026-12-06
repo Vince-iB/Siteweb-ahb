@@ -91,7 +91,7 @@ export function TeamCard({
 
       {badge && team.isFlagship && (
         <span className="absolute top-4 left-4 z-10 rounded-full bg-club-yellow px-2.5 py-1 font-subtitle text-xs font-extrabold tracking-wide text-club-blue-darkest uppercase shadow-md">
-          Équipe phare
+          Équipe fanion
         </span>
       )}
 
