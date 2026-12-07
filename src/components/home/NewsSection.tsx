@@ -1,3 +1,4 @@
+import {PressCard} from '@/components/site/PressCard';
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -25,7 +26,7 @@ export function NewsSection({latestNews,quotes=[],teams=[]}:{latestNews:NewsItem
         </div>
 
         <div className="grid gap-5 md:grid-cols-3 mt-8 items-start">
-          {!items.length&&<p>Aucune actualité publiée.</p>}{items.map(({post:item,quote}, i) => quote?<div key={"coach-"+quote.id}><CoachInterview quote={quote} team={teams.find(t=>t.id===quote.team_id)}/></div>:item?(
+          {!items.length&&<p>Aucune actualité publiée.</p>}{items.map(({post:item,quote}, i) => quote?<div key={"coach-"+quote.id}><CoachInterview quote={quote} team={teams.find(t=>t.id===quote.team_id)}/></div>:item?.category==='Article de presse'?<PressCard key={item.slug} slug={item.slug} title={item.title} date={item.date} image={item.imageUrl} source={item.source} excerpt={item.excerpt} pages={item.pages}/>:item?(
             <Reveal
               key={item.slug}
               delay={i * 0.1}

@@ -72,6 +72,9 @@ export interface TeamSummary {
 }
 
 export interface NewsItem {
+  category?: string;
+  source?: string;
+  pages?: number;
   slug: string;
   title: string;
   excerpt: string;

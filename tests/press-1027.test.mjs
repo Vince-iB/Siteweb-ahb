@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('Presse : cartes sur accueil, actualités et équipes',()=>{for(const f of ['src/components/home/NewsSection.tsx','src/components/site/EditorialFilters.tsx','src/app/equipes/[id]/page.tsx']){const s=read(f);assert.match(s,/Article de presse/);assert.match(s,/<PressCard/);}assert.match(read('src/lib/site.ts'),/category:p.category,source:p.author_name,pages:p.gallery/);});
+test('Presse : visionneuse existante, plein écran et source facultative sécurisée',()=>{const p=read('src/app/actualites/[slug]/page.tsx');assert.match(p,/documentMode/);assert.match(p,/source.startsWith\('https:\/\/'\)/);assert.match(read('src/components/site/PhotoGallery.tsx'),/Ouvrir en pleine résolution/);assert.match(read('src/app/globals.css'),/\.ah-document-grid .ah-photo-thumb img\{[^}]*object-fit:contain/);});
