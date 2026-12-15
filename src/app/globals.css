@@ -555,3 +555,18 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
  .ah-home-page .ah-home-join>div.relative{width:calc(100% - 24px)}
  .ah-home-page .ah-home-partners-grid{padding:10px}
 }
+
+/* v1.0.39 — category descriptions: independent of the legacy CMS text colour.
+   A local navy backing guarantees contrast on both champagne and custom blue surfaces. */
+.ah-home-page #categories .ah-home-category-card .ah-home-category-description{
+ color:#fff7e6!important;
+ background:#20334c;
+ border-radius:6px;
+ padding:7px 8px;
+ opacity:1;
+ font-size:clamp(13px,1.15vw,15px);
+ line-height:1.45;
+ font-weight:500;
+ width:100%;
+ box-sizing:border-box;
+}

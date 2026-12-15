@@ -30,3 +30,6 @@ Base v1.0.36. Conteneurs publics explicites pour les sections natives de l’acc
 
 ## v1.0.38 — Champagne et or, accueil complet (Preview)
 Base v1.0.37. Fond AH’Week-end champagne plus soutenu avec filigranes conservés, titre sur onglet bleu nuit et or, jonctions obliques et surfaces harmonisées jusqu'au bas de l'accueil. Actualités (articles, presse et paroles), catégories, équipes fanions, partenaires, stages et appel à rejoindre le clan retravaillés. Les anciens aplats presque blancs deviennent le fond de la nouvelle composition sur l'accueil public seulement ; les fonds photo, dégradés, autres couleurs et données CMS restent en base. Aucun SQL, aucune dépendance, aucune modification des matchs. Recette visuelle desktop/mobile requise.
+
+## v1.0.39 — Lisibilité des catégories (Preview)
+Base v1.0.38. Correctif strict : descriptifs des quatre catégories en ivoire sur un fond local bleu nuit, avec contraste indépendant des anciennes couleurs CMS. Titres, logos, cartes, fonds de section, contenus et autres modules inchangés. Aucun SQL ni dépendance. Recette visuelle requise.

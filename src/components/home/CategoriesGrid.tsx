@@ -56,7 +56,7 @@ const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.cate
                 <p style={{color:edits[`cat${i}TitleColor`]||undefined}} className="font-display text-2xl uppercase tracking-wide text-ink mt-4 transition-colors group-hover:text-club-gold ah-category-title">
                   <StudioText id="native-1" field={`cat${i}Title`}>{edits[`cat${i}Title`]||category.name}</StudioText>
                 </p>
-                <p style={{color:edits[`cat${i}TextColor`]||undefined}} className="font-sans text-ink-muted mt-2 text-sm leading-relaxed">
+                <p style={{color:edits[`cat${i}TextColor`]||undefined}} className="ah-home-category-description font-sans text-ink-muted mt-2 text-sm leading-relaxed">
                   <StudioText id="native-1" field={`cat${i}Text`}>{edits[`cat${i}Text`]||category.description}</StudioText>
                 </p>
               </Link>
