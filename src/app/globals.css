@@ -608,3 +608,30 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 .ah-partners-directory-grid{gap:clamp(10px,2vw,24px)}
 .ah-home-page .ah-home-partners-grid{margin-top:24px}
 @media(max-width:639px){.ah-institutional-band{margin:18px 0 22px;padding:14px 10px}.ah-institutional-logos>*{flex-basis:calc((100% - 12px)/2);min-width:0;max-width:50%}.ah-institutional-title{font-size:23px;margin-bottom:12px}}
+
+/* v1.0.42 — a single blue backdrop between the hero, weekend and club news.
+   Champagne is confined to the floating card; no secondary full-width point. */
+.ah-home-page .ah-weekend-news-flow{position:relative;isolation:isolate;--ah-flow-start:0px;--ah-flow-default:linear-gradient(155deg,#101d35 0%,#193b60 57%,#101d35 100%)}
+.ah-home-page>.ah-home-slot[data-ah-home-slot="hero"]+.ah-weekend-news-flow{margin-top:-78px;--ah-flow-start:78px;z-index:3}
+.ah-home-page .ah-weekend-news-flow::before{content:"";position:absolute;inset:var(--ah-flow-start) 0 0;z-index:-1;pointer-events:none;background-color:var(--ah-paired-news-fill,#101d35);background-image:var(--ah-paired-news-bg,var(--ah-flow-default));background-position:var(--ah-paired-news-position,center);background-size:cover;background-repeat:no-repeat}
+.ah-home-page .ah-weekend-news-flow>.ah-home-slot{background:transparent!important;border:0;margin:0}
+.ah-home-page .ah-weekend-news-flow>.ah-home-slot::before,.ah-home-page .ah-weekend-news-flow>.ah-home-slot::after{display:none!important}
+.ah-home-page .ah-weekend-news-flow>.ah-home-slot>.ah-native-surface{background:transparent!important}
+.ah-home-page .ah-home-slot[data-ah-home-slot="native-3"] .ah-weekend-section{background:linear-gradient(to bottom,transparent 0 78px,#101d35 78px)!important;padding-bottom:24px}
+.ah-home-page .ah-weekend-news-flow .ah-home-slot[data-ah-home-slot="native-3"] .ah-weekend-section{background:transparent!important}
+.ah-home-page .ah-home-slot[data-ah-home-slot="native-3"] .ah-weekend-section::before,.ah-home-page .ah-home-slot[data-ah-home-slot="native-3"] .ah-weekend-section::after{display:none!important}
+.ah-home-page .ah-weekend-card::before{background:linear-gradient(135deg,#d9b364,#f2d89a 48%,#ac8540)}
+.ah-home-page .ah-weekend-card::after{background:linear-gradient(135deg,#f3e7cf,#e9d5af)}
+.ah-home-page .ah-weekend-news-flow .ah-home-slot[data-ah-home-slot="native-2"] .ah-home-news{padding-top:24px;background:transparent!important}
+.ah-home-page .ah-weekend-news-flow+.ah-home-slot{border-top:0}
+.ah-editorial-surface{background:radial-gradient(ellipse at 18% 0%,#f4f7fa,transparent 65%),linear-gradient(145deg,#dce5ef,#e9eef4 58%,#d1dce9);color:#14243a}
+.ah-editorial-surface .ah-editorial-empty{color:#14243a}
+.ah-home-page .ah-editorial-grid .ah-editorial-card .ah-editorial-card-extract p,.ah-editorial-surface .ah-editorial-grid .ah-editorial-card .ah-editorial-card-extract p{color:#26364b!important;opacity:1}
+.ah-home-page .ah-editorial-grid .ah-editorial-card .ah-editorial-card-extract h3,.ah-editorial-surface .ah-editorial-grid .ah-editorial-card .ah-editorial-card-extract h3{color:#234c78!important;opacity:1}
+@media(max-width:899px){
+ .ah-home-page>.ah-home-slot[data-ah-home-slot="hero"]+.ah-weekend-news-flow{margin-top:-40px;--ah-flow-start:40px}
+ .ah-home-page .ah-weekend-news-flow::before{background-image:var(--ah-paired-news-mobile,var(--ah-paired-news-bg,var(--ah-flow-default)))}
+ .ah-home-page .ah-home-slot[data-ah-home-slot="native-3"] .ah-weekend-section{background:linear-gradient(to bottom,transparent 0 40px,#101d35 40px)!important;padding-bottom:15px}
+ .ah-home-page .ah-weekend-news-flow .ah-home-slot[data-ah-home-slot="native-3"] .ah-weekend-section{background:transparent!important}
+ .ah-home-page .ah-weekend-news-flow .ah-home-slot[data-ah-home-slot="native-2"] .ah-home-news{padding-top:18px}
+}

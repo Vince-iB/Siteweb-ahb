@@ -39,3 +39,6 @@ Base v1.0.39. Retrait du doublon de saison dans le hero ; saison des chiffres cl
 
 ## v1.0.41 — Partenaires institutionnels, sans hiérarchie commerciale (Preview)
 Base v1.0.40. Bandeau distinct sur accueil et annuaire partenaires, alimenté exclusivement par les fiches publiques existantes (Ville d’Avignon, Département de Vaucluse, Région Sud, reconnus par leurs noms usuels). Collectivités dans cet ordre, logos de mêmes dimensions ; autres partenaires par ordre alphabétique, sans niveau ni priorité commerciale affichés. Aucun changement de données, de CRM, de SQL ou de dépendance. Pour une nouvelle collectivité hors de ces alias, prévoir un véritable champ de nature institutionnelle. Recette visuelle requise.
+
+## v1.0.42 — Raccord accueil et visuels éditoriaux (Preview)
+Base v1.0.41. AH’Week-end et actualités adjacents partagent le même fond bleu (fond des actualités configuré si présent), sans pointe extérieure ni double surface champagne. Champagne réservé au panneau flottant ; index Actualités gris bleuté. Vignettes éditoriales identiques sur accueil et index : photos de galerie distinctes de la couverture, première page de presse, pas de fond de substitution, image en erreur masquée. Les couvertures restent réservées à la page détaillée, aucun changement de données, aucun SQL. Recette visuelle requise.
