@@ -279,8 +279,9 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 
 
 /* v1.0.30 — AH’Week-end: scoped global classes, independent of CSS module export mapping. */
-.ah-weekend-section{background:#f6f7fa;padding:20px 0 24px;color:#f8f5ea}
-.ah-weekend-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.ah-weekend-section{background:radial-gradient(ellipse at 95% 0%,rgba(201,164,88,.17),transparent 46%),radial-gradient(ellipse at 0% 100%,rgba(184,148,81,.10),transparent 38%),linear-gradient(180deg,#f7f3ea 0%,#f5f1e7 48%,#fbfaf7 100%);padding:20px 0 24px;color:#f8f5ea}
+.ah-weekend-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;position:relative}
+.ah-weekend-heading::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;pointer-events:none;background:linear-gradient(90deg,rgba(184,148,81,.65),rgba(184,148,81,.10))}
 .ah-weekend-heading h2{font-family:var(--font-display),sans-serif;font-size:clamp(23px,2.4vw,32px);line-height:1;text-transform:uppercase;color:#101d35}
 .ah-weekend-heading a,.ah-weekend-more{font-size:12px;font-weight:650;color:#e4c77c;text-decoration:none}
 .ah-weekend-heading a{color:#234c91}
