@@ -33,3 +33,6 @@ Base v1.0.37. Fond AH’Week-end champagne plus soutenu avec filigranes conserv�
 
 ## v1.0.39 — Lisibilité des catégories (Preview)
 Base v1.0.38. Correctif strict : descriptifs des quatre catégories en ivoire sur un fond local bleu nuit, avec contraste indépendant des anciennes couleurs CMS. Titres, logos, cartes, fonds de section, contenus et autres modules inchangés. Aucun SQL ni dépendance. Recette visuelle requise.
+
+## v1.0.40 — Actualités harmonisées (Preview)
+Base v1.0.39. Retrait du doublon de saison dans le hero ; saison des chiffres clés conservée. Cartes communes aux articles, paroles de coach et revue de presse sur accueil et index Actualités, même composition, texte contrasté et bouton en bas ; les pages détaillées et autres usages restent inchangés. Fond champagne de l'index, fonds personnalisés non neutres préservés. Aucun SQL ni dépendance. Recette visuelle requise.

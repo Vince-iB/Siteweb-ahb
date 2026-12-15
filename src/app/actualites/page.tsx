@@ -19,7 +19,7 @@ export async function generateMetadata():Promise<Metadata>{const page=pageOf(awa
 
 export default async function ActualitesPage() {const data=await getSite();const page=pageOf(data,"actualites");
   return (
-    <VisualPage slug="actualites" page={page} hero={<ActualitesVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
+    <VisualPage slug="actualites" page={page} hero={<ActualitesVisualHero/>} slots={{'native-1':(<div className="ah-editorial-surface relative overflow-hidden py-20 sm:py-28">
         <Watermark word="ACTUS" />
         <DotPattern />
 

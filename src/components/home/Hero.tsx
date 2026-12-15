@@ -58,9 +58,7 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
           className="ah-home-hero-grid"
         >
           <div className="ah-home-hero-copy">
-          <span className="ah-home-season-badge inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
-            Saison {settings.season||`${new Date().getFullYear()-(new Date().getMonth()<6?1:0)}-${new Date().getFullYear()+(new Date().getMonth()<6?0:1)}`} · Avignon
-          </span>
+          
           <h1 className="ah-home-hero-title font-display text-6xl sm:text-7xl md:text-8xl leading-[0.95] text-white mt-5">
             {banner?.title|| (settings.title&&settings.title!=='Avignon Handball'?settings.title:null)||<>AVIGNON<br/><span className="text-club-yellow">HANDBALL</span></>}
           </h1>
