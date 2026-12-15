@@ -38,12 +38,12 @@ export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds
   const current = batches[index] ?? batches[0];
 
   return (
-    <section className="py-20 sm:py-28">
+    <section className="ah-home-partners py-20 sm:py-28">
       <Container>
         <SectionTitle visualTitle="partnersTitle" visualEyebrow="partnersEyebrow" eyebrow="Ils nous soutiennent" title="NOS PARTENAIRES" />
 
         <div
-          className="relative mt-12"
+          className="ah-home-partners-grid relative mt-12"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >

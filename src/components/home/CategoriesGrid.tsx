@@ -41,16 +41,17 @@ const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.cate
   return (
     <section id="categories" className="scroll-mt-24 py-20 sm:py-28">
       <Container>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 sm:gap-6">
+        <div className="ah-home-categories-title"><h2 className="font-display uppercase text-4xl sm:text-5xl text-ink">NOS CATÉGORIES</h2><span aria-hidden="true"/></div>
+        <div className="ah-home-categories-grid grid grid-cols-2 gap-8 sm:grid-cols-4 sm:gap-6">
           {CATEGORIES.map((category, i) => (
             <Reveal key={category.name} delay={i * 0.08}>
-              <Link href={category.href} className="group flex flex-col items-center text-center">
+              <Link href={category.href} className="ah-home-category-card group flex flex-col items-center text-center">
                 <Image
                   src={safeImage(edits[`cat${i}Image`]||visuals[i],category.shield)}
                   alt=""
                   width={320}
                   height={370}
-                  className="h-48 w-auto drop-shadow-[0_15px_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-105 sm:h-72"
+                  className="ah-home-category-shield h-48 w-auto drop-shadow-[0_15px_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-105 sm:h-72"
                 />
                 <p style={{color:edits[`cat${i}TitleColor`]||undefined}} className="font-display text-2xl uppercase tracking-wide text-ink mt-4 transition-colors group-hover:text-club-gold ah-category-title">
                   <StudioText id="native-1" field={`cat${i}Title`}>{edits[`cat${i}Title`]||category.name}</StudioText>

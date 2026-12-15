@@ -18,7 +18,7 @@ export function FlagshipTeams({seniorsTeams}:{seniorsTeams:TeamSummary[]}) {
 
   if(!flagshipTeams.length)return null;
   return (
-    <section className="stripes-dark relative overflow-hidden py-20 sm:py-28">
+    <section className="ah-home-teams stripes-dark relative overflow-hidden py-20 sm:py-28">
       <Container className="relative">
         <SectionTitle visualTitle="teamsTitle" visualEyebrow="teamsEyebrow" eyebrow="Les équipes fanions" title="AVIGNON JOUE COLLECTIF." align="left" theme="dark" />
 
@@ -34,14 +34,14 @@ export function FlagshipTeams({seniorsTeams}:{seniorsTeams:TeamSummary[]}) {
           </Link>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3 mt-12">
+        <div className="ah-home-teams-grid grid gap-6 lg:grid-cols-3 mt-12">
           {flagshipTeams.map((team, i) => (
             <Reveal key={team.slug} delay={i * 0.1}>
               <Link
                 href={team.href ?? "/seniors"}
-                className="group block aspect-[3/4] w-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-out hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-club-yellow focus-visible:outline-offset-4"
+                className="ah-home-team-card group block aspect-[3/4] w-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-out hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-club-yellow focus-visible:outline-offset-4"
               >
-                <div className="clip-corner relative h-full w-full overflow-hidden bg-club-blue-mid">
+                <div className="ah-home-team-photo clip-corner relative h-full w-full overflow-hidden bg-club-blue-mid">
                   {team.photoUrl ? (
                     <Image
                       src={team.photoUrl}

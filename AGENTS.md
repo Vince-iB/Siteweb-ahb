@@ -27,3 +27,6 @@ Base v1.0.35. Accueil : composition du carrousel et chiffres clés, panneau cham
 
 ## v1.0.37 — composition accueil complète
 Base v1.0.36. Conteneurs publics explicites pour les sections natives de l’accueil, chevauchement même si la Régie fournit un fond personnalisé, carrousel compact, actualités en bleu nuit (fond personnalisé conservé), catégories et partenaires champagne, équipes fanions bleu nuit. Ordre natif par défaut : AH’Week-end puis actualités puis catégories ; ordre explicitement personnalisé inchangé. Aucun SQL, aucune dépendance. Recette visuelle nécessaire.
+
+## v1.0.38 — Champagne et or, accueil complet (Preview)
+Base v1.0.37. Fond AH’Week-end champagne plus soutenu avec filigranes conservés, titre sur onglet bleu nuit et or, jonctions obliques et surfaces harmonisées jusqu'au bas de l'accueil. Actualités (articles, presse et paroles), catégories, équipes fanions, partenaires, stages et appel à rejoindre le clan retravaillés. Les anciens aplats presque blancs deviennent le fond de la nouvelle composition sur l'accueil public seulement ; les fonds photo, dégradés, autres couleurs et données CMS restent en base. Aucun SQL, aucune dépendance, aucune modification des matchs. Recette visuelle desktop/mobile requise.

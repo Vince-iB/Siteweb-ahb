@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export function CtaBanner() {
   const title=useNativeValue("ctaTitle"),text=useNativeValue("ctaText"),image=useNativeValue("ctaImage","/images/fond2.png");
   return (
-    <section className="relative overflow-hidden py-20 sm:py-28">
+    <section className="ah-home-join relative overflow-hidden py-20 sm:py-28">
       <div className="absolute inset-0">
         <Image src={image} alt="" aria-hidden fill sizes="100vw" className="object-cover" />
         <div
