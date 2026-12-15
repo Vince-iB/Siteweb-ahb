@@ -15,3 +15,11 @@ test('home transition layers are decorative, scoped and responsive',()=>{
  assert.match(css,/\.ah-weekend-desktop-extra\{display:none\}/);
  assert.match(css,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
 });
+
+test('explicit public native slots keep overlap independent of CMS wrappers',()=>{
+ const css=read('src/app/globals.css'),visual=read('src/components/site/VisualPage.tsx');
+ assert.match(visual,/data-ah-home-slot=\{id\}/);
+ assert.ok(css.includes('.ah-home-slot[data-ah-home-slot="hero"] + .ah-home-slot[data-ah-home-slot="native-3"]'));
+ assert.ok(css.includes('.ah-home-slot[data-ah-home-slot="native-2"] .ah-home-news'));
+ assert.ok(css.includes('var(--ah-native-fill,#f5e8d0)'));
+});

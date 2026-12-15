@@ -45,7 +45,7 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-club-blue-darkest/60 via-transparent to-transparent"
+          className="ah-home-hero-shade absolute inset-0 bg-gradient-to-t from-club-blue-darkest/60 via-transparent to-transparent"
         />
       </div>
 
@@ -58,31 +58,31 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
           className="ah-home-hero-grid"
         >
           <div className="ah-home-hero-copy">
-          <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
+          <span className="ah-home-season-badge inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
             Saison {settings.season||`${new Date().getFullYear()-(new Date().getMonth()<6?1:0)}-${new Date().getFullYear()+(new Date().getMonth()<6?0:1)}`} · Avignon
           </span>
-          <h1 className="font-display text-6xl sm:text-7xl md:text-8xl leading-[0.95] text-white mt-5">
+          <h1 className="ah-home-hero-title font-display text-6xl sm:text-7xl md:text-8xl leading-[0.95] text-white mt-5">
             {banner?.title|| (settings.title&&settings.title!=='Avignon Handball'?settings.title:null)||<>AVIGNON<br/><span className="text-club-yellow">HANDBALL</span></>}
           </h1>
-          <p className="font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase mt-4">
+          <p className="ah-home-hero-slogan font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase mt-4">
             {settings.slogan||"La Force d'un Clan"}
           </p>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-md leading-relaxed">
+          <p className="ah-home-hero-intro font-sans text-lg text-club-text mt-4 max-w-md leading-relaxed">
             {banner?.subtitle||settings.publicIntro||"Du cœur du Vaucluse aux parquets de France, l’Avignon Handball cultive l’exigence, forme des générations de passionnés et fait vibrer toute une ville."}
           </p>
 
-          <div className="flex flex-wrap gap-4 mt-8">
+          <div className="ah-home-hero-actions flex flex-wrap gap-4 mt-8">
             <Link
               href={safeLink(banner?.link_url||settings.heroButtonHref,"/matchs")}
               className="rounded-full bg-club-yellow px-6 py-3 font-subtitle text-sm font-semibold uppercase tracking-wide text-club-blue-darkest transition-colors hover:bg-club-yellow-hover"
             >
-              {banner?.button_label||settings.heroButtonText||"Nos matchs"}
+              <i className="fa-regular fa-calendar" aria-hidden="true"/> {banner?.button_label||settings.heroButtonText||"Nos matchs"}
             </Link>
             <Link
               href="/projet-club"
               className="rounded-full border border-white/30 px-6 py-3 font-subtitle text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:border-club-yellow hover:text-club-yellow"
             >
-              Le projet club
+              Le projet club <span aria-hidden="true">→</span>
             </Link>
           </div>
 

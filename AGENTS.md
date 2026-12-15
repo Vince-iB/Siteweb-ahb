@@ -24,3 +24,6 @@ Base v1.0.23. Les noms restent blancs sur les cartes foncées ; titres et foncti
 
 ## v1.0.36 — Entre ville et parquet (Preview)
 Base v1.0.35. Accueil : composition du carrousel et chiffres clés, panneau champagne flottant et découpes asymétriques, liseré doré et transition vers la section suivante. Données, ordre CMS, logique des résultats et affichage mobile des rencontres préservés. Aucun SQL ni dépendance. Recette visuelle desktop/mobile requise.
+
+## v1.0.37 — composition accueil complète
+Base v1.0.36. Conteneurs publics explicites pour les sections natives de l’accueil, chevauchement même si la Régie fournit un fond personnalisé, carrousel compact, actualités en bleu nuit (fond personnalisé conservé), catégories et partenaires champagne, équipes fanions bleu nuit. Ordre natif par défaut : AH’Week-end puis actualités puis catégories ; ordre explicitement personnalisé inchangé. Aucun SQL, aucune dépendance. Recette visuelle nécessaire.

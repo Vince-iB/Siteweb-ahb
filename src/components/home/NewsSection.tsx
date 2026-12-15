@@ -15,8 +15,8 @@ export function NewsSection({latestNews,quotes=[],teams=[]}:{latestNews:NewsItem
   return (
     <section className="ah-home-news py-12 sm:py-16">
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionTitle visualTitle="newsTitle" visualEyebrow="newsEyebrow" eyebrow="Le club en action" title="ACTUALITÉS" align="left" />
+        <div className="ah-home-news-heading flex flex-wrap items-end justify-between gap-6">
+          <SectionTitle visualTitle="newsTitle" visualEyebrow="newsEyebrow" eyebrow="Le club en action" title="ACTUALITÉS DU CLUB" align="left" />
           <Link
             href="/actualites"
             className="shrink-0 font-subtitle text-sm font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-club-gold"
@@ -25,7 +25,7 @@ export function NewsSection({latestNews,quotes=[],teams=[]}:{latestNews:NewsItem
           </Link>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3 mt-8 items-start">
+        <div className="ah-home-news-grid grid gap-5 md:grid-cols-3 mt-8 items-start">
           {!items.length&&<p>Aucune actualité publiée.</p>}{items.map(({post:item,quote}, i) => quote?<div key={"coach-"+quote.id}><CoachInterview quote={quote} team={teams.find(t=>t.id===quote.team_id)}/></div>:item?.category==='Article de presse'?<PressCard key={item.slug} slug={item.slug} title={item.title} date={item.date} image={item.imageUrl} source={item.source} excerpt={item.excerpt} pages={item.pages}/>:item?(
             <Reveal
               key={item.slug}
@@ -33,7 +33,7 @@ export function NewsSection({latestNews,quotes=[],teams=[]}:{latestNews:NewsItem
               className="min-w-0"
             >
               <Link href={`/actualites/${item.slug}`} className="group block drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]">
-                <div className="clip-corner relative aspect-[16/10] w-full overflow-hidden bg-club-blue-mid">
+                <div className="ah-home-news-photo clip-corner relative aspect-[16/10] w-full overflow-hidden bg-club-blue-mid">
                   <Image
                     src={item.imageUrl}
                     alt=""

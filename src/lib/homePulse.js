@@ -34,7 +34,8 @@ export function homeDisplayOrder(order,studio=false){
  // Change the legacy/default placement without rewriting CMS data or other custom sections.
  const nativeOrder=order.filter(x=>legacy.includes(x));
  const isLegacy=nativeOrder.join(',')===legacy.filter(x=>order.includes(x)).join(',');
- const next=isLegacy&&order.includes('native-3')?['native-3',...order.filter(x=>x!=='native-3')]:order;
+ const first=['native-3','native-2'].filter(id=>order.includes(id));
+ const next=isLegacy&&order.includes('native-3')?[...first,...order.filter(x=>!first.includes(x))]:order;
  return next.filter(x=>x!=='body');
 }
 
