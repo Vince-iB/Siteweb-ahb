@@ -9,7 +9,6 @@ import {HomeVisualHero} from "@/components/site/HomeVisualHero";
 import { CategoriesGrid } from "@/components/home/CategoriesGrid";
 import { FlagshipTeams } from "@/components/home/FlagshipTeams";
 import { NewsSection } from "@/components/home/NewsSection";
-import { NextMatchTeaser } from "@/components/home/NextMatchTeaser";
 import { PartnersSection } from "@/components/home/PartnersSection";
 import { CtaBanner } from "@/components/home/CtaBanner";
 
@@ -27,7 +26,7 @@ export default async function Home() {
   return (
     <VisualPage slug="accueil" page={page} hero={<HomeVisualHero settings={data.settings} banners={data.banners} teamCount={data.teams.length} coachCount={data.coach_count} wins={data.calendarComplete?totals.wins:undefined} goals={data.calendarComplete?totals.goalsFor:undefined}/>} slots={{'native-1':(<CategoriesGrid settings={data.settings} />),
 'native-2':(<NewsSection latestNews={newsItems(data)} quotes={data.quotes.filter(q=>!data.posts.some(p=>p.coach_ref===q.id))} teams={data.teams}/>),
-'native-3':(<><HomePulse matches={data.matches} teams={data.teams} day={day} complete={!!data.calendarComplete}/><details className="mx-auto max-w-6xl px-4 py-3"><summary className="cursor-pointer text-sm font-semibold">Explorer les rencontres une par une</summary><NextMatchTeaser matches={data.matches} teams={data.teams} /></details></>),
+'native-3':(<HomePulse matches={data.matches} teams={data.teams} day={day} complete={!!data.calendarComplete}/>),
 'native-4':(<FlagshipTeams seniorsTeams={teamItems(data.teams)} />),
 'native-5':(<PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />),
 'native-6':(<><HomeEvents stages={events.stages} day={day}/><CtaBanner /></>)}}/>
