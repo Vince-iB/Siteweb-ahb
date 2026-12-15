@@ -32,7 +32,7 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
   const animate = prefersReducedMotion ? undefined : { opacity: 1, y: 0 };
 
   return (
-    <section className="relative overflow-hidden" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
+    <section className="ah-home-hero relative overflow-hidden" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
       <div className="absolute inset-0">
         <AnimatePresence initial={false}><motion.div key={banner?.id||'fixed'} className="absolute inset-0" initial={prefersReducedMotion?false:v.initial} animate={target} exit={prefersReducedMotion?{opacity:0}:v.exit} transition={{duration:prefersReducedMotion?0:durationMs(banner,settings)/1000,ease:'easeInOut'}}>
         <Image src={image} alt="" aria-hidden fill priority={index===0} sizes="100vw" className={`object-cover ${mobile?'hidden sm:block':''}`} style={{objectPosition:position}}/>
@@ -49,14 +49,15 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
         />
       </div>
 
-      <Container className="relative py-24 sm:py-32 md:py-40">
+      <Container className="ah-home-hero-content relative">
         <motion.div
           key={settings.heroAnimateText===false?'fixed-text':banner?.id||'fixed-text'}
           initial={settings.heroAnimateText===false?false:initial}
           animate={animate}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-xl"
+          className="ah-home-hero-grid"
         >
+          <div className="ah-home-hero-copy">
           <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
             Saison {settings.season||`${new Date().getFullYear()-(new Date().getMonth()<6?1:0)}-${new Date().getFullYear()+(new Date().getMonth()<6?0:1)}`} · Avignon
           </span>
@@ -85,13 +86,15 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
             </Link>
           </div>
 
-          {settings.showStats!==false&&<><p className="ah-home-season">SAISON {settings.season||`${new Date().getFullYear()-(new Date().getMonth()<6?1:0)}-${new Date().getFullYear()+(new Date().getMonth()<6?0:1)}`}</p><div className="ah-home-stats">{STATS.map(stat=><div key={stat.label}><strong>{stat.value??'—'}</strong><span>{stat.label}</span></div>)}</div></>}
+
           {(banners.length>1||video)&&<div className="flex gap-3 mt-4"><button disabled={banners.length<2} onClick={()=>setIndex(i=>i+banners.length-1)} aria-label="Bannière précédente" className="ah-round-control"><i className="fa-solid fa-chevron-left"/></button><button disabled={banners.length<2} onClick={()=>setIndex(i=>i+1)} aria-label="Bannière suivante" className="ah-round-control"><i className="fa-solid fa-chevron-right"/></button><button type="button" onClick={()=>setPaused(v=>!v)} className="ah-action ah-action-outline">{paused?"Reprendre":"Pause"}</button><span className="text-white" aria-live="off">{index%banners.length+1} / {banners.length}</span></div>}
+          </div>
+          {settings.showStats!==false&&<div className="ah-home-hero-figures"><p className="ah-home-season">SAISON {settings.season||`${new Date().getFullYear()-(new Date().getMonth()<6?1:0)}-${new Date().getFullYear()+(new Date().getMonth()<6?0:1)}`}</p><div className="ah-home-stats">{STATS.map(stat=><div key={stat.label}><strong>{stat.value??'—'}</strong><span>{stat.label}</span></div>)}</div></div>}
         </motion.div>
       </Container>
 
       {video&&<button type="button" className="ah-round-control ah-hero-video-toggle" aria-label={sound?'Couper le son':'Activer le son'} onClick={()=>setSound(v=>!v)}><i className={`fa-solid ${sound?'fa-volume-high':'fa-volume-xmark'}`}/></button>}
-      {image==="/images/pont-avignon-coucher-soleil.jpg"&&<p className="absolute bottom-2 right-3 rounded bg-club-blue-darkest/70 px-2 py-0.5 font-sans text-xs text-club-text-muted">
+      {image==="/images/pont-avignon-coucher-soleil.jpg"&&<p className="ah-home-hero-credit absolute right-3 rounded bg-club-blue-darkest/70 px-2 py-0.5 font-sans text-xs text-club-text-muted">
         Photo : Morin Gwendal (Wikimedia Commons, CC BY-SA 3.0)
       </p>}
     </section>

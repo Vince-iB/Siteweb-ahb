@@ -31,7 +31,7 @@ function Days({matches,teams,result=false}:{matches:SiteMatch[];teams:SiteTeam[]
 }
 export function HomePulse({matches,teams,day,complete}:{matches:SiteMatch[];teams:SiteTeam[];day:string;complete:boolean}){
  const pulse=homePulse(matches,day);
- return <section className="ah-weekend-section"><Container>
+ return <section className="ah-weekend-section"><Container className="ah-weekend-frame"><div className="ah-weekend-card">
   <div className="ah-weekend-heading"><h2><NativeText field="matchTitle">AH’WEEK-END</NativeText></h2><Link href="/matchs">Calendrier complet →</Link></div>
   {!complete&&<p className="ah-weekend-notice">Calendrier complet temporairement indisponible : données partielles.</p>}
   <div className="ah-weekend-columns">
@@ -50,5 +50,5 @@ export function HomePulse({matches,teams,day,complete}:{matches:SiteMatch[];team
     <Link className="ah-weekend-more" href="/matchs?mode=resultats">Tous les résultats →</Link>
    </section>
   </div>
- </Container></section>;
+ </div></Container></section>;
 }

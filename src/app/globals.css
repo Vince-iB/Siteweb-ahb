@@ -279,8 +279,8 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 
 
 /* v1.0.30 — AH’Week-end: scoped global classes, independent of CSS module export mapping. */
-.ah-weekend-section{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20540%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%23a7823f%22%20stroke-width%3D%221.6%22%20opacity%3D%22.19%22%3E%3Cpath%20d%3D%22M12%2026H385V514H12Z%22%2F%3E%3Cpath%20d%3D%22M12%20270H385%22%2F%3E%3Ccircle%20cx%3D%22198.5%22%20cy%3D%22270%22%20r%3D%2231%22%2F%3E%3Cpath%20d%3D%22M112%2026V41H285V26M103%2026V73A95%2095%200%200%200%20294%2073V26M103%20514V467A95%2095%200%200%201%20294%20467V514%22%2F%3E%3Cpath%20d%3D%22M69%2026V73A129%20129%200%200%200%20328%2073V26M69%20514V467A129%20129%200%200%201%20328%20467V514%22%20stroke-dasharray%3D%228%208%22%2F%3E%3Cpath%20d%3D%22M182%20126H215M182%20414H215%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20440%20480%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%23b28e49%22%20stroke-width%3D%221.5%22%20opacity%3D%22.17%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M220%2018%20388%2078%20372%20252Q349%20380%20220%20456%2091%20380%2068%20252L52%2078Z%22%2F%3E%3Cpath%20d%3D%22M220%2034%20371%2088%20355%20250Q333%20366%20220%20437%20107%20366%2085%20250L69%2088Z%22%2F%3E%3Cpath%20d%3D%22M85%20153%20220%2089%20355%20153M99%20253%20220%20194%20341%20253M128%20327%20220%20282%20312%20327%22%20opacity%3D%22.50%22%2F%3E%3Cg%20transform%3D%22translate(220%20203)%22%3E%3Ccircle%20r%3D%2273%22%2F%3E%3Cpath%20d%3D%22m0-32%2031%2022-12%2036h-38l-12-36ZM0-32%200-73M31-10%2069-23M19%2026%2043%2059M-19%2026-43%2059M-31-10-69-23%22%2F%3E%3Cpath%20d%3D%22m-42-59%2011%2049-36%2035M42-59%2031-10%2067%2025M43%2059%200%2048-43%2059%22%20opacity%3D%22.75%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"),radial-gradient(ellipse at 95% 0%,rgba(201,164,88,.17),transparent 46%),radial-gradient(ellipse at 0% 100%,rgba(184,148,81,.10),transparent 38%),linear-gradient(180deg,#f7f3ea 0%,#f5f1e7 48%,#fbfaf7 100%);background-repeat:no-repeat;background-position:left -105px top -80px,right -105px bottom -105px,center,center,center;background-size:390px auto,440px auto,100% 100%,100% 100%,100% 100%;padding:20px 0 24px;color:#f8f5ea}
-@media(max-width:800px){.ah-weekend-section{background-position:left -100px top -35px,right -120px bottom -65px,center,center,center;background-size:245px auto,280px auto,100% 100%,100% 100%,100% 100%}}
+.ah-weekend-section::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20540%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%23a7823f%22%20stroke-width%3D%221.6%22%20opacity%3D%22.19%22%3E%3Cpath%20d%3D%22M12%2026H385V514H12Z%22%2F%3E%3Cpath%20d%3D%22M12%20270H385%22%2F%3E%3Ccircle%20cx%3D%22198.5%22%20cy%3D%22270%22%20r%3D%2231%22%2F%3E%3Cpath%20d%3D%22M112%2026V41H285V26M103%2026V73A95%2095%200%200%200%20294%2073V26M103%20514V467A95%2095%200%200%201%20294%20467V514%22%2F%3E%3Cpath%20d%3D%22M69%2026V73A129%20129%200%200%200%20328%2073V26M69%20514V467A129%20129%200%200%201%20328%20467V514%22%20stroke-dasharray%3D%228%208%22%2F%3E%3Cpath%20d%3D%22M182%20126H215M182%20414H215%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20440%20480%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%23b28e49%22%20stroke-width%3D%221.5%22%20opacity%3D%22.17%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M220%2018%20388%2078%20372%20252Q349%20380%20220%20456%2091%20380%2068%20252L52%2078Z%22%2F%3E%3Cpath%20d%3D%22M220%2034%20371%2088%20355%20250Q333%20366%20220%20437%20107%20366%2085%20250L69%2088Z%22%2F%3E%3Cpath%20d%3D%22M85%20153%20220%2089%20355%20153M99%20253%20220%20194%20341%20253M128%20327%20220%20282%20312%20327%22%20opacity%3D%22.50%22%2F%3E%3Cg%20transform%3D%22translate(220%20203)%22%3E%3Ccircle%20r%3D%2273%22%2F%3E%3Cpath%20d%3D%22m0-32%2031%2022-12%2036h-38l-12-36ZM0-32%200-73M31-10%2069-23M19%2026%2043%2059M-19%2026-43%2059M-31-10-69-23%22%2F%3E%3Cpath%20d%3D%22m-42-59%2011%2049-36%2035M42-59%2031-10%2067%2025M43%2059%200%2048-43%2059%22%20opacity%3D%22.75%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"),radial-gradient(ellipse at 95% 0%,rgba(201,164,88,.17),transparent 46%),radial-gradient(ellipse at 0% 100%,rgba(184,148,81,.10),transparent 38%),linear-gradient(180deg,#f7f3ea 0%,#f5f1e7 48%,#fbfaf7 100%);background-repeat:no-repeat;background-position:left -105px top -80px,right -105px bottom -105px,center,center,center;background-size:390px auto,440px auto,100% 100%,100% 100%,100% 100%}
+@media(max-width:800px){.ah-weekend-section::before{background-position:left -100px top -35px,right -120px bottom -65px,center,center,center;background-size:245px auto,280px auto,100% 100%,100% 100%,100% 100%}}
 .ah-weekend-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;position:relative}
 .ah-weekend-heading::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;pointer-events:none;background:linear-gradient(90deg,rgba(184,148,81,.65),rgba(184,148,81,.10))}
 .ah-weekend-heading h2{font-family:var(--font-display),sans-serif;font-size:clamp(23px,2.4vw,32px);line-height:1;text-transform:uppercase;color:#101d35}
@@ -327,3 +327,71 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 
 /* v1.0.31 — desktop continuation, mobile programme unchanged */
 .ah-weekend-future-week{margin-top:12px}.ah-weekend-future-title{font-family:var(--font-subtitle),sans-serif;font-size:13px;font-weight:700;color:#e8c879;border-bottom:1px solid #b89451;padding-bottom:4px;margin-bottom:4px;text-transform:uppercase}.ah-weekend-mobile-more{display:none}.ah-weekend-panel-header{min-height:33px}.ah-weekend-desktop-extra{display:block}@media(max-width:800px){.ah-weekend-desktop-extra{display:none}.ah-weekend-mobile-more{display:inline-block}}
+
+/* v1.0.36 — Entre ville et parquet. Decorative layers only; real match cards stay intact. */
+.ah-home-hero-content{padding-top:clamp(54px,7vw,100px);padding-bottom:122px}
+.ah-home-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:end}
+.ah-home-hero-copy{max-width:36rem;min-width:0}
+.ah-home-hero-figures{min-width:0}
+.ah-home-hero-figures .ah-home-season{margin-top:0;font-size:.82rem;letter-spacing:.06em}
+.ah-home-hero-figures .ah-home-stats{margin-top:.55rem;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ah-home-hero-figures .ah-home-stats:has(>div:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.ah-home-hero-figures .ah-home-stats>div{min-width:0;padding:7px 8px;background:linear-gradient(90deg,#101d3580,transparent);border-radius:0 3px 3px 0}
+.ah-home-hero-figures .ah-home-stats strong{font-size:clamp(21px,2.4vw,36px);font-variant-numeric:tabular-nums}
+.ah-home-hero-figures .ah-home-stats span{display:block;line-height:1.2;margin-top:3px}
+.ah-home-hero-credit{bottom:80px;max-width:calc(100% - 24px);z-index:2;text-align:right}
+.ah-home-hero .ah-hero-video-toggle{bottom:110px}
+.ah-weekend-section{position:relative;isolation:isolate;padding:0 0 65px;color:#f8f5ea;background:linear-gradient(to bottom,transparent 0 90px,var(--ah-weekend-underlay,#101d35) 90px)}
+.ah-weekend-section::before,.ah-weekend-section::after{content:'';position:absolute;inset:0;pointer-events:none;clip-path:polygon(0 60px,45% 0,100% 58px,100% calc(100% - 30px),51% 100%,0 calc(100% - 38px))}
+.ah-weekend-section::after{z-index:-2;background:linear-gradient(110deg,#b98a37,#f9e3a9 48%,#ba8b39)}
+.ah-weekend-section::before{z-index:-1;inset:2px 0 2px}
+.ah-weekend-frame{position:relative}
+.ah-weekend-card{position:relative;isolation:isolate;padding:clamp(18px,2.6vw,34px);border-radius:20px;filter:drop-shadow(0 15px 20px #111c2c30)}
+.ah-weekend-card::before,.ah-weekend-card::after{content:'';position:absolute;pointer-events:none;border-radius:20px;clip-path:polygon(0 0,37% 0,40% 15px,100% 15px,100% 100%,0 100%)}
+.ah-weekend-card::before{inset:0;z-index:-2;background:linear-gradient(120deg,#d2a24b,#fff8e6 50%,#b99043 100%)}
+.ah-weekend-card::after{inset:1.5px;z-index:-1;background:radial-gradient(ellipse at 0 0,#e9d8b8,transparent 62%),radial-gradient(ellipse at 100% 100%,#e7d4b7aa,transparent 52%),linear-gradient(135deg,#fffdf7,#f6f0e5)}
+.ah-weekend-heading{margin:0 0 18px;min-height:44px}
+.ah-weekend-heading h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.02em}
+.ah-weekend-heading a{align-self:center;font-size:clamp(12px,1.3vw,15px)}
+.ah-weekend-heading::after{display:none}
+.ah-weekend-columns{align-items:stretch}
+.ah-weekend-panel{border-color:#63768a;border-radius:11px;box-shadow:0 1px 0 #fff8,0 5px 12px #14243b12}
+.ah-weekend-panel-header{gap:6px}
+.ah-weekend-panel-header h3{font-size:clamp(22px,2.3vw,29px)}
+/* Only overlap when the hero and AH’Week-end are really adjacent. The studio and explicit CMS custom surfaces retain their own positioning. */
+.ah-home-page > :is(.ah-home-hero,.ah-native-surface:has(>.ah-home-hero)) + :is(.ah-weekend-section,.ah-native-surface:not(.ah-native-custom):has(>.ah-weekend-section)){position:relative;z-index:3;margin-top:-72px}
+.ah-home-page > :is(.ah-weekend-section,.ah-native-surface:has(>.ah-weekend-section)) + :is(#categories,.ah-home-news,.ah-native-surface:not(.ah-native-custom):has(>#categories,>.ah-home-news)){background:linear-gradient(135deg,#101d35,#172b44 50%,#101d35);--color-ink:#fff;--color-ink-muted:#d6dfec;--color-club-gold:#e9c777}
+.ah-home-page > :is(.ah-weekend-section,.ah-native-surface:has(>.ah-weekend-section)):has(+.ah-native-custom){--ah-weekend-underlay:transparent}
+.ah-native-custom>.ah-weekend-section{padding:18px 0 28px}
+@media(min-width:900px){
+ .ah-home-hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,65px)}
+ .ah-home-hero-figures{padding-bottom:4px}
+ .ah-weekend-card{padding:24px 38px 28px}
+ .ah-weekend-panel{padding:15px}
+}
+@media(max-width:800px){
+ .ah-home-hero-content{padding-top:45px;padding-bottom:72px}
+ .ah-home-hero-grid{gap:22px}
+ .ah-home-hero-credit{bottom:33px;font-size:10px}
+ .ah-home-hero .ah-hero-video-toggle{bottom:64px}
+ .ah-home-page > :is(.ah-home-hero,.ah-native-surface:has(>.ah-home-hero)) + :is(.ah-weekend-section,.ah-native-surface:not(.ah-native-custom):has(>.ah-weekend-section)){margin-top:-25px}
+ .ah-weekend-section{padding:0 0 30px;background:linear-gradient(to bottom,transparent 0 38px,var(--ah-weekend-underlay,#101d35) 38px)}
+ .ah-weekend-section::before,.ah-weekend-section::after{clip-path:polygon(0 28px,45% 0,100% 24px,100% calc(100% - 12px),52% 100%,0 calc(100% - 15px))}
+ .ah-weekend-frame{padding-left:12px;padding-right:12px}
+ .ah-weekend-card{padding:17px 9px 10px;border-radius:13px;filter:drop-shadow(0 6px 12px #111c2c20)}
+ .ah-weekend-card::before,.ah-weekend-card::after{border-radius:13px;clip-path:polygon(0 0,46% 0,50% 9px,100% 9px,100% 100%,0 100%)}
+ .ah-weekend-heading{min-height:32px;margin:0 2px 10px;gap:5px}
+ .ah-weekend-heading h2{font-size:clamp(22px,6.1vw,32px)}
+ .ah-weekend-heading a{font-size:clamp(10px,2.7vw,12px);text-align:right}
+ .ah-weekend-columns{align-items:start}
+ .ah-weekend-panel{border-radius:8px}
+ .ah-home-hero-figures .ah-home-stats{gap:4px}
+ .ah-home-hero-figures .ah-home-stats>div{padding:5px 4px 5px 6px}
+ .ah-home-hero-figures .ah-home-stats strong{font-size:clamp(20px,5.6vw,28px)}
+ .ah-home-hero-figures .ah-home-stats span{font-size:clamp(9px,2.65vw,12px)}
+}
+@media(max-width:350px){
+ .ah-weekend-frame{padding-left:8px;padding-right:8px}
+ .ah-weekend-card{padding-left:6px;padding-right:6px}
+ .ah-weekend-panel{padding:7px}
+}

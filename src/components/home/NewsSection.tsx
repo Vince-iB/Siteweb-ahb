@@ -13,7 +13,7 @@ const dateFormatter = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: 
 export function NewsSection({latestNews,quotes=[],teams=[]}:{latestNews:NewsItem[];quotes?:SiteQuote[];teams?:SiteTeam[]}) {
   const items=[...latestNews.map(post=>({date:post.date,post,quote:null as SiteQuote|null})),...quotes.map(quote=>({date:quote.date,post:null as NewsItem|null,quote}))].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
   return (
-    <section className="py-12 sm:py-16">
+    <section className="ah-home-news py-12 sm:py-16">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionTitle visualTitle="newsTitle" visualEyebrow="newsEyebrow" eyebrow="Le club en action" title="ACTUALITÉS" align="left" />
