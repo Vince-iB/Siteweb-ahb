@@ -321,3 +321,6 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 @media(max-width:800px){.ah-weekend-section{padding:15px 0 18px}.ah-weekend-columns{grid-template-columns:minmax(0,1fr);gap:10px}.ah-weekend-panel{padding:9px}.ah-weekend-heading{margin-bottom:9px}}
 @media(max-width:390px){.ah-weekend-match{grid-template-columns:minmax(64px,25%) minmax(0,1fr) minmax(64px,25%)}.ah-weekend-category{gap:3px;padding:3px}.ah-weekend-category .ah-weekend-crest{width:20px;height:20px;flex-basis:20px}.ah-weekend-category .ah-weekend-crest img{width:20px!important;height:20px!important}.ah-weekend-opponent{gap:4px;padding:3px}.ah-weekend-opponent-text strong{font-size:10px}.ah-weekend-value strong{font-size:15px}.ah-weekend-value small{font-size:8px}.ah-weekend-panel-header h3{font-size:22px}}
 
+
+/* v1.0.31 — desktop continuation, mobile programme unchanged */
+.ah-weekend-future-week{margin-top:12px}.ah-weekend-future-title{font-family:var(--font-subtitle),sans-serif;font-size:13px;font-weight:700;color:#e8c879;border-bottom:1px solid #b89451;padding-bottom:4px;margin-bottom:4px;text-transform:uppercase}.ah-weekend-mobile-more{display:none}.ah-weekend-panel-header{min-height:33px}.ah-weekend-desktop-extra{display:block}@media(max-width:800px){.ah-weekend-desktop-extra{display:none}.ah-weekend-mobile-more{display:inline-block}}
