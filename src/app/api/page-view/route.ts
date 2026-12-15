@@ -10,7 +10,7 @@ export async function POST(request:Request){
  const path=p.path==='/matchs?mode=resultats'?p.path:metricsPath(p.path);
  if(!path||path!==p.path)return done(400);
  const base=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
- const token=process.env.AH_SITE_METRICS_TOKEN,env=process.env.VERCEL_ENV;
+ const token=process.env.AH_SITE_METRICS_TOKEN,env=process.env.VERCEL_ENV||(process.env.VERCEL_GIT_COMMIT_REF==='preview'?'preview':'');
  // Preview can use a limited anonymous counter; production requires the dedicated server credential.
  if(!base||!key||(!token&&env!=='preview'))return done(503);
  try{const r=await fetch(base.replace(/\/$/,'')+'/rest/v1/rpc/'+(token?'ah_site_record_page_view':'ah_site_record_preview_view'),{method:'POST',headers:{apikey:key,'Content-Type':'application/json',...(!key.startsWith('sb_publishable_')?{Authorization:'Bearer '+key}:{})},body:JSON.stringify({p_path:path,p_device:p.device,...(token?{p_token:token}:{})}),cache:'no-store',signal:AbortSignal.timeout(3500)});return done(r.ok?204:503)}catch{return done(503)}

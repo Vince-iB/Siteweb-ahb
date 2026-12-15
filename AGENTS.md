@@ -45,3 +45,6 @@ Base v1.0.41. AH’Week-end et actualités adjacents partagent le même fond ble
 
 ## v1.0.43 — Découpes raccordées et mesure d’audience
 Base v1.0.42. Découpes réelles des surfaces de l’accueil, fond gris bleuté catégories/partenaires, liseré doré derrière la carte Week-end, continuité Week-end/actualités. Mesure agrégée par page/jour/format écran via API interne ; pas de cookie ni identifiant visiteur, exclusion iframe/studio et robots usuels. Preview en service via RPC limitée ; production requiert AH_SITE_METRICS_TOKEN, jeton dédié à configurer avant promotion. Migration correspondante dans la Régie v0.25.8. Recette visuelle et mesure en navigateur nécessaires.
+
+## v1.0.44 — Compatibilité mesure Preview protégée
+Base v1.0.43. Le compteur utilise les credentials same-origin pour permettre au navigateur de transmettre la session Vercel déjà existante sur les déploiements protégés. Aucun cookie de mesure d’audience créé ni lu par le code ; le serveur n’enregistre aucune donnée de session. Détection Preview conservatrice ; production toujours conditionnée au jeton serveur dédié. Aucun changement graphique supplémentaire.

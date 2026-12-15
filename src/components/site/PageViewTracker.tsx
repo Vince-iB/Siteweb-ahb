@@ -15,7 +15,7 @@ export function PageViewTracker(){
    if(document.visibilityState!=='visible'||last.current===path||!document.querySelector('main')||document.querySelector('meta[name="robots"][content*="noindex"]'))return;
    last.current=path;
    const body=JSON.stringify({path,device:window.matchMedia('(max-width: 767px)').matches?'mobile':'desktop'});
-   void fetch('/api/page-view',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true,cache:'no-store',credentials:'omit'}).catch(()=>{});
+   void fetch('/api/page-view',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true,cache:'no-store',credentials:'same-origin'}).catch(()=>{});
   };
   const visible=()=>{if(document.visibilityState==='visible'){clearTimeout(timer);timer=setTimeout(send,300);}};
   visible();document.addEventListener('visibilitychange',visible);
