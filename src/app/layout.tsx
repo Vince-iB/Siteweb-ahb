@@ -3,6 +3,8 @@ import { Bebas_Neue, Barlow_Condensed, Inter } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import {version as siteVersion} from "../../package.json";
 import { Footer } from "@/components/layout/Footer";
+import {Suspense} from "react";
+import {PageViewTracker} from "@/components/site/PageViewTracker";
 import "./globals.css";
 
 const bebasNeue = Bebas_Neue({
@@ -99,6 +101,7 @@ export default async function RootLayout({ children }: {children:ReactNode}) {co
         <Header navigation={data.navigation} logo={data.settings.logo} configured={data.settings.menuConfigured}/>
         {!data.available&&<p role="status" className="bg-club-blue text-white text-center px-4 py-3 text-sm">Les données du club sont temporairement indisponibles.</p>}
         {children}
+        <Suspense fallback={null}><PageViewTracker/></Suspense>
         <Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion}/>
       </body>
     </html>

@@ -42,3 +42,6 @@ Base v1.0.40. Bandeau distinct sur accueil et annuaire partenaires, alimenté ex
 
 ## v1.0.42 — Raccord accueil et visuels éditoriaux (Preview)
 Base v1.0.41. AH’Week-end et actualités adjacents partagent le même fond bleu (fond des actualités configuré si présent), sans pointe extérieure ni double surface champagne. Champagne réservé au panneau flottant ; index Actualités gris bleuté. Vignettes éditoriales identiques sur accueil et index : photos de galerie distinctes de la couverture, première page de presse, pas de fond de substitution, image en erreur masquée. Les couvertures restent réservées à la page détaillée, aucun changement de données, aucun SQL. Recette visuelle requise.
+
+## v1.0.43 — Découpes raccordées et mesure d’audience
+Base v1.0.42. Découpes réelles des surfaces de l’accueil, fond gris bleuté catégories/partenaires, liseré doré derrière la carte Week-end, continuité Week-end/actualités. Mesure agrégée par page/jour/format écran via API interne ; pas de cookie ni identifiant visiteur, exclusion iframe/studio et robots usuels. Preview en service via RPC limitée ; production requiert AH_SITE_METRICS_TOKEN, jeton dédié à configurer avant promotion. Migration correspondante dans la Régie v0.25.8. Recette visuelle et mesure en navigateur nécessaires.
