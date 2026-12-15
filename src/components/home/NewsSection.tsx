@@ -11,7 +11,8 @@ import type {NewsItem} from "@/data/types";
 const dateFormatter = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
 export function NewsSection({latestNews,quotes=[],teams=[]}:{latestNews:NewsItem[];quotes?:SiteQuote[];teams?:SiteTeam[]}) {
-  const items=[...latestNews.map(post=>({date:post.date,post,quote:null as SiteQuote|null})),...quotes.map(quote=>({date:quote.date,post:null as NewsItem|null,quote}))].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
+  const featured=latestNews.filter(p=>p.featured).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
+  const items=[...latestNews.filter(p=>p.slug!==featured?.slug).map(post=>({date:post.date,post,quote:null as SiteQuote|null})),...quotes.map(quote=>({date:quote.date,post:null as NewsItem|null,quote}))].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
   return (
     <section className="py-12 sm:py-16">
       <Container>
@@ -25,8 +26,12 @@ export function NewsSection({latestNews,quotes=[],teams=[]}:{latestNews:NewsItem
           </Link>
         </div>
 
+        {featured&&<div className="mt-8 rounded-xl overflow-hidden bg-club-blue-darkest text-white grid md:grid-cols-2">
+          <div className="relative min-h-48 aspect-[16/10] md:aspect-auto"><Image src={featured.imageUrl} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover"/></div>
+          <div className="p-6 sm:p-8 flex flex-col justify-center"><p className="font-subtitle text-club-yellow text-sm uppercase tracking-widest">À la une</p><h3 className="font-display text-3xl sm:text-4xl uppercase mt-2">{featured.title}</h3>{featured.excerpt&&<p className="mt-3 text-club-text-muted">{featured.excerpt}</p>}<div><Link href={'/actualites/'+encodeURIComponent(featured.slug)} className="ah-action mt-5">Lire l'article</Link></div></div>
+        </div>}
         <div className="grid gap-5 md:grid-cols-3 mt-8 items-start">
-          {!items.length&&<p>Aucune actualité publiée.</p>}{items.map(({post:item,quote}, i) => quote?<div key={"coach-"+quote.id}><CoachInterview quote={quote} team={teams.find(t=>t.id===quote.team_id)}/></div>:item?.category==='Article de presse'?<PressCard key={item.slug} slug={item.slug} title={item.title} date={item.date} image={item.imageUrl} source={item.source} excerpt={item.excerpt} pages={item.pages}/>:item?(
+          {!items.length&&!featured&&<p>Aucune actualité publiée.</p>}{items.map(({post:item,quote}, i) => quote?<div key={"coach-"+quote.id}><CoachInterview quote={quote} team={teams.find(t=>t.id===quote.team_id)}/></div>:item?.category==='Article de presse'?<PressCard key={item.slug} slug={item.slug} title={item.title} date={item.date} image={item.imageUrl} source={item.source} excerpt={item.excerpt} pages={item.pages}/>:item?(
             <Reveal
               key={item.slug}
               delay={i * 0.1}

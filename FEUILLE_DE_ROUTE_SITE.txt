@@ -75,3 +75,5 @@ Suivi 5 décembre 2026 : v0.23.8 / site 1.0.9 — développé, à recetter. Incl
 Suivi 5 décembre 2026 : site v1.0.11 — refonte de la fiche match et numéro de version du site dans le footer ; partie visuelle livrée en avance de v0.23.10. Les formulaires, contacts, messages et notifications restent à développer.
 
 Suivi 5 décembre 2026 : v0.23.10 / site v1.0.13 — formulaires, contacts, notifications et style équipes développés, à recetter. Prochaine étape : v0.23.11 (droits et sécurité).
+
+15 décembre 2026 — site v1.0.28 (preview) : accueil vivant, résultats des sept derniers jours et rencontres des sept prochains jours, priorité selon le jour Paris, bilan des scores connus, article à la une via le champ featured existant, stages à venir via le snapshot publié. Conservation des six blocs Studio Web, du carrousel et de l’exploration historique. Aucun SQL ; pas de diffusion de liens vidéo privés. Directs/replays et intégration des autres événements à étudier après validation de leurs données publiques. Recette Vercel et visuelle à réaliser avant main.

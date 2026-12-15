@@ -1,3 +1,7 @@
+import {HomePulse} from '@/components/home/HomePulse';
+import {HomeEvents} from '@/components/home/HomeEvents';
+import {getStageContent} from '@/lib/stageContent';
+import {parisDay} from '@/lib/homePulse';
 import {teamSummary} from '@/lib/teamOverview';
 import {VisualPage} from '@/components/site/VisualPage';
 import type { Metadata } from "next";
@@ -19,13 +23,13 @@ const defaultMetadata: Metadata = {
 import {getSite,newsItems,partnerItems,teamItems,pageOf} from "@/lib/site";
 export async function generateMetadata():Promise<Metadata>{const p=pageOf(await getSite(),"accueil");return {...defaultMetadata,title:p?.seo_title||defaultMetadata.title,description:p?.seo_description||defaultMetadata.description};}
 export default async function Home() {
-  const data=await getSite();const page=pageOf(data,"accueil");const totals=teamSummary(data.matches);
+  const [data,events]=await Promise.all([getSite(),getStageContent()]);const day=parisDay();const page=pageOf(data,"accueil");const totals=teamSummary(data.matches);
   return (
     <VisualPage slug="accueil" page={page} hero={<HomeVisualHero settings={data.settings} banners={data.banners} teamCount={data.teams.length} coachCount={data.coach_count} wins={data.calendarComplete?totals.wins:undefined} goals={data.calendarComplete?totals.goalsFor:undefined}/>} slots={{'native-1':(<CategoriesGrid settings={data.settings} />),
 'native-2':(<NewsSection latestNews={newsItems(data)} quotes={data.quotes.filter(q=>!data.posts.some(p=>p.coach_ref===q.id))} teams={data.teams}/>),
-'native-3':(<NextMatchTeaser matches={data.matches} teams={data.teams} />),
+'native-3':(<><HomePulse matches={data.matches} teams={data.teams} day={day} complete={!!data.calendarComplete}/><details className="mx-auto max-w-6xl px-4 py-3"><summary className="cursor-pointer text-sm font-semibold">Explorer les rencontres une par une</summary><NextMatchTeaser matches={data.matches} teams={data.teams} /></details></>),
 'native-4':(<FlagshipTeams seniorsTeams={teamItems(data.teams)} />),
 'native-5':(<PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />),
-'native-6':(<CtaBanner />)}}/>
+'native-6':(<><HomeEvents stages={events.stages} day={day}/><CtaBanner /></>)}}/>
   );
 }

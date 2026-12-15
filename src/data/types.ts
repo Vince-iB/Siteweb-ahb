@@ -72,6 +72,7 @@ export interface TeamSummary {
 }
 
 export interface NewsItem {
+  featured?: boolean;
   category?: string;
   source?: string;
   pages?: number;
