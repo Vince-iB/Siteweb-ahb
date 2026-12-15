@@ -36,3 +36,6 @@ Base v1.0.38. Correctif strict : descriptifs des quatre catégories en ivoire su
 
 ## v1.0.40 — Actualités harmonisées (Preview)
 Base v1.0.39. Retrait du doublon de saison dans le hero ; saison des chiffres clés conservée. Cartes communes aux articles, paroles de coach et revue de presse sur accueil et index Actualités, même composition, texte contrasté et bouton en bas ; les pages détaillées et autres usages restent inchangés. Fond champagne de l'index, fonds personnalisés non neutres préservés. Aucun SQL ni dépendance. Recette visuelle requise.
+
+## v1.0.41 — Partenaires institutionnels, sans hiérarchie commerciale (Preview)
+Base v1.0.40. Bandeau distinct sur accueil et annuaire partenaires, alimenté exclusivement par les fiches publiques existantes (Ville d’Avignon, Département de Vaucluse, Région Sud, reconnus par leurs noms usuels). Collectivités dans cet ordre, logos de mêmes dimensions ; autres partenaires par ordre alphabétique, sans niveau ni priorité commerciale affichés. Aucun changement de données, de CRM, de SQL ou de dépendance. Pour une nouvelle collectivité hors de ces alias, prévoir un véritable champ de nature institutionnelle. Recette visuelle requise.

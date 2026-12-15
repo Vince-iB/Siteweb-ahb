@@ -6,6 +6,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { Container } from "@/components/ui/Container";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { PartnerLogo } from "@/components/partners/PartnerLogo";
+import { InstitutionalPartners } from "@/components/partners/InstitutionalPartners";
+import { groupPartners } from "@/lib/partnerGroups";
 import type {Partner} from "@/data/types";
 import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 
@@ -19,8 +21,8 @@ function chunk<T>(items: T[], size: number): T[][] {
 }
 
 export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds?:number}) {
-  const ordered=[...partners].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));
-  const batches = chunk(ordered, BATCH_SIZE);
+  const {institutional,other}=groupPartners(partners);
+  const batches = chunk(other, BATCH_SIZE);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const prefersReducedMotion = useSafeReducedMotion();
@@ -35,14 +37,15 @@ export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds
 
   if (partners.length === 0) return null;
 
-  const current = batches[index] ?? batches[0];
+  const current = batches[index] ?? batches[0] ?? [];
 
   return (
     <section className="ah-home-partners py-20 sm:py-28">
       <Container>
         <SectionTitle visualTitle="partnersTitle" visualEyebrow="partnersEyebrow" eyebrow="Ils nous soutiennent" title="NOS PARTENAIRES" />
 
-        <div
+        <InstitutionalPartners partners={institutional}/>
+        {other.length>0&&<div
           className="ah-home-partners-grid relative mt-12"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -69,7 +72,7 @@ export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds
               </motion.div>
             </AnimatePresence>
           )}
-        </div>
+        </div>}
 
         {batches.length>1&&<div className="flex justify-center gap-3 mt-4"><button type="button" aria-label="Précédent" onClick={()=>{setPaused(true);setIndex(i=>(i-1+batches.length)%batches.length)}}>←</button><button type="button" onClick={()=>setPaused(v=>!v)}>{paused?"Reprendre":"Pause"}</button><button type="button" aria-label="Suivant" onClick={()=>{setPaused(true);setIndex(i=>(i+1)%batches.length)}}>→</button></div>}<div className="text-center mt-8">
           <Link

@@ -597,3 +597,14 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 .ah-editorial-grid .ah-editorial-card-action:focus-visible{outline:3px solid #b68b38;outline-offset:3px}
 .ah-editorial-grid .ah-editorial-empty{color:inherit;grid-column:1/-1}
 @media(max-width:639px){.ah-editorial-grid .ah-editorial-card-head{min-height:168px;padding:14px 15px}.ah-editorial-grid .ah-editorial-card-body{min-height:176px;padding:14px 15px}.ah-editorial-grid .ah-editorial-card-heading h2{font-size:19px}}
+
+/* v1.0.41 — institutional support: a separate band, equal logo dimensions. */
+.ah-partners-directory{background:radial-gradient(ellipse at 12% 0%,#f2e6c9,transparent 65%),linear-gradient(140deg,#e6d1a8,#f0e2c6);border-bottom:2px solid #bc984d}
+.ah-institutional-band{margin:24px 0 28px;padding:clamp(16px,2.4vw,28px);border:1px solid #c5a45f;border-radius:12px;background:linear-gradient(130deg,#12243e,#203957);box-shadow:0 6px 18px #101d351a}
+.ah-institutional-title{color:#f4d28a!important;font-family:var(--font-display),sans-serif;font-size:clamp(22px,2.5vw,32px);line-height:1.15;text-align:center;margin:0 0 16px}
+.ah-institutional-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2vw,24px)}
+.ah-institutional-logos>*{flex:0 1 calc((100% - 72px)/4);min-width:min(100%,130px);max-width:250px}
+.ah-institutional-logos .ah-partner-card-logo,.ah-partners-directory-grid .ah-partner-card-logo,.ah-home-page .ah-home-partners .ah-institutional-logos .ah-partner-card-logo,.ah-home-page .ah-home-partners .ah-home-partners-grid .ah-partner-card-logo{height:clamp(90px,12vw,144px)!important;background:#fffdf5;border-radius:8px;filter:none;padding:clamp(8px,1.3vw,16px)}
+.ah-partners-directory-grid{gap:clamp(10px,2vw,24px)}
+.ah-home-page .ah-home-partners-grid{margin-top:24px}
+@media(max-width:639px){.ah-institutional-band{margin:18px 0 22px;padding:14px 10px}.ah-institutional-logos>*{flex-basis:calc((100% - 12px)/2);min-width:0;max-width:50%}.ah-institutional-title{font-size:23px;margin-bottom:12px}}
