@@ -1,3 +1,6 @@
+import BeforeMatch from '@/components/site/BeforeMatch';
+import '@/components/site/season.css';
+import {Suspense} from 'react';
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
 import type {Metadata} from 'next';
@@ -22,6 +25,8 @@ export default async function MatchPage({params}:{params:Promise<{id:string}>}){
       </div>
       <p className="ah-match-competition">{[m.match_status,competitionLabel(m.competition_name),m.pool_name,m.round_name].filter(Boolean).join(' · ')}</p>
     </article>
+    {!scored&&!/annul/i.test(m.match_status||'')&&<div className="ah-options"><a href={'/agenda/'+encodeURIComponent(m.team_id)+'?match='+encodeURIComponent(m.id)}>Ajouter ce match à mon agenda (.ics)</a></div>}
     <MatchFacts match={m} travel={travel}/>
+    {!scored&&<Suspense fallback={null}><BeforeMatch match={m} groups={data.standings}/></Suspense>}
   </Container></main>;
 }

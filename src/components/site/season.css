@@ -1,0 +1,34 @@
+.ah-season{--ink:#0a2856;background:white;color:var(--ink);border:1px solid #dfe6f3;border-radius:16px;padding:clamp(14px,3vw,26px);box-shadow:0 6px 25px #0e2b5010;min-width:0;text-align:left}
+.ah-season .ah-season-head,.ah-season .ah-legend,.ah-options{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ah-season .ah-season-head,.ah-season .ah-legend{justify-content:space-between}
+.ah-season h2,.ah-team-page .ah-season h2{color:#102f61;background:none;font-size:clamp(20px,3vw,28px);font-weight:850;margin:0;padding:0;line-height:1.15}
+.ah-season select,.ah-season input[readonly]{max-width:100%;border:1px solid #bccde4;color:#0b2854;border-radius:9px;padding:9px;background:#f5f8fc;font-size:14px}
+.ah-season input[readonly],.ah-season input[type=range]{width:100%;display:block;accent-color:#154a93;margin:6px 0 12px}
+.ah-options{margin:12px 0}
+.ah-options button,.ah-options a{background:#e8eff9;border:1px solid #d0deef;cursor:pointer;font-size:14px;font-weight:700;color:#133667;border-radius:10px;padding:10px 14px;text-decoration:none}
+.ah-options button[aria-pressed=true],.ah-options a:first-child,.ah-options button:hover,.ah-options a:hover{color:white;background:#103566;border-color:#103566;box-shadow:inset 0 -3px #e6b837}
+.ah-season summary{font-weight:800;cursor:pointer;color:#143e75;padding:6px 0}
+.ah-season details{border-top:1px solid #dae2ef;margin-top:16px;padding-top:10px}
+.ah-season p,.ah-season small,.ah-season .ah-legend{font-size:14px;line-height:1.5;color:#465977;margin:10px 0;display:block}
+.ah-season .ah-legend{display:flex}
+.ah-season svg{max-width:880px;margin:auto;touch-action:pan-y;cursor:crosshair}
+.ah-season .ah-selected{background:#102e58;color:white;padding:12px;border-radius:10px;font-weight:650;font-size:14px;text-align:center}
+.ah-selected a{color:white;text-decoration:underline;text-decoration-color:#ecbf42;text-underline-offset:4px}
+.ah-records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:12px 0}
+.ah-records>div{background:#f1f5fb;border-left:3px solid #dbad32;padding:12px;border-radius:8px}
+.ah-records a{color:#164783;display:block;font-size:14px;margin-top:6px}
+.ah-records a:hover{text-decoration:underline}
+.ah-table-scroll{overflow:auto}
+.ah-season table{width:100%;font-size:14px;border-collapse:collapse;color:#0b2854;text-align:center;margin:14px 0}
+.ah-season th,.ah-season td{padding:9px 7px;text-align:center}
+.ah-season thead th{color:white;background:#102e58}
+.ah-season tr:nth-child(even){background:#f0f5fb}
+.ah-season tbody .is-own{background:#ffe5a0;font-weight:800}
+.ah-table-scroll td:nth-child(2){min-width:148px;text-align:left}
+.ah-duel{table-layout:fixed;overflow-wrap:anywhere}
+.ah-duel th:nth-child(2){width:40%}
+.ah-duel td{font-weight:800;font-size:17px}
+.ah-match-page .ah-map-compact .ah-map-route-summary{padding:12px 14px;background:#102e58;color:white;border-radius:10px;margin:0 0 12px}
+.ah-match-page .ah-map-compact .ah-map-route-summary strong{color:#ffd36c;font-size:18px}
+.ah-match-page .ah-map-compact .ah-map-route-summary span{color:white;display:block}
+@media(max-width:540px){.ah-season .ah-options button{flex:auto;font-size:13px;padding:10px 6px}.ah-season .ah-duel th{font-size:12px;padding:8px 3px}.ah-season svg{min-height:110px}.ah-season .ah-legend{font-size:12px}}

@@ -1,3 +1,9 @@
+## Règles permanentes du projet
+
+- Régie sur la saison active, site sur la saison consultée. Isoler les données, synchronisations et calculs par saison, compétition et poule. Préserver les liens historiques et vérifier le passage à une nouvelle saison avec la même catégorie.
+- Actualités rassemble Vie du club, Revue de presse et Parole de coach. Conserver les liens aux équipes et aux rencontres.
+- Garder en attente le parcours d’inscription par année de naissance pour la fin de saison, les favoris et les confrontations historiques. Ne pas lancer les animations en direct en tribune.
+
 # v1.0.21 — Actualités, dégradés et organigramme (base v1.0.20)
 
 Régie associée v0.24.3 et migration `V0.24.3_VIE_DU_CLUB_ORGANIGRAMME.sql`. Déployer sur recette avant main.
@@ -48,3 +54,11 @@ Base v1.0.42. Découpes réelles des surfaces de l’accueil, fond gris bleuté 
 
 ## v1.0.44 — Compatibilité mesure Preview protégée
 Base v1.0.43. Le compteur utilise les credentials same-origin pour permettre au navigateur de transmettre la session Vercel déjà existante sur les déploiements protégés. Aucun cookie de mesure d’audience créé ni lu par le code ; le serveur n’enregistre aucune donnée de session. Détection Preview conservatrice ; production toujours conditionnée au jeton serveur dédié. Aucun changement graphique supplémentaire.
+
+## v1.0.45 — Saison, agenda et avant-match
+
+- Fiche équipe, évolution des scores attribuables depuis le début de la saison, filtre de poule, moyenne glissante sur cinq rencontres, écarts et records avec accès aux fiches. Le rang par journée est une estimation sportive de la poule, sans correction administrative.
+- Classements domicile et extérieur indicatifs sur demande. Les pages de journées FFHandball sont lues en parallèle par groupes de trois et mises en cache. Vérifier les cumuls de toutes les équipes avant affichage. Un forfait FO ou une pénalité PE est compté comme zéro but uniquement si les bilans concordent. Les points et rangs officiels du général restent inchangés.
+- Fiche match, mise en avant des trajets IGN déjà calculés, comparatif avant-match pour les paires identifiées, forme sur demande. Aucun itinéraire estimé sans données exploitables.
+- Abonnement /agenda/{idEquipe}, ajout individuel avec le paramètre match. UID stable par rencontre. Date provisoire transparente selon le calendrier de la poule. Durée indicative de 90 minutes. Tester sur une URL stable accessible sans authentification avant diffusion aux familles.
+- Aucun changement de base. Vérification ciblée par node --test tests/season-1045.test.mjs. Contrôler les autorisations de publication et les changements de saison à chaque évolution.
