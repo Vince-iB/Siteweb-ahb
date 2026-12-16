@@ -54,7 +54,9 @@ export function tables(rows,games,own){
  }
  // Incomplete or administratively changed scores must not yield a misleading table.
  if(!history.length||all.some(t=>{const r=teams.get(t.id);return t.j!==r.played||t.v!==r.wins||t.n!==r.draws||t.d!==r.losses||t.gf!==r.gf||t.ga!==r.ga}))return null;
- return {home:sorted(home),away:sorted(away),history,own};
+ const form={};
+ for(const t of rows)form[t.name]=games.filter(g=>g.a===t.id||g.h===t.id).sort((a,b)=>a.date.localeCompare(b.date)||a.j-b.j).slice(-5).map(g=>g.x===g.y?'N':(g.x>g.y)===(g.h===t.id)?'V':'D');
+ return {home:sorted(home),away:sorted(away),history,own,form};
 }
 export async function poolTables(base,ownName){
  const {rows,days}=await overview(base);
@@ -67,9 +69,10 @@ export async function poolTables(base,ownName){
   while(queue.length){
    const j=queue.shift(),data=await page(base,'journee-'+j+'/');
    for(const r of data['rencontre-list']?.rencontres||[]){
-    const x=num(r.equipe1Score),y=num(r.equipe2Score);
+    const score=v=>/^(PE|FO)$/i.test(String(v))?0:num(v);
+    const x=score(r.equipe1Score),y=score(r.equipe2Score);
     if(!r.ext_rencontreId||num(r.journeeNumero)!==j||x==null||y==null||x+y===0)continue;
-    games.push({j,id:String(r.ext_rencontreId),h:String(r.equipe1Id),a:String(r.equipe2Id),x,y});
+    games.push({j,date:String(r.date||''),id:String(r.ext_rencontreId),h:String(r.equipe1Id),a:String(r.equipe2Id),x,y});
    }
   }
  }
