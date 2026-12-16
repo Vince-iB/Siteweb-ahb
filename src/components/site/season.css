@@ -130,3 +130,12 @@
 .ah-team-page .ah-team-tabs a:nth-child(n+4){flex-direction:row}
 }
 @media(max-width:370px){.st-summary>div{padding-left:6%}.st-summary span{font-size:11px}.st-game{gap:6px}.st-chart .ah-options button{font-size:11px}}
+
+.st-focus>div{min-width:0;flex:1}
+.st-focus a{display:block;white-space:normal;line-height:1.4}
+.st-focus span{display:inline}
+@media(max-width:680px){
+.st-focus a{padding:3px 4px;line-height:1.5}
+.st-focus span:before{content:"";display:block}
+.st-focus small{line-height:1.3}
+}

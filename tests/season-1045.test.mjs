@@ -32,7 +32,8 @@ test('Masquer les bilans incomplets et conserver les points officiels',()=>{
  const r=[{id:'a',name:'A',played:1,wins:1,losses:0,draws:0,gf:20,ga:10,points:2},{id:'b',name:'B',played:1,wins:0,losses:1,draws:0,gf:10,ga:20}];
  const g={id:'1',h:'a',a:'b',x:20,y:10,j:1,date:'2026-09-01'};
  assert.equal(tables(r,[],'a'),null);
- const t=tables(r,[g],'a');assert.equal(t.home[0].pts,3);assert.equal(t.history[0].rank,1);assert.equal(r[0].points,2);assert.deepEqual(t.form.B,['D']);
+ const t=tables(r,[g],'a');assert.equal(t.home[0].pts,3);assert.equal(t.history[0].rank,1);
+ assert.equal(tables(r,[g],'b').history[0].label,'B 10 – 20 A');assert.equal(r[0].points,2);assert.deepEqual(t.form.B,['D']);
 });
 
 test('Le dernier rang fédéral remplace uniquement le dernier rang simulé',()=>{

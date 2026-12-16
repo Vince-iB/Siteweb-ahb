@@ -28,7 +28,7 @@ function Plot({games,mode,count}){
  const values=games.flatMap(g=>[g.a,g.b]);
  const max=rank?count:diff?Math.ceil(Math.max(1,...games.map(g=>Math.abs(g.d)))/4)*4:Math.ceil((Math.max(...values)+1)/5)*5;
  const min=rank?1:diff?-max:Math.max(0,Math.floor((Math.min(...values)-1)/5)*5);
- const step=rank?Math.max(1,Math.ceil((max-min)/4)):diff?max/2:Math.ceil((max-min)/20)*5;
+ const step=rank?Math.max(1,Math.ceil((max-min)/4)):diff?max/2:Math.ceil((max-min)/25)*5;
  const ticks=Array.from({length:1+Math.floor((max-min)/step)},(_,i)=>min+i*step);
  if(ticks.at(-1)!==max)ticks.push(max);
  const choose=e=>{
@@ -62,7 +62,7 @@ function Plot({games,mode,count}){
  {smooth&&<div className="st-average">{index>=4?'Moyenne sur 5 matchs · '+average:'Moyenne disponible dès le 5e match'}</div>}
  <div className="st-focus">
  <button aria-label="Rencontre précédente" disabled={!index} onClick={()=>select(index-1)}>‹</button>
- <div aria-live="polite"><small>{rank?'Journée '+cur.j+' · '+rankText:cur.date.split('-').reverse().join('/')+' · Match '+(index+1)+' / '+games.length}</small>{cur.id?<a href={'/matchs/'+cur.id}>{cur.label} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"/></a>:cur.label}</div>
+ <div aria-live="polite"><small>{rank?'Journée '+cur.j+' · '+rankText:cur.date.split('-').reverse().join('/')+' · Match '+(index+1)+' / '+games.length}</small>{cur.id?<a href={'/matchs/'+cur.id}>Avignon {cur.a} – {cur.b} <span>{cur.opponent}</span> <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"/></a>:cur.label}</div>
  <button aria-label="Rencontre suivante" disabled={index===last} onClick={()=>select(index+1)}>›</button>
  </div>
  {rank&&<p>Les journées reconstituées excluent les ajustements de points et les départages fédéraux. {games[last].official&&<a href="?onglet=classement">Classement officiel</a>}</p>}
@@ -87,7 +87,7 @@ function Game({game:g,form=false}){
 }
 function Recent({list}){
  return <aside className="st-recent"><h3>Forme récente</h3>
- <small>Du plus récent au plus ancien</small>
+ <small>Avignon en premier · Du plus récent au plus ancien</small>
  {list.slice(-5).reverse().map(g=><Game key={g.id} game={g} form/>)}
  <small>V victoire · N nul · D défaite</small></aside>
 }
@@ -108,7 +108,7 @@ export function SeasonPanel({games,groups,team}){
  {!!list.length&&<Recent list={list}/>}
  </div>
  {!!list.length&&<section className="st-records"><h3>{pool?'Records de la poule':'Records de la saison'}</h3>
- <small>Score d’Avignon en premier pour les records et la forme récente. Hors forfaits et pénalités.</small>
+ <small>Score d’Avignon en premier. Hors forfaits et pénalités.</small>
  <div>{records(list).map(item=><article key={item.title}><h4><i className="fa-solid fa-trophy" aria-hidden="true"/>{item.title}</h4>
  {item.links.map(g=><Game key={g.id} game={g}/>)}</article>)}</div></section>}
  </section>

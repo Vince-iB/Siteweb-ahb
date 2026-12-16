@@ -50,7 +50,7 @@ export function tables(rows,games,own){
    update(home,g.h,g.x,g.y);update(away,g.a,g.y,g.x);update(all,g.h,g.x,g.y);update(all,g.a,g.y,g.x);
    if(g.h===own||g.a===own)match=g;
   }
-  if(match)history.push({j,rank:sorted(all).findIndex(t=>t.id===own)+1,label:teams.get(match.h).name+' '+match.x+' – '+match.y+' '+teams.get(match.a).name});
+  if(match)history.push({j,rank:sorted(all).findIndex(t=>t.id===own)+1,label:teams.get(own).name+' '+(match.h===own?match.x:match.y)+' – '+(match.h===own?match.y:match.x)+' '+teams.get(match.h===own?match.a:match.h).name});
  }
  // Incomplete or administratively changed scores must not yield a misleading table.
  if(!history.length||all.some(t=>{const r=teams.get(t.id);return t.j!==r.played||t.v!==r.wins||t.n!==r.draws||t.d!==r.losses||t.gf!==r.gf||t.ga!==r.ga}))return null;
