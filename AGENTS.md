@@ -62,3 +62,7 @@ Base v1.0.43. Le compteur utilise les credentials same-origin pour permettre au 
 - Fiche match, mise en avant des trajets IGN déjà calculés, comparatif avant-match pour les paires identifiées, forme sur demande. Aucun itinéraire estimé sans données exploitables.
 - Abonnement /agenda/{idEquipe}, ajout individuel avec le paramètre match. UID stable par rencontre. Date provisoire transparente selon le calendrier de la poule. Durée indicative de 90 minutes. Tester sur une URL stable accessible sans authentification avant diffusion aux familles.
 - Aucun changement de base. Vérification ciblée par node --test tests/season-1045.test.mjs. Contrôler les autorisations de publication et les changements de saison à chaque évolution.
+
+## v1.0.46 — Feuille de match FFHandball
+
+La fiche conserve le lien fédéral indépendant. Le bouton PDF reste inactif avant la rencontre et sans score complet. Après le match, le serveur vérifie la signature du PDF sur le domaine officiel à chaque ouverture de la fiche. Une erreur ou une absence de réponse sous trois secondes laisse le bouton inactif. Aucun changement de base. Tests ciblés avec `node --test tests/match-sheet.test.mjs`.
