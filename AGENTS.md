@@ -66,3 +66,7 @@ Base v1.0.43. Le compteur utilise les credentials same-origin pour permettre au 
 ## v1.0.46 — Feuille de match FFHandball
 
 La fiche conserve le lien fédéral indépendant. Le bouton PDF reste inactif avant la rencontre et sans score complet. Après le match, le serveur vérifie la signature du PDF sur le domaine officiel à chaque ouverture de la fiche. Une erreur ou une absence de réponse sous trois secondes laisse le bouton inactif. Aucun changement de base. Tests ciblés avec `node --test tests/match-sheet.test.mjs`.
+
+## v1.0.47 — Onglet Stats
+
+Accès depuis le bilan sportif ou avec ?onglet=stats sur la fiche équipe. Les moyennes, la forme récente et les records suivent la poule sélectionnée. Le graphique de rang reste indicatif. Aucun changement de base. Tests de navigation, scores et tendance dans tests/stats-1047.test.mjs.

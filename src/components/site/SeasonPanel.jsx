@@ -20,25 +20,43 @@ function Options({items,value,change}){
  return <div className="ah-options">{items.map(([v,label])=><button type="button" key={v} aria-pressed={v===value} onClick={()=>change(v)}>{label}</button>)}</div>
 }
 function Plot({games,mode,count}){
- const [index,select]=useState(games.length-1),[smooth,toggle]=useState(false);
- const rank=mode==='rank',diff=mode==='diff',last=games.length-1;
- const top=rank?count:diff?Math.max(1,...games.map(g=>Math.abs(g.d))):Math.max(5,...games.flatMap(g=>[g.a,g.b]));
- const x=i=>last?40+i*540/last:310;
- const y=v=>rank?18+166*(v-1)/Math.max(1,count-1):diff?101-83*v/top:184-166*v/top;
- const line=(list,color,dash=false)=><polyline fill="none" stroke={color} strokeWidth={dash?3:2.6} strokeDasharray={dash?'6 4':undefined} strokeLinejoin="round" points={list.map((v,i)=>v==null?'':x(i)+','+y(v)).join(' ')}/>;
- const cur=games[Math.min(index,last)],blue='#144897',gold='#b47b04';
- const ticks=rank?[1,Math.ceil(count/2),count]:diff?[top,0,-top]:[top,Math.round(top/2),0];
- return <div>
- <div className="ah-legend">{rank?'Rang sportif estimé · 1er en haut':diff?'Écart de buts · vert en cas de victoire, rouge en cas de défaite':<><b style={{color:blue}}>● Marqués</b> <b style={{color:'#865700'}}>● Encaissés</b>{games.length>=5&&<label><input type="checkbox" checked={smooth} onChange={e=>toggle(e.target.checked)}/> Tendance sur 5 matchs</label>}</>}</div>
- <svg viewBox="0 0 606 216" width="100%" role="img" aria-label="Évolution au fil des rencontres" onPointerDown={e=>{const r=e.currentTarget.getBoundingClientRect();select(Math.max(0,Math.min(last,Math.round(((e.clientX-r.left)*606/r.width-40)*last/540))))}}>
- {ticks.map(v=><g key={v}><text x="30" y={y(v)+5} textAnchor="end" fontSize="15" fill="#435574">{v}</text><path d={'M36 '+y(v)+' H596'} stroke="#d4deed"/></g>)}
- {diff?games.map((g,i)=><rect key={i} x={x(i)-Math.min(11,205/games.length)} y={Math.min(y(g.d),101)} width={Math.min(22,410/games.length)} height={Math.max(2,Math.abs(y(g.d)-101))} rx="2" fill={g.d>0?'#138263':g.d<0?'#c64249':'#8190a8'}/>):rank?line(games.map(g=>g.rank),blue):<>{line(games.map(g=>g.a),blue)}{line(games.map(g=>g.b),gold)}{smooth&&<>{line(trend(games,'a'),blue,true)}{line(trend(games,'b'),gold,true)}</>}</>}
- <path d={'M'+x(index)+' 12 V190'} stroke="#627492" strokeDasharray="3 4"/>
- {games.map((g,i)=><g key={i}>{!diff&&(rank?['rank']:['a','b']).map(k=><circle key={k} cx={x(i)} cy={y(g[k])} r={i===index?6:3.5} stroke="white" fill={k==='b'?gold:blue}/>)}{(i%Math.ceil(games.length/8)===0||i===index)&&<text x={x(i)} y="208" textAnchor="middle" fill="#304869" fontSize="14">{rank?'J'+g.j:i+1}</text>}</g>)}
+ const last=games.length-1;
+ const [index,select]=useState(last),[smooth,toggle]=useState(false);
+ const rank=mode==='rank',diff=mode==='diff',cur=games[index];
+ const values=games.flatMap(g=>[g.a,g.b]);
+ const max=rank?count:diff?Math.ceil(Math.max(1,...games.map(g=>Math.abs(g.d)))/4)*4:Math.ceil((Math.max(...values)+1)/5)*5;
+ const min=rank?1:diff?-max:Math.max(0,Math.floor((Math.min(...values)-1)/5)*5);
+ const ticks=Array.from(new Set(Array.from({length:5},(_,i)=>Math.round(min+(max-min)*i/4))));
+ const x=i=>last?34+410*i/last:239;
+ const y=v=>16+168*(rank?v-min:max-v)/Math.max(1,max-min);
+ const gold='#ffcf47',ice='#67dbff',bar=Math.min(24,286/games.length);
+ function line(key,color,avg=false){
+  const series=avg?trend(games,key):games.map(g=>g[key]);
+  return <polyline fill="none" stroke={color} opacity={smooth&&!avg?0.48:1} strokeWidth={avg?3:2.5} strokeDasharray={avg?'6 4':undefined} strokeLinejoin="round" strokeLinecap="round" points={series.map((v,i)=>v==null?'':x(i)+','+y(v)).join(' ')}/>;
+ }
+ return <div className="st-plot">
+ <div className="st-key">{rank?'Rang estimé par journée':diff?'Écart de buts en faveur d’Avignon':<><span>Marqués</span><span>Encaissés</span>{games.length>=5&&<label><input type="checkbox" checked={smooth} onChange={e=>toggle(e.target.checked)}/> Moyenne sur 5 matchs</label>}</>}</div>
+ <svg viewBox="0 0 464 218" width="100%" role="img" aria-label="Évolution au fil des rencontres" onPointerDown={e=>{const r=e.currentTarget.getBoundingClientRect();select(Math.max(0,Math.min(last,Math.round(((e.clientX-r.left)*464/r.width-34)*last/410))))}}>
+ {ticks.map(v=><g key={v}><text x="24" y={y(v)+5} textAnchor="end">{v}</text><path d={'M32 '+y(v)+' H454'} stroke={v===0?'#99aecb':'#ffffff26'} strokeDasharray={v===0?'':'3 4'}/></g>)}
+ <path d={'M'+x(index)+' 7 V192'} stroke="#ffffff85" strokeDasharray="3 4"/>
+ {diff?games.map((g,i)=><rect key={i} x={x(i)-bar/2} y={Math.min(y(g.d),y(0))} width={bar} height={Math.max(3,Math.abs(y(g.d)-y(0)))} rx="2" stroke={i===index?'white':'none'} fill={g.d>0?'#60e4be':g.d<0?'#ff8b89':'#ced7ec'}/>):rank?line('rank',gold):<>{line('a',gold)}{line('b',ice)}{smooth&&<>{line('a',gold,true)}{line('b',ice,true)}</>}</>}
+ {games.map((g,i)=><g key={i}>{!diff&&(rank?['rank']:['a','b']).map(k=><circle key={k} cx={x(i)} cy={y(g[k])} r={i===index?6:3} stroke={i===index?'white':'#102548'} strokeWidth="1.5" fill={k==='b'?ice:gold}/>)}{(i%Math.ceil(games.length/8)===0)&&<text x={x(i)} y="211" textAnchor="middle">{rank?'J'+g.j:i+1}</text>}</g>)}
  </svg>
- <input type="range" min="0" max={last} value={index} aria-label="Choisir la rencontre" onChange={e=>select(Number(e.target.value))}/>
- <div className="ah-selected" aria-live="polite">{rank?'Journée '+cur.j+' · '+cur.rank+(cur.rank===1?'er':'e'):cur.date.split('-').reverse().join('/')} · {cur.id?<a href={'/matchs/'+cur.id}>{cur.label}</a>:cur.label}</div>
- {rank&&<small>Meilleur rang · {Math.min(...games.map(g=>g.rank))} / Moins bon · {Math.max(...games.map(g=>g.rank))}. Calcul par journée, hors retraits administratifs et départages fédéraux.</small>}
+ <input type="range" min="0" max={last} value={index} aria-label="Choisir la rencontre" aria-valuetext={cur.label} onChange={e=>select(Number(e.target.value))}/>
+ <div className="st-focus">
+ <button aria-label="Rencontre précédente" disabled={!index} onClick={()=>select(index-1)}>‹</button>
+ <div aria-live="polite"><small>{rank?'Journée '+cur.j+' · '+cur.rank+(cur.rank===1?'er':'e'):cur.date.split('-').reverse().join('/')+' · Match '+(index+1)+' / '+games.length}</small>{cur.id?<a href={'/matchs/'+cur.id}>{cur.label} ↗</a>:cur.label}</div>
+ <button aria-label="Rencontre suivante" disabled={index===last} onClick={()=>select(index+1)}>›</button>
+ </div>
+ {rank&&<p>Meilleur rang · {Math.min(...games.map(g=>g.rank))} / Moins bon · {Math.max(...games.map(g=>g.rank))}. Hors retraits administratifs et départages fédéraux.</p>}
+ </div>
+}
+function Summary({list}){
+ const avg=k=>(list.reduce((sum,g)=>sum+g[k],0)/list.length).toFixed(1).replace('.',',');
+ const wins=list.filter(g=>g.d>0).length;
+ return <div className="st-summary">
+ {[[list.length,'Matchs'],[Math.round(100*wins/list.length)+' %','Victoires'],[avg('a'),'Marqués / match'],[avg('b'),'Encaissés / match']].map(([value,label])=><div key={label}><strong>{value}</strong>{label}</div>)}
+ <div className="st-form"><b>{list.length>=5?'5 derniers matchs':'Forme récente'}</b><div>{list.slice(-5).map(g=><a key={g.id} href={'/matchs/'+g.id} title={g.label} aria-label={g.label} data-result={Math.sign(g.d)}>{g.d>0?'V':g.d<0?'D':'N'}</a>)}</div></div>
  </div>
 }
 export function SeasonPanel({games,groups,team}){
@@ -46,13 +64,19 @@ export function SeasonPanel({games,groups,team}){
  const pool=selected||(mode==='rank'?groups[0]?.id:'');
  const data=usePool(team,pool,mode==='rank');
  const list=pool?games.filter(g=>g.pool===pool):games;
- if(!games.length)return null;
- return <section className="ah-season">
- <div className="ah-season-head"><h2>Évolution de l’équipe</h2>{groups.length>0&&<select aria-label="Compétition et phase" value={pool||''} onChange={e=>pick(e.target.value)}>{mode!=='rank'&&<option value="">Saison complète</option>}{groups.map(g=><option key={g.id} value={g.id}>{g.label}</option>)}</select>}</div>
+ return <section className="ah-stat-view">
+ <div className="st-head"><h2>Stats de l’équipe</h2>{groups.length>0&&<select aria-label="Compétition et phase" value={pool||''} onChange={e=>pick(e.target.value)}>{mode!=='rank'&&<option value="">Saison complète</option>}{groups.map(g=><option key={g.id} value={g.id}>{g.label}</option>)}</select>}</div>
+ {!!list.length&&<Summary list={list}/>}
+ <div className="st-grid">
+ <div className="st-chart">
+ <h3>Évolution de l’équipe</h3>
  <Options items={[[ 'goals','Attaque / Défense'],['diff','Écart de buts'],...(groups.length?[['rank','Classement']]:[])]} value={mode} change={change}/>
- {mode==='rank'?!data?<Wait value={data}/>:<Plot key={pool} games={data.history} count={data.home.length} mode={mode}/>:list.length?<Plot key={mode+pool} games={list} mode={mode}/>:<p>Aucun score exploitable sur cette phase.</p>}
- <details><summary>Records de la saison</summary><div className="ah-records">{records(games).map(item=><div key={item.title}><b>{item.title}</b>{item.links.map(g=><a key={g.id} href={'/matchs/'+g.id}>{g.date.slice(5).split('-').reverse().join('/')} · {g.opponent} <strong>{g.a} – {g.b}</strong></a>)}</div>)}</div><small>Scores d’Avignon en premier. Rencontres datées avec score et équipe identifiés.</small></details>
- </section>
+ {mode==='rank'?!data?.history?.length?<Wait value={data}/>:<Plot key={mode+pool} games={data.history} count={data.home.length} mode={mode}/>:list.length?<Plot key={mode+pool} games={list} mode={mode}/>:<p>Aucun résultat disponible pour cette sélection.</p>}
+ </div>
+ <aside className="st-records"><h3><i className="fa-solid fa-trophy" aria-hidden="true"/> {pool?'Records de la poule':'Records de la saison'}</h3>
+ {records(list).map(item=><div key={item.title}><b>{item.title}</b>{item.links.map(g=><a key={g.id} href={'/matchs/'+g.id}><time dateTime={g.date}>{g.date.slice(5).split('-').reverse().join('/')}</time><span>{g.opponent}</span><strong>{g.a} – {g.b}</strong></a>)}</div>)}
+ <small>{list.length?'Score d’Avignon en premier. Matchs datés avec score et équipe identifiés, hors forfaits et pénalités.':'Les records apparaîtront dès le premier résultat exploitable.'}</small></aside>
+ </div></section>
 }
 export function SplitTable({team,groups,children}){
  const [mode,change]=useState('all'),[pool,pick]=useState(groups[0]?.id);
