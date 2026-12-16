@@ -54,6 +54,14 @@ export function tables(rows,games,own){
  }
  // Incomplete or administratively changed scores must not yield a misleading table.
  if(!history.length||all.some(t=>{const r=teams.get(t.id);return t.j!==r.played||t.v!==r.wins||t.n!==r.draws||t.d!==r.losses||t.gf!==r.gf||t.ga!==r.ga}))return null;
+ // Only the current federal table is available. Earlier rounds are estimates.
+ const current=teams.get(own);
+ if(Number.isInteger(current.rank)&&current.rank>=1&&current.rank<=rows.length&&history.length===current.played){
+  const last=history[history.length-1];
+  last.estimatedRank=last.rank;
+  last.rank=current.rank;
+  last.official=true;
+ }
  const form={};
  for(const t of rows)form[t.name]=games.filter(g=>g.a===t.id||g.h===t.id).sort((a,b)=>a.date.localeCompare(b.date)||a.j-b.j).slice(-5).map(g=>g.x===g.y?'N':(g.x>g.y)===(g.h===t.id)?'V':'D');
  return {home:sorted(home),away:sorted(away),history,own,form};

@@ -70,3 +70,7 @@ La fiche conserve le lien fédéral indépendant. Le bouton PDF reste inactif av
 ## v1.0.47 — Onglet Stats
 
 Accès depuis le bilan sportif ou avec ?onglet=stats sur la fiche équipe. Les moyennes, la forme récente et les records suivent la poule sélectionnée. Le graphique de rang reste indicatif. Aucun changement de base. Tests de navigation, scores et tendance dans tests/stats-1047.test.mjs.
+
+## v1.0.48 — Stats des équipes
+
+Bandeau des moyennes, cinq résultats récents et records avec écussons, graphiques tactiles et sélection par flèches. Le dernier point reprend le rang FFHandball de la poule lorsque les bilans concordent et que le nombre de journées tracées correspond aux rencontres jouées. Les autres points restent des estimations. Les classements domicile et extérieur restent indicatifs. Aucun changement de base.

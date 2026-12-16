@@ -34,3 +34,21 @@ test('Masquer les bilans incomplets et conserver les points officiels',()=>{
  assert.equal(tables(r,[],'a'),null);
  const t=tables(r,[g],'a');assert.equal(t.home[0].pts,3);assert.equal(t.history[0].rank,1);assert.equal(r[0].points,2);assert.deepEqual(t.form.B,['D']);
 });
+
+test('Le dernier rang fédéral remplace uniquement le dernier rang simulé',()=>{
+ const rows=[{id:'a',name:'A',played:2,wins:2,losses:0,draws:0,gf:40,ga:20,rank:2},{id:'b',name:'B',played:2,wins:0,losses:2,draws:0,gf:20,ga:40,rank:1}];
+ const games=[1,2].map(j=>({id:String(j),h:'a',a:'b',x:20,y:10,j,date:'2026-09-0'+j}));
+ const t=tables(rows,games,'a');
+ assert.equal(t.history[0].rank,1);
+ assert.equal(t.history[0].official,undefined);
+ assert.equal(t.history[1].estimatedRank,1);
+ assert.equal(t.history[1].rank,2);
+ assert.equal(t.history[1].official,true);
+ rows[0].rank=0;
+ assert.equal(tables(rows,games,'a').history[1].official,undefined);
+});
+test('Les écussons suivent le côté de chaque équipe',()=>{
+ const a={match_date:'2026-12-01',home_score:21,away_score:20,home_logo:'home',away_logo:'away'};
+ const [h,v]=seasonGames([{...a,id:'1',team_side:'home'},{...a,id:'2',team_side:'away'}]);
+ assert.deepEqual([h.logo,h.clubLogo,v.logo,v.clubLogo],['away','home','home','away']);
+});

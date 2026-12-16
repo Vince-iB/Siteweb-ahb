@@ -5,7 +5,7 @@ export function seasonGames(matches){
   if(seen.has(m.id)||!m.match_date||!['home','away'].includes(m.team_side)||![m.home_score,m.away_score].every(n=>Number.isInteger(n)&&n>=0)||/annul|report|forfait|pénalité/i.test(m.match_status||''))continue;
   const h=m.team_side==='home',a=h?m.home_score:m.away_score,b=h?m.away_score:m.home_score;
   seen.add(m.id);
-  out.push({id:m.id,pool:poolId(m),date:m.match_date,opponent:h?m.away_name:m.home_name,a,b,d:a-b,label:m.home_name+' '+m.home_score+' – '+m.away_score+' '+m.away_name});
+  out.push({id:m.id,pool:poolId(m),date:m.match_date,logo:h?m.away_logo:m.home_logo,clubLogo:h?m.home_logo:m.away_logo,opponent:h?m.away_name:m.home_name,a,b,d:a-b,label:m.home_name+' '+m.home_score+' – '+m.away_score+' '+m.away_name});
  }
  return out.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
 }
