@@ -28,7 +28,7 @@ export const unique=arr=>[...new Set(arr.filter(Boolean))]
 export function trips(rows){
  const away=rows.filter(r=>r.away&&!r.skip),known=away.filter(r=>r.km!=null)
  const km=known.reduce((n,r)=>n+r.km,0)
- const cities=unique(away.map(r=>r.city.replace(/^\d{5}\s*/,'').trim().toUpperCase()))
+ const cities=unique(away.map(r=>(r.city||'').replace(/^\d{5}\s*/,'').trim().toUpperCase()))
  return {n:away.length,known:known.length,km,avg:known.length?km/known.length:null,
   max:known.slice().sort((a,b)=>b.km-a.km)[0],cities:cities.length,deps:unique(away.map(r=>r.dep)).length}
 }

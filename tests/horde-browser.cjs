@@ -6,7 +6,7 @@ const script=buildSync({stdin:{contents:`
 import React from 'react'
 import {createRoot} from 'react-dom/client'
 import {Horde} from './src/components/site/Horde'
-const row={id:'a',team:'1',category:'M',name:'Equipe A',date:'2026-12-19',side:'away',away:true,opponent:'Club B',done:true,score:'30 – 21',outcome:'win',xy:[4.8,43.9],origin:[4.6,43.7],line:[[4.6,43.7],[4.8,43.9]],km:80}
+const row={id:'a',team:'1',category:'M',name:'Equipe A',city:'84000 Avignon',venue:'Gimard',date:'2026-12-19',side:'away',away:true,opponent:'Club B',done:true,score:'30 – 21',outcome:'win',xy:[4.8,43.9],origin:[4.6,43.7],line:[[4.6,43.7],[4.8,43.9]],km:80}
 const root=createRoot(document.getElementById('root'))
 window.renderMap=(mode)=>root.render(<Horde key={mode} day="2026-12-19" mode={mode} complete={true} rows={[row,{...row,category:'F',id:'b',name:'Equipe B'}]}/>)
 window.renderMap('home')
@@ -17,7 +17,7 @@ window.renderMap('home')
  const p=await b.newPage({viewport:{width:375,height:812}})
  p.setDefaultTimeout(5000)
  const errors=[]
- p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+ p.on('pageerror',e=>{errors.push(e.message);console.log(e.stack)})
  p.on('console',e=>console.log(e.text()))
  await p.route('https://tile.openstreetmap.org/**',r=>r.abort())
  await p.setContent('<style>*{box-sizing:border-box}body{margin:0}</style><div id="root"></div>')
