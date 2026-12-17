@@ -17,14 +17,15 @@ window.renderMap('home')
  const p=await b.newPage({viewport:{width:375,height:812}})
  p.setDefaultTimeout(5000)
  const errors=[]
- p.on('pageerror',e=>errors.push(e.message))
- await p.route('**/*',r=>r.abort())
+ p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+ p.on('console',e=>console.log(e.text()))
+ await p.route('https://tile.openstreetmap.org/**',r=>r.abort())
  await p.setContent('<style>*{box-sizing:border-box}body{margin:0}</style><div id="root"></div>')
  await p.addStyleTag({path:'src/components/site/horde.css'})
  await p.addScriptTag({content:script})
  const click=s=>p.getByText(s,{exact:true}).first().click()
  const exportPng=async()=>{
- const [file]=await Promise.all([p.waitForEvent('download'),click('Exporter pour Instagram ↓')])
+ const [file]=await Promise.all([p.waitForEvent('download').catch(async e=>{console.log(await p.locator('body').innerText());throw e}),click('Exporter pour Instagram ↓')])
  const buf=require('node:fs').readFileSync(await file.path())
  assert.equal(buf.readUInt32BE(16),1080);assert.equal(buf.readUInt32BE(20),1350)
  }

@@ -52,5 +52,9 @@ export async function poster({list,label,week,logo}){
   text(s.n+' résultats sur '+list.length+' rencontres',65,1160,36)
  }
  text('LA FORCE D’UN CLAN',65,1290,36,gold)
- const a=document.createElement('a');a.download=(week?'carte':'bilan')+'-avignon-handball.png';a.href=c.toDataURL('image/png');a.click()
+ const a=document.createElement('a');a.download=(week?'carte':'bilan')+'-avignon-handball.png';const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'))
+ if(!blob)throw Error('PNG non disponible')
+ a.href=URL.createObjectURL(blob)
+ document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
