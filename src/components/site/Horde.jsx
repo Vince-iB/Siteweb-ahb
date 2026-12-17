@@ -12,8 +12,8 @@ function Recap({rows,all}){
  const s=bilan(rows,all)
  if(!s.n)return <p>Aucun résultat publié pour cette sélection.</p>
  return <>
- <Figures items={[['Victoires',s.win],['Nuls',s.draw],['Défaites',s.loss],['Victoires en %',Math.round(100*s.win/s.n)+' %']]}/>
- <p>{s.n} résultat(s) sur {rows.length} rencontre(s) · {s.scored} buts marqués · {s.against} encaissés · Écart {s.scored>s.against?'+':''}{s.scored-s.against}</p>
+ <Figures items={[['Victoires',s.win],['Nuls',s.draw],['Défaites',s.loss],['Taux de victoire',Math.round(100*s.win/s.n)+' %']]}/>
+ <p>{s.n} résultats sur {rows.length} rencontre(s) · {s.scored} buts marqués · {s.against} encaissés · Écart {s.scored>s.against?'+':''}{s.scored-s.against}</p>
  <div className="ah-highlights">{[['Plus large victoire',s.best],['Meilleure attaque',s.attack],['Meilleure défense',s.defence]].map(([label,r])=>r&&<a key={label} href={'/matchs/'+r.id}><small>{label}</small>{r.name} · {r.score}</a>)}
  {s.streak&&<span><small>Série de victoires</small>{s.streak.name} · {s.streak.n}</span>}</div>
  </>
@@ -47,7 +47,7 @@ export function Horde({rows,day,mode,logo,complete}){
   if(frame==null||frame>=played.length)return
   const t=setTimeout(()=>replay(frame+1),1050);return ()=>clearTimeout(t)
  },[frame,played.length])
- function reset(){pick([]);replay(null)}
+ function reset(){if(!partners)say('');pick([]);replay(null)}
  function switchTo(t){reset();choose('');change('');setTab(t);setSat(t==='week'?pulse.saturday:pulse.resultSaturday)}
  const label=date(shiftDay(sat,-1))+' – '+date(shiftDay(sat,1))
  const panel=home?'Sur les traces de la Horde':partners?'Nos partenaires à proximité':'Déplacements'
@@ -72,7 +72,7 @@ export function Horde({rows,day,mode,logo,complete}){
  {recap?<Recap rows={list} all={rows}/>:<>
  {!partners&&<>
  <Figures items={week?[['Rencontres',list.length],['Gymnases identifiés',unique(list.map(r=>r.xy?.join(',')||r.venue)).length],['Départements identifiés',unique(list.map(r=>r.dep)).length],['A/R prévus',tally.known?km(tally.km):'—']]:
- [['A/R réalisés',actual.known?km(actual.km):'—'],['A/R à venir',upcoming.known?km(upcoming.km):'—'],['Villes identifiées',actual.cities],['Départements identifiés',actual.deps]]}/>
+ [['A/R réalisés',actual.known?km(actual.km):'—'],['A/R à venir',upcoming.known?km(upcoming.km):'—'],['Villes connues',actual.cities],['Départements identifiés',actual.deps]]}/>
  <p>{tally.known}/{tally.n} déplacements chiffrés {week?'':'avec résultat · '+upcoming.known+'/'+upcoming.n+' à venir chiffrés'} · Distances routières aller-retour par équipe{tally.known<tally.n||(!week&&upcoming.known<upcoming.n)?' · Bilan partiel':''}</p>
  {tally.max&&<p>Plus long trajet connu · {tally.max.city||tally.max.opponent} · {km(tally.max.km)} &nbsp; / &nbsp; Moyenne · {km(tally.avg)}</p>}
  {season&&<details><summary>Kilomètres réalisés par équipe · {actual.n} déplacements</summary>
@@ -87,6 +87,6 @@ export function Horde({rows,day,mode,logo,complete}){
  <Directory items={cards} partners={partners}/>
  </>}
  </>}
- {home&&!season&&list.length>0&&<div className="ah-tools"><button disabled={notice==='Création…'} onClick={async()=>{say('Création…');try{const {poster}=await import('./hordePoster.js');await poster({list,label,week,logo});say('Image PNG prête · 1080 × 1350')}catch{say('Export indisponible. Réessayez.')}}}>Exporter pour Instagram ↓</button></div>}
+ {home&&!season&&list.length>0&&<div className="ah-tools"><button disabled={notice==='Création…'||(recap&&!list.some(r=>r.done))} onClick={async()=>{say('Création…');try{const {poster}=await import('./hordePoster.js');await poster({list,label,week,logo});say('Image PNG prête · 1080 × 1350')}catch{say('Export indisponible. Réessayez.')}}}>Exporter pour Instagram ↓</button></div>}
  </section>
 }
