@@ -237,3 +237,7 @@ La fiche conserve le lien fédéral indépendant. Le bouton PDF reste inactif av
 ## v1.0.47 — Onglet Stats
 
 Accès depuis le bilan sportif ou avec ?onglet=stats sur la fiche équipe. Les moyennes, la forme récente et les records suivent la poule sélectionnée. Le graphique de rang reste indicatif. Aucun changement de base. Tests de navigation, scores et tendance dans tests/stats-1047.test.mjs.
+
+## v1.0.49 · Bilan du week-end et cartes publiques
+
+Accueil #horde, onglet Déplacements des équipes, carte dans /partenaires. La carte ne contient que les partenaires publiés associés à une implantation validée dans ah_public_partner_locations. Appliquer la migration 20261217161000_ah_public_map_v1.sql une fois. Les trajets connus utilisent le cache routier IGN, aller doublé par équipe. Un score complet sert d’indicateur de déplacement réalisé, hors forfait. Les données manquantes restent hors des sommes. Export PNG depuis #horde. Tests dans tests/horde.test.mjs.

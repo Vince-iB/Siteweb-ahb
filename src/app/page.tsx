@@ -1,3 +1,4 @@
+import ClubMap from '@/components/site/ClubMap';
 import {HomePulse} from '@/components/home/HomePulse';
 import {HomeEvents} from '@/components/home/HomeEvents';
 import {getStageContent} from '@/lib/stageContent';
@@ -26,7 +27,7 @@ export default async function Home() {
   return (
     <VisualPage slug="accueil" page={page} hero={<HomeVisualHero settings={data.settings} banners={data.banners} teamCount={data.teams.length} coachCount={data.coach_count} wins={data.calendarComplete?totals.wins:undefined} goals={data.calendarComplete?totals.goalsFor:undefined}/>} slots={{'native-1':(<CategoriesGrid settings={data.settings} />),
 'native-2':(<NewsSection latestNews={newsItems(data)} quotes={data.quotes.filter(q=>!data.posts.some(p=>p.coach_ref===q.id))} teams={data.teams}/>),
-'native-3':(<HomePulse matches={data.matches} teams={data.teams} day={day} complete={!!data.calendarComplete}/>),
+'native-3':(<><HomePulse matches={data.matches} teams={data.teams} day={day} complete={!!data.calendarComplete}/><ClubMap data={data} mode="home" day={day}/></>),
 'native-4':(<FlagshipTeams seniorsTeams={teamItems(data.teams)} />),
 'native-5':(<PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />),
 'native-6':(<><HomeEvents stages={events.stages} day={day}/><CtaBanner /></>)}}/>

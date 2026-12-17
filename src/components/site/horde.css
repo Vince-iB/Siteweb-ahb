@@ -1,0 +1,31 @@
+.ah-horde{position:relative;isolation:isolate;width:min(1160px,94%);margin:24px auto;padding:clamp(16px,3vw,34px);background:linear-gradient(125deg,#09244c,#102f64 75%,#173d71);border-top:4px solid #ffc942;border-radius:4px 22px 4px 22px;color:white;box-shadow:0 12px 28px #071a3820;scroll-margin-top:100px}
+.ah-horde header small,.ah-horde .ah-highlights small{font-weight:750;color:#ffda77;letter-spacing:.11em;font-size:12px;display:block}
+.ah-horde header h2{color:white;font:900 clamp(24px,4vw,39px)/1.1 var(--font-display,Arial),sans-serif;text-transform:uppercase;margin:8px 0 16px}
+.ah-horde p{color:#e0eafe;font-size:14px;line-height:1.55;margin:10px 0}
+.ah-horde summary{cursor:pointer;font-weight:700;color:#ffda77;margin:14px 0}
+.ah-tools,.ah-directions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.ah-tools button,.ah-tools select,.ah-zoom button,.ah-directions a{cursor:pointer;border:1px solid #ffffff50;background:#ffffff10;color:white;padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px;max-width:100%;min-height:42px}
+.ah-tools select,.ah-zoom button{background:white;color:#0b2854}
+.ah-tools button:is(:hover,[aria-pressed=true]),.ah-directions a:hover{background:#ffcf50;color:#09244c}
+.ah-figures,.ah-highlights,.ah-map-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.ah-figures>div,.ah-highlights>*,.ah-map-list article{background:#ffffff0d;padding:14px;border:1px solid #ffffff20;border-radius:12px;overflow-wrap:anywhere}
+.ah-figures strong{display:block;color:#ffda77;font-size:clamp(21px,3vw,34px);font-weight:900;line-height:1.2}
+.ah-figures span,.ah-highlights>*{font-size:14px;color:#fff}
+.ah-map-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));max-height:430px;overflow:auto}
+.ah-map-name{color:white;display:flex;align-items:center;gap:12px;font-weight:700}
+.ah-map-name:hover,.ah-highlights a:hover{text-decoration:underline}
+.ah-map-name img{width:50px;height:50px;object-fit:contain;background:white;padding:4px;border-radius:8px}
+.ah-map-name small{display:block;font-weight:500}
+.ah-directions{margin-bottom:0}
+.ah-directions a{padding:9px;font-size:13px}
+.ah-atlas{position:relative;overflow:hidden;height:clamp(300px,44vh,480px);background:#dce7ea;border-radius:13px;touch-action:none;cursor:grab;user-select:none}
+.ah-atlas:active{cursor:grabbing}
+.ah-zoom{position:absolute;top:10px;right:10px;display:grid;gap:4px}
+.ah-zoom button{box-shadow:0 1px 5px #11264d38;font-size:19px;padding:4px;width:42px}
+.ah-atlas small{position:absolute;bottom:0;right:0;font-size:11px;background:white;color:#11264d;padding:3px}
+.ah-atlas .ah-pin,.ah-depart{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);border:3px solid white;box-shadow:0 2px 6px #0006;width:38px;height:38px;border-radius:50%;font-weight:900;color:white;cursor:pointer}
+.ah-depart{background:white;pointer-events:none;color:#11264d}
+.ah-atlas .ah-pin[aria-pressed=true]{outline:4px solid #ffc942;z-index:1}
+.ah-pin img,.ah-depart img{width:29px;height:29px;object-fit:contain;border-radius:50%}
+@media(max-width:720px){.ah-figures,.ah-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}.ah-tools button,.ah-tools select{font-size:13px;padding:8px 10px}.ah-tools b{font-size:14px}.ah-figures>div{padding:10px}.ah-team-page .ah-horde{width:100%}}
+.ah-team-page .ah-team-tabs{overflow-x:auto;flex-wrap:wrap;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}

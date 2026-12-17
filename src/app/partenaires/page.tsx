@@ -1,3 +1,4 @@
+import ClubMap from '@/components/site/ClubMap';
 import {NativeText} from "@/components/site/VisualPage";
 import {VisualPage} from '@/components/site/VisualPage';
 import {PartenairesVisualHero} from '@/components/site/OriginalVisualHeroes';
@@ -26,7 +27,7 @@ export default async function PartenairesPage() {const data=await getSite();cons
         <DotPattern />
 
         <Container className="relative">
-          <InstitutionalPartners partners={institutional}/>
+          <ClubMap data={data} mode="partners"/><InstitutionalPartners partners={institutional}/>
           <div className="ah-partners-directory-grid grid grid-cols-2 sm:grid-cols-4 gap-6">
             {!partners.length&&<p>Aucun partenaire publié.</p>}{other.map((partner, i) => (
               <Reveal key={partner.id||partner.name} delay={i * 0.05} className="min-w-0">
