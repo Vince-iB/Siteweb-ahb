@@ -241,3 +241,7 @@ Accès depuis le bilan sportif ou avec ?onglet=stats sur la fiche équipe. Les m
 ## v1.0.49 · Bilan du week-end et cartes publiques
 
 Accueil #horde, onglet Déplacements des équipes, carte dans /partenaires. La carte ne contient que les partenaires publiés associés à une implantation validée dans ah_public_partner_locations. Appliquer la migration 20261217161000_ah_public_map_v1.sql une fois. Les trajets connus utilisent le cache routier IGN, aller doublé par équipe. Un score complet sert d’indicateur de déplacement réalisé, hors forfait. Les données manquantes restent hors des sommes. Export PNG depuis #horde. Tests dans tests/horde.test.mjs.
+
+## v1.0.50 — Bilan, cartes et partenaires
+
+Correctif ciblé depuis v1.0.49. Bilan compact avec icônes et liens directs vers les fiches des rencontres. Cartes avec blasons et compteurs V/N/D par lieu, rencontres à domicile incluses. Distances routières uniquement lorsque les valeurs sont complètes, indication du nombre de trajets calculés sinon. Carte partenaires sous l’annuaire et filtre Restauration avec liens directs. Migration `20261217175000_public_halls.sql` : réutilisation des coordonnées fédérales par identifiant de salle lorsque la fiche est incomplète, sans extrapolation de distance. Les nouvelles salles non localisées doivent encore être renseignées dans la Régie ou enrichies par la synchronisation FFH.

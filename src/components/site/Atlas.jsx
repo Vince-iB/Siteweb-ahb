@@ -29,10 +29,10 @@ export default function Atlas({rows,partners,week,onPick,selected,logo}){
  const pos=p=>{const [x,y]=project(p,v.z);return [x-v.x+w/2,y-v.y+h/2]}
  const pins=[],starts=new Map()
  for(const r of rows){
-  if(r.origin&&!rows.some(a=>a.side==="home"&&a.xy))starts.set(r.origin.join(','),r.origin)
+  if(r.origin&&!rows.some(a=>a.side==="home"&&a.xy?.join()===r.origin.join()))starts.set(r.origin.join(','),r.origin)
   if(!r.xy)continue
   const [x,y]=pos(r.xy)
-  const pin=pins.find(p=>p.group[0].xy.join()===r.xy.join())
+  const pin=pins.find(p=>p.group[0].xy.join()===r.xy.join()&&(partners||p.group[0].side===r.side))
   if(pin)pin.group.push(r);else pins.push({x,y,group:[r]})
  }
  // Keep separate halls selectable even when they are close at the initial zoom.
@@ -69,13 +69,15 @@ export default function Atlas({rows,partners,week,onPick,selected,logo}){
   const position={left:x,top:y,background:'white',color:'#11264d'}
   if(partners&&group.length===1)return <a key={r.id} className="ah-pin" aria-label={label} title={label} style={position} href={r.site||'/partenaires/'+encodeURIComponent(r.id)} target={r.site?'_blank':undefined} rel="noreferrer">{image}</a>
   const counts=[['win','victoires'],['draw','nuls'],['loss','défaites']].map(([key,title])=>({key,title,n:group.filter(a=>a.done&&a.outcome===key).length})).filter(a=>a.n)
+  const pending=group.filter(a=>!a.done).length
+  if(pending&&!partners)counts.push({key:'pending',title:'sans résultat',n:pending})
   const desc=label+' '+counts.map(a=>a.n+' '+a.title).join(', ')
   return <button key={r.id} type="button" className="ah-pin" aria-label={desc} title={desc} aria-pressed={group.some(a=>selected.includes(a.id))} style={{...position,borderColor:week?color(r,true):'white'}} onClick={()=>onPick(group.map(a=>a.id))}>
-  {image}<span className="ah-counts">{counts.length?counts.map(a=><b key={a.key} style={{background:colors[a.key]}}>{a.n}</b>):<b style={{background:color(r,week)}}>{group.length}</b>}</span></button>
+  {image}<span className="ah-counts">{counts.length?counts.map(a=><b key={a.key} data-outcome={a.key} title={a.n+' '+a.title} style={{background:colors[a.key]}}>{a.n}</b>):<b style={{background:color(r,week)}}>{group.length}</b>}</span></button>
  })}
  <div className="ah-zoom"><button onClick={()=>zoom(1)} aria-label="Zoom avant">+</button><button onClick={()=>zoom(-1)} aria-label="Zoom arrière">−</button><button onClick={()=>setView(null)} aria-label="Recentrer">◎</button></div>
  <small><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · IGN Géoplateforme</small>
  </div>
- {!partners&&<p><span style={{color:'#7aefb9'}}>●</span> Victoires　<span style={{color:'#ffc36a'}}>●</span> Nuls　<span style={{color:'#ff889b'}}>●</span> Défaites</p>}
+ {!partners&&<p><span style={{color:'#7aefb9'}}>●</span> Victoires　<span style={{color:'#ffc36a'}}>●</span> Nuls　<span style={{color:'#ff889b'}}>●</span> Défaites　<span style={{color:'#b8c2d2'}}>●</span> Sans résultat</p>}
  </>
 }
