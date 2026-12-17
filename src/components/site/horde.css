@@ -29,3 +29,23 @@
 .ah-pin img,.ah-depart img{width:29px;height:29px;object-fit:contain;border-radius:50%}
 @media(max-width:720px){.ah-figures,.ah-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}.ah-tools button,.ah-tools select{font-size:13px;padding:8px 10px}.ah-tools b{font-size:14px}.ah-figures>div{padding:10px}.ah-team-page .ah-horde{width:100%}}
 .ah-team-page .ah-team-tabs{overflow-x:auto;flex-wrap:wrap;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+
+.ah-horde{background:linear-gradient(115deg,#061938 12%,#103570 78%,#0a2856);border-radius:3px 26px;box-shadow:0 12px 30px #071a3830}
+.ah-horde:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(120deg,transparent 58%,#ffffff08 58% 72%,transparent 72%);border-radius:inherit}
+.ah-horde .ah-figures>div{background:#071d40ab;border-bottom:3px solid #ffc943}
+.ah-figures i,.ah-highlights i{float:right;color:#ffd165;font-size:19px}
+.ah-scoreline,.ah-meal{display:flex;align-items:center;justify-content:center;gap:clamp(7px,3vw,26px);padding:12px;font-weight:800}
+.ah-scoreline span{text-align:center}.ah-scoreline small{font-weight:500;display:block}.ah-scoreline i{color:#ffd165}
+.ah-highlights a{background:#fff;color:#0b2854;border-left:4px solid #ffc943}
+.ah-highlights i,.ah-horde .ah-highlights a small{color:#225085}
+.ah-highlights strong{display:block;font-size:22px;margin:6px 0}
+.ah-highlights a:hover{background:#fff4cf}
+.ah-meal{background:#ffcf50;color:#081d41;border-radius:20px 4px;margin:15px auto;cursor:pointer;width:min(100%,520px);box-shadow:0 5px 0 #031433}
+.ah-meal i,.ah-meal span{font-size:22px}
+.ah-horde .ah-atlas .ah-pin{width:48px;height:48px;border:2px solid white;padding:0;overflow:visible}
+.ah-horde .ah-pin img{width:38px;height:38px;border-radius:0;clip-path:circle(50%)}
+.ah-horde a.ah-pin img{clip-path:none;width:34px;height:34px}
+.ah-counts{position:absolute;bottom:-12px;left:50%;transform:translateX(-40%);display:flex}
+.ah-counts b{border-radius:20px;color:white;font:900 12px/19px Arial;min-width:21px;border:1px solid white;box-shadow:0 2px 3px #0004}
+.ah-pin:is(:focus-visible,:hover){outline:3px solid #ffc943;z-index:2}
+@media(max-width:480px){.ah-horde .ah-highlights{grid-template-columns:1fr}.ah-highlights strong{float:right;margin:0 0 0 6px;font-size:16px}.ah-horde .ah-figures i{font-size:14px}.ah-horde .ah-scoreline{font-size:13px}}
