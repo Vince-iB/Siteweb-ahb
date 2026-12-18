@@ -1,3 +1,9 @@
+# v1.0.56 — Écussons sportifs (recette)
+
+- Classements et rencontres : recours au composant d’écusson commun, y compris si aucun logo n’est renseigné, si la valeur est un simple nom de fichier ou si le chargement échoue. Réutilisation du blason avec ballon existant, sans ajout de fond, dimensions uniformes et proportions préservées.
+- Logos enregistrés et accessibles conservés ; aucun logo téléchargé, généré, remplacé ou modifié en base. AH’Week-end affiche aussi le secours si le logo de notre équipe manque, sans déduire une équipe lorsque le côté n’est pas identifié.
+- Aucun SQL, aucune dépendance ; données et statistiques inchangées.
+
 # v1.0.22 — Organigramme, staff et calendrier (base v1.0.21)
 
 Régie associée v0.24.4, migration `V0.24.4_ORGANIGRAMME_COACHS.sql` requise pour l’ordre des lignes et l’affichage des équipes. Site public : cartes de largeur et hauteur uniformes, staff du Projet Club avec portraits carrés plus grands et nom/fonction/équipes en dessous. Les rangées se replient sur petit écran ; les anciens réglages de taille ne sont plus utilisés. Un membre avec plusieurs titres au sein d’une catégorie apparaît une seule fois (premier placement retenu). Les équipes actives sont reprises des affectations Staff. Les catégories vides restent masquées.

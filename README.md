@@ -1,3 +1,9 @@
+# v1.0.56 — Écussons sportifs (recette)
+
+- Classements et rencontres : recours au composant d’écusson commun, y compris si aucun logo n’est renseigné, si la valeur est un simple nom de fichier ou si le chargement échoue. Réutilisation du blason avec ballon existant, sans ajout de fond, dimensions uniformes et proportions préservées.
+- Logos enregistrés et accessibles conservés ; aucun logo téléchargé, généré, remplacé ou modifié en base. AH’Week-end affiche aussi le secours si le logo de notre équipe manque, sans déduire une équipe lorsque le côté n’est pas identifié.
+- Aucun SQL, aucune dépendance ; données et statistiques inchangées.
+
 # v1.0.55 — Continuité des phases sportives (recette)
 
 - Onglet Stats : saison complète et filtres par identifiant de poule même avant publication du classement, changement de phase indiqué lorsqu’il est successif. Les coupes parallèles ne sont pas assimilées à un changement de phase.

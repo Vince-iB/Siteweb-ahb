@@ -21,7 +21,7 @@ function MatchRow({m,teams,result}:{m:SiteMatch;teams:SiteTeam[];result:boolean}
  const ownLogo=m.team_side==='home'?m.home_logo:m.team_side==='away'?m.away_logo:undefined;
  const ownName=m.team_side==='home'?m.home_name:m.away_name;
  return <Link href={'/matchs/'+encodeURIComponent(m.id)} className="ah-weekend-match" aria-label={[team?.name||'Équipe',opponent,result?value+' '+meaning:value,side,'Fiche du match'].join(' · ')}>
-  <span className="ah-weekend-category">{known&&ownLogo&&<span className="ah-weekend-crest"><Crest url={ownLogo} name={ownName}/></span>}<strong>{team?.name||'Équipe'}</strong></span>
+  <span className="ah-weekend-category">{known&&<span className="ah-weekend-crest"><Crest url={ownLogo} name={ownName}/></span>}<strong>{team?.name||'Équipe'}</strong></span>
   <span className="ah-weekend-opponent">{known&&<span className="ah-weekend-crest"><Crest url={logo} name={opponent}/></span>}<span className="ah-weekend-opponent-text"><strong>{opponent}</strong><small>{result?side:[m.venue||m.city].filter(Boolean).join('')||'Lieu à confirmer'}</small></span></span>
   <span className={'ah-weekend-value ah-weekend-'+(result?(outcome||'unknown'):'time')}><strong>{value}</strong>{result&&meaning&&<small>{meaning}</small>}</span>
  </Link>;
