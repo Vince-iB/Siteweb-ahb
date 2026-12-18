@@ -24,7 +24,7 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-import {getSite,siteUrl} from "@/lib/site";
+import {getSiteShell,siteUrl} from "@/lib/site";
 import type {CSSProperties,ReactNode} from "react";
 const SITE_URL = siteUrl();
 const SITE_DESCRIPTION =
@@ -74,7 +74,7 @@ const ORGANIZATION_JSON_LD = {
   ],
 };
 
-export default async function RootLayout({ children }: {children:ReactNode}) {const data=await getSite();const valid=(s?:string)=>s&&/^#[0-9a-f]{6}$/i.test(s)?s:undefined;const theme={"--color-club-blue":valid(data.settings.primary),"--color-club-yellow":valid(data.settings.accent)} as CSSProperties;
+export default async function RootLayout({ children }: {children:ReactNode}) {const data=await getSiteShell();const valid=(s?:string)=>s&&/^#[0-9a-f]{6}$/i.test(s)?s:undefined;const theme={"--color-club-blue":valid(data.settings.primary),"--color-club-yellow":valid(data.settings.accent)} as CSSProperties;
   return (
     <html
       lang="fr"

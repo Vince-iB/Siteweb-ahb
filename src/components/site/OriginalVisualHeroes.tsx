@@ -5,7 +5,7 @@ import {Container} from '@/components/ui/Container';
 import {safeImage} from '@/lib/sitePresentation';
 import {useVisualPage,StudioText} from './VisualPage';
 import {ahKademieStages as stageDesign} from '@/data/ahkademie';
-const projetLinks=[{href:'#histoire',label:'Histoire'},{href:'#projet-technique',label:'Projet technique'},{href:'#staff',label:'Le staff'},{href:'#installations',label:'Installations'}];
+const projetLinks=[{href:'#histoire',label:'Histoire'},{href:'#projet-technique',label:'Projet technique'},{href:'#staff',label:'Le staff'},{href:'/installations',label:'Installations'}];
 const academyLinks=stageDesign.map(stage=>({href:`#${stage.slug}`,label:stage.name}));
 
 export function ProjetClubVisualHero(){const page=useVisualPage();return (<section className="relative overflow-hidden">

@@ -1,3 +1,5 @@
+import {matchReturn} from '@/lib/navigationContext';
+import type {SiteMatch} from '@/lib/site';
 import BeforeMatch from '@/components/site/BeforeMatch';
 import '@/components/site/season.css';
 import {Suspense} from 'react';
@@ -9,12 +11,14 @@ import {Container} from '@/components/ui/Container';
 import {Crest,MatchFacts,competitionLabel} from '@/components/site/FederalSport';
 
 export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{const {id}=await params;const m=(await getSite()).matches.find(m=>m.id===id);return {title:m?`${m.home_name} – ${m.away_name}`:'Rencontre'};}
-export default async function MatchPage({params}:{params:Promise<{id:string}>}){
+async function DeferredFacts({match}:{match:SiteMatch}){const id=match.id;return <MatchFacts match={match} travel={await getTravel(id)}/>;}
+export default async function MatchPage({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{retour?:string}>}){
   const {id}=await params;const data=await getSite();const m=data.matches.find(m=>m.id===id);if(!m)notFound();
-  const travel=await getTravel(id),team=data.teams.find(t=>t.id===m.team_id);
+  const team=data.teams.find(t=>t.id===m.team_id);
   const scored=m.home_score!=null&&m.away_score!=null;
+  const back=matchReturn((await searchParams).retour,m.team_id,scored,team?.name);
   return <main id="main-content" className="ah-match-page"><Container className="py-6 sm:py-10 space-y-5">
-    <nav className="ah-match-breadcrumb" aria-label="Navigation de la rencontre"><Link href={`/matchs?team=${encodeURIComponent(m.team_id)}`}><i className="fa-solid fa-arrow-left" aria-hidden="true"/> Calendrier et résultats</Link>{team&&<Link className="ah-match-team-link" href={`/equipes/${encodeURIComponent(team.id)}`}><i className="fa-solid fa-shield-halved" aria-hidden="true"/> {team.name} <i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link>}</nav>
+    <nav className="ah-match-breadcrumb" aria-label="Navigation de la rencontre"><Link href={back.href}><i className="fa-solid fa-arrow-left" aria-hidden="true"/> Retour · {back.label}</Link>{team&&<Link className="ah-match-team-link" href={`/equipes/${encodeURIComponent(team.id)}`}><i className="fa-solid fa-shield-halved" aria-hidden="true"/> {team.name} <i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link>}</nav>
     <article className="ah-match-score clip-corner" aria-labelledby="match-heading">
       <h1 id="match-heading" className="sr-only">{m.home_name} – {m.away_name}</h1>
       <p className="ah-match-date"><i className="fa-regular fa-calendar" aria-hidden="true"/> {dateLabel(m.match_date)} <span aria-hidden="true">·</span> {m.match_time?.slice(0,5)||'Horaire à confirmer'}</p>
@@ -26,7 +30,7 @@ export default async function MatchPage({params}:{params:Promise<{id:string}>}){
       <p className="ah-match-competition">{[m.match_status,competitionLabel(m.competition_name),m.pool_name,m.round_name].filter(Boolean).join(' · ')}</p>
     </article>
     {!scored&&!/annul/i.test(m.match_status||'')&&<div className="ah-options"><a href={'/agenda/'+encodeURIComponent(m.team_id)+'?match='+encodeURIComponent(m.id)}>Ajouter ce match à mon agenda (.ics)</a></div>}
-    <MatchFacts match={m} travel={travel}/>
+    <Suspense fallback={<p className="ah-match-note" role="status">Chargement des informations de la rencontre…</p>}><DeferredFacts match={m}/></Suspense>
     {!scored&&<Suspense fallback={null}><BeforeMatch match={m} groups={data.standings}/></Suspense>}
   </Container></main>;
 }

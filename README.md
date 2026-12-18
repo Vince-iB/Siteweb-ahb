@@ -285,3 +285,11 @@ Accueil #horde, onglet Déplacements des équipes, carte dans /partenaires. La c
 Correctif ciblé depuis v1.0.49. Bilan compact avec icônes et liens directs vers les fiches des rencontres. Cartes avec blasons et compteurs V/N/D par lieu, rencontres à domicile incluses. Distances routières uniquement lorsque les valeurs sont complètes, indication du nombre de trajets calculés sinon. Carte partenaires sous l’annuaire et filtre Restauration avec liens directs. Migration `20261217175000_public_halls.sql` : réutilisation des coordonnées fédérales par identifiant de salle lorsque la fiche est incomplète, sans extrapolation de distance. Les nouvelles salles non localisées doivent encore être renseignées dans la Régie ou enrichies par la synchronisation FFH.
 
 Complément : migration `20261217180731_public_hall_backfill.sql` appliquée à la base. 54 fiches de rencontre sans lieu ni GPS complétées d'après l’identifiant fédéral, sans remplacer de coordonnées existantes ou de lieu exceptionnel. Contrôle N3M : 11 résultats localisés dans 7 salles. Le kilométrage complet reste conditionné à l’enrichissement des trajets IGN.
+
+
+### v1.1.0 — Navigation publique
+- Bandeau identité/encadrement avant les statistiques, quatre familles d’onglets avec anciens liens conservés.
+- Retour des fiches de rencontre contextuel, filtres et période encodés dans l’URL, destinations internes validées.
+- Annuaire équipes/activités, accès classements, actualités préfiltrées, page Horde dédiée, accès Rejoindre.
+- Lecture du menu séparée du chargement sportif, carte de la Horde sortie de l’accueil, déplacement chargé en différé. Aucune mise en cache persistante des données publiques sensibles ou sportives.
+- Aucune migration supplémentaire ; dépend de la migration staff v1.0.57 déjà appliquée. Recette preview requise avant production.

@@ -1,0 +1,2 @@
+import {Container} from '@/components/ui/Container';
+export default function Loading(){return <main id="main-content" className="ah-match-page"><Container className="ah-page-loading"><div aria-hidden="true"><div className="ah-loading-bar"/><div className="ah-loading-bar"/><div className="ah-loading-bar"/></div><p role="status" className="mt-4 text-ink-muted">Chargement de la page…</p></Container></main>}

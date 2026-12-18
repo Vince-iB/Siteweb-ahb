@@ -1,5 +1,6 @@
 'use client';
 import {useState,useEffect} from 'react';
+import {matchHref,teamOrigin} from '../../lib/navigationContext.js';
 import {records,trend,phaseBoundaries} from '../../lib/teamSeason.js';
 
 function usePool(team,pool,enabled){
@@ -19,7 +20,7 @@ function Wait({value}){
 function Options({items,value,change}){
  return <div className="ah-options">{items.map(([v,label])=><button type="button" key={v} aria-pressed={v===value} onClick={()=>change(v)}>{label}</button>)}</div>
 }
-function Plot({games,mode,count,groups=[]}){
+function Plot({games,mode,count,groups=[],origin}){
  const last=games.length-1;
  const [index,select]=useState(last),[smooth,toggle]=useState(false);
  const rank=mode==='rank',diff=mode==='diff',cur=games[index];
@@ -47,37 +48,37 @@ function Plot({games,mode,count,groups=[]}){
  <input type="range" min="0" max={last} value={index} aria-label="Choisir la rencontre" aria-valuetext={cur.label} onChange={e=>select(Number(e.target.value))}/>
  <div className="st-focus">
  <button aria-label="Rencontre précédente" disabled={!index} onClick={()=>select(index-1)}>‹</button>
- <div aria-live="polite"><small>{rank?'Journée '+cur.j+' · '+cur.rank+(cur.rank===1?'er':'e'):cur.date.split('-').reverse().join('/')+' · Match '+(index+1)+' / '+games.length}</small>{cur.id?<a href={'/matchs/'+cur.id}>{cur.label} ↗</a>:cur.label}</div>
+ <div aria-live="polite"><small>{rank?'Journée '+cur.j+' · '+cur.rank+(cur.rank===1?'er':'e'):cur.date.split('-').reverse().join('/')+' · Match '+(index+1)+' / '+games.length}</small>{cur.id?<a href={matchHref(cur.id,origin)}>{cur.label} ↗</a>:cur.label}</div>
  <button aria-label="Rencontre suivante" disabled={index===last} onClick={()=>select(index+1)}>›</button>
  </div>
  {boundaries.length>0&&<div className="st-phase-markers">{boundaries.map(b=><small key={b.index}>Match {b.index+1} · {b.label}</small>)}</div>}
  {rank&&<p>Meilleur rang · {Math.min(...games.map(g=>g.rank))} / Moins bon · {Math.max(...games.map(g=>g.rank))}. Hors retraits administratifs et départages fédéraux.</p>}
  </div>
 }
-function Summary({list}){
+function Summary({list,origin}){
  const avg=k=>(list.reduce((sum,g)=>sum+g[k],0)/list.length).toFixed(1).replace('.',',');
  const wins=list.filter(g=>g.d>0).length;
  return <div className="st-summary">
  {[[list.length,'Matchs'],[Math.round(100*wins/list.length)+' %','Victoires'],[avg('a'),'Marqués / match'],[avg('b'),'Encaissés / match']].map(([value,label])=><div key={label}><strong>{value}</strong>{label}</div>)}
- <div className="st-form"><b>{list.length>=5?'5 derniers matchs':'Forme récente'}</b><div>{list.slice(-5).map(g=><a key={g.id} href={'/matchs/'+g.id} title={g.label} aria-label={g.label} data-result={Math.sign(g.d)}>{g.d>0?'V':g.d<0?'D':'N'}</a>)}</div></div>
+ <div className="st-form"><b>{list.length>=5?'5 derniers matchs':'Forme récente'}</b><div>{list.slice(-5).map(g=><a key={g.id} href={matchHref(g.id,origin)} title={g.label} aria-label={g.label} data-result={Math.sign(g.d)}>{g.d>0?'V':g.d<0?'D':'N'}</a>)}</div></div>
  </div>
 }
 export function SeasonPanel({games,groups,team}){
- const [mode,change]=useState('goals'),[selected,pick]=useState('');
+ const origin=teamOrigin(team,'stats');const [mode,change]=useState('goals'),[selected,pick]=useState('');
  const choices=mode==='rank'?groups.filter(g=>g.ranking):groups;const pool=choices.some(g=>g.id===selected)?selected:(mode==='rank'?choices[0]?.id:'');
  const data=usePool(team,pool,mode==='rank');
  const list=pool?games.filter(g=>g.pool===pool):games;
  return <section className="ah-stat-view">
  <div className="st-head"><h2>Stats de l’équipe</h2>{groups.length>0&&<select aria-label="Compétition et phase" value={pool||''} onChange={e=>pick(e.target.value)}>{mode!=='rank'&&<option value="">Saison complète</option>}{choices.map(g=><option key={g.id} value={g.id}>{g.label}</option>)}</select>}</div>
- {!!list.length&&<Summary list={list}/>}
+ {!!list.length&&<Summary list={list} origin={origin}/>}
  <div className="st-grid">
  <div className="st-chart">
  <h3>Évolution de l’équipe</h3>
  <Options items={[[ 'goals','Attaque / Défense'],['diff','Écart de buts'],...(groups.some(g=>g.ranking)?[['rank','Classement']]:[])]} value={mode} change={change}/>
- {mode==='rank'?!data?.history?.length?<Wait value={data}/>:<Plot key={mode+pool} games={data.history} count={data.home.length} mode={mode}/>:list.length?<Plot key={mode+pool} games={list} mode={mode} groups={!pool?groups:[]}/>:<p>Aucun résultat disponible pour cette sélection.</p>}
+ {mode==='rank'?!data?.history?.length?<Wait value={data}/>:<Plot origin={origin} key={mode+pool} games={data.history} count={data.home.length} mode={mode}/>:list.length?<Plot origin={origin} key={mode+pool} games={list} mode={mode} groups={!pool?groups:[]}/>:<p>Aucun résultat disponible pour cette sélection.</p>}
  </div>
  <aside className="st-records"><h3><i className="fa-solid fa-trophy" aria-hidden="true"/> {pool?'Records de la poule':'Records de la saison'}</h3>
- {records(list).map(item=><div key={item.title}><b>{item.title}</b>{item.links.map(g=><a key={g.id} href={'/matchs/'+g.id}><time dateTime={g.date}>{g.date.slice(5).split('-').reverse().join('/')}</time><span>{g.opponent}</span><strong>{g.a} – {g.b}</strong></a>)}</div>)}
+ {records(list).map(item=><div key={item.title}><b>{item.title}</b>{item.links.map(g=><a key={g.id} href={matchHref(g.id,origin)}><time dateTime={g.date}>{g.date.slice(5).split('-').reverse().join('/')}</time><span>{g.opponent}</span><strong>{g.a} – {g.b}</strong></a>)}</div>)}
  <small>{list.length?'Score d’Avignon en premier. Selon les résultats disponibles, hors forfaits et pénalités.':'Les records apparaîtront dès le premier résultat disponible.'}</small></aside>
  </div></section>
 }

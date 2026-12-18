@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {Fragment} from 'react';
 import {Container} from '@/components/ui/Container';
 import {NativeText} from '@/components/site/VisualPage';
+import {matchHref} from '@/lib/navigationContext';
 import {Crest} from '@/components/site/Crest';
 import {homePulse,ownResult} from '@/lib/homePulse';
 import type {SiteMatch,SiteTeam} from '@/lib/site';
@@ -20,7 +21,7 @@ function MatchRow({m,teams,result}:{m:SiteMatch;teams:SiteTeam[];result:boolean}
  const side=m.team_side==='home'?'Domicile':m.team_side==='away'?'Extérieur':'Lieu à confirmer';
  const ownLogo=m.team_side==='home'?m.home_logo:m.team_side==='away'?m.away_logo:undefined;
  const ownName=m.team_side==='home'?m.home_name:m.away_name;
- return <Link href={'/matchs/'+encodeURIComponent(m.id)} className="ah-weekend-match" aria-label={[team?.name||'Équipe',opponent,result?value+' '+meaning:value,side,'Fiche du match'].join(' · ')}>
+ return <Link href={matchHref(m.id,'/#ah-weekend')} className="ah-weekend-match" aria-label={[team?.name||'Équipe',opponent,result?value+' '+meaning:value,side,'Fiche du match'].join(' · ')}>
   <span className="ah-weekend-category">{known&&<span className="ah-weekend-crest"><Crest url={ownLogo} name={ownName}/></span>}<strong>{team?.name||'Équipe'}</strong></span>
   <span className="ah-weekend-opponent">{known&&<span className="ah-weekend-crest"><Crest url={logo} name={opponent}/></span>}<span className="ah-weekend-opponent-text"><strong>{opponent}</strong><small>{result?side:[m.venue||m.city].filter(Boolean).join('')||'Lieu à confirmer'}</small></span></span>
   <span className={'ah-weekend-value ah-weekend-'+(result?(outcome||'unknown'):'time')}><strong>{value}</strong>{result&&meaning&&<small>{meaning}</small>}</span>
@@ -31,7 +32,7 @@ function Days({matches,teams,result=false}:{matches:SiteMatch[];teams:SiteTeam[]
 }
 export function HomePulse({matches,teams,day,complete}:{matches:SiteMatch[];teams:SiteTeam[];day:string;complete:boolean}){
  const pulse=homePulse(matches,day);
- return <section className="ah-weekend-section"><Container className="ah-weekend-frame"><div className="ah-weekend-card">
+ return <section id="ah-weekend" className="ah-weekend-section scroll-mt-24"><Container className="ah-weekend-frame"><div className="ah-weekend-card">
   <div className="ah-weekend-heading"><h2><NativeText field="matchTitle">AH’WEEK-END</NativeText></h2><Link href="/matchs">Calendrier complet →</Link></div>
   {!complete&&<p className="ah-weekend-notice">Certaines rencontres ne sont pas encore disponibles.</p>}
   <div className="ah-weekend-columns">

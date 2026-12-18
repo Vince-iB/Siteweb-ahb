@@ -51,7 +51,7 @@ export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;ve
           <ul className="space-y-1">
             <li><Link href="/projet-club" className="hover:text-club-yellow">Le Projet Club</Link></li>
             <li><Link href="/projet-club#histoire" className="hover:text-club-yellow">Histoire et palmarès</Link></li>
-            <li><Link href="/ahkademie" className="hover:text-club-yellow">Ah&apos;Kademie</Link></li>
+            <li><Link href="/equipes" className="hover:text-club-yellow">Toutes les équipes &amp; activités</Link></li><li><Link href="/ahkademie" className="hover:text-club-yellow">Ah&apos;Kademie</Link></li>
             <li><Link href="/seniors" className="hover:text-club-yellow">Seniors</Link></li>
             <li><Link href="/organigramme" className="hover:text-club-yellow">Organigramme</Link></li>
             <li><Link href="/partenaires" className="hover:text-club-yellow">Nos partenaires</Link></li>
@@ -61,7 +61,7 @@ export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;ve
         <div className="font-subtitle text-sm text-club-text">
           <p className="uppercase tracking-wide text-club-yellow mb-2">Suivre le club</p>
           <ul className="space-y-1">
-            <li><Link href="/actualites" className="hover:text-club-yellow">Actualités</Link></li>
+            <li><Link href="/matchs" className="hover:text-club-yellow">Matchs et résultats</Link></li><li><Link href="/la-horde" className="hover:text-club-yellow">Sur les traces de la Horde</Link></li><li><Link href="/actualites" className="hover:text-club-yellow">Actualités</Link></li>
             <li><Link href="/contact" className="hover:text-club-yellow">Contact</Link></li>
             <li><Link href="/installations" className="hover:text-club-yellow">Installations</Link></li>
             <li><Link href="/entrainements" className="hover:text-club-yellow">Entraînements</Link></li>

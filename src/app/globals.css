@@ -716,3 +716,51 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 @media(min-width:480px){.ah-convention-club-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:900px){.ah-convention-content{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.ah-convention-content--solo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:400px){.ah-convention-card{padding:21px 16px}.ah-convention-clubs{padding:15px 11px}.ah-convention-club-grid{gap:10px 5px}}
+
+/* v1.1 — identity at entry, compact sub-navigation and contextual journey. */
+.ah-team-top-banner{margin:0 0 16px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}
+.ah-team-top-banner .ah-team-group,.ah-team-top-banner .ah-team-staff{min-width:0;background:#ffffff0b;color:#fff;border:1px solid #ffffff25}
+.ah-team-top-banner .ah-team-group h2,.ah-team-top-banner .ah-team-staff h2{color:#f2c74d}
+.ah-team-top-banner .ah-team-group .ah-photo-grid{grid-template-columns:1fr}
+.ah-team-top-banner .ah-team-group .ah-photo-thumb{aspect-ratio:16/10;max-height:300px}
+.ah-team-top-banner .ah-team-group .ah-photo-thumb img{width:100%;height:100%;object-fit:contain;background:#0b1531}
+.ah-team-top-banner .ah-coach-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px!important}
+.ah-team-top-banner .ah-coach-card{display:flex;align-items:center;gap:7px;padding:7px!important;min-width:0}
+.ah-team-top-banner .ah-coach-avatar{width:43px;height:48px}
+.ah-team-top-banner .ah-coach-card p,.ah-team-top-banner .ah-coach-card strong{font-size:.77rem;overflow-wrap:anywhere;line-height:1.2}
+.ah-team-top-banner .ah-coach-card a{font-size:.65rem;overflow-wrap:anywhere}
+.ah-team-top-banner .ah-coach-card>div:last-child{min-width:0}
+.ah-team-identity{justify-content:space-between}
+.ah-team-switch{font-size:.8rem;white-space:nowrap;flex-shrink:0}
+.ah-team-tabs-v110{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ah-team-next-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ah-team-next-summary .ah-compact-match{margin:10px}
+.ah-team-next-summary .ah-stat-link{padding:8px 14px;display:block}
+.ah-team-subtabs{margin:0!important;flex-wrap:wrap}
+@media(max-width:680px){
+.ah-team-top-banner{grid-template-columns:1fr;gap:8px}
+.ah-team-top-banner .ah-team-group .ah-photo-thumb{aspect-ratio:2/1;max-height:190px}
+.ah-team-top-banner .ah-coach-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ah-team-top-banner .ah-team-group:has(.ah-match-note):not(:has(img)){display:none}
+.ah-team-switch{font-size:0.68rem;padding:8px}
+.ah-team-tabs-v110{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ah-team-next-summary{grid-template-columns:1fr}
+}
+
+.ah-nav-join{background:var(--color-club-yellow);color:#09142e!important;border-radius:999px;font-weight:700}
+.ah-team-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.ah-directory-card{display:flex;align-items:center;gap:12px;border:1px solid #d5d9e2;border-radius:12px;padding:12px;background:#fff;color:#101d35;transition:border-color .15s,transform .15s;min-width:0}
+.ah-directory-card:hover{border-color:#d6a52d;transform:translateY(-2px)}
+.ah-directory-card h3{font-family:var(--font-display),sans-serif;font-size:1.55rem;line-height:1.05;overflow-wrap:anywhere}
+.ah-directory-card p{font-size:.8rem;margin-top:3px;color:#41516a}
+.ah-directory-card span{display:inline-block;color:#152b51;font-size:.73rem;font-weight:700;margin-top:7px}
+.ah-directory-visual{display:grid;place-items:center;flex:0 0 70px;height:70px;overflow:hidden;border-radius:8px;background:#e8edf4}
+.ah-directory-visual img{width:100%;height:100%;object-fit:contain}
+.ah-directory-visual .badge{padding:9px}
+.ah-directory-visual .photo{object-fit:cover}
+.ah-horde-teaser{margin:0 auto 2rem;width:min(92%,1200px);padding:clamp(18px,3vw,34px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#0b1531;color:white;border-radius:12px;border-left:4px solid #e4ad27}
+.ah-horde-teaser h2{font-family:var(--font-display),sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);color:#fff}
+.ah-horde-teaser p{font-size:.9rem;color:#d9e0ef}
+.ah-page-loading{padding:32px 0;min-height:45vh}
+.ah-loading-bar{height:16px;border-radius:6px;background:#cfd8e9;max-width:400px;margin:12px 0}
+.ah-loading-bar:first-child{height:56px;max-width:100%;background:#10213e}
