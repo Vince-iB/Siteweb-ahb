@@ -1,3 +1,9 @@
+# v1.0.57 — Encadrement des fiches équipes (recette)
+
+- Coach principal en premier, adjoints selon la chronologie de leur affectation enregistrée, autres fonctions ensuite. L’identifiant et la date d’une affectation sont conservés lorsqu’un membre du Staff est modifié. Les dates antérieures déjà remplacées ne peuvent pas être reconstituées.
+- Les photos autorisées restent prioritaires ; en leur absence ou si le chargement échoue, l’avatar loup déjà sélectionné dans le référentiel Staff (ou l’avatar par défaut h1 identique à l’organigramme) s’affiche. Aucun nouveau visuel, aucune modification des autorisations, des autres onglets ou des autres pages.
+- Migration partagée `supabase/migrations/20261218230000_site_team_staff_order.sql` : remplace les deux RPC existantes en préservant leurs droits, leurs conditions de publication et les affectations existantes. Aucune colonne ni dépendance ajoutée.
+
 # v1.0.56 — Écussons sportifs (recette)
 
 - Classements et rencontres : recours au composant d’écusson commun, y compris si aucun logo n’est renseigné, si la valeur est un simple nom de fichier ou si le chargement échoue. Réutilisation du blason avec ballon existant, sans ajout de fond, dimensions uniformes et proportions préservées.
