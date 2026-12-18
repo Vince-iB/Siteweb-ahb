@@ -104,3 +104,5 @@
 .st-focus{font-size:13px}
 .st-plot svg text{font-size:17px}
 }
+
+.st-phase-markers{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;color:#ffda70}.st-phase-markers small{border-left:2px solid #ffcf47;padding-left:8px;font-size:12px}

@@ -1,3 +1,9 @@
+# v1.0.55 — Continuité des phases sportives (recette)
+
+- Onglet Stats : saison complète et filtres par identifiant de poule même avant publication du classement, changement de phase indiqué lorsqu’il est successif. Les coupes parallèles ne sont pas assimilées à un changement de phase.
+- Classements : ordre des phases en cours puis historique, classement indépendant pour chaque poule, sans addition des points.
+- Migration commune côté Régie v0.25.14 (métadonnées phase et poule sur le calendrier public existant). La fiche équipe et ses données restent inchangées hors de ces évolutions.
+
 # v1.0.54 — Page des conventions : finition institutionnelle
 
 - Composition dédiée bleu nuit et or, logos sur bandeau bleu clair sans fond individuel, repères sportifs structurés, boutons vers les équipes et liens vers les installations. Adaptation mobile ; les fiches équipes conservent leur présentation habituelle.

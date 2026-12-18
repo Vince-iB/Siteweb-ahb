@@ -1,0 +1,19 @@
+name: Continuité sportive — recette
+on:
+  push:
+    branches: [ffh-phase-1055]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - run: npm test
+      - run: npm run build

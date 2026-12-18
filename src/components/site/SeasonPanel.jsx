@@ -1,6 +1,6 @@
 'use client';
 import {useState,useEffect} from 'react';
-import {records,trend} from '../../lib/teamSeason.js';
+import {records,trend,phaseBoundaries} from '../../lib/teamSeason.js';
 
 function usePool(team,pool,enabled){
  const [state,set]=useState(null);
@@ -19,7 +19,7 @@ function Wait({value}){
 function Options({items,value,change}){
  return <div className="ah-options">{items.map(([v,label])=><button type="button" key={v} aria-pressed={v===value} onClick={()=>change(v)}>{label}</button>)}</div>
 }
-function Plot({games,mode,count}){
+function Plot({games,mode,count,groups=[]}){
  const last=games.length-1;
  const [index,select]=useState(last),[smooth,toggle]=useState(false);
  const rank=mode==='rank',diff=mode==='diff',cur=games[index];
@@ -29,6 +29,7 @@ function Plot({games,mode,count}){
  const ticks=Array.from(new Set(Array.from({length:5},(_,i)=>Math.round(min+(max-min)*i/4))));
  const x=i=>last?34+410*i/last:239;
  const y=v=>16+168*(rank?v-min:max-v)/Math.max(1,max-min);
+ const boundaries=rank?[]:phaseBoundaries(games,groups);
  const gold='#ffcf47',ice='#67dbff',bar=Math.min(24,286/games.length);
  function line(key,color,avg=false){
   const series=avg?trend(games,key):games.map(g=>g[key]);
@@ -38,6 +39,7 @@ function Plot({games,mode,count}){
  <div className="st-key">{rank?'Rang estimé par journée':diff?'Écart de buts en faveur d’Avignon':<><span>Marqués</span><span>Encaissés</span>{games.length>=5&&<label><input type="checkbox" checked={smooth} onChange={e=>toggle(e.target.checked)}/> Moyenne sur 5 matchs</label>}</>}</div>
  <svg viewBox="0 0 464 218" width="100%" role="img" aria-label="Évolution au fil des rencontres" onPointerDown={e=>{const r=e.currentTarget.getBoundingClientRect();select(Math.max(0,Math.min(last,Math.round(((e.clientX-r.left)*464/r.width-34)*last/410))))}}>
  {ticks.map(v=><g key={v}><text x="24" y={y(v)+5} textAnchor="end">{v}</text><path d={'M32 '+y(v)+' H454'} stroke={v===0?'#99aecb':'#ffffff26'} strokeDasharray={v===0?'':'3 4'}/></g>)}
+ {boundaries.map(b=><g key={b.index}><path d={'M'+((x(b.index-1)+x(b.index))/2)+' 14 V192'} stroke="#ffcf47" strokeDasharray="5 5" opacity=".8"/><title>{b.label}</title></g>)}
  <path d={'M'+x(index)+' 7 V192'} stroke="#ffffff85" strokeDasharray="3 4"/>
  {diff?games.map((g,i)=><rect key={i} x={x(i)-bar/2} y={Math.min(y(g.d),y(0))} width={bar} height={Math.max(3,Math.abs(y(g.d)-y(0)))} rx="2" stroke={i===index?'white':'none'} fill={g.d>0?'#60e4be':g.d<0?'#ff8b89':'#ced7ec'}/>):rank?line('rank',gold):<>{line('a',gold)}{line('b',ice)}{smooth&&<>{line('a',gold,true)}{line('b',ice,true)}</>}</>}
  {games.map((g,i)=><g key={i}>{!diff&&(rank?['rank']:['a','b']).map(k=><circle key={k} cx={x(i)} cy={y(g[k])} r={i===index?6:3} stroke={i===index?'white':'#102548'} strokeWidth="1.5" fill={k==='b'?ice:gold}/>)}{(i%Math.ceil(games.length/8)===0)&&<text x={x(i)} y="211" textAnchor="middle">{rank?'J'+g.j:i+1}</text>}</g>)}
@@ -48,6 +50,7 @@ function Plot({games,mode,count}){
  <div aria-live="polite"><small>{rank?'Journée '+cur.j+' · '+cur.rank+(cur.rank===1?'er':'e'):cur.date.split('-').reverse().join('/')+' · Match '+(index+1)+' / '+games.length}</small>{cur.id?<a href={'/matchs/'+cur.id}>{cur.label} ↗</a>:cur.label}</div>
  <button aria-label="Rencontre suivante" disabled={index===last} onClick={()=>select(index+1)}>›</button>
  </div>
+ {boundaries.length>0&&<div className="st-phase-markers">{boundaries.map(b=><small key={b.index}>Match {b.index+1} · {b.label}</small>)}</div>}
  {rank&&<p>Meilleur rang · {Math.min(...games.map(g=>g.rank))} / Moins bon · {Math.max(...games.map(g=>g.rank))}. Hors retraits administratifs et départages fédéraux.</p>}
  </div>
 }
@@ -61,17 +64,17 @@ function Summary({list}){
 }
 export function SeasonPanel({games,groups,team}){
  const [mode,change]=useState('goals'),[selected,pick]=useState('');
- const pool=selected||(mode==='rank'?groups[0]?.id:'');
+ const choices=mode==='rank'?groups.filter(g=>g.ranking):groups;const pool=choices.some(g=>g.id===selected)?selected:(mode==='rank'?choices[0]?.id:'');
  const data=usePool(team,pool,mode==='rank');
  const list=pool?games.filter(g=>g.pool===pool):games;
  return <section className="ah-stat-view">
- <div className="st-head"><h2>Stats de l’équipe</h2>{groups.length>0&&<select aria-label="Compétition et phase" value={pool||''} onChange={e=>pick(e.target.value)}>{mode!=='rank'&&<option value="">Saison complète</option>}{groups.map(g=><option key={g.id} value={g.id}>{g.label}</option>)}</select>}</div>
+ <div className="st-head"><h2>Stats de l’équipe</h2>{groups.length>0&&<select aria-label="Compétition et phase" value={pool||''} onChange={e=>pick(e.target.value)}>{mode!=='rank'&&<option value="">Saison complète</option>}{choices.map(g=><option key={g.id} value={g.id}>{g.label}</option>)}</select>}</div>
  {!!list.length&&<Summary list={list}/>}
  <div className="st-grid">
  <div className="st-chart">
  <h3>Évolution de l’équipe</h3>
- <Options items={[[ 'goals','Attaque / Défense'],['diff','Écart de buts'],...(groups.length?[['rank','Classement']]:[])]} value={mode} change={change}/>
- {mode==='rank'?!data?.history?.length?<Wait value={data}/>:<Plot key={mode+pool} games={data.history} count={data.home.length} mode={mode}/>:list.length?<Plot key={mode+pool} games={list} mode={mode}/>:<p>Aucun résultat disponible pour cette sélection.</p>}
+ <Options items={[[ 'goals','Attaque / Défense'],['diff','Écart de buts'],...(groups.some(g=>g.ranking)?[['rank','Classement']]:[])]} value={mode} change={change}/>
+ {mode==='rank'?!data?.history?.length?<Wait value={data}/>:<Plot key={mode+pool} games={data.history} count={data.home.length} mode={mode}/>:list.length?<Plot key={mode+pool} games={list} mode={mode} groups={!pool?groups:[]}/>:<p>Aucun résultat disponible pour cette sélection.</p>}
  </div>
  <aside className="st-records"><h3><i className="fa-solid fa-trophy" aria-hidden="true"/> {pool?'Records de la poule':'Records de la saison'}</h3>
  {records(list).map(item=><div key={item.title}><b>{item.title}</b>{item.links.map(g=><a key={g.id} href={'/matchs/'+g.id}><time dateTime={g.date}>{g.date.slice(5).split('-').reverse().join('/')}</time><span>{g.opponent}</span><strong>{g.a} – {g.b}</strong></a>)}</div>)}
