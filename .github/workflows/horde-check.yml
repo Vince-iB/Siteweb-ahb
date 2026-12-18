@@ -17,7 +17,7 @@ jobs:
       - run: npm ci --no-audit --no-fund --ignore-scripts
       - run: node --test tests/horde.test.mjs
       - run: npm test
-      - name: Vérifier la navigation mobile et les exports
+      - name: Vérifier la navigation mobile et les commandes publiques
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --no-audit --no-fund esbuild@0.25.12 playwright-core@1.56.1
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"

@@ -89,6 +89,5 @@ export function Horde({rows,day,mode,logo,complete}){
  {(!partners||selected.length>0||here||meals)&&<Directory items={cards} partners={partners}/>}
  </>}
  </>}
- {home&&!season&&list.length>0&&<div className="ah-tools"><button disabled={notice==='Création…'||(recap&&!list.some(r=>r.done))} onClick={async()=>{say('Création…');try{const {poster}=await import('./hordePoster.js');await poster({list,label,week,logo});say('Image PNG prête · 1080 × 1350')}catch(e){console.error(e);say('Export indisponible. Réessayez.')}}}>Exporter pour Instagram ↓</button></div>}
  </section>
 }

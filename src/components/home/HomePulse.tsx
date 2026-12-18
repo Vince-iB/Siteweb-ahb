@@ -46,7 +46,7 @@ export function HomePulse({matches,teams,day,complete}:{matches:SiteMatch[];team
    </section>
    <section className="ah-weekend-panel" aria-labelledby="home-resultats"><header className="ah-weekend-panel-header"><h3 id="home-resultats">LES RÉSULTATS</h3><span>{labelDate(pulse.resultFrom===pulse.results[0]?.match_date?pulse.resultFrom:pulse.resultSaturday)} – {labelDate(pulse.resultSunday)}</span></header>
     <p className="ah-weekend-progress">{pulse.results.length} {pulse.results.length===1?'score publié':'scores publiés'}{complete&&pulse.resultTotal>0?' / '+pulse.resultTotal:''} · Actualisés à chaque consultation</p>
-    {pulse.results.length?<Days matches={pulse.results} teams={teams} result/>:<p className="ah-weekend-empty">Les scores apparaîtront ici au fil des synchronisations.</p>}
+    {pulse.results.length?<Days matches={pulse.results} teams={teams} result/>:<p className="ah-weekend-empty">Les résultats seront affichés ici dès qu’ils seront disponibles.</p>}
     <Link className="ah-weekend-more" href="/matchs?mode=resultats">Tous les résultats →</Link>
    </section>
   </div>
