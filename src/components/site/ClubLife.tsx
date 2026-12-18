@@ -35,21 +35,31 @@ function PersonCard({p,dark=false,teams}:{p:Person;dark?:boolean;teams:ClubLifeD
 function PersonRows({data,section,dark=false,staff=false}:{data:ClubLifeData;section:string;dark?:boolean;staff?:boolean}){const rows=organisationRows(data.people,section);if(!rows.length)return null;return <div className={`ah-person-rows ${staff?'ah-staff-uniform':'ah-org-uniform'}`}>{rows.map(({row,members})=><div key={row} className="ah-person-row">{members.map((p:Person)=><PersonCard key={p.id} p={p} teams={data.teams} dark={dark}/>)}</div>)}</div>}
 export function CoachGroups({data,dark=false,staff=false}:{data:ClubLifeData;dark?:boolean;staff?:boolean}){return <PersonRows data={data} section="coaches" dark={dark} staff={staff}/>;}
 export function Organisation({data}:{data:ClubLifeData}){const edits=useNativeContent();return <div className="space-y-10">{organisationCategories(data.settings,data.people,edits.orgOrder||data.settings?.orgOrder||[]).map(({id:key,title})=>{if(!organisationRows(data.people,key).length)return null;return <section key={key}><h2 className="ah-org-heading">{title}</h2><PersonRows data={data} section={key} dark/></section>})}</div>}
-function ConventionClub({club}:{club:{name:string;logo_url?:string}}){
+function ConventionClub({club,fullPage}:{club:{name:string;logo_url?:string};fullPage:boolean}){
  const logo=safeImage(club.logo_url,'');const [failed,setFailed]=useState(false);
- return <div className="flex flex-col items-center justify-start text-center gap-2 min-w-0 p-3 rounded-lg bg-club-blue/5 border border-club-blue/10">
- {logo&&!failed&&<img src={logo} alt="" className="w-16 h-16 object-contain" loading="lazy" onError={()=>setFailed(true)}/>}
- <span className="text-sm font-semibold text-club-blue-darkest leading-snug break-words">{club.name}</span></div>;
+ const hasLogo=!!logo&&!failed;
+ return <div className={fullPage?'ah-convention-club':'flex flex-col items-center justify-start text-center gap-2 min-w-0 p-3 rounded-lg bg-club-blue/5 border border-club-blue/10'}>
+ {hasLogo&&<img src={logo} alt="" className={fullPage?'ah-convention-club-logo':'w-16 h-16 object-contain'} loading="lazy" onError={()=>setFailed(true)}/>}
+ <span className={fullPage?'ah-convention-club-name':'text-sm font-semibold text-club-blue-darkest leading-snug break-words'}>{club.name}</span></div>;
+}
+function ConventionDescription({description,fullPage}:{description:string;fullPage:boolean}){
+ return <div className={fullPage?'ah-convention-copy':'space-y-4 max-w-4xl text-ink leading-relaxed'}>{description.split(/\n\s*\n/).filter(Boolean).map((part,i)=>{
+ const [first,...rest]=part.split('\n');const heading=rest.length>0&&first.length>4&&first===first.toLocaleUpperCase('fr')&&/[A-ZÀ-Ÿ]/.test(first);
+ const lines=rest.filter(Boolean);const timeline=fullPage&&lines.length>1&&lines.every(line=>/^\d{4}(?:-\d{4})?(?: et \d{4}-\d{4})?\s*:/.test(line));
+ return heading?<div key={i} className={fullPage?'ah-convention-highlight':'border-l-4 border-club-yellow bg-club-blue/5 px-4 py-3 rounded-r-md'}><h3 className={fullPage?'':'font-display text-2xl text-club-blue'}>{first}</h3>{timeline?<ol className="ah-convention-timeline">{lines.map((line,j)=>{const colon=line.indexOf(':');return <li key={j}><strong>{line.slice(0,colon).trim()}</strong><span>{line.slice(colon+1).trim()}</span></li>})}</ol>:<p className="whitespace-pre-wrap mt-1">{rest.join('\n')}</p>}</div>:<p key={i} className="whitespace-pre-wrap">{part}</p>;
+ })}</div>;
 }
 export function ConventionList({data,teamId}:{data:ClubLifeData;teamId?:string}){
- const conventions=data.conventions.filter(c=>!teamId||c.team_refs.includes(teamId));
- return <div className="grid gap-8">{!conventions.length&&<p>Aucune convention publiée.</p>}{conventions.map(c=>{
+ const conventions=data.conventions.filter(c=>!teamId||c.team_refs.includes(teamId));const fullPage=!teamId;
+ return <div className={fullPage?'ah-convention-list':'grid gap-8'}>{!conventions.length&&<p>Aucune convention disponible pour le moment.</p>}{conventions.map(c=>{
  const facilities=data.facilities.filter(f=>(c.facility_refs||[]).includes(f.id)||data.training.some(s=>s.facility_id===f.id&&sessionTeamIds(s).some(id=>c.team_refs.includes(id))));
  const linkedTeams=data.teams.filter(t=>c.team_refs.includes(t.id));
- return <article id={`convention-${c.id}`} className="bg-white border border-club-blue/15 border-t-4 border-t-club-yellow p-5 sm:p-8 rounded-xl shadow-sm scroll-mt-24" key={c.id}>
- <header className="mb-5"><h2 className="font-display text-4xl sm:text-5xl text-club-blue leading-tight">{c.title}</h2>{c.season&&<p className="text-sm font-semibold text-club-blue/80 mt-1">Saison {c.season}</p>}</header>
- {c.description&&<div className="space-y-4 max-w-4xl text-ink leading-relaxed">{c.description.split(/\n\s*\n/).filter(Boolean).map((part,i)=>{const [first,...rest]=part.split('\n');const heading=rest.length>0&&first.length>4&&first===first.toLocaleUpperCase('fr')&&/[A-ZÀ-Ÿ]/.test(first);return heading?<div key={i} className="border-l-4 border-club-yellow bg-club-blue/5 px-4 py-3 rounded-r-md"><h3 className="font-display text-2xl text-club-blue">{first}</h3><p className="whitespace-pre-wrap mt-1">{rest.join('\n')}</p></div>:<p key={i} className="whitespace-pre-wrap">{part}</p>})}</div>}
- {c.clubs.length>0&&<div className="mt-7"><h3 className="font-display text-2xl uppercase text-club-blue mb-3">Les clubs de l’entente</h3><div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">{c.clubs.map((x,i)=><ConventionClub key={x.name+'-'+i} club={x}/>)}</div></div>}
- {!teamId&&linkedTeams.length>0&&<div className="mt-6 flex flex-wrap gap-3">{linkedTeams.map(t=><Link className="inline-flex items-center gap-2 rounded-full bg-club-yellow px-5 py-2.5 font-semibold text-club-blue-darkest" key={t.id} href={`/equipes/${t.id}`}>Voir la fiche {t.name} <span aria-hidden="true">→</span></Link>)}</div>}
- {facilities.length>0&&<div className="border-t border-club-blue/10 pt-4 mt-6"><h3 className="font-display text-xl text-club-blue mb-2">Installations utilisées</h3>{facilities.map(f=><Link className="block underline text-sm py-1" key={f.id} href={`/installations#gymnase-${f.id}`}>{facilityLabel(f)}</Link>)}</div>}</article>})}</div>;
+ return <article id={`convention-${c.id}`} className={fullPage?'ah-convention-card scroll-mt-24':'bg-white border border-club-blue/15 border-t-4 border-t-club-yellow p-5 sm:p-8 rounded-xl shadow-sm scroll-mt-24'} key={c.id}>
+ <header className={fullPage?'ah-convention-header':'mb-5'}>{fullPage&&c.season&&<p className="ah-convention-season">Saison {c.season}</p>}<h2 className={fullPage?'ah-convention-title':'font-display text-4xl sm:text-5xl text-club-blue leading-tight'}>{c.title}</h2>{!fullPage&&c.season&&<p className="text-sm font-semibold text-club-blue/80 mt-1">Saison {c.season}</p>}</header>
+ <div className={fullPage?`ah-convention-content${!c.clubs.length?' ah-convention-content--solo':''}`:undefined}>
+ {c.description&&<ConventionDescription description={c.description} fullPage={fullPage}/>}
+ {c.clubs.length>0&&<div className={fullPage?'ah-convention-clubs':'mt-7'}><h3 className={fullPage?'ah-convention-clubs-title':'font-display text-2xl uppercase text-club-blue mb-3'}>Les clubs de l’entente</h3><div className={fullPage?'ah-convention-club-grid':'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3'}>{c.clubs.map((x,i)=><ConventionClub key={x.name+'-'+i+'-'+(x.logo_url||'')} club={x} fullPage={fullPage}/>)}</div></div>}
+ </div>
+ {!teamId&&linkedTeams.length>0&&<div className="ah-convention-actions">{linkedTeams.map(t=><Link className="ah-convention-cta" key={t.id} href={`/equipes/${t.id}`}>Découvrir l’équipe {t.name} <i className="fa-solid fa-arrow-right" aria-hidden="true"/></Link>)}</div>}
+ {facilities.length>0&&<div className={fullPage?'ah-convention-facilities':'border-t border-club-blue/10 pt-4 mt-6'}><h3 className={fullPage?'':'font-display text-xl text-club-blue mb-2'}>Installations utilisées</h3><div className={fullPage?'ah-convention-facility-links':undefined}>{facilities.map(f=><Link className={fullPage?'ah-convention-facility-link':'block underline text-sm py-1'} key={f.id} href={`/installations#gymnase-${f.id}`}>{facilityLabel(f)}{fullPage&&<i className="fa-solid fa-chevron-right" aria-hidden="true"/>}</Link>)}</div></div>}</article>})}</div>;
 }

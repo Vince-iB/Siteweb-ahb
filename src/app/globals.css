@@ -679,3 +679,40 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
  .ah-home-page{--ah-cut-height:18px}
  .ah-home-page>.ah-home-slot:is([data-ah-home-slot="native-4"],[data-ah-home-slot="native-6"]){background-image:var(--ah-cut-mobile,var(--ah-cut-bg,var(--ah-cut-dark)))!important}
 }
+
+/* Conventions sportives — a dedicated institutional presentation, scoped to this page. */
+.ah-conventions-page {background-color:#edf1f7}
+.ah-conventions-intro article {max-width:64rem;border-left:3px solid var(--color-club-yellow);padding-left:clamp(16px,3vw,34px)}
+.ah-conventions-intro article>div {margin-top:0;font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.75;color:#1c3150}
+.ah-convention-section {padding-block:clamp(12px,2.2vw,26px) clamp(48px,6vw,80px)}
+.ah-convention-list {display:grid;gap:clamp(24px,4vw,48px)}
+.ah-convention-card {min-width:0;position:relative;overflow:hidden;padding:clamp(21px,4vw,42px);color:#f3f6fc;background:radial-gradient(ellipse at 92% 5%,#263d63 0%,transparent 55%),linear-gradient(135deg,#10264b 0%,#0b1936 65%,#08152d);border-top:3px solid var(--color-club-yellow);clip-path:polygon(0 16px,16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.ah-convention-header{padding-bottom:clamp(15px,2vw,22px);margin-bottom:clamp(18px,2.8vw,30px);border-bottom:1px solid #ffffff25}
+.ah-convention-season{color:var(--color-club-yellow);font-family:var(--font-subtitle),sans-serif;font-size:.92rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}
+.ah-convention-title{font-family:var(--font-display),sans-serif;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.05;color:#fff;text-transform:uppercase;overflow-wrap:anywhere}
+.ah-convention-content {display:grid;gap:clamp(22px,3.4vw,38px);align-items:start;grid-template-columns:minmax(0,1fr)}
+.ah-convention-copy{min-width:0;display:grid;gap:18px;color:#e5eaf4;line-height:1.7;font-size:.97rem}
+.ah-convention-highlight{border-left:3px solid var(--color-club-yellow);background:#ffffff0b;padding:clamp(14px,2vw,20px)}
+.ah-convention-highlight h3{font-family:var(--font-display),sans-serif;font-size:clamp(1.4rem,2.5vw,1.9rem);line-height:1.12;color:#ffe075;margin-bottom:9px}
+.ah-convention-timeline{display:grid;gap:13px;margin-top:12px;list-style:none;padding:0}
+.ah-convention-timeline li{display:grid;gap:2px;min-width:0}
+.ah-convention-timeline strong{color:#ffe075;font-family:var(--font-subtitle),sans-serif;font-size:.94rem;font-weight:700;letter-spacing:.02em}
+.ah-convention-timeline span{color:#e5eaf4;line-height:1.55}
+.ah-convention-clubs {min-width:0;padding:clamp(15px,2.2vw,23px);border-radius:8px;background:linear-gradient(145deg,#e1e9f4,#d1ddea);color:#0c1d39}
+.ah-convention-clubs-title {font-family:var(--font-display),sans-serif;font-size:clamp(1.5rem,2.4vw,1.85rem);line-height:1.15;text-transform:uppercase;margin-bottom:15px;color:#10264b}
+.ah-convention-club-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px;align-items:stretch}
+.ah-convention-club {min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;min-height:94px;padding:3px 4px}
+.ah-convention-club-logo {width:clamp(56px,8vw,82px);height:clamp(56px,8vw,82px);object-fit:contain;display:block}
+.ah-convention-club-name {font-size:clamp(.70rem,1.05vw,.82rem);font-weight:700;line-height:1.28;color:#13294b;overflow-wrap:anywhere}
+.ah-convention-actions{margin-top:clamp(20px,3vw,30px);display:flex;flex-wrap:wrap;gap:12px}
+.ah-convention-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:13px;border-radius:999px;max-width:100%;padding:12px 19px;font-weight:750;font-size:.88rem;color:#101d35;background:var(--color-club-yellow);line-height:1.4}
+.ah-convention-cta:hover{background:#ffdf60;color:#101d35}
+.ah-convention-cta:focus-visible,.ah-convention-facility-link:focus-visible{outline:2px solid #ffe075;outline-offset:4px}
+.ah-convention-facilities {border-top:1px solid #ffffff25;margin-top:24px;padding-top:16px}
+.ah-convention-facilities h3 {font-family:var(--font-display),sans-serif;color:#f5f7fb;font-size:1.3rem;margin-bottom:9px}
+.ah-convention-facility-links{display:flex;flex-wrap:wrap;gap:7px 17px}
+.ah-convention-facility-link{display:inline-flex;align-items:center;gap:8px;color:#e2e8f4;font-size:.83rem;line-height:1.5;text-decoration:underline;text-underline-offset:3px}
+.ah-convention-facility-link:hover{color:#ffe075}
+@media(min-width:480px){.ah-convention-club-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.ah-convention-content{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.ah-convention-content--solo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.ah-convention-card{padding:21px 16px}.ah-convention-clubs{padding:15px 11px}.ah-convention-club-grid{gap:10px 5px}}

@@ -1,3 +1,10 @@
+# v1.0.54 — Page des conventions : finition institutionnelle
+
+- Composition dédiée bleu nuit et or, logos sur bandeau bleu clair sans fond individuel, repères sportifs structurés, boutons vers les équipes et liens vers les installations. Adaptation mobile ; les fiches équipes conservent leur présentation habituelle.
+- Rédaction factuelle destinée aux visiteurs ; retrait des notes de recherche et des deux blocs de liens externes. Aucun palmarès non vérifié.
+- Les écussons proviennent exclusivement du référentiel des clubs : aucune image de remplacement. Si le logo enregistré ne peut pas être affiché, le nom du club reste visible. Les deux substitutions JPEG ont été annulées, sans supprimer les anciens identifiants de logo.
+- Aucune migration de schéma ; gestion de la visibilité des clubs inchangée.
+
 # v1.0.53 — Site institutionnel : séparation Régie / public
 
 - Retrait de l’export Instagram des bilans et cartes de l’accueil, ainsi que du générateur PNG spécifique au site public. Les cartes, résultats, statistiques et filtres publics sont conservés.
