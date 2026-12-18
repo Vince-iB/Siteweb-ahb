@@ -1,3 +1,10 @@
+# v1.0.53 — Site institutionnel : séparation Régie / public
+
+- Retrait de l’export Instagram des bilans et cartes de l’accueil, ainsi que du générateur PNG spécifique au site public. Les cartes, résultats, statistiques et filtres publics sont conservés.
+- Agenda des équipes : retrait de la mention erronée d’environnement de test et de connexion Vercel sur le domaine public ; abonnement et téléchargement ICS inchangés.
+- Reformulation des messages techniques sur l’accueil, les fiches équipes, les classements, les cartes et les actions citoyennes.
+- Aucun changement de données, de structure Supabase, de design général ou de fonctionnalités de la Régie.
+
 # v1.0.52 — Conventions et finitions du site
 
 - Conventions : présentation des deux ententes U17F et U18M, logos du référentiel, repères sportifs sourcés et liens vers les équipes et installations. Contenu éditable dans la Régie ; visibilité des clubs conservée par le RPC existant. Les photographies d’archives et les palmarès non vérifiés ne sont pas publiés.

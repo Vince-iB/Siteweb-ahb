@@ -33,11 +33,11 @@ export function HomePulse({matches,teams,day,complete}:{matches:SiteMatch[];team
  const pulse=homePulse(matches,day);
  return <section className="ah-weekend-section"><Container className="ah-weekend-frame"><div className="ah-weekend-card">
   <div className="ah-weekend-heading"><h2><NativeText field="matchTitle">AH’WEEK-END</NativeText></h2><Link href="/matchs">Calendrier complet →</Link></div>
-  {!complete&&<p className="ah-weekend-notice">Calendrier complet temporairement indisponible : données partielles.</p>}
+  {!complete&&<p className="ah-weekend-notice">Certaines rencontres ne sont pas encore disponibles.</p>}
   <div className="ah-weekend-columns">
    <section className="ah-weekend-panel" aria-labelledby="home-annonces"><header className="ah-weekend-panel-header"><h3 id="home-annonces">PROCHAINS MATCHS</h3><span>{labelDate(pulse.announcementFrom===pulse.programme[0]?.match_date?pulse.announcementFrom:pulse.saturday)} – {labelDate(pulse.sunday)}</span></header>
     {pulse.groups.map(g=><div key={g.side} className="ah-weekend-side-group"><h4 className="ah-weekend-side"><i aria-hidden="true" className={g.side==='home'?'fa-solid fa-house':g.side==='away'?'fa-solid fa-location-arrow':'fa-solid fa-location-dot'}/> {g.label}</h4><Days matches={g.matches} teams={teams}/></div>)}
-    {!pulse.programme.length&&<p className="ah-weekend-empty">Aucune rencontre publiée pour ce week-end.</p>}
+    {!pulse.programme.length&&<p className="ah-weekend-empty">Aucune rencontre annoncée pour ce week-end.</p>}
     <div className="ah-weekend-desktop-extra">
      {pulse.weeks.map(w=><div key={w.start} className="ah-weekend-future-week"><h4 className="ah-weekend-future-title">Du {labelDate(w.matches[0].match_date!)} au {labelDate(w.end)}</h4>{w.groups.map(g=><div key={g.side} className="ah-weekend-side-group"><h4 className="ah-weekend-side"><i aria-hidden="true" className={g.side==='home'?'fa-solid fa-house':g.side==='away'?'fa-solid fa-location-arrow':'fa-solid fa-location-dot'}/> {g.label}</h4><Days matches={g.matches} teams={teams}/></div>)}</div>)}
      <Link className="ah-weekend-more" href={pulse.nextDate?'/matchs?week='+encodeURIComponent(pulse.nextDate):'/matchs'}>{pulse.nextDate?'Voir les rencontres suivantes':'Calendrier complet'} →</Link>
@@ -45,8 +45,8 @@ export function HomePulse({matches,teams,day,complete}:{matches:SiteMatch[];team
     <Link className="ah-weekend-more ah-weekend-mobile-more" href="/matchs">Toutes les rencontres →</Link>
    </section>
    <section className="ah-weekend-panel" aria-labelledby="home-resultats"><header className="ah-weekend-panel-header"><h3 id="home-resultats">LES RÉSULTATS</h3><span>{labelDate(pulse.resultFrom===pulse.results[0]?.match_date?pulse.resultFrom:pulse.resultSaturday)} – {labelDate(pulse.resultSunday)}</span></header>
-    <p className="ah-weekend-progress">{pulse.results.length} {pulse.results.length===1?'score publié':'scores publiés'}{complete&&pulse.resultTotal>0?' / '+pulse.resultTotal:''} · Actualisés à chaque consultation</p>
-    {pulse.results.length?<Days matches={pulse.results} teams={teams} result/>:<p className="ah-weekend-empty">Les scores apparaîtront ici au fil des synchronisations.</p>}
+    <p className="ah-weekend-progress">{pulse.results.length} {pulse.results.length===1?'score publié':'scores publiés'}{complete&&pulse.resultTotal>0?' / '+pulse.resultTotal:''}</p>
+    {pulse.results.length?<Days matches={pulse.results} teams={teams} result/>:<p className="ah-weekend-empty">Les résultats seront affichés dès qu’ils seront disponibles.</p>}
     <Link className="ah-weekend-more" href="/matchs?mode=resultats">Tous les résultats →</Link>
    </section>
   </div>

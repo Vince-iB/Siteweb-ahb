@@ -75,7 +75,7 @@ export function SeasonPanel({games,groups,team}){
  </div>
  <aside className="st-records"><h3><i className="fa-solid fa-trophy" aria-hidden="true"/> {pool?'Records de la poule':'Records de la saison'}</h3>
  {records(list).map(item=><div key={item.title}><b>{item.title}</b>{item.links.map(g=><a key={g.id} href={'/matchs/'+g.id}><time dateTime={g.date}>{g.date.slice(5).split('-').reverse().join('/')}</time><span>{g.opponent}</span><strong>{g.a} – {g.b}</strong></a>)}</div>)}
- <small>{list.length?'Score d’Avignon en premier. Matchs datés avec score et équipe identifiés, hors forfaits et pénalités.':'Les records apparaîtront dès le premier résultat exploitable.'}</small></aside>
+ <small>{list.length?'Score d’Avignon en premier. Selon les résultats disponibles, hors forfaits et pénalités.':'Les records apparaîtront dès le premier résultat disponible.'}</small></aside>
  </div></section>
 }
 export function SplitTable({team,groups,children}){

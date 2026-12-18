@@ -51,7 +51,7 @@ export function Horde({rows,day,mode,logo,complete}){
   if(frame==null||frame>=played.length)return
   const t=setTimeout(()=>replay(frame+1),1050);return ()=>clearTimeout(t)
  },[frame,played.length])
- function reset(){if(!partners)say('');pick([]);replay(null)}
+ function reset(){pick([]);replay(null)}
  function switchTo(t){reset();choose('');change('');setTab(t);setSat(t==='week'?pulse.saturday:pulse.resultSaturday)}
  const label=date(shiftDay(sat,-1))+' – '+date(shiftDay(sat,1))
  const panel=home?'Sur les traces de la Horde':partners?'Nos partenaires à proximité':'À domicile et en déplacement'
@@ -60,7 +60,7 @@ export function Horde({rows,day,mode,logo,complete}){
  return <section className="ah-horde" id={home?'horde':partners?'carte-partenaires':'deplacements'}>
  <header><small>AVIGNON HANDBALL  /  {partners?'PARTENAIRES':team?'SAISON':'LA HORDE'}</small><h2>{panel}</h2></header>
  {home&&<div className="ah-tools">{[['bilan','Bilan du week-end'],['week','Carte du week-end'],['season','Carte de la saison']].map(([key,title])=><button key={key} aria-pressed={tab===key} onClick={()=>switchTo(key)}>{title}</button>)}</div>}
- {!partners&&!complete&&<p>Calendrier incomplet · chiffres provisoires</p>}
+ {!partners&&!complete&&<p>Certains résultats ou rencontres ne sont pas encore disponibles.</p>}
  {(week||recap)&&<div className="ah-tools"><button aria-label="Week-end précédent" onClick={()=>{reset();setSat(shiftDay(sat,-7))}}>←</button><b aria-live="polite">{label}</b><button aria-label="Week-end suivant" onClick={()=>{reset();setSat(shiftDay(sat,7))}}>→</button></div>}
  {!team&&!recap&&<div className="ah-tools">
  <select aria-label={partners?'Secteur':season?'Équipe':'Catégorie'} value={category} onChange={e=>{reset();choose(e.target.value)}}><option value="">{partners?'Tous les secteurs':season?'Toutes les équipes':'Toutes les catégories'}</option>
@@ -89,6 +89,5 @@ export function Horde({rows,day,mode,logo,complete}){
  {(!partners||selected.length>0||here||meals)&&<Directory items={cards} partners={partners}/>}
  </>}
  </>}
- {home&&!season&&list.length>0&&<div className="ah-tools"><button disabled={notice==='Création…'||(recap&&!list.some(r=>r.done))} onClick={async()=>{say('Création…');try{const {poster}=await import('./hordePoster.js');await poster({list,label,week,logo});say('Image PNG prête · 1080 × 1350')}catch(e){console.error(e);say('Export indisponible. Réessayez.')}}}>Exporter pour Instagram ↓</button></div>}
  </section>
 }

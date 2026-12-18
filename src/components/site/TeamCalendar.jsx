@@ -11,6 +11,6 @@ export default function TeamCalendar({id}){
  <a href={path}>Télécharger une fois (.ics)</a></div>
  <label>Adresse d’abonnement<input readOnly value={url} onFocus={e=>e.target.select()}/></label>
  <small>Dans Google Agenda sur ordinateur, ouvre Autres agendas → À partir de l’URL. Un fichier importé reste fixe. Évite de cumuler import et abonnement.</small>
- {location.hostname.endsWith('.vercel.app')&&<p>Version de test · Un agenda externe ne peut pas actualiser un lien protégé par une connexion Vercel.</p>}</>}
+ </>}
  </details>
 }
