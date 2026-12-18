@@ -110,7 +110,7 @@ export function AhkademieVisualHero(){const page=useVisualPage();return (<sectio
         </Container>
       </section>);}
 
-export function SeniorsVisualHero(){const page=useVisualPage();return (<section className="relative overflow-hidden">
+export function SeniorsVisualHero({count}:{count:number}){const page=useVisualPage();return (<section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src={safeImage(page?.cover_url,"/images/slider5.jpg")}
@@ -134,7 +134,7 @@ export function SeniorsVisualHero(){const page=useVisualPage();return (<section 
 
         <Container className="relative py-28 sm:py-40">
           <span className="inline-block rounded-full border border-white/15 bg-club-blue-darkest/40 px-4 py-1.5 font-subtitle text-xs tracking-[0.2em] text-club-text uppercase backdrop-blur-sm">
-            6 équipes, un seul état d&apos;esprit
+            {count} équipe{count!==1?'s':''}, un seul état d&apos;esprit
           </span>
           <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5"><StudioText id="hero" field="title">{page?.title&&page.title!=='Les Séniors'?page.title:<> 
             LES <span className="text-club-yellow">SÉNIORS</span>

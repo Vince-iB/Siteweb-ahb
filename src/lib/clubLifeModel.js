@@ -11,3 +11,6 @@ export function conflicts(s,rows){return rows.filter(r=>r!==s&&(!s.id||r.id!==s.
 export function filterSessions(rows,{team='',facility='',day='',coach='',season=''}={}){return rows.filter(s=>(!team||s.team_id===team)&&(!facility||s.facility_id===facility)&&(!day||String(s.weekday)===String(day))&&(!coach||(s.coach_refs||s.coaches||[]).includes(coach))&&(!season||norm(s.season)===norm(season))).sort((a,b)=>a.weekday-b.weekday||time(a.start_time)-time(b.start_time));}
 
 export const sessionTeamIds=s=>[...new Set([...(s.team_refs||[]),s.team_id].filter(Boolean))];
+
+// The public facility name may already contain the municipality (including a dash or parentheses).
+export function facilityLabel(f){const name=String(f.name||'').trim(),city=String(f.city||'').trim();const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();const n=normalize(name),c=normalize(city);return !name?city:!c||n===c||n.endsWith(' '+c)?name:name+' · '+city;}

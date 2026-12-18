@@ -34,7 +34,7 @@ export const teamItems=(teams:SiteTeam[]):TeamSummary[]=>teams.map(t=>({slug:t.i
 export const dateLabel=(date:string|null|undefined)=>{if(!date)return 'Date à confirmer';const parsed=new Date(date.length===10?`${date}T12:00:00Z`:date);return Number.isFinite(parsed.getTime())?new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'}).format(parsed):'Date à confirmer';};
 export const pendingMatches=(matches:SiteMatch[])=>matches.filter(m=>!m.match_date&&m.home_score==null&&m.away_score==null).sort(comparePendingRounds);
 export const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-export const siteUrl=()=>process.env.SITE_URL|| (process.env.VERCEL_URL?`https://${process.env.VERCEL_URL}`:'http://localhost:3000');
+export const siteUrl=()=>(process.env.SITE_URL|| (process.env.VERCEL_URL?`https://${process.env.VERCEL_URL}`:'http://localhost:3000')).replace(/\/+$/,'');
 
 export async function getTravel(id:string):Promise<SiteTravel|null>{const base=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL;const key=process.env.SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;if(!base||!key)return null;try{const r=await fetch(base.replace(/\/$/,'')+'/rest/v1/rpc/ah_site_match_travel',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({p_match:id}),cache:'no-store',signal:AbortSignal.timeout(10000)});return r.ok?await r.json():null;}catch{return null;}}
 

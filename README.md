@@ -1,3 +1,9 @@
+# v1.0.52 — Conventions et finitions du site
+
+- Conventions : présentation des deux ententes U17F et U18M, logos du référentiel, repères sportifs sourcés et liens vers les équipes et installations. Contenu éditable dans la Régie ; visibilité des clubs conservée par le RPC existant. Les photographies d’archives et les palmarès non vérifiés ne sont pas publiés.
+- Audit : nombre d’équipes séniors calculé sur la liste réelle, dédoublonnage du nom de la ville dans les liens d’installation, URL canonique sans slash final, année de création retirée des métadonnées en attendant validation.
+- Aucune migration de schéma requise.
+
 # v1.0.22 — Organigramme, staff et calendrier (base v1.0.21)
 
 Régie associée v0.24.4, migration `V0.24.4_ORGANIGRAMME_COACHS.sql` requise pour l’ordre des lignes et l’affichage des équipes. Site public : cartes de largeur et hauteur uniformes, staff du Projet Club avec portraits carrés plus grands et nom/fonction/équipes en dessous. Les rangées se replient sur petit écran ; les anciens réglages de taille ne sont plus utilisés. Un membre avec plusieurs titres au sein d’une catégorie apparaît une seule fois (premier placement retenu). Les équipes actives sont reprises des affectations Staff. Les catégories vides restent masquées.

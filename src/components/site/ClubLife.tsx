@@ -6,7 +6,7 @@ import Link from 'next/link';
 import type {ClubLifeData,SiteFacility} from '@/lib/site';
 import {safeImage} from '@/lib/sitePresentation';
 import TravelMap from './TravelMap';
-import {sessionTeamIds} from '@/lib/clubLifeModel';
+import {sessionTeamIds,facilityLabel} from '@/lib/clubLifeModel';
 import {PhotoGallery} from './PhotoGallery';
 import {TrainingList} from './TrainingList';
 import {useNativeContent} from './VisualPage';
@@ -35,4 +35,21 @@ function PersonCard({p,dark=false,teams}:{p:Person;dark?:boolean;teams:ClubLifeD
 function PersonRows({data,section,dark=false,staff=false}:{data:ClubLifeData;section:string;dark?:boolean;staff?:boolean}){const rows=organisationRows(data.people,section);if(!rows.length)return null;return <div className={`ah-person-rows ${staff?'ah-staff-uniform':'ah-org-uniform'}`}>{rows.map(({row,members})=><div key={row} className="ah-person-row">{members.map((p:Person)=><PersonCard key={p.id} p={p} teams={data.teams} dark={dark}/>)}</div>)}</div>}
 export function CoachGroups({data,dark=false,staff=false}:{data:ClubLifeData;dark?:boolean;staff?:boolean}){return <PersonRows data={data} section="coaches" dark={dark} staff={staff}/>;}
 export function Organisation({data}:{data:ClubLifeData}){const edits=useNativeContent();return <div className="space-y-10">{organisationCategories(data.settings,data.people,edits.orgOrder||data.settings?.orgOrder||[]).map(({id:key,title})=>{if(!organisationRows(data.people,key).length)return null;return <section key={key}><h2 className="ah-org-heading">{title}</h2><PersonRows data={data} section={key} dark/></section>})}</div>}
-export function ConventionList({data,teamId}:{data:ClubLifeData;teamId?:string}){const conventions=data.conventions.filter(c=>!teamId||c.team_refs.includes(teamId));return <div className="grid gap-5">{!conventions.length&&<p>Aucune convention publiée.</p>}{conventions.map(c=>{const facilities=data.facilities.filter(f=>(c.facility_refs||[]).includes(f.id)||data.training.some(s=>s.facility_id===f.id&&sessionTeamIds(s).some(id=>c.team_refs.includes(id))));return <article id={`convention-${c.id}`} className="bg-white border border-club-blue/15 p-5 sm:p-7 rounded-lg scroll-mt-24" key={c.id}><h2 className="font-display text-3xl text-club-blue">{c.title}</h2>{c.season&&<p className="text-sm font-semibold">Saison {c.season}</p>}{c.description&&<p className="whitespace-pre-wrap mt-3">{c.description}</p>}<div className="flex flex-wrap gap-5 my-4">{c.clubs.map((x,i)=><div key={i} className="flex items-center gap-2">{x.logo_url&&<img src={safeImage(x.logo_url)} alt="" className="w-12 h-12 object-contain"/>}<span>{x.name}</span></div>)}</div>{!teamId&&data.teams.filter(t=>c.team_refs.includes(t.id)).map(t=><Link className="block underline" key={t.id} href={`/equipes/${t.id}`}>{t.name} →</Link>)}{facilities.length>0&&<div className="border-t pt-3 mt-4"><b>Installations utilisées</b>{facilities.map(f=><Link className="block underline" key={f.id} href={`/installations#gymnase-${f.id}`}>{f.name} · {f.city}</Link>)}</div>}</article>})}</div>}
+function ConventionClub({club}:{club:{name:string;logo_url?:string}}){
+ const logo=safeImage(club.logo_url,'');const [failed,setFailed]=useState(false);
+ return <div className="flex flex-col items-center justify-start text-center gap-2 min-w-0 p-3 rounded-lg bg-club-blue/5 border border-club-blue/10">
+ {logo&&!failed&&<img src={logo} alt="" className="w-16 h-16 object-contain" loading="lazy" onError={()=>setFailed(true)}/>}
+ <span className="text-sm font-semibold text-club-blue-darkest leading-snug break-words">{club.name}</span></div>;
+}
+export function ConventionList({data,teamId}:{data:ClubLifeData;teamId?:string}){
+ const conventions=data.conventions.filter(c=>!teamId||c.team_refs.includes(teamId));
+ return <div className="grid gap-8">{!conventions.length&&<p>Aucune convention publiée.</p>}{conventions.map(c=>{
+ const facilities=data.facilities.filter(f=>(c.facility_refs||[]).includes(f.id)||data.training.some(s=>s.facility_id===f.id&&sessionTeamIds(s).some(id=>c.team_refs.includes(id))));
+ const linkedTeams=data.teams.filter(t=>c.team_refs.includes(t.id));
+ return <article id={`convention-${c.id}`} className="bg-white border border-club-blue/15 border-t-4 border-t-club-yellow p-5 sm:p-8 rounded-xl shadow-sm scroll-mt-24" key={c.id}>
+ <header className="mb-5"><h2 className="font-display text-4xl sm:text-5xl text-club-blue leading-tight">{c.title}</h2>{c.season&&<p className="text-sm font-semibold text-club-blue/80 mt-1">Saison {c.season}</p>}</header>
+ {c.description&&<div className="space-y-4 max-w-4xl text-ink leading-relaxed">{c.description.split(/\n\s*\n/).filter(Boolean).map((part,i)=>{const [first,...rest]=part.split('\n');const heading=rest.length>0&&first.length>4&&first===first.toLocaleUpperCase('fr')&&/[A-ZÀ-Ÿ]/.test(first);return heading?<div key={i} className="border-l-4 border-club-yellow bg-club-blue/5 px-4 py-3 rounded-r-md"><h3 className="font-display text-2xl text-club-blue">{first}</h3><p className="whitespace-pre-wrap mt-1">{rest.join('\n')}</p></div>:<p key={i} className="whitespace-pre-wrap">{part}</p>})}</div>}
+ {c.clubs.length>0&&<div className="mt-7"><h3 className="font-display text-2xl uppercase text-club-blue mb-3">Les clubs de l’entente</h3><div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">{c.clubs.map((x,i)=><ConventionClub key={x.name+'-'+i} club={x}/>)}</div></div>}
+ {!teamId&&linkedTeams.length>0&&<div className="mt-6 flex flex-wrap gap-3">{linkedTeams.map(t=><Link className="inline-flex items-center gap-2 rounded-full bg-club-yellow px-5 py-2.5 font-semibold text-club-blue-darkest" key={t.id} href={`/equipes/${t.id}`}>Voir la fiche {t.name} <span aria-hidden="true">→</span></Link>)}</div>}
+ {facilities.length>0&&<div className="border-t border-club-blue/10 pt-4 mt-6"><h3 className="font-display text-xl text-club-blue mb-2">Installations utilisées</h3>{facilities.map(f=><Link className="block underline text-sm py-1" key={f.id} href={`/installations#gymnase-${f.id}`}>{facilityLabel(f)}</Link>)}</div>}</article>})}</div>;
+}
