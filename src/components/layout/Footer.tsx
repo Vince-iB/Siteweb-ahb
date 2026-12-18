@@ -6,6 +6,8 @@ import { Container } from "@/components/ui/Container";
 import { CircleScribble } from "@/components/ui/CircleScribble";
 import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 
+// TikTok is only rendered once the club's exact public profile URL is configured.
+const TIKTOK_URL = process.env.NEXT_PUBLIC_AH_TIKTOK_URL?.trim();
 const SOCIAL_LINKS = [
   {
     key: "instagram",
@@ -19,6 +21,15 @@ const SOCIAL_LINKS = [
     label: "Facebook Avignon Handball",
     icon: "fa-facebook",
   },
+  {
+    key: "linkedin",
+    href: "https://www.linkedin.com/company/avignon-handball84/",
+    label: "LinkedIn Avignon Handball",
+    icon: "fa-linkedin",
+  },
+  ...(TIKTOK_URL && /^https:\/\/(?:www\.)?tiktok\.com\/@[a-zA-Z0-9._]+\/?$/.test(TIKTOK_URL)
+    ? [{ key: "tiktok", href: TIKTOK_URL, label: "TikTok Avignon Handball", icon: "fa-tiktok" }]
+    : []),
 ];
 
 export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;version:string}) {
@@ -39,6 +50,7 @@ export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;ve
           <p className="uppercase tracking-wide text-club-yellow mb-2">Le club</p>
           <ul className="space-y-1">
             <li><Link href="/projet-club" className="hover:text-club-yellow">Le Projet Club</Link></li>
+            <li><Link href="/projet-club#histoire" className="hover:text-club-yellow">Histoire et palmarès</Link></li>
             <li><Link href="/ahkademie" className="hover:text-club-yellow">Ah&apos;Kademie</Link></li>
             <li><Link href="/seniors" className="hover:text-club-yellow">Seniors</Link></li>
             <li><Link href="/organigramme" className="hover:text-club-yellow">Organigramme</Link></li>
@@ -64,7 +76,7 @@ export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;ve
             <li><Link href="/confidentialite" className="hover:text-club-yellow">Confidentialité</Link></li>
           </ul>
           <p className="uppercase tracking-wide text-club-yellow mt-5 mb-3">Nous suivre</p>
-          <div className="flex items-center gap-2" onMouseLeave={() => setHoveredSocial(null)}>
+          <div className="flex flex-wrap items-center gap-2" onMouseLeave={() => setHoveredSocial(null)}>
             {SOCIAL_LINKS.map((social) => (
               <a
                 key={social.key}
