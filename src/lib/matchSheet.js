@@ -34,3 +34,15 @@ export async function publishedSheet(url, request = fetch) {
     reader?.cancel().catch(() => {});
   }
 }
+
+// Explicit team preference wins, including over stale data. Legacy snapshots
+// expose sections only when their already-authorized payload is present.
+/** @param {{show_federal_sheet?:boolean, show_federal_referees?:boolean,show_federal_lineups?:boolean,sheet_url?:string|null,referees?:string[]|null,lineups?:{home?:unknown[],away?:unknown[]}|null}} match */
+export function federalVisibility(match) {
+  const lineups = !!(match.lineups?.home?.length || match.lineups?.away?.length);
+  return {
+    sheet: match.show_federal_sheet ?? !!match.sheet_url,
+    referees: match.show_federal_referees ?? !!match.referees?.some(Boolean),
+    lineups: (match.show_federal_lineups ?? lineups) && lineups
+  };
+}

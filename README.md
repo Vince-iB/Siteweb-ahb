@@ -299,3 +299,6 @@ Complément : migration `20261217180731_public_hall_backfill.sql` appliquée à 
 - Annuaire Seniors et AH’KADÉMIE, cartes compactes, encadrement et bilan sportif dans le bandeau équipe, onglets accessibles, résultats à gauche, agenda dans Matchs, légende des classements et maintien des phases de championnat.
 - Installations, entraînements, histoire/palmarès, conventions, actualités et partenaires réorganisés; cartes des partenaires et localisation sur fiche lorsque disponible; bilan et carte du week-end regroupés. Les visuels absents utilisent les références locales; aucune donnée sportive ou personnelle modifiée.
 - Lectures RPC par rubrique, déduplication par requête; aucun nouveau cache persistant de données publiées. Les contenus manquants demeurent à renseigner dans la Régie.
+
+### v1.1.2 — Affichage des documents fédéraux (recette)
+- Options de feuille de match, arbitres et compositions activées par défaut côté Régie ; une option décochée disparaît entièrement du site. Les permissions individuelles restent requises. Le lien vers la fiche fédérale reste indépendant. Migration partagée Régie v0.25.15 déjà appliquée à la base.

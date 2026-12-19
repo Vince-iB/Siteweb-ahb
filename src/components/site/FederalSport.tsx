@@ -1,5 +1,5 @@
 import {Suspense} from 'react';
-import {sheetEligible,publishedSheet} from '@/lib/matchSheet';
+import {sheetEligible,publishedSheet,federalVisibility} from '@/lib/matchSheet';
 import type {ReactNode} from 'react';
 import TravelMap from './TravelMap';
 import {matchTravel,travelLinks,point} from '@/lib/travelModel';
@@ -30,6 +30,7 @@ async function MatchSheet({match}:{match:SiteMatch}){
 }
 export function MatchFacts({match:m,travel}:{match:SiteMatch;travel?:SiteTravel|null}){
   const journey=matchTravel(m,travel),source=officialMatchLink(m.source_url);
+  const visible=federalVisibility(m);
   const place=journey.destination,links=(point(place)||place.name||place.address)?travelLinks(journey):null;
   return <div className="ah-match-facts">
     <section className="ah-match-panel ah-match-location" aria-labelledby="match-location-heading">
@@ -37,11 +38,11 @@ export function MatchFacts({match:m,travel}:{match:SiteMatch;travel?:SiteTravel|
       <TravelMap travel={journey} compact/>
       <div className="ah-match-actions" aria-label="Itinéraires"><ExternalAction href={links?.google} icon={<GooglePin/>} label="Google Maps" detail={journey.origin?'Depuis le départ du club':'Itinéraire'} variant="google"/><ExternalAction href={links?.waze} icon={<i className="fa-brands fa-waze" aria-hidden="true"/>} label="Waze" detail="Depuis ma position" variant="waze"/></div>
     </section>
-    <section className="ah-match-panel ah-match-officials" aria-labelledby="match-officials-heading">
-      <div><p className="ah-match-kicker"><i className="fa-solid fa-users" aria-hidden="true"/> Officiels</p><h2 id="match-officials-heading">Arbitrage</h2>{m.referees?.filter(Boolean).length?<ul className="ah-match-referees">{m.referees.filter(Boolean).map((r,i)=><li key={i}>{r}</li>)}</ul>:<p className="ah-match-note">{m.home_score!=null&&m.away_score!=null?"Arbitres non affichés · consulter la fiche fédérale":"Arbitres à confirmer"}</p>}</div>
-      <div className="ah-match-actions ah-match-docs" aria-label="Documents officiels"><Suspense fallback={<SheetAction unavailable="Vérification…"/>}><MatchSheet match={m}/></Suspense><ExternalAction href={source} icon={<img src="/images/ffh-embleme.png" alt="" width={35} height={46}/>} label="FFHandball" detail="Fiche fédérale" variant="ffh"/></div>
-    </section>
-    {m.lineups&&(["home","away"] as const).some(k=>(m.lineups?.[k]?.length||0)>0)&&<section className="ah-match-panel ah-match-lineups"><h2>Compositions autorisées</h2><div className="grid sm:grid-cols-2 gap-6">{(["home","away"] as const).map(k=>(m.lineups?.[k]?.length||0)>0&&<div key={k}><h3 className="font-bold mt-2">{k==="home"?m.home_name:m.away_name}</h3>{m.lineups?.[k]?.map((p,i)=><p key={i}>{p.number!=null?`n° ${p.number} · `:""}{p.name}{p.goals!=null?` · ${p.goals} but(s)`:""}{p.saves!=null?` · ${p.saves} arrêt(s)`:""}</p>)}</div>)}</div></section>}
+    {(visible.referees||visible.sheet||source)&&<section className="ah-match-panel ah-match-officials" aria-labelledby="match-officials-heading">
+      <div><p className="ah-match-kicker"><i className="fa-solid fa-users" aria-hidden="true"/> Officiels</p><h2 id="match-officials-heading">{visible.referees?"Arbitrage":"Documents officiels"}</h2>{visible.referees&&(m.referees?.filter(Boolean).length?<ul className="ah-match-referees">{m.referees.filter(Boolean).map((r,i)=><li key={i}>{r}</li>)}</ul>:<p className="ah-match-note">{m.home_score!=null&&m.away_score!=null?"Arbitres non renseignés":"Arbitres à confirmer"}</p>)}</div>
+      {(visible.sheet||source)&&<div className="ah-match-actions ah-match-docs" aria-label="Documents officiels">{visible.sheet&&<Suspense fallback={<SheetAction unavailable="Vérification…"/>}><MatchSheet match={m}/></Suspense>}{source&&<ExternalAction href={source} icon={<img src="/images/ffh-embleme.png" alt="" width={35} height={46}/>} label="FFHandball" detail="Fiche fédérale" variant="ffh"/>}</div>}
+    </section>}
+    {visible.lineups&&<section className="ah-match-panel ah-match-lineups"><h2>Compositions autorisées</h2><div className="grid sm:grid-cols-2 gap-6">{(["home","away"] as const).map(k=>(m.lineups?.[k]?.length||0)>0&&<div key={k}><h3 className="font-bold mt-2">{k==="home"?m.home_name:m.away_name}</h3>{m.lineups?.[k]?.map((p,i)=><p key={i}>{p.number!=null?`n° ${p.number} · `:""}{p.name}{p.goals!=null?` · ${p.goals} but(s)`:""}{p.saves!=null?` · ${p.saves} arrêt(s)`:""}</p>)}</div>)}</div></section>}
     {m.detail_sync_at&&<p className="ah-match-updated">Fiche actualisée le {new Date(m.detail_sync_at).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})}</p>}
   </div>;
 }

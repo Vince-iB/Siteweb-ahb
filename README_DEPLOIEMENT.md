@@ -182,3 +182,6 @@ Contrôles : 298 tests Régie réussis (10 nouveaux), 22 modules de tests non ch
 Branche `navigation-111` issue de v1.1.0. Aucun SQL, secret, réglage Vercel ni publication de données. Vérifier les tests, le build et la preview sur ordinateur/mobile avant toute promotion. Vérifier le basculement horaire Paris, le retour contextuel, les phases, les cartes, les filtres et les droits de publication. Les logos manquants doivent être corrigés dans le référentiel clubs, jamais recherchés automatiquement sur Internet.
 
 La preview v1.1.1 rapproche le calcul serveur de Supabase (Paris, cdg1 dans vercel.json) et réduit les données transmises aux listes de matchs. Aucun changement de plan Vercel ni de configuration globale.
+
+### v1.1.2 — Affichage des documents fédéraux (recette)
+- Options de feuille de match, arbitres et compositions activées par défaut côté Régie ; une option décochée disparaît entièrement du site. Les permissions individuelles restent requises. Le lien vers la fiche fédérale reste indépendant. Migration partagée Régie v0.25.15 déjà appliquée à la base.
