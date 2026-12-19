@@ -6,6 +6,7 @@ import '@/components/site/season.css';
 import {Suspense} from 'react';
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import type {Metadata} from 'next';
 import {getSite,dateLabel,getTravel} from '@/lib/site';
 import {Container} from '@/components/ui/Container';
@@ -32,6 +33,7 @@ export default async function MatchPage({params,searchParams}:{params:Promise<{i
     </article>
     {!scored&&!/annul/i.test(m.match_status||'')&&<div className="ah-options"><a href={'/agenda/'+encodeURIComponent(m.team_id)+'?match='+encodeURIComponent(m.id)}>Ajouter ce match à mon agenda (.ics)</a></div>}
     <Suspense fallback={<p className="ah-match-note" role="status">Chargement des informations de la rencontre…</p>}><DeferredFacts match={m}/></Suspense>
+    <div className="ah-match-meal-wrap"><Link className="ah-match-meal-link" href="/partenaires?vue=carte&secteur=Restauration#carte-partenaires"><Image src="/images/mascotte-petite-faim.webp" alt="" width={56} height={56} className="ah-match-meal-mascot" unoptimized/><span>Une petite faim avant ou après le match ?</span><i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link></div>
     {!scored&&<Suspense fallback={null}><BeforeMatch match={m} groups={data.standings}/></Suspense>}
     <MatchPhotos matchId={m.id}/>
   </Container></main>;

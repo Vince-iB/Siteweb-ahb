@@ -94,3 +94,7 @@ Respect des positions absolues renvoyées par la Régie v0.25.20, y compris si u
 ## v1.1.7 — Annuaire et carte partenaires
 
 Bandeaux or vers ivoire, cadres bleu nuit, fonds de sous-groupes ivoire et cartouches bleus contrastés ; Le handball autrement. Aperçu cartographique passif à gauche de huit logos, carte interactive sur son onglet ; accès direct au filtre Restauration. Aucun changement de données, de Régie ou de migration.
+
+## v1.1.8 — Petite faim autour des matchs
+
+Sur chaque fiche rencontre, raccourci discret avec mascotte illustrée vers la carte des partenaires filtrée sur Restauration. Aucun changement de données, de Régie ou de migration.

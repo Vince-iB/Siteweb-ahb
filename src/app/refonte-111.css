@@ -235,3 +235,11 @@
 .ah-person-activity-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:5px;text-decoration:none!important}
 
 .ah-partner-category-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;border:1px solid #fff9}
+
+/* v1.1.8 — discreet partner restaurant shortcut on public match sheets. */
+.ah-match-meal-wrap{display:flex;justify-content:flex-end}
+.ah-match-meal-link{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:54px;padding:4px 12px 4px 6px;border:1px solid #d6ba72;border-radius:12px;background:#fff8e4;color:#14294a!important;text-decoration:none!important;font-size:.86rem;font-weight:750;line-height:1.25}
+.ah-match-meal-link:hover{background:#ffedb9;color:#102340!important;border-color:#ad7a20}
+.ah-match-meal-link .ah-match-meal-mascot{width:56px;height:56px;object-fit:contain;flex:0 0 56px}
+.ah-match-meal-link i{font-size:.72rem;color:#936c19;flex:none;margin-left:2px}
+@media(max-width:639px){.ah-match-meal-wrap{justify-content:center}.ah-match-meal-link{font-size:.8rem;gap:6px;padding-right:10px}.ah-match-meal-link .ah-match-meal-mascot{width:48px;height:48px;flex-basis:48px}}
