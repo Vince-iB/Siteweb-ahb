@@ -177,3 +177,6 @@ Contrôles : 298 tests Régie réussis (10 nouveaux), 22 modules de tests non ch
 - Annuaire équipes/activités, accès classements, actualités préfiltrées, page Horde dédiée, accès Rejoindre.
 - Lecture du menu séparée du chargement sportif, carte de la Horde sortie de l’accueil, déplacement chargé en différé. Aucune mise en cache persistante des données publiques sensibles ou sportives.
 - Aucune migration supplémentaire ; dépend de la migration staff v1.0.57 déjà appliquée. Recette preview requise avant production.
+
+### v1.1.1 — Recette navigation
+Branche `navigation-111` issue de v1.1.0. Aucun SQL, secret, réglage Vercel ni publication de données. Vérifier les tests, le build et la preview sur ordinateur/mobile avant toute promotion. Vérifier le basculement horaire Paris, le retour contextuel, les phases, les cartes, les filtres et les droits de publication. Les logos manquants doivent être corrigés dans le référentiel clubs, jamais recherchés automatiquement sur Internet.

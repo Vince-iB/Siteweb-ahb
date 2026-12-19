@@ -19,12 +19,12 @@ const defaultMetadata: Metadata = {
     "De nos Louveteaux aux Chasseurs, l'Ah'Kademie forme les jeunes handballeurs de l'Avignon Handball, de 3 à 17 ans.",
   alternates: { canonical: "/ahkademie" },
 };
-export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite(),"ahkademie");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
+export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite('directory'),"ahkademie");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
 
 
 const QUICK_LINKS = stageDesign.map((stage) => ({ href: `#${stage.slug}`, label: stage.name }));
 
-export default async function AhKademiePage() {const data=await getSite();const page=pageOf(data,"ahkademie");const ahKademieStages=stageDesign.map(stage=>({...stage,categories:[...data.teams.filter(t=>!isSenior(t)&&stage.slug===academyStage(t)),...data.activities.filter(a=>a.category===stage.slug&&!data.teams.some(t=>/baby/i.test(t.name)&&/baby/i.test(a.name)))].map(t=>({...teamItems([t])[0],shieldUrl:stage.icon,href:t.activity?`/activites/${t.id}`:`/equipes/${t.id}`}))}));
+export default async function AhKademiePage() {const data=await getSite('directory');const page=pageOf(data,"ahkademie");const ahKademieStages=stageDesign.map(stage=>({...stage,categories:[...data.teams.filter(t=>!isSenior(t)&&stage.slug===academyStage(t)),...data.activities.filter(a=>a.category===stage.slug&&!data.teams.some(t=>/baby/i.test(t.name)&&/baby/i.test(a.name)))].map(t=>({...teamItems([t])[0],shieldUrl:stage.icon,href:t.activity?`/activites/${t.id}`:`/equipes/${t.id}`}))}));
   return (
     <VisualPage slug="ahkademie" page={page} hero={<AhkademieVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="KADEMIE" />
@@ -62,7 +62,7 @@ export default async function AhKademiePage() {const data=await getSite();const 
                 </Reveal>
               </div>
             ))}
-          </div>
+          </div><div className="ah-directory-group mt-8"><h2>Beach Handball</h2><Link className="ah-gold-link" href="/beach-hand">Découvrir le Beach Handball</Link></div>
         </Container>
       </div>),
 'native-2':(<section className="stripes-dark relative overflow-hidden py-20 sm:py-24">

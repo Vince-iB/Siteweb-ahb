@@ -17,10 +17,10 @@ const defaultMetadata: Metadata = {
     "Les équipes séniors de l'Avignon Handball : Nationale 3, Excellence Région, Départementale et Loisirs, féminines et masculines.",
   alternates: { canonical: "/seniors" },
 };
-export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite(),"seniors");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
+export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite('directory'),"seniors");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
 
 
-export default async function SeniorsPage() {const data=await getSite();const seniorsTeams=teamItems(data.teams.filter(isSenior));const page=pageOf(data,"seniors");
+export default async function SeniorsPage() {const data=await getSite('directory');const seniorsTeams=teamItems(data.teams.filter(isSenior));const page=pageOf(data,"seniors");
   return (
     <VisualPage slug="seniors" page={page} hero={<SeniorsVisualHero count={seniorsTeams.length}/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="SÉNIORS" />

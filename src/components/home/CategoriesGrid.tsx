@@ -8,14 +8,14 @@ import { Reveal } from "@/components/ui/Reveal";
 
 const CATEGORIES = [
   {
-    name: "Ah'Kademie",
-    description: "Les jeunes pousses du club, de l'initiation à la compétition.",
+    name: "AH’KADÉMIE",
+    description: "Du Babyhand aux équipes nationales jeunes.",
     href: "/ahkademie",
     shield: "/images/logo-cat-ahkademie.png",
   },
   {
     name: "Seniors",
-    description: "Nos équipes séniors, féminines et masculines, en championnat.",
+    description: "Handball en compétition, féminin et masculin.",
     href: "/seniors",
     shield: "/images/logo-cat-seniors.png",
   },
@@ -27,7 +27,7 @@ const CATEGORIES = [
   },
   {
     name: "Beach'Hand",
-    description: "La version estivale du handball, sable et soleil.",
+    description: "Le handball sur sable.",
     href: "/beach-hand",
     shield: "/images/logo-cat-beachhand.png",
   },
@@ -41,8 +41,8 @@ const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.cate
   return (
     <section id="categories" className="scroll-mt-24 py-20 sm:py-28">
       <Container>
-        <div className="ah-home-categories-title"><h2 className="font-display uppercase text-4xl sm:text-5xl text-ink">NOS CATÉGORIES</h2><span aria-hidden="true"/></div>
-        <div className="ah-home-categories-grid grid grid-cols-2 gap-8 sm:grid-cols-4 sm:gap-6">
+        <div className="ah-home-categories-title"><h2 className="font-display uppercase text-4xl sm:text-5xl text-ink">TROUVE TON HANDBALL</h2><span aria-hidden="true"/></div>
+        <div className="ah-home-categories-grid ah-home-paths grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-4">
           {CATEGORIES.map((category, i) => (
             <Reveal key={category.name} delay={i * 0.08}>
               <Link href={category.href} className="ah-home-category-card group flex flex-col items-center text-center">
@@ -51,7 +51,7 @@ const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.cate
                   alt=""
                   width={320}
                   height={370}
-                  className="ah-home-category-shield h-48 w-auto drop-shadow-[0_15px_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-105 sm:h-72"
+                  className="ah-home-category-shield h-32 w-auto drop-shadow-[0_15px_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-105 sm:h-40"
                 />
                 <p style={{color:edits[`cat${i}TitleColor`]||undefined}} className="font-display text-2xl uppercase tracking-wide text-ink mt-4 transition-colors group-hover:text-club-gold ah-category-title">
                   <StudioText id="native-1" field={`cat${i}Title`}>{edits[`cat${i}Title`]||category.name}</StudioText>
@@ -62,7 +62,7 @@ const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.cate
               </Link>
             </Reveal>
           ))}
-        </div>
+        </div><div className="text-center mt-5"><Link href="/equipes" className="ah-gold-link">Toutes les équipes &amp; activités</Link></div>
       </Container>
     </section>
   );

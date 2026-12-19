@@ -25,7 +25,7 @@ export default function Atlas({rows,partners,week,onPick,selected,logo}){
  const [w,h]=size,v=view||fit(pts,w,h),n=2**v.z,tiles=[]
  for(let i=Math.floor((v.x-w/2)/256);i<=Math.floor((v.x+w/2)/256);i++)
   for(let j=Math.floor((v.y-h/2)/256);j<=Math.floor((v.y+h/2)/256);j++)
-   if(j>=0&&j<n)tiles.push(<img key={v.z+'-'+i+'-'+j} draggable={false} alt="" src={'https://tile.openstreetmap.org/'+v.z+'/'+((i%n+n)%n)+'/'+j+'.png'} style={{position:'absolute',maxWidth:'none',width:256,height:256,left:i*256-v.x+w/2,top:j*256-v.y+h/2}}/>)
+   if(j>=0&&j<n)tiles.push(<img key={v.z+'-'+i+'-'+j} className="ah-map-tile" loading="lazy" draggable={false} alt="" src={'https://tile.openstreetmap.org/'+v.z+'/'+((i%n+n)%n)+'/'+j+'.png'} style={{position:'absolute',maxWidth:'none',width:256,height:256,left:i*256-v.x+w/2,top:j*256-v.y+h/2}}/>)
  const pos=p=>{const [x,y]=project(p,v.z);return [x-v.x+w/2,y-v.y+h/2]}
  const pins=[],starts=new Map()
  for(const r of rows){
@@ -67,7 +67,7 @@ export default function Atlas({rows,partners,week,onPick,selected,logo}){
   const badge=partners?r.crest:r.away?r.crest:r.club||logo
   const image=badge?<img src={badge} alt=""/>:<b>{(partners?r.name:r.away?r.opponent:'Avignon')?.slice(0,2)}</b>
   const position={left:x,top:y,background:'white',color:'#11264d'}
-  if(partners&&group.length===1)return <a key={r.id} className="ah-pin" aria-label={label} title={label} style={position} href={r.site||'/partenaires/'+encodeURIComponent(r.id)} target={r.site?'_blank':undefined} rel="noreferrer">{image}</a>
+  if(partners&&group.length===1)return <a key={r.id} className="ah-pin" aria-label={label} title={label} style={position} href={'/partenaires/'+encodeURIComponent(r.id)} rel="noreferrer">{image}</a>
   const counts=[['win','victoires'],['draw','nuls'],['loss','défaites']].map(([key,title])=>({key,title,n:group.filter(a=>a.done&&a.outcome===key).length})).filter(a=>a.n)
   const pending=group.filter(a=>!a.done).length
   if(pending&&!partners)counts.push({key:'pending',title:'sans résultat',n:pending})

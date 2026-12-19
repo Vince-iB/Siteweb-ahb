@@ -1,8 +1,8 @@
 'use client'
 import {matchHref} from '../../lib/navigationContext.js'
 import React,{useEffect,useState} from 'react'
-import {homePulse,shiftDay} from '../../lib/homePulse.js'
-import {weekend,bilan,trips,unique,proximity} from '../../lib/horde.js'
+import {shiftDay,weekendStart} from '../../lib/homePulse.js'
+import {weekend,bilan,trips,unique,proximity,hordeWeekends,hordeInitialWeekend} from '../../lib/horde.js'
 import {travelLinks} from '../../lib/travelModel.js'
 import Atlas from './Atlas'
 import './horde.css'
@@ -12,11 +12,11 @@ const figureIcons={'Victoires':'trophy','Nuls':'equals','Défaites':'xmark','Tau
 function Figures({items}){return <div className="ah-figures">{items.map(([a,b])=><div key={a}><i aria-hidden="true" className={'fa-solid fa-'+(figureIcons[a]||'chart-simple')}/><strong>{b}</strong><span>{a}</span></div>)}</div>}
 function Recap({rows,all,origin}){
  const s=bilan(rows,all)
- if(!s.n)return <p>Aucun résultat publié pour cette sélection.</p>
+
  return <>
- <Figures items={[['Victoires',s.win],['Nuls',s.draw],['Défaites',s.loss],['Taux de victoire',Math.round(100*s.win/s.n)+' %']]}/>
- <div className="ah-scoreline">{[['futbol','Marqués',s.scored],['shield','Encaissés',s.against],['plus-minus','Écart',s.scored-s.against]].map(([icon,title,value])=><span key={title}><i className={'fa-solid fa-'+icon} aria-hidden="true"/> {value} <small>{title}</small></span>)}</div>
- <div className="ah-highlights">{[['Plus large victoire',s.best],['Meilleure attaque',s.attack],['Meilleure défense',s.defence]].map(([label,r],i)=>r&&<a key={label} href={matchHref(r.id,origin)}><i className={'fa-solid fa-'+['medal','bullseye','shield-halved'][i]} aria-hidden="true"/><small>{label}</small><strong>{r.score} ↗</strong>{r.name} · {r.opponent}</a>)}
+ <Figures items={[['Victoires',s.win],['Nuls',s.draw],['Défaites',s.loss],['Taux de victoire',s.n?Math.round(100*s.win/s.n)+' %':'—']]}/>
+ {!s.n&&<p className="ah-horde-status">{rows.length?"Résultats en attente de publication.":"Aucune rencontre pour cette sélection."}</p>}<div className="ah-scoreline">{[['futbol','Marqués',s.scored],['shield','Encaissés',s.against],['plus-minus','Écart',s.scored-s.against]].map(([icon,title,value])=><span key={title}><i className={'fa-solid fa-'+icon} aria-hidden="true"/> {value} <small>{title}</small></span>)}</div>
+ <div className="ah-highlights">{[['Plus large victoire',s.best],['Meilleure attaque',s.attack],['Meilleure défense',s.defence]].map(([label,r],i)=>r&&<a key={label} href={matchHref(r.id,origin)}><i className={'fa-solid fa-'+['medal','bullseye','shield-halved'][i]} aria-hidden="true"/><small>{label}</small><strong>{r.score}</strong>{r.name} · {r.opponent}</a>)}
  {s.streak&&<span><small>Série de victoires</small>{s.streak.name} · {s.streak.n}</span>}</div>
  </>
 }
@@ -27,18 +27,18 @@ function Directory({items,partners,origin}){
  <a className="ah-map-name" href={partners?'/partenaires/'+encodeURIComponent(r.id):matchHref(r.id,origin)}>
  {r.crest&&<img alt="" src={r.crest}/>}<span>{r.name}{!partners&&<small>{date(r.date)} {r.time} · {r.opponent} {r.score&&' · '+r.score}</small>}</span></a>
  <p>{partners?r.address||r.category:[r.venue,r.city,r.km!=null&&!r.skip?km(r.km)+' A/R':null].filter(Boolean).join(' · ')||'Lieu à confirmer'}{r.distance!=null?' · '+r.distance.toFixed(1)+' km à vol d’oiseau':''}</p>
- <div className="ah-directions">{link&&<><a href={link.google} target="_blank" rel="noreferrer">Google Maps ↗</a><a href={link.waze} target="_blank" rel="noreferrer">Waze ↗</a></>}
- {r.phone&&<a href={'tel:'+r.phone.replace(/[^+0-9]/g,'')}>Appeler</a>}{r.site&&<a href={r.site} target="_blank" rel="noreferrer">Site web ↗</a>}</div>
+ <div className="ah-directions">{link&&<><a href={link.google} target="_blank" rel="noreferrer">Google Maps</a><a href={link.waze} target="_blank" rel="noreferrer">Waze</a></>}
+ {r.phone&&<a href={'tel:'+r.phone.replace(/[^+0-9]/g,'')}>Appeler</a>}{r.site&&<a href={r.site} target="_blank" rel="noreferrer">Site web</a>}</div>
  </article>
  })}</div>
 }
-export function Horde({rows,day,mode,logo,complete,origin}){
+export function Horde({rows,day,clock,mode,logo,complete,origin}){
  const partners=mode==='partners',team=mode==='team',home=mode==='home'
- const pulse=homePulse([],day)
- const [tab,setTab]=useState(home?'bilan':mode),[sat,setSat]=useState(pulse.resultSaturday)
+ const activeWeekends=hordeWeekends(rows);
+ const [tab,setTab]=useState(home?'week':mode),[sat,setSat]=useState(()=>hordeInitialWeekend(rows,day,clock))
  const [category,choose]=useState(''),[side,change]=useState(''),[selected,pick]=useState([])
  const [here,locate]=useState(null),[notice,say]=useState(''),[frame,replay]=useState(null)
- const week=tab==='week',recap=tab==='bilan',season=tab==='season'
+ const week=tab==='week',recap=week,season=tab==='season'
  const base=partners?rows:team?rows.filter(r=>!r.skip):season?rows.filter(r=>!r.skip):weekend(rows,sat)
  let list=base.filter(r=>(!category||(season?r.team:r.category)===category)&&(!side||side===r.side))
  if(here)list=list.map(r=>({...r,distance:r.xy?proximity(here,r.xy):null})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity))
@@ -53,17 +53,17 @@ export function Horde({rows,day,mode,logo,complete,origin}){
   const t=setTimeout(()=>replay(frame+1),1050);return ()=>clearTimeout(t)
  },[frame,played.length])
  function reset(){pick([]);replay(null)}
- function switchTo(t){reset();choose('');change('');setTab(t);setSat(t==='week'?pulse.saturday:pulse.resultSaturday)}
+ function switchTo(t){reset();choose('');change('');setTab(t)}
  const label=date(shiftDay(sat,-1))+' – '+date(shiftDay(sat,1))
  const panel=home?'Sur les traces de la Horde':partners?'Nos partenaires à proximité':'À domicile et en déplacement'
  const known=visible.filter(r=>r.xy)
  const cards=selected.length?visible.filter(r=>selected.includes(r.id)):visible
  return <section className="ah-horde" id={home?'horde':partners?'carte-partenaires':'deplacements'}>
  <header><small>AVIGNON HANDBALL  /  {partners?'PARTENAIRES':team?'SAISON':'LA HORDE'}</small><h2>{panel}</h2></header>
- {home&&<div className="ah-tools">{[['bilan','Bilan du week-end'],['week','Carte du week-end'],['season','Carte de la saison']].map(([key,title])=><button key={key} aria-pressed={tab===key} onClick={()=>switchTo(key)}>{title}</button>)}</div>}
+ {home&&<div className="ah-tools">{[['week','Bilan & carte du week-end'],['season','Carte de la saison']].map(([key,title])=><button key={key} aria-pressed={tab===key} onClick={()=>switchTo(key)}>{title}</button>)}</div>}
  {!partners&&!complete&&<p>Certains résultats ou rencontres ne sont pas encore disponibles.</p>}
- {(week||recap)&&<div className="ah-tools"><button aria-label="Week-end précédent" onClick={()=>{reset();setSat(shiftDay(sat,-7))}}>←</button><b aria-live="polite">{label}</b><button aria-label="Week-end suivant" onClick={()=>{reset();setSat(shiftDay(sat,7))}}>→</button></div>}
- {!team&&!recap&&<div className="ah-tools">
+ {(week||recap)&&<div className="ah-tools"><button aria-label="Week-end précédent" disabled={!activeWeekends.some(w=>w<sat)} onClick={()=>{reset();setSat(activeWeekends.filter(w=>w<sat).at(-1)||sat)}}>←</button><b aria-live="polite">{label} {sat===weekendStart(day)&&day>=sat&&<small>· Week-end en cours</small>}</b><button aria-label="Week-end suivant" disabled={!activeWeekends.some(w=>w>sat)} onClick={()=>{reset();setSat(activeWeekends.find(w=>w>sat)||sat)}}>→</button></div>}
+ {!team&&<div className="ah-tools">
  <select aria-label={partners?'Secteur':season?'Équipe':'Catégorie'} value={category} onChange={e=>{reset();choose(e.target.value)}}><option value="">{partners?'Tous les secteurs':season?'Toutes les équipes':'Toutes les catégories'}</option>
  {unique(rows.map(r=>season?r.team:r.category)).sort().map(k=><option key={k} value={k}>{season?rows.find(r=>r.team===k)?.name:k}</option>)}</select>
  {week&&<select aria-label="Lieu" value={side} onChange={e=>{reset();change(e.target.value)}}><option value="">Tous les lieux</option><option value="home">Domicile</option><option value="away">Extérieur</option></select>}
@@ -75,20 +75,20 @@ export function Horde({rows,day,mode,logo,complete,origin}){
  }}>{here?'Annuler le tri':'Autour de moi'}</button>}</div>}
  {partners&&rows.some(r=>r.category==='Restauration')&&<aside className="ah-meal-panel"><button className="ah-meal" aria-pressed={meals} onClick={()=>{reset();choose(meals?'':'Restauration')}}><i className="fa-solid fa-utensils" aria-hidden="true"/> <span>Envie de manger avant ou après le match ?</span> <b aria-hidden="true">{meals?'×':'→'}</b></button>{meals&&<div className="ah-meal-logos">{rows.filter(r=>r.category==='Restauration').map(r=><a key={r.id} href={r.site||'/partenaires/'+encodeURIComponent(r.id)} target={r.site?'_blank':undefined} rel="noreferrer" title={r.name}>{r.crest?<img src={r.crest} alt={r.name}/>:r.name}</a>)}<button onClick={()=>{reset();choose('')}}>Tous les partenaires</button></div>}</aside>}
  {notice&&<p role="status">{notice}</p>}
- {recap?<Recap origin={origin} rows={list} all={rows}/>:<>
+ {recap&&<section className="ah-horde-recap"><h3>Bilan du week-end</h3><Recap origin={origin} rows={list} all={rows}/></section>}<>
  {!partners&&<>
- <Figures items={week?[['Matchs',list.length],['Gymnases',unique(list.map(r=>r.xy?.join(',')||r.venue)).length],['Domicile',list.filter(r=>r.side==='home').length],...(full(tally)?[['Km A/R',km(tally.km)]]:[['Extérieur',tally.n]])]:
- [['Victoires',stats.win],['Nuls',stats.draw],['Défaites',stats.loss],...(full(actual)?[['Km A/R',km(actual.km)]]:[['Matchs joués',stats.n]])]}/>
- {!partners&&tally.n>0&&(!full(tally)?<p className="ah-route-note"><i className="fa-solid fa-route" aria-hidden="true"/> {tally.known}/{tally.n} trajets calculés</p>:<div className="ah-route-note"><i className="fa-solid fa-route" aria-hidden="true"/> Moy. {km(tally.avg)} A/R{tally.max&&<> · Plus long <a href={matchHref(tally.max.id,origin)}>{tally.max.opponent} · {km(tally.max.km)} ↗</a></>}</div>)}
- {season&&<details><summary>Déplacements par équipe</summary>{unique(list.map(r=>r.team)).map(id=>{const group=list.filter(r=>r.team===id),s=trips(group.filter(r=>r.done));return <p key={id}><a href={'/equipes/'+id+'?onglet=deplacements'}>{group[0].name} → {s.n}{full(s)?' · '+km(s.km):''}</a></p>})}</details>}
+ {!recap&&<Figures items={week?[['Matchs',list.length],['Gymnases',unique(list.map(r=>r.xy?.join(',')||r.venue)).length],['Domicile',list.filter(r=>r.side==='home').length],...(full(tally)?[['Km A/R',km(tally.km)]]:[['Extérieur',tally.n]])]:
+ [['Victoires',stats.win],['Nuls',stats.draw],['Défaites',stats.loss],...(full(actual)?[['Km A/R',km(actual.km)]]:[['Matchs joués',stats.n]])]}/>}
+ {!partners&&tally.n>0&&(!full(tally)?<p className="ah-route-note"><i className="fa-solid fa-route" aria-hidden="true"/> {tally.known}/{tally.n} trajets calculés</p>:<div className="ah-route-note"><i className="fa-solid fa-route" aria-hidden="true"/> Moy. {km(tally.avg)} A/R{tally.max&&<> · Plus long <a href={matchHref(tally.max.id,origin)}>{tally.max.opponent} · {km(tally.max.km)}</a></>}</div>)}
+ {season&&<details><summary>Déplacements par équipe</summary><div className="ah-trips-grid">{unique(list.map(r=>r.team)).map(id=>{const group=list.filter(r=>r.team===id),s=trips(group.filter(r=>r.done));return <p key={id}><a href={'/equipes/'+id+'?onglet=deplacements'}><strong>{group[0].name}</strong> <b>{s.n}</b> déplacement{s.n>1?'s':''}{full(s)?' · '+km(s.km):''}</a></p>})}</div></details>}
  {team&&played.length>0&&<div className="ah-tools"><button onClick={()=>{pick([]);replay(frame==null?1:null)}}>{frame==null?'Rejouer la saison':'Voir toute la saison'}</button>{frame!=null&&<span>{date(played[frame-1].date)} · {played[frame-1].opponent} · {played[frame-1].score}</span>}</div>}
  </>}
  {!list.length?<p>Aucun élément pour cette sélection.</p>:<>
  {known.length<visible.length&&<p>{visible.length-known.length} sans localisation</p>}
- <Atlas key={[tab,sat,category,side,frame==null].join('/')} rows={known} partners={partners} week={week} logo={logo} selected={selected} onPick={pick}/>
+ {recap&&<h3 className="ah-horde-map-heading">Carte du week-end</h3>}<Atlas key={[tab,sat,category,side,frame==null].join('/')} rows={known} partners={partners} week={week} logo={logo} selected={selected} onPick={pick}/>
  {selected.length>0&&<div className="ah-tools"><button onClick={()=>pick([])}>Tout afficher</button></div>}
  {(!partners||selected.length>0||here||meals)&&<Directory origin={origin} items={cards} partners={partners}/>}
  </>}
- </>}
+ </>
  </section>
 }

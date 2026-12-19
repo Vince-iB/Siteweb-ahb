@@ -9,18 +9,18 @@ const formatDate=(value:string)=>{const d=new Date(value);return Number.isNaN(+d
 export function EditorialCard({category,title,date,href,excerpt,image,imageKind='photo',subtitle,byline,question,cta='Lire l’article complet',pages}:Props){
  const cover=safeEditorialUrl(image),formatted=formatDate(date);
  const [failedImage,setFailedImage]=useState('');
- return <article className="ah-editorial-card">
+ return <article className="ah-editorial-card ah-editorial-v111">{formatted&&<time className="ah-editorial-date" dateTime={date}>{formatted}</time>}
   <header className="ah-editorial-card-head">
    <small className="ah-editorial-card-category">{category}</small>
    <div className="ah-editorial-card-heading">
     <div className="ah-editorial-card-heading-text"><h2 title={title}>{title}</h2>{subtitle&&<p className="ah-editorial-card-subtitle">{subtitle}</p>}</div>
-    {cover&&failedImage!==cover&&<div className={'ah-editorial-card-thumb '+imageKind}><img src={cover} alt="" loading="lazy" onError={()=>setFailedImage(cover)}/></div>}
+    {imageKind!=='document'&&cover&&failedImage!==cover&&<div className={'ah-editorial-card-thumb '+imageKind}><img src={cover} alt="" loading="lazy" onError={()=>setFailedImage(cover)}/></div>}
    </div>
-   <div className="ah-editorial-card-meta">{byline&&<strong>{byline}</strong>}{formatted&&<time dateTime={date}>{formatted}</time>}{!!pages&&<span>{pages} page{pages>1?'s':''}</span>}</div>
+   <div className="ah-editorial-card-meta">{byline&&<strong>{byline}</strong>}{!!pages&&<span>{pages} page{pages>1?'s':''}</span>}</div>
   </header>
   <div className="ah-editorial-card-body">
-   <div className="ah-editorial-card-extract">{question&&<h3>{question}</h3>}<p>{excerpt|| (imageKind==='document'?'Retrouvez la coupure de presse dans son intégralité.':'Retrouvez le contenu complet de cette actualité.')}</p></div>
-   <Link href={href} className="ah-editorial-card-action" aria-label={cta+' : '+title}>{cta}<i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link>
+   <div className="ah-editorial-card-extract">{imageKind==='document'&&cover&&failedImage!==cover?<img className="ah-editorial-document-preview" src={cover} alt="Aperçu de la coupure de presse" loading="lazy" onError={()=>setFailedImage(cover)}/>:<>{question&&<h3>{question}</h3>}{excerpt&&<p>{excerpt}</p>}</>}</div>
+   <Link href={href} className="ah-editorial-card-action" aria-label={cta+' : '+title}>{cta}</Link>
   </div>
  </article>;
 }

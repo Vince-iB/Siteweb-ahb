@@ -1,7 +1,7 @@
 name: Continuité sportive — recette
 on:
   push:
-    branches: [ffh-phase-1055, team-staff-1057, navigation-110]
+    branches: [ffh-phase-1055, team-staff-1057, navigation-110, navigation-111]
 permissions:
   contents: read
 jobs:

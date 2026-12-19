@@ -57,13 +57,13 @@ export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds
               ))}
             </div>
           ) : (
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="popLayout">
               <motion.div
                 key={index}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
+                initial={{ x: "-100%", opacity: 0.9 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: "100%", opacity: 0.9 }}
+                transition={{ duration: 0.55, ease: "easeOut" }}
                 className="grid grid-cols-2 sm:grid-cols-4 gap-6"
               >
                 {current.map((partner) => (

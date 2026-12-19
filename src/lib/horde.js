@@ -1,4 +1,4 @@
-import {shiftDay,resolveHomeSide,ownResult} from './homePulse.js'
+import {shiftDay,resolveHomeSide,ownResult,weekendStart} from './homePulse.js'
 import {point} from './travelModel.js'
 export function fixtures(matches,teams,geo,day){
  const seen=new Set(),out=[]
@@ -55,4 +55,14 @@ export function bilan(rows,all=rows){
 export function proximity(a,b){
  const rad=Math.PI/180
  return 12742*Math.asin(Math.min(1,Math.sqrt(Math.sin((a[1]-b[1])*rad/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin((a[0]-b[0])*rad/2)**2)))
+}
+
+export function hordeWeekends(rows){
+ return unique(rows.filter(r=>!r.skip&&r.date&&[0,5,6].includes(new Date(r.date+'T12:00Z').getUTCDay())).map(r=>weekendStart(r.date))).sort();
+}
+export function hordeInitialWeekend(rows,day,clock='00:00'){
+ const current=weekendStart(day),active=hordeWeekends(rows);
+ const allowed=day>current||(day===current&&clock>='12:00')||weekend(rows,current).some(r=>r.done);
+ if(allowed&&active.includes(current))return current;
+ return active.filter(s=>s<current).at(-1)||active[0]||current;
 }

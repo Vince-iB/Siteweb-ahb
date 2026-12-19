@@ -10,10 +10,10 @@ import {getSite,dateLabel,getTravel} from '@/lib/site';
 import {Container} from '@/components/ui/Container';
 import {Crest,MatchFacts,competitionLabel} from '@/components/site/FederalSport';
 
-export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{const {id}=await params;const m=(await getSite()).matches.find(m=>m.id===id);return {title:m?`${m.home_name} – ${m.away_name}`:'Rencontre'};}
+export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{const {id}=await params;const m=(await getSite('sport')).matches.find(m=>m.id===id);return {title:m?`${m.home_name} – ${m.away_name}`:'Rencontre'};}
 async function DeferredFacts({match}:{match:SiteMatch}){const id=match.id;return <MatchFacts match={match} travel={await getTravel(id)}/>;}
 export default async function MatchPage({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{retour?:string}>}){
-  const {id}=await params;const data=await getSite();const m=data.matches.find(m=>m.id===id);if(!m)notFound();
+  const {id}=await params;const data=await getSite('sport');const m=data.matches.find(m=>m.id===id);if(!m)notFound();
   const team=data.teams.find(t=>t.id===m.team_id);
   const scored=m.home_score!=null&&m.away_score!=null;
   const back=matchReturn((await searchParams).retour,m.team_id,scored,team?.name);

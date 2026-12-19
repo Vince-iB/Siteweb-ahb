@@ -22,7 +22,7 @@ const defaultMetadata: Metadata = {
     "Histoire, projet technique et valeurs de l'Avignon Handball : la force d'un clan depuis 1971.",
   alternates: { canonical: "/projet-club" },
 };
-export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite(),"projet-club");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
+export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite('club'),"projet-club");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
 
 
 const QUICK_LINKS = [
@@ -32,7 +32,7 @@ const QUICK_LINKS = [
   { href: "#installations", label: "Installations" },
 ];
 
-export default async function ProjetClubPage() {const data=await getSite();const page=pageOf(data,"projet-club");const ffhbLabels=data.labels;const history=data.settings.historyMilestones??clubHistory;const technical=data.settings.technicalSections;
+export default async function ProjetClubPage() {const data=await getSite('club');const page=pageOf(data,"projet-club");const ffhbLabels=data.labels;const history=data.settings.historyMilestones??clubHistory;const technical=data.settings.technicalSections;
   return (
     <VisualPage slug="projet-club" page={page} hero={<ProjetClubVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="CLUB" />
@@ -40,11 +40,11 @@ export default async function ProjetClubPage() {const data=await getSite();const
 
         <Container className="relative space-y-24 sm:space-y-32">
           <div id="histoire" className="scroll-mt-24">
-            <SectionTitle visualTitle="historyTitle" eyebrow="Depuis 1971" title="NOTRE HISTOIRE" align="left" />
+            <SectionTitle visualTitle="historyTitle" eyebrow="Depuis 1971" title="HISTOIRE & PALMARÈS" align="left" />
 
-            <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 mt-14 items-start">
+            <div className="ah-project-history mt-8">
               <ProjectHistory fallback={history}/>
-              <Reveal delay={0.15} className="lg:sticky lg:top-24">
+              <Reveal delay={0.15} className="ah-history-gallery">
                 <div className="clip-corner relative aspect-[4/3] w-full overflow-hidden drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]">
                   <NativeImage field="historyImage"
                     src="/images/1-scaled.jpg"
@@ -104,11 +104,11 @@ export default async function ProjetClubPage() {const data=await getSite();const
               </Reveal>
             </div></ProjectTechnical>
 
-            <Reveal delay={0.16} className="mt-14">
+            <Reveal delay={0.16} className="mt-14" >
               <p className="font-subtitle text-sm tracking-[0.2em] text-club-gold uppercase mb-4">
                 Nos labels officiels FFHandball
               </p>
-              <ul className="flex flex-wrap gap-3">
+              <ul id="labels" className="flex flex-wrap gap-3 scroll-mt-24">
                 {ffhbLabels.map((label) => (
                   <li
                     key={label.id}
@@ -158,7 +158,7 @@ export default async function ProjetClubPage() {const data=await getSite();const
         <Container className="relative">
           <SectionTitle visualTitle="facilitiesTitle" eyebrow="Nos terrains" title="LES INSTALLATIONS" />
 
-          <div className="mt-8"><Facilities data={clubLifeData(data)} overview/></div>
+          <div className="mt-6"><Link href="/installations" className="ah-gold-link">Découvrir nos gymnases</Link></div>
         </Container>
       </div>),
 'native-4':(<section className="relative overflow-hidden py-20 sm:py-28">

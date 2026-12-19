@@ -86,7 +86,7 @@ export function SplitTable({team,groups,children}){
  const [mode,change]=useState('all'),[pool,pick]=useState(groups[0]?.id);
  const data=usePool(team,pool,mode!=='all');
  if(!groups.length)return children;
- return <><div className="ah-season">
+ return <><div className="ah-season ah-standing-controls">
  <Options items={[['all','Général'],['home','Domicile'],['away','Extérieur']]} value={mode} change={change}/>
  {mode!=='all'&&<><select aria-label="Poule du classement" value={pool} onChange={e=>pick(e.target.value)}>{groups.map(g=><option key={g.id} value={g.id}>{g.label}</option>)}</select>
  <p>Bilan sportif indicatif · 3 points par victoire, 2 par nul, 1 par défaite. Départage par différence de buts puis attaque. Seul le général fait foi.</p>
