@@ -1,3 +1,4 @@
+import {DescriptionText} from '@/components/site/DescriptionText';
 import {NativeText} from "@/components/site/VisualPage";
 import {VisualPage} from '@/components/site/VisualPage';
 import {AhkademieVisualHero} from '@/components/site/OriginalVisualHeroes';
@@ -55,7 +56,7 @@ export default async function AhKademiePage() {const data=await getSite('directo
                   </div>
 
                   <p className="font-sans text-ink-muted mt-4 max-w-xl leading-relaxed">
-                    {stage.description}
+                    <DescriptionText value={stage.description}/>
                   </p>
 
                   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">{stage.categories.map(category=><TeamCard key={category.slug} team={category} badge={false}/>)}</div>

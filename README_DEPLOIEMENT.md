@@ -185,3 +185,6 @@ La preview v1.1.1 rapproche le calcul serveur de Supabase (Paris, cdg1 dans verc
 
 ### v1.1.2 — Affichage des documents fédéraux (recette)
 - Options de feuille de match, arbitres et compositions activées par défaut côté Régie ; une option décochée disparaît entièrement du site. Les permissions individuelles restent requises. Le lien vers la fiche fédérale reste indépendant. Migration partagée Régie v0.25.15 déjà appliquée à la base.
+
+### v1.1.3
+Recette coordonnée avec Régie 0.25.17 et ses deux migrations complémentaires Photos de match. Vérifier la lisibilité des formats et la galerie avant promotion. Le site et la Régie doivent être promus ensemble avant publication de texte mis en forme.

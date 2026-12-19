@@ -1,3 +1,4 @@
+import {MatchPhotos} from '@/components/site/MatchPhotos';
 import {matchReturn} from '@/lib/navigationContext';
 import type {SiteMatch} from '@/lib/site';
 import BeforeMatch from '@/components/site/BeforeMatch';
@@ -32,5 +33,6 @@ export default async function MatchPage({params,searchParams}:{params:Promise<{i
     {!scored&&!/annul/i.test(m.match_status||'')&&<div className="ah-options"><a href={'/agenda/'+encodeURIComponent(m.team_id)+'?match='+encodeURIComponent(m.id)}>Ajouter ce match à mon agenda (.ics)</a></div>}
     <Suspense fallback={<p className="ah-match-note" role="status">Chargement des informations de la rencontre…</p>}><DeferredFacts match={m}/></Suspense>
     {!scored&&<Suspense fallback={null}><BeforeMatch match={m} groups={data.standings}/></Suspense>}
+    <MatchPhotos matchId={m.id}/>
   </Container></main>;
 }

@@ -1,4 +1,5 @@
 "use client";
+import {DescriptionText} from '@/components/site/DescriptionText';
 import {cleanPosition} from '@/lib/visualPageModel';
 import Image from 'next/image';
 import {Container} from '@/components/ui/Container';
@@ -42,7 +43,7 @@ export function ProjetClubVisualHero(){const page=useVisualPage();return (<secti
           <p className="font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase mt-4">
             La Force d&apos;un Clan
           </p>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro||<>
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro?<DescriptionText value={page.intro}/>:<>
             Du cœur du Vaucluse aux parquets de France — l&apos;histoire d&apos;un club qui grandit
             sans jamais oublier ses valeurs.
           </>}</StudioText></p>
@@ -90,7 +91,7 @@ export function AhkademieVisualHero(){const page=useVisualPage();return (<sectio
           <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5"><StudioText id="hero" field="title">{page?.title&&page.title!=='Ah’Kademie'?page.title:<> 
             L&apos;AH&apos;<span className="text-club-yellow">KADEMIE</span>
            </>}</StudioText></h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro||<>
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro?<DescriptionText value={page.intro}/>:<>
             De nos Louveteaux aux Chasseurs, l&apos;Ah&apos;Kademie est le cœur battant du club. Chaque
             catégorie est encadrée par des éducateurs passionnés qui transmettent bien plus que du
             handball&nbsp;: des valeurs, une ambition, un caractère.
@@ -139,7 +140,7 @@ export function SeniorsVisualHero({count}:{count:number}){const page=useVisualPa
           <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5"><StudioText id="hero" field="title">{page?.title&&page.title!=='Les Séniors'?page.title:<> 
             LES <span className="text-club-yellow">SÉNIORS</span>
            </>}</StudioText></h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro||<>
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro?<DescriptionText value={page.intro}/>:<>
             De la Départementale à la Nationale 3, nos équipes seniors portent haut les couleurs
             d&apos;Avignon chaque week-end.
           </>}</StudioText></p>
@@ -175,7 +176,7 @@ export function ActualitesVisualHero(){const page=useVisualPage();return (<secti
           <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5"><StudioText id="hero" field="title">{page?.title&&page.title!=='Actualités'?page.title:<> 
             ACTUALITÉS
            </>}</StudioText></h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro||<>
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro?<DescriptionText value={page.intro}/>:<>
             Vie du club, équipes, événements&nbsp;: tout ce qui se passe à l&apos;Avignon Handball,
             saison après saison.
           </>}</StudioText></p>
@@ -211,7 +212,7 @@ export function PartenairesVisualHero(){const page=useVisualPage();return (<sect
           <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5"><StudioText id="hero" field="title">{page?.title&&page.title!=='Nos partenaires'?page.title:<> 
             NOS PARTENAIRES
            </>}</StudioText></h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro||<>
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro?<DescriptionText value={page.intro}/>:<>
             Le club avance aussi grâce à eux. Un grand merci aux entreprises et commerçants qui
             soutiennent l&apos;Avignon Handball saison après saison.
           </>}</StudioText></p>
@@ -247,7 +248,7 @@ export function ContactVisualHero(){const page=useVisualPage();return (<section 
           <h1 className="font-display text-6xl sm:text-7xl leading-[0.95] text-white mt-5"><StudioText id="hero" field="title">{page?.title&&page.title!=='Contact'?page.title:<> 
             NOUS <span className="text-club-yellow">CONTACTER</span>
            </>}</StudioText></h1>
-          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro||<>
+          <p className="font-sans text-lg text-club-text mt-4 max-w-xl leading-relaxed"><StudioText id="hero" field="intro">{page?.intro?<DescriptionText value={page.intro}/>:<>
             Une question, une demande de renseignement ou l&apos;envie de rejoindre le club&nbsp;?
             Notre équipe est à votre disposition.
           </>}</StudioText></p>

@@ -302,3 +302,9 @@ Complément : migration `20261217180731_public_hall_backfill.sql` appliquée à 
 
 ### v1.1.2 — Affichage des documents fédéraux (recette)
 - Options de feuille de match, arbitres et compositions activées par défaut côté Régie ; une option décochée disparaît entièrement du site. Les permissions individuelles restent requises. Le lien vers la fiche fédérale reste indépendant. Migration partagée Régie v0.25.15 déjà appliquée à la base.
+
+## v1.1.3 — Fiches équipe, descriptions et photos de match (recette)
+- Bandeau photo/encadrement indépendant du texte, hauteur pilotée par la photo ; adjoints compacts et défilement interne.
+- Matchs de l’équipe : adversaire seul, domicile/extérieur et score du point de vue de l’équipe ; liste club inchangée. Annuaire bleu et or.
+- Mise en forme limitée et interprétée sans HTML : gras, italique, souligné, couleurs hexadécimales et six polices. Les anciens textes restent inchangés. Activer les mises en forme seulement après promotion coordonnée du site et de la Régie, car les anciens affichages peuvent afficher les balises.
+- Photos : dépôt volontaire selon les horaires de la rencontre (Paris), code individuel par rencontre, JPEG 1 400 px / 350 ko max, validation par administrateur, galerie et retrait. Dépend de la migration Régie v0.25.17. Aucun dépôt ouvert par défaut.

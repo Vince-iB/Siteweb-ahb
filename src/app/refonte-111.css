@@ -154,3 +154,45 @@
 .ah-training-container{padding-block:14px 28px!important}.ah-training-view .ah-training-day>h3{font-size:1.04rem;line-height:1.15;padding:6px 8px}.ah-team-page .ah-team-next-summary .ah-compact-match{padding:10px}.ah-home-paths{padding-top:0}
 
 .ah-home-practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ah-home-practice-group{padding:10px 12px 12px;border:1px solid #c1cde0;background:#f1f5fa;border-radius:10px}.ah-home-practice-group>h3{font-size:.89rem;font-weight:800;color:#183558;margin:0 0 9px}.ah-home-practice-group .ah-home-category-shield{height:clamp(72px,9vw,115px)!important}.ah-home-practice-group:nth-child(2) .ah-home-category-shield{height:clamp(65px,8vw,95px)!important}.ah-home-practice-group:nth-child(2) .ah-home-category-description{font-size:.78rem}.ah-home-practice-group .ah-category-title{margin-top:8px}.ah-home-practice-group .ah-home-category-description{margin-top:4px}@media(max-width:767px){.ah-home-practice-grid{grid-template-columns:1fr;gap:8px}}
+
+/* v1.1.3 — photo defines the row height; descriptions never stretch it. */
+.ah-team-page .ah-team-intro.ah-team-balanced{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch}
+.ah-team-balanced .ah-team-group .ah-photo-crop{display:block;flex:none}
+.ah-team-balanced .ah-team-group .ah-photo-crop figure{min-height:0;aspect-ratio:16/9;flex:none}
+.ah-team-balanced .ah-team-staff-shell{position:relative;min-width:0;min-height:0}
+.ah-team-balanced .ah-team-staff-shell>.ah-team-staff{position:absolute;inset:0;min-height:0;height:100%;overflow:hidden}
+.ah-team-balanced .ah-team-staff h2{flex:none}
+.ah-team-balanced .ah-team-staff .ah-coach-list{display:flex;flex-direction:column;justify-content:flex-start;overflow:auto;min-height:0;scrollbar-color:#d6aa46 #132a4d;scrollbar-width:thin}
+.ah-team-balanced .ah-team-staff .ah-coach-list .ah-coach-card{flex:1 0 auto;min-height:45px;padding:7px 10px!important}
+.ah-team-balanced .ah-coaches-dense .ah-coach-list .ah-coach-assistant{flex:0 0 auto;min-height:32px;padding:4px 9px!important;display:block}
+.ah-team-balanced .ah-coaches-dense .ah-coach-assistant>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ah-team-balanced .ah-coaches-dense .ah-coach-main{flex:0 0 auto;min-height:54px}
+.ah-team-photo-placeholder{aspect-ratio:16/9;display:grid;place-content:center;justify-items:center;gap:8px;background:linear-gradient(140deg,#172e51,#244b7f);color:#e4e9f4}
+.ah-team-photo-placeholder img{width:clamp(48px,9vw,100px);height:auto;object-fit:contain}
+.ah-team-description{margin:12px 0 0;padding:16px 20px;background:#f0f4fa;color:#172e51;border-radius:8px;border-left:4px solid #e5ad28;font-size:.95rem;line-height:1.55}
+.ah-team-description>div{display:block}
+.ah-team-description p{margin:0 0 .65rem}
+.ah-team-description p:last-child{margin-bottom:0}
+.ah-match-grid>.ah-focused-match{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+.ah-focused-match .ah-match-card-meta>strong{display:flex;gap:6px;align-items:center;font-size:.98rem}
+.ah-opponent-layout{display:flex;flex-direction:column;gap:8px;text-align:left}
+.ah-opponent{display:flex;gap:10px;align-items:center;min-width:0}
+.ah-opponent img{width:52px!important;height:52px!important;object-fit:contain;flex:none}
+.ah-opponent span{font-size:clamp(.97rem,1.45vw,1.32rem)!important;font-weight:800;line-height:1.15;color:white;overflow-wrap:anywhere}
+.ah-focused-score{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:center}
+.ah-focused-score b{font-size:1.6rem;line-height:1;color:#f3c653}
+.ah-focused-score small{font-size:.68rem;color:#d9e3f3}
+.ah-directory-group{padding:10px 12px 14px;background:#dce7f3;border:1px solid #aebfd8;border-radius:10px;margin-bottom:16px}
+.ah-directory-group>h2{background:#193963;color:#ffdc84!important;margin:0 0 10px;border-radius:6px;font-size:1.35rem}
+.ah-directory-card{background:linear-gradient(125deg,#152f56,#28528a);border:1px solid #365985;border-left:3px solid #e5ad28;color:#fff!important;box-shadow:0 2px 6px #0f24451c;min-height:98px}
+.ah-directory-card h3{color:#fff!important;font-size:1.35rem}
+.ah-directory-card p{color:#dfebfa!important}
+.ah-directory-card span{color:#f5cf68!important}
+.ah-directory-card:hover{background:#1d406d;border-color:#e5ad28;box-shadow:0 3px 8px #132a4733}
+.ah-directory-visual{background:#f3f6fb;border:1px solid #ffffff50}
+.ah-directory-academy{background:#c9d9ed;padding:12px;border-color:#a9bdd7}
+.ah-directory-academy .ah-directory-group{background:#e5edf7;margin:12px 0 0}
+@media(max-width:767px){.ah-team-page .ah-team-intro.ah-team-balanced{grid-template-columns:1fr}.ah-team-balanced .ah-team-staff-shell{container-type:inline-size}.ah-team-balanced .ah-team-staff-shell>.ah-team-staff{position:relative;height:min(360px,calc(56.25cqw + 44px));min-height:0}.ah-team-balanced .ah-team-group .ah-photo-crop figure{min-height:0}.ah-team-description{padding:13px;font-size:.9rem}.ah-directory-group{padding:8px}.ah-directory-card h3{font-size:1.13rem}}
+@media(max-width:420px){.ah-match-grid>.ah-focused-match{grid-template-columns:1fr}.ah-opponent img{width:44px!important;height:44px!important}.ah-opponent-layout{flex-direction:row;align-items:center;justify-content:space-between}.ah-directory-academy{padding:8px}}
+.ah-collab-photos{display:grid;gap:14px}.ah-collab-photos form{display:grid;gap:10px;max-width:640px}.ah-collab-photos form label:not(.ah-photo-consent){display:grid;gap:6px}.ah-collab-photos input:not([type=checkbox]){background:white;color:#10204a;border:1px solid #aebbd2;border-radius:6px;padding:8px;max-width:100%}.ah-collab-photos .ah-photo-consent{display:flex;align-items:flex-start;gap:8px}.ah-collab-photos .ah-action{width:fit-content}.ah-collab-photos .ah-photo-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.ah-team-balanced .ah-coach-list:has(.ah-coach-card:only-child) .ah-coach-card{flex:1;align-items:center;justify-content:center;flex-direction:column;text-align:center}.ah-team-balanced .ah-coach-list:has(.ah-coach-card:only-child) .ah-coach-card img{width:clamp(64px,9vw,115px);height:clamp(64px,9vw,115px);object-fit:contain}.ah-team-balanced .ah-coach-list:has(.ah-coach-card:only-child) .ah-coach-card strong{font-size:1.15rem}

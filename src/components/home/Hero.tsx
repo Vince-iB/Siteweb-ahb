@@ -1,4 +1,5 @@
 "use client";
+import {DescriptionText} from '@/components/site/DescriptionText';
 
 import Image from "next/image";
 import Link from "next/link";
@@ -66,7 +67,7 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
             {settings.slogan||"La Force d'un Clan"}
           </p>
           <p className="ah-home-hero-intro font-sans text-lg text-club-text mt-4 max-w-md leading-relaxed">
-            {banner?.subtitle||settings.publicIntro||"Du cœur du Vaucluse aux parquets de France, l’Avignon Handball cultive l’exigence, forme des générations de passionnés et fait vibrer toute une ville."}
+            <DescriptionText value={banner?.subtitle||settings.publicIntro||"Du cœur du Vaucluse aux parquets de France, l’Avignon Handball cultive l’exigence, forme des générations de passionnés et fait vibrer toute une ville."}/>
           </p>
 
           <div className="ah-home-hero-actions flex flex-wrap gap-4 mt-8">

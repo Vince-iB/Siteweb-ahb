@@ -1,4 +1,5 @@
 'use client';
+import {DescriptionText} from '@/components/site/DescriptionText';
 import Link from 'next/link';
 import {useState} from 'react';
 import {safeEditorialUrl} from '@/lib/editorialModel';
@@ -19,7 +20,7 @@ export function EditorialCard({category,title,date,href,excerpt,image,imageKind=
    <div className="ah-editorial-card-meta">{byline&&<strong>{byline}</strong>}{!!pages&&<span>{pages} page{pages>1?'s':''}</span>}</div>
   </header>
   <div className="ah-editorial-card-body">
-   <div className="ah-editorial-card-extract">{imageKind==='document'&&cover&&failedImage!==cover?<img className="ah-editorial-document-preview" src={cover} alt="Aperçu de la coupure de presse" loading="lazy" onError={()=>setFailedImage(cover)}/>:<>{question&&<h3>{question}</h3>}{excerpt&&<p>{excerpt}</p>}</>}</div>
+   <div className="ah-editorial-card-extract">{imageKind==='document'&&cover&&failedImage!==cover?<img className="ah-editorial-document-preview" src={cover} alt="Aperçu de la coupure de presse" loading="lazy" onError={()=>setFailedImage(cover)}/>:<>{question&&<h3>{question}</h3>}{excerpt&&<p><DescriptionText value={excerpt}/></p>}</>}</div>
    <Link href={href} className="ah-editorial-card-action" aria-label={cta+' : '+title}>{cta}</Link>
   </div>
  </article>;
