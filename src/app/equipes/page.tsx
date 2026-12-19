@@ -11,7 +11,7 @@ export default async function TeamsPage({searchParams}:{searchParams:Promise<{vu
  const rows=[...d.teams,...(!sport?d.activities:[])].map(t=>{
   const label=[t.name,t.category,t.group].filter(Boolean).join(' ');
   const stage=ahKademieStages.find(s=>s.slug===academyStage(t)||s.slug===t.category);
-  const beach=/beach/i.test(label),loisir=/loisir/i.test(label),baby=/baby|louveteau/i.test(label);
+  const beach=/beach/i.test(label),loisir=/loisir/i.test(label),baby=/baby/i.test(t.name);
   const group=beach?'Les autres activités':loisir?'Seniors':baby?'Les Louveteaux':stage?.name||(isSenior(t)?'Seniors':t.activity?'Les autres activités':'Autres équipes');
   const convention=d.conventions.find(c=>c.team_refs.includes(t.id));
   const badge=beach?'/images/logo-cat-beachhand.png':loisir?'/images/logo-cat-loisirs.png':stage?.icon||'/images/logo-cat-seniors.png';
