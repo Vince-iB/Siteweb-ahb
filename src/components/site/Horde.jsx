@@ -32,11 +32,11 @@ function Directory({items,partners,origin}){
  </article>
  })}</div>
 }
-export function Horde({rows,day,clock,mode,logo,complete,origin}){
+export function Horde({rows,day,clock,mode,logo,complete,origin,initialCategory=''}){
  const partners=mode==='partners',team=mode==='team',home=mode==='home'
  const activeWeekends=hordeWeekends(rows);
  const [tab,setTab]=useState(home?'week':mode),[sat,setSat]=useState(()=>hordeInitialWeekend(rows,day,clock))
- const [category,choose]=useState(''),[side,change]=useState(''),[selected,pick]=useState([])
+ const [category,choose]=useState(partners?initialCategory:''),[side,change]=useState(''),[selected,pick]=useState([])
  const [here,locate]=useState(null),[notice,say]=useState(''),[frame,replay]=useState(null)
  const week=tab==='week',recap=week,season=tab==='season'
  const base=partners?rows:team?rows.filter(r=>!r.skip):season?rows.filter(r=>!r.skip):weekend(rows,sat)
@@ -73,7 +73,7 @@ export function Horde({rows,day,clock,mode,logo,complete,origin}){
  say('Recherche de votre position…')
  navigator.geolocation.getCurrentPosition(p=>{locate([p.coords.longitude,p.coords.latitude]);say('Tri par proximité · position utilisée sur cet appareil uniquement');pick([])},()=>say('Position indisponible. Tous les partenaires restent consultables.'),{timeout:8000})
  }}>{here?'Annuler le tri':'Autour de moi'}</button>}</div>}
- {partners&&rows.some(r=>r.category==='Restauration')&&<aside className="ah-meal-panel"><button className="ah-meal" aria-pressed={meals} onClick={()=>{reset();choose(meals?'':'Restauration')}}><i className="fa-solid fa-utensils" aria-hidden="true"/> <span>Envie de manger avant ou après le match ?</span> <b aria-hidden="true">{meals?'×':'→'}</b></button>{meals&&<div className="ah-meal-logos">{rows.filter(r=>r.category==='Restauration').map(r=><a key={r.id} href={r.site||'/partenaires/'+encodeURIComponent(r.id)} target={r.site?'_blank':undefined} rel="noreferrer" title={r.name}>{r.crest?<img src={r.crest} alt={r.name}/>:r.name}</a>)}<button onClick={()=>{reset();choose('')}}>Tous les partenaires</button></div>}</aside>}
+ {partners&&rows.some(r=>r.category==='Restauration')&&<aside className="ah-meal-panel"><button className="ah-meal" aria-pressed={meals} onClick={()=>{reset();choose(meals?'':'Restauration')}}><i className="fa-solid fa-utensils" aria-hidden="true"/> <span>Une petite ou une grande faim ?</span> <b aria-hidden="true">{meals?'×':'→'}</b></button>{meals&&<div className="ah-meal-logos">{rows.filter(r=>r.category==='Restauration').map(r=><a key={r.id} href={r.site||'/partenaires/'+encodeURIComponent(r.id)} target={r.site?'_blank':undefined} rel="noreferrer" title={r.name}>{r.crest?<img src={r.crest} alt={r.name}/>:r.name}</a>)}<button onClick={()=>{reset();choose('')}}>Tous les partenaires</button></div>}</aside>}
  {notice&&<p role="status">{notice}</p>}
  {recap&&<section className="ah-horde-recap"><h3>Bilan du week-end</h3><Recap origin={origin} rows={list} all={rows}/></section>}<>
  {!partners&&<>

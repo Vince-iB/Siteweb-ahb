@@ -203,17 +203,35 @@
 .ah-directory-page .text-ink-muted{color:#d8e6f9!important}
 .ah-directory-page .ah-filter-panel{background:#18365b!important;color:#fff;border:1px solid #576c89}
 .ah-directory-page .ah-filter-panel label{color:#f5d477!important}
-.ah-directory-page .ah-directory-academy{background:#112b4d;border:1px solid #9a783b;padding:12px}
-.ah-directory-page .ah-directory-academy>h2{border-bottom:1px solid #d5ab52;background:linear-gradient(95deg,#102340,#244c7d);color:#f5d477!important}
-.ah-directory-page .ah-directory-group{background:#18375e;border-color:#41628a}
-.ah-directory-page .ah-directory-group>h2{background:#214873;color:#f5d477!important}
-.ah-directory-page .ah-directory-visual{background:#dce7f3}
-.ah-partners-directory-grid .ah-partners-map-tile{grid-column:span 2;grid-row:span 2;min-width:0}
-.ah-partners-map-tile .ah-horde{height:100%;margin:0!important}
+/* v1.1.7 — gold section bars, ivory group surrounds and a compact partner map. */
+.ah-directory-page .ah-directory-academy{background:#091b36;border:1px solid #c5a45b;padding:10px;margin-bottom:16px}
+.ah-directory-page .ah-directory-academy>h2{border:1px solid #edcd7c;background:linear-gradient(100deg,#efbd48,#fff4d8 92%);color:#102340!important;margin:0;padding:8px 14px}
+.ah-directory-page .ah-directory-group{background:#f8f6f0;border-color:#d8c99e;padding:8px}
+.ah-directory-page .ah-directory-group>h2{background:#102743;color:#f5d477!important}
+.ah-directory-page .ah-directory-card{background:linear-gradient(120deg,#214574,#30629a);border-color:#40668e;border-left:3px solid #e5ad28}
+.ah-directory-page .ah-directory-card:hover{background:#1b3c66;border-color:#d4a642}
+.ah-directory-page .ah-directory-visual{background:#fffdf8}
+.ah-partners-overview{--partner-logo-height:clamp(90px,9vw,116px);--partner-logo-gap:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--partner-logo-gap);align-items:stretch;margin-bottom:var(--partner-logo-gap)}
+.ah-partners-logo-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--partner-logo-height);gap:var(--partner-logo-gap);min-height:calc(4 * var(--partner-logo-height) + 3 * var(--partner-logo-gap))}
+.ah-partners-logo-mosaic>*,.ah-partners-logo-mosaic>*>a{height:100%;min-height:0}
+.ah-partners-directory-grid.ah-partners-logo-mosaic .ah-partner-card-logo{height:100%!important;padding:9px}
+.ah-partners-map-tile{position:relative;min-width:0;min-height:0}
+.ah-partners-map-preview{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:14px;background:linear-gradient(115deg,#061938,#103570 78%,#0a2856);border-top:4px solid #ffc942;border-radius:4px 20px;color:white;overflow:hidden}
+.ah-partners-map-preview header small{font-weight:750;color:#ffda77;letter-spacing:.08em;font-size:11px}
+.ah-partners-map-preview header h2{color:#fff;font:900 clamp(19px,2.1vw,30px)/1.1 var(--font-display,Arial),sans-serif;text-transform:uppercase;margin:4px 0}
+.ah-partners-preview-meal{display:flex;gap:8px;align-items:center;padding:8px 10px;background:linear-gradient(115deg,#ffd968,#ffbf35);color:#0b2854!important;font-weight:800;font-size:clamp(12px,1.3vw,16px);border-radius:12px 3px;text-decoration:none}
+.ah-partners-preview-meal span:nth-child(2){flex:1}
+.ah-partners-preview-map{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:10px;background:#dce7ea;color:#132a4d}
+.ah-partners-preview-map .ah-atlas.ah-atlas-preview{height:100%;min-height:0;touch-action:auto;cursor:pointer}
+.ah-atlas-preview .ah-pin{width:26px;height:26px;border-width:2px;pointer-events:none}
+.ah-atlas-preview .ah-pin img{width:19px;height:19px}
+.ah-partners-preview-map-link{position:absolute;inset:0;z-index:3;cursor:pointer}
+.ah-partners-preview-map-link:focus-visible{outline:3px solid #ffc943;outline-offset:-3px}
+.ah-partners-preview-map .ah-atlas small{z-index:4}
 .ah-partners-directory-grid .ah-tier-major{border:2px solid #b98a28!important}
 .ah-partners-directory-grid .ah-tier-premium{border:1px solid #b98a28!important}
-@media(max-width:639px){.ah-partners-directory-grid .ah-partners-map-tile{grid-column:1/-1;grid-row:auto}}
-
+@media(max-width:639px){.ah-partners-overview{grid-template-columns:1fr}.ah-partners-map-tile{height:340px}.ah-partners-logo-mosaic{min-height:0}.ah-directory-page .ah-directory-academy{padding:7px}.ah-directory-page .ah-directory-academy>h2{font-size:1.75rem}}
+ 
 .ah-person-activity-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:5px;text-decoration:none!important}
 
 .ah-partner-category-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;border:1px solid #fff9}

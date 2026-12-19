@@ -1,4 +1,6 @@
 import React from 'react'
+import Link from 'next/link'
+import Atlas from './Atlas'
 import {fixtures} from '../../lib/horde.js'
 import {point} from '../../lib/travelModel.js'
 import {safeImage,safeLink,today} from '../../lib/site'
@@ -15,11 +17,16 @@ async function geography(partners){
   return r.ok?await r.json():{}
  }catch{return {}}
 }
-export default async function ClubMap({data,mode,teamId='',day=today()}){
+export default async function ClubMap({data,mode,teamId='',day=today(),preview=false,initialCategory=''}){
  const partners=mode==='partners',geo=await geography(partners)
  const rows=partners?data.partners.map(p=>({id:p.id,name:p.name,phone:p.phone,site:safeLink(p.website||''),crest:safeImage(p.logo_url||''),xy:point(geo[p.id]),address:geo[p.id]?.label,category:geo[p.id]?.sector||'Autres'})):
  fixtures(data.matches.filter(m=>!teamId||m.team_id===teamId),data.teams,geo,day)
- return <Horde rows={rows} day={day} clock={parisClock()} mode={mode} origin={teamId?teamOrigin(teamId,'deplacements'):mode==='home'?'/la-horde':undefined} logo={safeImage(data.settings.logo||'')} complete={!!data.calendarComplete}/>
+ if(partners&&preview)return <section className="ah-partners-map-preview">
+  <header><small>AVIGNON HANDBALL / PARTENAIRES</small><h2>Nos partenaires à proximité</h2></header>
+  <Link className="ah-partners-preview-meal" href="/partenaires?vue=carte&secteur=Restauration#carte-partenaires"><i className="fa-solid fa-utensils" aria-hidden="true"/><span>Une petite ou une grande faim ?</span><span aria-hidden="true">→</span></Link>
+  <div className="ah-partners-preview-map"><Atlas rows={rows.filter(r=>r.xy)} partners week={false} selected={[]} logo={safeImage(data.settings.logo||'')} preview/><Link className="ah-partners-preview-map-link" href="/partenaires?vue=carte#carte-partenaires" aria-label="Ouvrir la carte des partenaires"/></div>
+ </section>
+ return <Horde key={initialCategory} initialCategory={initialCategory} rows={rows} day={day} clock={parisClock()} mode={mode} origin={teamId?teamOrigin(teamId,'deplacements'):mode==='home'?'/la-horde':undefined} logo={safeImage(data.settings.logo||'')} complete={!!data.calendarComplete}/>
 }
 
 /** @param {{partnerId:string, name:string}} props */

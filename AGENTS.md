@@ -90,3 +90,7 @@ Correction du contraste des dates sur l'accueil, annuaire des équipes sur fond 
 
 ## v1.1.6 — Encadrement personnalisé
 Respect des positions absolues renvoyées par la Régie v0.25.20, y compris si un adjoint précède le coach principal. L'ancien ordre stable par rôle reste un repli pour une source dépourvue de rangs. Le snapshot public conserve son ordre reçu en cas d'indisponibilité du RPC dédié. Aucun changement de rôle, photo, contact ou de composition des autres pages. Migration Régie requise pour la personnalisation.
+
+## v1.1.7 — Annuaire et carte partenaires
+
+Bandeaux or vers ivoire, cadres bleu nuit, fonds de sous-groupes ivoire et cartouches bleus contrastés ; Le handball autrement. Aperçu cartographique passif à gauche de huit logos, carte interactive sur son onglet ; accès direct au filtre Restauration. Aucun changement de données, de Régie ou de migration.
