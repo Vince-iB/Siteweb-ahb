@@ -11,7 +11,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { DotPattern } from "@/components/ui/DotPattern";
 import { PartnerLogo } from "@/components/partners/PartnerLogo";
 import { InstitutionalPartners } from "@/components/partners/InstitutionalPartners";
-import { groupPartners } from "@/lib/partnerGroups";
+import { groupPartners, categoryOf, partnerCategories } from "@/lib/partnerGroups";
 import {getSite,partnerItems,pageOf,safeImage} from "@/lib/site";
 
 const defaultMetadata: Metadata = {
@@ -23,22 +23,18 @@ const defaultMetadata: Metadata = {
 export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite('partners'),"partenaires");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
 
 
-export default async function PartenairesPage({searchParams}:{searchParams:Promise<{vue?:string}>}) {const vue=(await searchParams).vue||"tous";const data=await getSite('partners');const partners=partnerItems(data);const {institutional,other}=groupPartners(partners);const page=pageOf(data,"partenaires");const solidaires=other.filter(p=>/ligue contre le cancer|croix.rouge|restos du c[œo]eur|secours populaire|secours catholique|unicef/i.test(p.name));const businesses=other.filter(p=>!solidaires.includes(p));
+export default async function PartenairesPage({searchParams}:{searchParams:Promise<{vue?:string}>}) {const vue=(await searchParams).vue||"tous";const data=await getSite('partners');const partners=partnerItems(data);const {institutional,other}=groupPartners(partners);const page=pageOf(data,"partenaires");const categories=partnerCategories(partners);const selected=vue==='tous'||vue==='carte'?null:categories.find(c=>c.id===vue);const visible=vue==='tous'?other:selected?other.filter(p=>categoryOf(p).id===selected.id):[];
   return (
     <VisualPage slug="partenaires" page={page} hero={<PartenairesVisualHero/>} slots={{'native-1':(<div className="ah-partners-directory relative overflow-hidden py-12 sm:py-16">
         <DotPattern />
 
         <Container className="relative">
-          <nav className="ah-partner-tabs ah-team-subtabs" aria-label="Nos partenaires">{[['tous','Tous nos partenaires'],['institutionnels','Institutionnels'],['solidaires','Solidaires'],['carte','Carte des partenaires']].map(([key,title])=><Link className={vue===key?'is-active':''} aria-current={vue===key?'page':undefined} href={key==='tous'?'/partenaires':'/partenaires?vue='+key} key={key}>{title}</Link>)}</nav>
+          <nav className="ah-partner-tabs ah-team-subtabs" aria-label="Nos partenaires">{[['tous','Tous nos partenaires'],...categories.map(c=>[c.id,c.label]),['carte','Carte des partenaires']].map(([key,title])=><Link className={vue===key?'is-active':''} aria-current={vue===key?'page':undefined} href={key==='tous'?'/partenaires':'/partenaires?vue='+encodeURIComponent(key)} key={key}>{categories.find(c=>c.id===key)?.color&&<span className="ah-partner-category-dot" style={{backgroundColor:categories.find(c=>c.id===key)?.color}} aria-hidden="true"/>}{title}</Link>)}</nav>
           {(vue==='tous'||vue==='institutionnels')&&<InstitutionalPartners partners={institutional}/>}
-          {(vue==='solidaires'||vue==='tous'&&solidaires.length>0)&&<section className="ah-solidarity"><h2 className="font-display text-3xl">Nos partenaires solidaires</h2>{solidaires.length?<div className="grid grid-cols-2 sm:grid-cols-4 gap-4">{solidaires.map(p=><PartnerLogo key={p.id||p.name} partner={p}/>)}</div>:<p>Les partenaires solidaires seront présentés ici après publication de leur fiche.</p>}</section>}
-          {vue==='tous'&&
-          <div className="ah-partners-directory-grid grid grid-cols-2 sm:grid-cols-4 gap-6">
-            {!partners.length&&<p>Aucun partenaire publié.</p>}{businesses.map((partner, i) => (
-              <Reveal key={partner.id||partner.name} delay={i * 0.05} className="min-w-0">
-                <PartnerLogo partner={partner} className="h-36 border border-club-gold/60" />
-              </Reveal>
-            ))}
+          {(vue==='tous'||(selected&&selected.id!=='institutionnels'))&&<div className="ah-partners-directory-grid grid grid-cols-2 sm:grid-cols-4 gap-6">
+            {vue==='tous'&&<div className="ah-partners-map-tile"><Suspense fallback={<p role="status">Chargement de la carte…</p>}><ClubMap data={data} mode="partners"/></Suspense></div>}
+            {visible.map((partner,i)=><Reveal key={partner.id||partner.name} delay={Math.min(i*0.04,0.3)} className="min-w-0"><PartnerLogo partner={partner} className={'h-36 border border-club-gold/60 '+(categoryOf(partner).ranked?'ah-tier-'+(partner.tier||'standard'):'')}/></Reveal>)}
+            {!partners.length&&<p>Aucun partenaire publié.</p>}
           </div>}
           {vue==='carte'&&<Suspense fallback={<p role="status">Chargement de la carte…</p>}><ClubMap data={data} mode="partners"/></Suspense>}
         </Container>

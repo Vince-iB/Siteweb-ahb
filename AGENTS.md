@@ -84,3 +84,6 @@ Complément : migration `20261217180731_public_hall_backfill.sql` appliquée à 
 ## v1.0.51 — Entente Avenir 84
 
 Mention discrète des installations de convention (fiche et aperçu), visibilité centralisée par club dans le Studio Web. La migration `site_convention_club_visibility` conserve les données sportives et masque les installations, entraînements et membres de convention concernés. Les photos seront complétées ultérieurement.
+
+## v1.1.5 — Annuaire équipes & activités, partenaires
+Correction du contraste des dates sur l'accueil, annuaire des équipes sur fond bleu nuit, titres Seniors et Autres activités uniformisés. U9 / Babyhand dans Louveteaux, U11 / U13 dans Éclaireurs, U15 / U17 / U18 dans Chasseurs. Beach et spécifique gardiens hors AH’KADÉMIE. Les liens publics Babyhand du staff mènent à Louveteaux ; aucun titre n'est changé. Carte partenaires en 2 × 2 dans la mosaïque, filtres et niveaux par catégorie depuis la Régie. Migration Régie v0.25.19 requise ; l'ancien schéma de lecture demeure compatible. Les collectivités restent sans niveau commercial.

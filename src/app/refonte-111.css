@@ -196,3 +196,24 @@
 @media(max-width:420px){.ah-match-grid>.ah-focused-match{grid-template-columns:1fr}.ah-opponent img{width:44px!important;height:44px!important}.ah-opponent-layout{flex-direction:row;align-items:center;justify-content:space-between}.ah-directory-academy{padding:8px}}
 .ah-collab-photos{display:grid;gap:14px}.ah-collab-photos form{display:grid;gap:10px;max-width:640px}.ah-collab-photos form label:not(.ah-photo-consent){display:grid;gap:6px}.ah-collab-photos input:not([type=checkbox]){background:white;color:#10204a;border:1px solid #aebbd2;border-radius:6px;padding:8px;max-width:100%}.ah-collab-photos .ah-photo-consent{display:flex;align-items:flex-start;gap:8px}.ah-collab-photos .ah-action{width:fit-content}.ah-collab-photos .ah-photo-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .ah-team-balanced .ah-coach-list:has(.ah-coach-card:only-child) .ah-coach-card{flex:1;align-items:center;justify-content:center;flex-direction:column;text-align:center}.ah-team-balanced .ah-coach-list:has(.ah-coach-card:only-child) .ah-coach-card img{width:clamp(64px,9vw,115px);height:clamp(64px,9vw,115px);object-fit:contain}.ah-team-balanced .ah-coach-list:has(.ah-coach-card:only-child) .ah-coach-card strong{font-size:1.15rem}
+
+/* v1.1.5 — directory and home news contrast */
+.ah-home-news .ah-editorial-date{color:#f5d477!important}
+.ah-directory-page{background:linear-gradient(145deg,#102340,#1c3e69 58%,#102340)!important;color:#f5f7fc}
+.ah-directory-page .text-ink-muted{color:#d8e6f9!important}
+.ah-directory-page .ah-filter-panel{background:#18365b!important;color:#fff;border:1px solid #576c89}
+.ah-directory-page .ah-filter-panel label{color:#f5d477!important}
+.ah-directory-page .ah-directory-academy{background:#112b4d;border:1px solid #9a783b;padding:12px}
+.ah-directory-page .ah-directory-academy>h2{border-bottom:1px solid #d5ab52;background:linear-gradient(95deg,#102340,#244c7d);color:#f5d477!important}
+.ah-directory-page .ah-directory-group{background:#18375e;border-color:#41628a}
+.ah-directory-page .ah-directory-group>h2{background:#214873;color:#f5d477!important}
+.ah-directory-page .ah-directory-visual{background:#dce7f3}
+.ah-partners-directory-grid .ah-partners-map-tile{grid-column:span 2;grid-row:span 2;min-width:0}
+.ah-partners-map-tile .ah-horde{height:100%;margin:0!important}
+.ah-partners-directory-grid .ah-tier-major{border:2px solid #b98a28!important}
+.ah-partners-directory-grid .ah-tier-premium{border:1px solid #b98a28!important}
+@media(max-width:639px){.ah-partners-directory-grid .ah-partners-map-tile{grid-column:1/-1;grid-row:auto}}
+
+.ah-person-activity-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:5px;text-decoration:none!important}
+
+.ah-partner-category-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;border:1px solid #fff9}

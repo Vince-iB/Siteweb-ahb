@@ -84,6 +84,12 @@ export interface NewsItem {
 }
 
 export interface Partner {
+  categoryId?: string;
+  categoryLabel?: string;
+  categoryOrder?: number;
+  categoryRanked?: boolean;
+  categoryActive?: boolean;
+  categoryColor?: string;
   tier?: "major"|"premium"|"standard";
   featured?: boolean;
   id?: string;

@@ -12,15 +12,15 @@ export default async function TeamsPage({searchParams}:{searchParams:Promise<{vu
   const label=[t.name,t.category,t.group].filter(Boolean).join(' ');
   const stage=ahKademieStages.find(s=>s.slug===academyStage(t)||s.slug===t.category);
   const beach=/beach/i.test(label),loisir=/loisir/i.test(label),baby=/baby|louveteau/i.test(label);
-  const group=beach?'Beach Handball':loisir?'Seniors':baby?'Les Louveteaux':stage?.name||(isSenior(t)?'Seniors':t.activity?'Les autres activités':'Autres équipes');
+  const group=beach?'Les autres activités':loisir?'Seniors':baby?'Les Louveteaux':stage?.name||(isSenior(t)?'Seniors':t.activity?'Les autres activités':'Autres équipes');
   const convention=d.conventions.find(c=>c.team_refs.includes(t.id));
   const badge=beach?'/images/logo-cat-beachhand.png':loisir?'/images/logo-cat-loisirs.png':stage?.icon||'/images/logo-cat-seniors.png';
   return {id:t.id,name:t.name,category:group,convention:convention?.title||'',activity:!!t.activity,image:t.photo_url?safeImage(t.photo_url,''):'',badge,href:beach?'/beach-hand':loisir?'/loisirs':t.activity?'/activites/'+encodeURIComponent(t.id):'/equipes/'+encodeURIComponent(t.id)+(sport?'?onglet=classement':'')};
  });
  if(!sport){
   if(!rows.some(t=>t.href==='/loisirs'))rows.push({id:'loisirs',name:'Loisirs',category:'Seniors',convention:'',activity:true,image:'',badge:'/images/logo-cat-loisirs.png',href:'/loisirs'});
-  if(!rows.some(t=>t.category==='Les Louveteaux'))rows.push({id:'louveteaux',name:'Babyhand',category:'Les Louveteaux',convention:'',activity:true,image:'',badge:'/images/logo-louvetaux.png',href:'/ahkademie#louveteaux'});
-  if(!rows.some(t=>t.category==='Beach Handball'))rows.push({id:'beach',name:'Beach Handball',category:'Beach Handball',convention:'',activity:true,image:'',badge:'/images/logo-cat-beachhand.png',href:'/beach-hand'});
+  if(!rows.some(t=>/baby/i.test(t.name)))rows.push({id:'louveteaux',name:'Babyhand',category:'Les Louveteaux',convention:'',activity:true,image:'',badge:'/images/logo-louvetaux.png',href:'/ahkademie#louveteaux'});
+  if(!rows.some(t=>t.href==='/beach-hand'))rows.push({id:'beach',name:'Beach Handball',category:'Les autres activités',convention:'',activity:true,image:'',badge:'/images/logo-cat-beachhand.png',href:'/beach-hand'});
  }
  return <main id="main-content" className="ah-match-page ah-directory-page"><Container className="py-6 sm:py-8 space-y-5"><header className="ah-team-head ah-compact-page-head clip-corner"><div><h1>{sport?'Classements & statistiques':'Équipes & activités'}</h1></div><div className="ah-page-actions"><Link className="ah-action" href={sport?'/equipes':'/equipes?vue=classement'}>{sport?'Toutes les équipes':'Classements & stats'}</Link><Link className="ah-action ah-action-outline" href="/entrainements">Entraînements</Link></div></header><TeamDirectory rows={rows} sport={sport}/></Container></main>;
 }
