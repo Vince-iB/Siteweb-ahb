@@ -28,3 +28,8 @@ test('RPC conserve les critères de publication et la date des affectations exis
  assert.match(sql,/ON CONFLICT \(team_id,staff_id,role\) DO UPDATE SET/);
  assert.doesNotMatch(sql,/created_at\s*=/);
 });
+test('Un classement personnalisé peut placer le principal après les adjoints',()=>{
+ const rows=[{team_id:'a',role:'Coach principal',name:'P',display_order:3},{team_id:'a',role:'Coach adjoint',name:'Z',display_order:2},{team_id:'b',role:'Coach principal',name:'B',display_order:1},{team_id:'a',role:'Coach adjoint',name:'A',display_order:1}];
+ assert.deepEqual(orderedTeamCoaches(rows,'a').map(c=>c.name),['A','Z','P']);
+ assert.deepEqual(rows.map(c=>c.name),['P','Z','B','A']);
+});

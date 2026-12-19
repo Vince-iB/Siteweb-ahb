@@ -87,3 +87,6 @@ Mention discrète des installations de convention (fiche et aperçu), visibilit�
 
 ## v1.1.5 — Annuaire équipes & activités, partenaires
 Correction du contraste des dates sur l'accueil, annuaire des équipes sur fond bleu nuit, titres Seniors et Autres activités uniformisés. U9 / Babyhand dans Louveteaux, U11 / U13 dans Éclaireurs, U15 / U17 / U18 dans Chasseurs. Beach et spécifique gardiens hors AH’KADÉMIE. Les liens publics Babyhand du staff mènent à Louveteaux ; aucun titre n'est changé. Carte partenaires en 2 × 2 dans la mosaïque, filtres et niveaux par catégorie depuis la Régie. Migration Régie v0.25.19 requise ; l'ancien schéma de lecture demeure compatible. Les collectivités restent sans niveau commercial.
+
+## v1.1.6 — Encadrement personnalisé
+Respect des positions absolues renvoyées par la Régie v0.25.20, y compris si un adjoint précède le coach principal. L'ancien ordre stable par rôle reste un repli pour une source dépourvue de rangs. Le snapshot public conserve son ordre reçu en cas d'indisponibilité du RPC dédié. Aucun changement de rôle, photo, contact ou de composition des autres pages. Migration Régie requise pour la personnalisation.
