@@ -2,7 +2,7 @@
 import {HomePulse} from '@/components/home/HomePulse';
 import {HomeEvents} from '@/components/home/HomeEvents';
 import {getStageContent} from '@/lib/stageContent';
-import {parisDay,parisClock} from '@/lib/homePulse';
+import {parisDay,parisClock,homePulse} from '@/lib/homePulse';
 import {teamSummary} from '@/lib/teamOverview';
 import {VisualPage} from '@/components/site/VisualPage';
 import type { Metadata } from "next";
@@ -20,14 +20,14 @@ const defaultMetadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-import {getSite,newsItems,partnerItems,teamItems,pageOf} from "@/lib/site";
+import {getSite,newsItems,partnerItems,teamItems,pageOf,listMatch} from "@/lib/site";
 export async function generateMetadata():Promise<Metadata>{const p=pageOf(await getSite('home'),"accueil");return {...defaultMetadata,title:p?.seo_title||defaultMetadata.title,description:p?.seo_description||defaultMetadata.description};}
 export default async function Home() {
-  const [data,events]=await Promise.all([getSite('home'),getStageContent()]);const now=new Date();const day=parisDay(now);const page=pageOf(data,"accueil");const totals=teamSummary(data.matches);
+  const [data,events]=await Promise.all([getSite('home'),getStageContent()]);const now=new Date();const day=parisDay(now);const page=pageOf(data,"accueil");const totals=teamSummary(data.matches);const pulse=homePulse(data.matches,day,parisClock(now));const homeMatches=data.matches.filter(m=>m.match_date&&(m.match_date>=pulse.resultFrom||pulse.results.some(r=>r.id===m.id))).map(listMatch);
   return (
     <VisualPage slug="accueil" page={page} hero={<HomeVisualHero settings={data.settings} banners={data.banners} teamCount={data.teams.length} coachCount={data.coach_count} wins={data.calendarComplete?totals.wins:undefined} goals={data.calendarComplete?totals.goalsFor:undefined}/>} slots={{'native-1':(<CategoriesGrid settings={data.settings} />),
 'native-2':(<NewsSection latestNews={newsItems(data)} quotes={data.quotes.filter(q=>!data.posts.some(p=>p.coach_ref===q.id))} teams={data.teams}/>),
-'native-3':(<><HomePulse matches={data.matches.map(({lineups,referees, ...m})=>m)} teams={data.teams.map(({gallery,description,...t})=>t)} day={day} clock={parisClock(now)} complete={!!data.calendarComplete}/></>),
+'native-3':(<><HomePulse matches={homeMatches} teams={data.teams.map(({id,name,flagship})=>({id,name,flagship}))} day={day} clock={parisClock(now)} complete={!!data.calendarComplete}/></>),
 'native-4':(<FlagshipTeams seniorsTeams={teamItems(data.teams)} />),
 'native-5':(<PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />),
 'native-6':(<><HomeEvents stages={events.stages} day={day}/><CtaBanner /></>)}}/>

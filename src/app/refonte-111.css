@@ -150,3 +150,7 @@
 @media(prefers-reduced-motion:reduce){.ah-match-page a,.ah-editorial-surface a{transition:none}}
 
 .ah-training-view .ah-training-detail-card{border-left:3px solid currentColor}.ah-team-page .ah-standing-card tbody tr.bg-club-yellow{background:#e5ad28!important;color:#102340!important;font-weight:800}
+
+.ah-training-container{padding-block:14px 28px!important}.ah-training-view .ah-training-day>h3{font-size:1.04rem;line-height:1.15;padding:6px 8px}.ah-team-page .ah-team-next-summary .ah-compact-match{padding:10px}.ah-home-paths{padding-top:0}
+
+.ah-home-practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ah-home-practice-group{padding:10px 12px 12px;border:1px solid #c1cde0;background:#f1f5fa;border-radius:10px}.ah-home-practice-group>h3{font-size:.89rem;font-weight:800;color:#183558;margin:0 0 9px}.ah-home-practice-group .ah-home-category-shield{height:clamp(72px,9vw,115px)!important}.ah-home-practice-group:nth-child(2) .ah-home-category-shield{height:clamp(65px,8vw,95px)!important}.ah-home-practice-group:nth-child(2) .ah-home-category-description{font-size:.78rem}.ah-home-practice-group .ah-category-title{margin-top:8px}.ah-home-practice-group .ah-home-category-description{margin-top:4px}@media(max-width:767px){.ah-home-practice-grid{grid-template-columns:1fr;gap:8px}}

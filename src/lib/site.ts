@@ -59,3 +59,6 @@ export async function getTravel(id:string):Promise<SiteTravel|null>{const base=p
 
 export type ClubLifeData=Pick<SiteData,"facilities"|"training"|"teams"|"activities"|"people"|"coaches"|"conventions"|"exceptions">&{settings?:SiteSettings};
 export function clubLifeData(d:SiteData):ClubLifeData{return {settings:d.settings,facilities:d.facilities,training:d.training,teams:d.teams,activities:d.activities,people:d.people,coaches:d.coaches,conventions:d.conventions,exceptions:d.exceptions};}
+
+// Public list DTO: never deliver detailed match sheets/lineups with a calendar.
+export function listMatch(m:SiteMatch):SiteMatch{const {id,team_id,team_side,match_date,round_week,match_time,home_name,away_name,home_score,away_score,home_logo,away_logo,venue,city,match_status,address,latitude,longitude,half_time_home_score,half_time_away_score,round_name,competition_name}=m;return {id,team_id,team_side,match_date,round_week,match_time,home_name,away_name,home_score,away_score,home_logo,away_logo,venue,city,match_status,address,latitude,longitude,half_time_home_score,half_time_away_score,round_name,competition_name};}

@@ -42,8 +42,8 @@ const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.cate
     <section id="categories" className="scroll-mt-24 py-20 sm:py-28">
       <Container>
         <div className="ah-home-categories-title"><h2 className="font-display uppercase text-4xl sm:text-5xl text-ink">TROUVE TON HANDBALL</h2><span aria-hidden="true"/></div>
-        <div className="ah-home-categories-grid ah-home-paths grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-4">
-          {CATEGORIES.map((category, i) => (
+        <div className="ah-home-paths ah-home-practice-grid">
+          {[[0,1],[2,3]].map((indices,g)=><section className="ah-home-practice-group" key={g}><h3>{g===0?'Les équipes en compétition':'D’autres façons de jouer'}</h3><div className="ah-home-categories-grid grid grid-cols-2 gap-3">{indices.map(i=>{const category=CATEGORIES[i];return (
             <Reveal key={category.name} delay={i * 0.08}>
               <Link href={category.href} className="ah-home-category-card group flex flex-col items-center text-center">
                 <Image
@@ -61,7 +61,7 @@ const visuals=[settings.categoryAhkademie,settings.categorySeniors,settings.cate
                 </p>
               </Link>
             </Reveal>
-          ))}
+          )})}</div></section>)}
         </div><div className="text-center mt-5"><Link href="/equipes" className="ah-gold-link">Toutes les équipes &amp; activités</Link></div>
       </Container>
     </section>
