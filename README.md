@@ -308,3 +308,10 @@ Complément : migration `20261217180731_public_hall_backfill.sql` appliquée à 
 - Matchs de l’équipe : adversaire seul, domicile/extérieur et score du point de vue de l’équipe ; liste club inchangée. Annuaire bleu et or.
 - Mise en forme limitée et interprétée sans HTML : gras, italique, souligné, couleurs hexadécimales et six polices. Les anciens textes restent inchangés. Activer les mises en forme seulement après promotion coordonnée du site et de la Régie, car les anciens affichages peuvent afficher les balises.
 - Photos : dépôt volontaire selon les horaires de la rencontre (Paris), code individuel par rencontre, JPEG 1 400 px / 350 ko max, validation par administrateur, galerie et retrait. Dépend de la migration Régie v0.25.17. Aucun dépôt ouvert par défaut.
+
+
+## v1.1.4 — Éditeur de descriptions
+
+- Taille de 10 à 48 px, police et couleur appliquées immédiatement ; aperçu local clair/foncé dans la Régie.
+- Catalogue des polices actives de la Régie, sur le stockage public existant. Rendu compatible sur le site ; anciens styles conservés.
+- Pas de migration ni de dépendance. Tests ciblés du moteur de texte réussis ; contrôle visuel authentifié à faire.

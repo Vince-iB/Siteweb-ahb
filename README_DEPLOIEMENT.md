@@ -188,3 +188,10 @@ La preview v1.1.1 rapproche le calcul serveur de Supabase (Paris, cdg1 dans verc
 
 ### v1.1.3
 Recette coordonnée avec Régie 0.25.17 et ses deux migrations complémentaires Photos de match. Vérifier la lisibilité des formats et la galerie avant promotion. Le site et la Régie doivent être promus ensemble avant publication de texte mis en forme.
+
+
+## v1.1.4 — Éditeur de descriptions
+
+- Taille de 10 à 48 px, police et couleur appliquées immédiatement ; aperçu local clair/foncé dans la Régie.
+- Catalogue des polices actives de la Régie, sur le stockage public existant. Rendu compatible sur le site ; anciens styles conservés.
+- Pas de migration ni de dépendance. Tests ciblés du moteur de texte réussis ; contrôle visuel authentifié à faire.
