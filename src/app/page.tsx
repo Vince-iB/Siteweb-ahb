@@ -1,4 +1,5 @@
 
+import Link from 'next/link';
 import {HomePulse} from '@/components/home/HomePulse';
 import {HomeEvents} from '@/components/home/HomeEvents';
 import {getStageContent} from '@/lib/stageContent';
@@ -30,6 +31,6 @@ export default async function Home() {
 'native-3':(<><HomePulse matches={homeMatches} teams={data.teams.map(({id,name,flagship})=>({id,name,flagship}))} day={day} clock={parisClock(now)} complete={!!data.calendarComplete}/></>),
 'native-4':(<FlagshipTeams seniorsTeams={teamItems(data.teams)} />),
 'native-5':(<PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />),
-'native-6':(<><HomeEvents stages={events.stages} day={day}/><CtaBanner /></>)}}/>
+'native-6':(<>{data.labels?.length>0&&<Link href="/labels" className="ah-home-labels-link"><span><b>{data.labels.length} labels fédéraux</b><small>Notre engagement, une reconnaissance fédérale.</small></span><i className="fa-solid fa-arrow-right" aria-hidden="true"/></Link>}<HomeEvents stages={events.stages} day={day}/><CtaBanner /></>)}}/>
   );
 }

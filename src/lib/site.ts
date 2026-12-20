@@ -62,3 +62,6 @@ export function clubLifeData(d:SiteData):ClubLifeData{return {settings:d.setting
 
 // Public list DTO: never deliver detailed match sheets/lineups with a calendar.
 export function listMatch(m:SiteMatch):SiteMatch{const {id,team_id,team_side,match_date,round_week,match_time,home_name,away_name,home_score,away_score,home_logo,away_logo,venue,city,match_status,address,latitude,longitude,half_time_home_score,half_time_away_score,round_name,competition_name}=m;return {id,team_id,team_side,match_date,round_week,match_time,home_name,away_name,home_score,away_score,home_logo,away_logo,venue,city,match_status,address,latitude,longitude,half_time_home_score,half_time_away_score,round_name,competition_name};}
+
+export type PublicLabel={id:string;title:string;short_description?:string;description?:string;image_url?:string};
+export const getPublicLabels=cache(async ():Promise<{labels:PublicLabel[];logo?:string;certificate?:string}|null>=>{try{const data=await publicRpc('rpc/ah_site_labels_public');return data&&Array.isArray(data.labels)?data:null;}catch{return null;}});

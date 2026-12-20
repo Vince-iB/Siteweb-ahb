@@ -115,3 +115,8 @@ Les onglets Prochains matchs et Résultats réutilisent exactement le modèle 50
 
 Panneaux lieu et arbitrage, boutons externes et comparatif avant-match en bleu nuit, textes et liens contrastés. Forme récente intégrée à la dernière ligne du comparatif, pastilles V/N/D du plus ancien au plus récent, chargement automatique via la source fédérale validée existante ; état indisponible explicite. Pastille restauration, agenda, cartes, liens et données inchangés. Aucun SQL ni dépendance.
 
+
+# v1.1.13 — Nos labels FFHandball
+
+Gestion du catalogue fédéral de dix labels dans Studio Web → Vie sportive → Labels ; huit distinctions publiées selon l’attestation officielle, deux masquées. Logo officiel, accroche, texte détaillé, ordre, statut de publication et attestation configurables. Aucune période ou année affichée dans les interfaces ; le PDF officiel reste intact. Page /labels avec composition asymétrique bleu nuit/ivoire, menu Le club et rappel accueil. Migration Régie `V0.25.23_LABELS.sql` ; droits CMS existants conservés, lecture publique limitée aux labels publiés. Logos issus de la page fédérale officielle.
+
