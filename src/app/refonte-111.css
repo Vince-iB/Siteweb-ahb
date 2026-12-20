@@ -247,7 +247,7 @@
 /* v1.1.9 — résumé équipe et fiche rencontre, sans toucher aux autres listes. */
 .ah-team-page .ah-team-next-summary> .ah-match-panel{min-width:0;display:flex;flex-direction:column}
 .ah-team-page .ah-team-next-summary .ah-match-grid{flex:1}
-.ah-team-page .ah-team-next-summary .ah-match-card-v111.ah-team-summary-match{grid-template-columns:repeat(2,minmax(0,1fr));min-height:166px;height:100%;gap:12px;padding:12px}
+.ah-team-page .ah-match-grid>.ah-match-card-v111.ah-team-summary-match{grid-template-columns:repeat(2,minmax(0,1fr));min-height:166px;height:100%;gap:12px;padding:12px}
 .ah-team-summary-match .ah-match-card-meta{gap:6px;justify-content:center}
 .ah-team-summary-match .ah-match-card-actions{gap:6px;align-items:center}
 .ah-team-summary-match .ah-match-card-actions a{white-space:nowrap;flex:none}
@@ -259,7 +259,7 @@
 .ah-team-summary-match .ah-opponent span{font-family:var(--font-subtitle),sans-serif;font-size:clamp(.95rem,1.5vw,1.18rem)!important;font-weight:700;line-height:1.13;text-align:center;overflow-wrap:anywhere}
 .ah-team-summary-match .ah-focused-score{justify-content:center;text-align:center}
 .ah-team-summary-match .ah-focused-score b{font-family:var(--font-display),sans-serif;font-size:clamp(1.7rem,2.4vw,2.2rem);white-space:nowrap}
-@media(max-width:420px){.ah-team-page .ah-team-next-summary .ah-match-card-v111.ah-team-summary-match{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}.ah-team-summary-match .ah-match-card-actions a{padding:7px 6px!important}.ah-team-summary-match .ah-opponent img{width:44px!important;height:44px!important}}
+@media(max-width:420px){.ah-team-page .ah-match-grid>.ah-match-card-v111.ah-team-summary-match{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}.ah-team-summary-match .ah-match-card-actions a{padding:7px 6px!important}.ah-team-summary-match .ah-opponent img{width:44px!important;height:44px!important}}
 /* Match detail: navy home background, ivory cards and club navy scoreboard. */
 .ah-match-detail-page{color:#152849;min-height:60vh}
 .ah-match-detail-page .ah-match-score{background:linear-gradient(120deg,#0b1536,#142760);box-shadow:0 8px 24px #101e4520}
@@ -293,6 +293,6 @@
 .ah-team-page .ah-team-section>h2{color:#fff5e0}
 .ah-team-page .ah-team-section>h2 span,.ah-team-page .ah-team-section>p.text-ink-muted,.ah-team-page .ah-match-grid>p.text-ink-muted,.ah-match-detail-page .ah-match-updated{color:#d8e1ef}
 .ah-team-page .ah-standing-card{background:#fcfaf4;color:#102340}
-.ah-team-page .ah-team-next-summary .ah-opponent span{font-size:clamp(1rem,1.6vw,1.24rem)!important}
-.ah-team-page .ah-team-next-summary .ah-focused-score b{font-size:clamp(1.9rem,2.7vw,2.5rem)}
-@media(max-width:980px){.ah-team-page .ah-team-next-summary{grid-template-columns:minmax(0,1fr)}}
+.ah-team-page .ah-team-summary-match .ah-opponent span{font-size:clamp(1rem,1.6vw,1.24rem)!important}
+.ah-team-page .ah-team-summary-match .ah-focused-score b{font-size:clamp(1.9rem,2.7vw,2.5rem)}
+@media(max-width:980px){.ah-team-page .ah-team-next-summary,.ah-team-page .ah-team-section .ah-match-grid{grid-template-columns:minmax(0,1fr)}}

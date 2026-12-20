@@ -106,3 +106,7 @@ Résumé équipe : colonne informations élargie, itinéraire sans coupure, rés
 ## v1.1.10 — Fiches équipe et match, fond bleu nuit
 
 Les encarts de synthèse d'équipe passent à deux colonnes de largeur égale, avec davantage d'espace pour le nom adverse et un score plus grand. Fond général bleu nuit de l'accueil sur les deux fiches, contrastes adaptés ; panneaux intérieurs et pastille restauration validés en v1.1.9 conservés. Aucun changement de données, de Régie ou de dépendance.
+
+## v1.1.11 — Cartes matches et résultats des équipes
+
+Les onglets Prochains matchs et Résultats réutilisent exactement le modèle 50/50 de la vue d’ensemble : informations et actions à gauche, adversaire et score centrés à droite, lieu harmonisé, issue du match à gauche. Les rencontres au côté non identifié restent affichées avec les deux clubs et leur score fédéral ; les listes générales, liens retour, données et fiche match restent inchangés.

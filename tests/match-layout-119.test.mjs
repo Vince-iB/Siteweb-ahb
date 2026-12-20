@@ -9,9 +9,11 @@ test('lieu harmonisé sans modifier les données ni les accents',()=>{
  assert.equal(venueLabel('COSEC DE LA VILLE'),'COSEC de la Ville');
  assert.equal(venueLabel(undefined),'');
 });
-test('les deux résumés seulement adoptent le nouveau mode, résultat et score séparés',()=>{
+test('les deux résumés et les deux listes équipe partagent le modèle validé',()=>{
  const page=read('src/app/equipes/[id]/page.tsx'),cards=read('src/components/site/MatchList.tsx');
- assert.equal((page.match(/<MatchList summary/g)||[]).length,2);
+ assert.equal((page.match(/<MatchList summary/g)||[]).length,4);
+ assert.match(page,/<MatchList summary matches=\{next\}[^>]*origin=\{teamOrigin\(id,'prochains'\)\}/);
+ assert.match(page,/<MatchList summary matches=\{results\}[^>]*origin=\{teamOrigin\(id,'resultats'\)\}/);
  assert.match(cards,/summary&&focused&&outcome/);
  assert.match(cards,/!summary&&<small>Notre équipe/);
  assert.match(cards,/venueLabel\(m.venue\|\|m.city\)/);
@@ -28,7 +30,7 @@ test('pastille repas dans la ligne agenda, avant le lieu et hors condition de sc
 
 test('les résumés ont deux colonnes égales sur tous les écrans et le fond nuit est limité aux deux fiches',()=>{
  const css=read('src/app/refonte-111.css');
- const rules=[...css.matchAll(/\.ah-team-page \.ah-team-next-summary \.ah-match-card-v111\.ah-team-summary-match\{([^}]+)\}/g)];
+ const rules=[...css.matchAll(/\.ah-team-page \.ah-match-grid>\.ah-match-card-v111\.ah-team-summary-match\{([^}]+)\}/g)];
  assert.equal(rules.length,2);
  for(const rule of rules)assert.match(rule[1],/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.match(css,/\.ah-team-page,\.ah-match-detail-page\{flex:1;background:radial-gradient\(ellipse at 54% 0%,#223d63 0%,#101f37 55%,#0b1930 100%\)\}/);
