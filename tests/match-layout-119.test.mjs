@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {venueLabel} from '../src/lib/venueLabel.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('lieu harmonisé sans modifier les données ni les accents',()=>{
- for(const name of ['ANDRÉ GIMARD','andré gimard','André Gimard'])assert.equal(venueLabel(name),'André Gimard');
+ for(const name of ['ANDRÉ GIMARD','ANDRE GIMARD','andré gimard','André Gimard'])assert.equal(venueLabel(name),'André Gimard');
  assert.equal(venueLabel('GYMNASE JEAN-BRUNET'),'Gymnase Jean-Brunet');
  assert.equal(venueLabel('COSEC DE LA VILLE'),'COSEC de la Ville');
  assert.equal(venueLabel(undefined),'');
