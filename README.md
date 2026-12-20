@@ -340,3 +340,8 @@ Complément : migration `20261217180731_public_hall_backfill.sql` appliquée à 
 ## v1.1.14 — Un club engagé et attestation privée
 
 Page publique des quatre engagements, administration des textes, visuels, chiffres clés et actualités liées. Le certificat de labellisation est privé par défaut, publication explicite depuis la Régie. Migration V0.25.24_ENGAGEMENTS.sql.
+
+
+## v1.1.15 — Accueil : contraste des catégories
+
+Correctif strict de la section « Trouve ton handball » : cadres de groupe ivoire, titres de groupe bleu nuit, cartes bleu nuit, titres or et descriptions ivoire sans double fond. Logos, disposition, données CMS et autres pages inchangés. Aucun SQL ni dépendance.

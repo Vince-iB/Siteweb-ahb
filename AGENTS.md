@@ -123,3 +123,8 @@ Gestion du catalogue fédéral de dix labels dans Studio Web → Vie sportive �
 
 ## v1.1.14 — Un club engagé
 Quatre piliers éditoriaux alimentés par le CMS, chiffres clés librement renseignés, actualités publiées associées, visuels autorisés et présentation responsive ivoire/bleu nuit. Le PDF des labels n'est plus un fichier statique : accès conditionné à la publication explicite depuis la Régie, sans cache. Migration Régie v0.25.24 requise. 
+
+
+## v1.1.15 — Accueil : contraste des catégories
+
+Correctif strict de la section « Trouve ton handball » : cadres de groupe ivoire, titres de groupe bleu nuit, cartes bleu nuit, titres or et descriptions ivoire sans double fond. Logos, disposition, données CMS et autres pages inchangés. Aucun SQL ni dépendance.
