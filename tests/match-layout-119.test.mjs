@@ -25,3 +25,13 @@ test('pastille repas dans la ligne agenda, avant le lieu et hors condition de sc
  assert.match(page,/width=\{100\} height=\{100\}/);
  assert.match(css,/\.ah-match-detail-page \.ah-match-meal-wrap\{[^}]*translateY/);
 });
+
+test('les résumés ont deux colonnes égales sur tous les écrans et le fond nuit est limité aux deux fiches',()=>{
+ const css=read('src/app/refonte-111.css');
+ const rules=[...css.matchAll(/\.ah-team-page \.ah-team-next-summary \.ah-match-card-v111\.ah-team-summary-match\{([^}]+)\}/g)];
+ assert.equal(rules.length,2);
+ for(const rule of rules)assert.match(rule[1],/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+ assert.match(css,/\.ah-team-page,\.ah-match-detail-page\{flex:1;background:radial-gradient\(ellipse at 54% 0%,#223d63 0%,#101f37 55%,#0b1930 100%\)\}/);
+ assert.match(css,/\.ah-match-detail-page \.ah-match-meal-link\{[^}]*width:230px/);
+ assert.match(css,/\.ah-team-page \.ah-team-section>h2\{color:#fff5e0\}/);
+});

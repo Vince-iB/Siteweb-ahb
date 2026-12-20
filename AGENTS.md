@@ -102,3 +102,7 @@ Sur chaque fiche rencontre, raccourci discret avec mascotte illustrée vers la c
 ## v1.1.9 — Fiches équipe et rencontre
 
 Résumé équipe : colonne informations élargie, itinéraire sans coupure, résultat à gauche, adversaire et score centrés. Lieu harmonisé à l’affichage uniquement. Fiche rencontre : fond gris bleuté/ivoire, pastille restauration avec loup agrandi, sur la ligne agenda et en léger recouvrement du lieu ; adaptation sur mobile. Aucun changement de données, dépendance, migration ou Régie.
+
+## v1.1.10 — Fiches équipe et match, fond bleu nuit
+
+Les encarts de synthèse d'équipe passent à deux colonnes de largeur égale, avec davantage d'espace pour le nom adverse et un score plus grand. Fond général bleu nuit de l'accueil sur les deux fiches, contrastes adaptés ; panneaux intérieurs et pastille restauration validés en v1.1.9 conservés. Aucun changement de données, de Régie ou de dépendance.

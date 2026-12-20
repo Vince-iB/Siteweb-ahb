@@ -247,7 +247,7 @@
 /* v1.1.9 — résumé équipe et fiche rencontre, sans toucher aux autres listes. */
 .ah-team-page .ah-team-next-summary> .ah-match-panel{min-width:0;display:flex;flex-direction:column}
 .ah-team-page .ah-team-next-summary .ah-match-grid{flex:1}
-.ah-team-page .ah-team-next-summary .ah-match-card-v111.ah-team-summary-match{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);min-height:166px;height:100%;gap:12px;padding:12px}
+.ah-team-page .ah-team-next-summary .ah-match-card-v111.ah-team-summary-match{grid-template-columns:repeat(2,minmax(0,1fr));min-height:166px;height:100%;gap:12px;padding:12px}
 .ah-team-summary-match .ah-match-card-meta{gap:6px;justify-content:center}
 .ah-team-summary-match .ah-match-card-actions{gap:6px;align-items:center}
 .ah-team-summary-match .ah-match-card-actions a{white-space:nowrap;flex:none}
@@ -259,9 +259,9 @@
 .ah-team-summary-match .ah-opponent span{font-family:var(--font-subtitle),sans-serif;font-size:clamp(.95rem,1.5vw,1.18rem)!important;font-weight:700;line-height:1.13;text-align:center;overflow-wrap:anywhere}
 .ah-team-summary-match .ah-focused-score{justify-content:center;text-align:center}
 .ah-team-summary-match .ah-focused-score b{font-family:var(--font-display),sans-serif;font-size:clamp(1.7rem,2.4vw,2.2rem);white-space:nowrap}
-@media(max-width:420px){.ah-team-page .ah-team-next-summary .ah-match-card-v111.ah-team-summary-match{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:8px;padding:10px}.ah-team-summary-match .ah-match-card-actions a{padding:7px 6px!important}.ah-team-summary-match .ah-opponent img{width:44px!important;height:44px!important}}
-/* Match detail: pale blue-grey background, ivory cards and club navy scoreboard. */
-.ah-match-detail-page{background:linear-gradient(180deg,#e7ecf5 0%,#eceee9 55%,#e9e9e1 100%);color:#152849;min-height:60vh}
+@media(max-width:420px){.ah-team-page .ah-team-next-summary .ah-match-card-v111.ah-team-summary-match{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}.ah-team-summary-match .ah-match-card-actions a{padding:7px 6px!important}.ah-team-summary-match .ah-opponent img{width:44px!important;height:44px!important}}
+/* Match detail: navy home background, ivory cards and club navy scoreboard. */
+.ah-match-detail-page{color:#152849;min-height:60vh}
 .ah-match-detail-page .ah-match-score{background:linear-gradient(120deg,#0b1536,#142760);box-shadow:0 8px 24px #101e4520}
 .ah-match-detail-page .ah-match-panel,.ah-match-detail-page .ah-season{background:#fcfaf4;border-color:#d9dfdf;box-shadow:0 4px 15px #101d3510}
 .ah-match-detail-page .ah-match-panel{border-left:4px solid #e6b737}
@@ -285,3 +285,14 @@
 .ah-match-detail-page .ah-match-facts-loading{min-height:100px;padding:30px 20px;background:#fcfaf4;border-radius:12px}
 @media(max-width:639px){.ah-match-detail-page .ah-match-utility{gap:8px;flex-wrap:wrap;min-height:80px;margin-block-end:-14px}.ah-match-detail-page .ah-match-utility .ah-options{max-width:100%;margin-bottom:5px}.ah-match-detail-page .ah-match-meal-wrap{margin-right:8px;transform:translateY(8px)}.ah-match-detail-page .ah-match-meal-link{width:198px;min-height:60px;padding:9px 13px 9px 64px;font-size:.92rem}.ah-match-detail-page .ah-match-meal-link .ah-match-meal-mascot{width:83px;height:83px;left:-11px}.ah-match-detail-page .ah-match-location{padding-top:32px}}
 @media(max-width:480px){.ah-match-detail-page .ah-match-utility{align-items:flex-start;row-gap:19px}.ah-match-detail-page .ah-match-meal-wrap{margin-left:auto;max-width:100%}}
+
+/* v1.1.10 — 50/50 et fond général bleu nuit de l'accueil.
+   Les surfaces internes et la pastille restauration validées restent identiques. */
+.ah-team-page,.ah-match-detail-page{flex:1;background:radial-gradient(ellipse at 54% 0%,#223d63 0%,#101f37 55%,#0b1930 100%)}
+:is(.ah-team-page,.ah-match-detail-page) .ah-match-breadcrumb>a:not(.ah-match-team-link):not(.ah-change-team){color:#fff5e0}
+.ah-team-page .ah-team-section>h2{color:#fff5e0}
+.ah-team-page .ah-team-section>h2 span,.ah-team-page .ah-team-section>p.text-ink-muted,.ah-team-page .ah-match-grid>p.text-ink-muted,.ah-match-detail-page .ah-match-updated{color:#d8e1ef}
+.ah-team-page .ah-standing-card{background:#fcfaf4;color:#102340}
+.ah-team-page .ah-team-next-summary .ah-opponent span{font-size:clamp(1rem,1.6vw,1.24rem)!important}
+.ah-team-page .ah-team-next-summary .ah-focused-score b{font-size:clamp(1.9rem,2.7vw,2.5rem)}
+@media(max-width:980px){.ah-team-page .ah-team-next-summary{grid-template-columns:minmax(0,1fr)}}
