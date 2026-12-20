@@ -1,4 +1,5 @@
 import {Suspense} from 'react';
+import {venueLabel} from '@/lib/venueLabel';
 import {sheetEligible,publishedSheet,federalVisibility} from '@/lib/matchSheet';
 import type {ReactNode} from 'react';
 import TravelMap from './TravelMap';
@@ -34,7 +35,7 @@ export function MatchFacts({match:m,travel}:{match:SiteMatch;travel?:SiteTravel|
   const place=journey.destination,links=(point(place)||place.name||place.address)?travelLinks(journey):null;
   return <div className="ah-match-facts">
     <section className="ah-match-panel ah-match-location" aria-labelledby="match-location-heading">
-      <div className="ah-match-address"><p className="ah-match-kicker"><i className="fa-solid fa-location-dot" aria-hidden="true"/> Lieu de la rencontre</p><h2 id="match-location-heading">{place.name||'Salle à confirmer'}</h2><address>{place.address&&<span>{place.address}</span>}{place.city&&<span>{place.city}</span>}</address></div>
+      <div className="ah-match-address"><p className="ah-match-kicker"><i className="fa-solid fa-location-dot" aria-hidden="true"/> Lieu de la rencontre</p><h2 id="match-location-heading">{venueLabel(place.name)||'Salle à confirmer'}</h2><address>{place.address&&<span>{place.address}</span>}{place.city&&<span>{place.city}</span>}</address></div>
       <TravelMap travel={journey} compact/>
       <div className="ah-match-actions" aria-label="Itinéraires"><ExternalAction href={links?.google} icon={<GooglePin/>} label="Google Maps" detail={journey.origin?'Depuis le départ du club':'Itinéraire'} variant="google"/><ExternalAction href={links?.waze} icon={<i className="fa-brands fa-waze" aria-hidden="true"/>} label="Waze" detail="Depuis ma position" variant="waze"/></div>
     </section>

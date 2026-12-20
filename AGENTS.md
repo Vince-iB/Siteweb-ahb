@@ -98,3 +98,7 @@ Bandeaux or vers ivoire, cadres bleu nuit, fonds de sous-groupes ivoire et carto
 ## v1.1.8 — Petite faim autour des matchs
 
 Sur chaque fiche rencontre, raccourci discret avec mascotte illustrée vers la carte des partenaires filtrée sur Restauration. Aucun changement de données, de Régie ou de migration.
+
+## v1.1.9 — Fiches équipe et rencontre
+
+Résumé équipe : colonne informations élargie, itinéraire sans coupure, résultat à gauche, adversaire et score centrés. Lieu harmonisé à l’affichage uniquement. Fiche rencontre : fond gris bleuté/ivoire, pastille restauration avec loup agrandi, sur la ligne agenda et en léger recouvrement du lieu ; adaptation sur mobile. Aucun changement de données, dépendance, migration ou Régie.

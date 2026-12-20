@@ -19,7 +19,7 @@ export default async function MatchPage({params,searchParams}:{params:Promise<{i
   const team=data.teams.find(t=>t.id===m.team_id);
   const scored=m.home_score!=null&&m.away_score!=null;
   const back=matchReturn((await searchParams).retour,m.team_id,scored,team?.name);
-  return <main id="main-content" className="ah-match-page"><Container className="py-6 sm:py-10 space-y-5">
+  return <main id="main-content" className="ah-match-page ah-match-detail-page"><Container className="py-6 sm:py-10 space-y-5">
     <nav className="ah-match-breadcrumb" aria-label="Navigation de la rencontre"><Link href={back.href}><i className="fa-solid fa-arrow-left" aria-hidden="true"/> Retour · {back.label}</Link>{team&&<Link className="ah-match-team-link" href={`/equipes/${encodeURIComponent(team.id)}`}><i className="fa-solid fa-shield-halved" aria-hidden="true"/> {team.name} <i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link>}</nav>
     <article className="ah-match-score clip-corner" aria-labelledby="match-heading">
       <h1 id="match-heading" className="sr-only">{m.home_name} – {m.away_name}</h1>
@@ -31,9 +31,11 @@ export default async function MatchPage({params,searchParams}:{params:Promise<{i
       </div>
       <p className="ah-match-competition">{[m.match_status,competitionLabel(m.competition_name),m.pool_name,m.round_name].filter(Boolean).join(' · ')}</p>
     </article>
-    {!scored&&!/annul/i.test(m.match_status||'')&&<div className="ah-options"><a href={'/agenda/'+encodeURIComponent(m.team_id)+'?match='+encodeURIComponent(m.id)}>Ajouter ce match à mon agenda (.ics)</a></div>}
-    <Suspense fallback={<p className="ah-match-note" role="status">Chargement des informations de la rencontre…</p>}><DeferredFacts match={m}/></Suspense>
-    <div className="ah-match-meal-wrap"><Link className="ah-match-meal-link" href="/partenaires?vue=carte&secteur=Restauration#carte-partenaires"><Image src="/images/mascotte-petite-faim.webp" alt="" width={56} height={56} className="ah-match-meal-mascot" unoptimized/><span>Une petite faim avant ou après le match ?</span><i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link></div>
+    <div className="ah-match-utility">
+      {!scored&&!/annul/i.test(m.match_status||'')&&<div className="ah-options"><a href={'/agenda/'+encodeURIComponent(m.team_id)+'?match='+encodeURIComponent(m.id)}><i className="fa-regular fa-calendar-plus" aria-hidden="true"/> Ajouter ce match à mon agenda (.ics)</a></div>}
+      <div className="ah-match-meal-wrap"><Link className="ah-match-meal-link" href="/partenaires?vue=carte&secteur=Restauration#carte-partenaires"><Image src="/images/mascotte-petite-faim.webp" alt="" width={100} height={100} className="ah-match-meal-mascot" unoptimized/><span>Une petite faim avant ou après le match ?</span><i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link></div>
+    </div>
+    <Suspense fallback={<p className="ah-match-note ah-match-facts-loading" role="status">Chargement des informations de la rencontre…</p>}><DeferredFacts match={m}/></Suspense>
     {!scored&&<Suspense fallback={null}><BeforeMatch match={m} groups={data.standings}/></Suspense>}
     <MatchPhotos matchId={m.id}/>
   </Container></main>;

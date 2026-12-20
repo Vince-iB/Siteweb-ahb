@@ -1,3 +1,7 @@
+# v1.1.9 — Fiches équipe et rencontre
+
+Résumé équipe : colonne informations élargie, itinéraire sans coupure, résultat à gauche, adversaire et score centrés. Lieu harmonisé à l’affichage uniquement. Fiche rencontre : fond gris bleuté/ivoire, pastille restauration avec loup agrandi, sur la ligne agenda et en léger recouvrement du lieu ; adaptation sur mobile. Aucun changement de données, dépendance, migration ou Régie.
+
 # v1.0.57 — Encadrement des fiches équipes (recette)
 
 - Coach principal en premier, adjoints selon la chronologie de leur affectation enregistrée, autres fonctions ensuite. L’identifiant et la date d’une affectation sont conservés lorsqu’un membre du Staff est modifié. Les dates antérieures déjà remplacées ne peuvent pas être reconstituées.
