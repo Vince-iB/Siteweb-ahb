@@ -65,3 +65,7 @@ export function listMatch(m:SiteMatch):SiteMatch{const {id,team_id,team_side,mat
 
 export type PublicLabel={id:string;title:string;short_description?:string;description?:string;image_url?:string};
 export const getPublicLabels=cache(async ():Promise<{labels:PublicLabel[];logo?:string;certificate?:string}|null>=>{try{const data=await publicRpc('rpc/ah_site_labels_public');return data&&Array.isArray(data.labels)?data:null;}catch{return null;}});
+
+export type PublicEngagement={id:string;slug:string;title:string;category?:string;description?:string;objectives?:string;report?:string;cover_url?:string;gallery?:string[];key_figures?:string;children_count?:number;sessions_count?:number;hours_count?:number;news?:{slug:string;title:string}[]};
+export const getPublicEngagements=cache(async():Promise<PublicEngagement[]|null>=>{try{const rows=await publicRpc('rpc/ah_site_engagements_public');return Array.isArray(rows)?rows:null;}catch{return null;}});
+export async function getPublicCertificate():Promise<string|null>{try{return await publicRpc('rpc/ah_site_certificate_public');}catch{return null;}}

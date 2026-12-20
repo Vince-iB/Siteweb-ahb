@@ -120,3 +120,6 @@ Panneaux lieu et arbitrage, boutons externes et comparatif avant-match en bleu n
 
 Gestion du catalogue fédéral de dix labels dans Studio Web → Vie sportive → Labels ; huit distinctions publiées selon l’attestation officielle, deux masquées. Logo officiel, accroche, texte détaillé, ordre, statut de publication et attestation configurables. Aucune période ou année affichée dans les interfaces ; le PDF officiel reste intact. Page /labels avec composition asymétrique bleu nuit/ivoire, menu Le club et rappel accueil. Migration Régie `V0.25.23_LABELS.sql` ; droits CMS existants conservés, lecture publique limitée aux labels publiés. Logos issus de la page fédérale officielle.
 
+
+## v1.1.14 — Un club engagé
+Quatre piliers éditoriaux alimentés par le CMS, chiffres clés librement renseignés, actualités publiées associées, visuels autorisés et présentation responsive ivoire/bleu nuit. Le PDF des labels n'est plus un fichier statique : accès conditionné à la publication explicite depuis la Régie, sans cache. Migration Régie v0.25.24 requise. 

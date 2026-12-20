@@ -335,3 +335,8 @@ Complément : migration `20261217180731_public_hall_backfill.sql` appliquée à 
 - Taille de 10 à 48 px, police et couleur appliquées immédiatement ; aperçu local clair/foncé dans la Régie.
 - Catalogue des polices actives de la Régie, sur le stockage public existant. Rendu compatible sur le site ; anciens styles conservés.
 - Pas de migration ni de dépendance. Tests ciblés du moteur de texte réussis ; contrôle visuel authentifié à faire.
+
+
+## v1.1.14 — Un club engagé et attestation privée
+
+Page publique des quatre engagements, administration des textes, visuels, chiffres clés et actualités liées. Le certificat de labellisation est privé par défaut, publication explicite depuis la Régie. Migration V0.25.24_ENGAGEMENTS.sql.
