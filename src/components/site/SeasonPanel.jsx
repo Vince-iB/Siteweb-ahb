@@ -93,7 +93,13 @@ export function SplitTable({team,groups,children}){
  {!data?<Wait value={data}/>:<div className="ah-table-scroll"><table><thead><tr>{['Rang','Équipe','Pts','J','V','N','D','+','−','Diff.'].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{data[mode].map((r,i)=><tr key={r.id} className={r.id===data.own?'is-own':''}>{[i+1,r.name,r.pts,r.j,r.v,r.n,r.d,r.gf,r.ga,r.gf-r.ga].map((n,k)=><td key={k}>{n}</td>)}</tr>)}</tbody></table></div>}</>}
  </div>{mode==='all'&&children}</>
 }
+const formLabels={V:'Victoire',N:'Match nul',D:'Défaite'};
+function FormBadges({values,data}){
+ if(data===undefined)return <span className="ah-match-form-status" role="status">Chargement…</span>;
+ if(!Array.isArray(values)||!values.length)return <span className="ah-match-form-status">Indisponible</span>;
+ return <span className="ah-match-form-badges" role="list" aria-label="Résultats du plus ancien au plus récent">{values.slice(-5).map((value,index)=><span key={index} role="listitem" className="ah-match-form-badge" data-form={value} title={formLabels[value]} aria-label={formLabels[value]}>{value}</span>)}</span>;
+}
 export function Form({team,pool,names}){
- const [open,set]=useState(false),data=usePool(team,pool,open);
- return <details onToggle={e=>set(e.currentTarget.open)}><summary>Forme récente des deux équipes</summary>{open&&(!data?<Wait value={data}/>:names.map(n=><p key={n}>{n} · {data.form[n]?.join(' · ')||'Indisponible'}</p>))}<small>Cinq derniers matchs, du plus ancien au plus récent. V victoire, N nul, D défaite.</small></details>
+ const data=usePool(team,pool,true);
+ return <tr className="ah-match-form-row"><td><FormBadges data={data} values={data?.form?.[names[0]]}/></td><th scope="row">Forme récente<small>5 derniers matchs</small></th><td><FormBadges data={data} values={data?.form?.[names[1]]}/></td></tr>;
 }

@@ -15,11 +15,13 @@ export default async function BeforeMatch({match,groups}){
   const average=n=>n!=null&&t.played?(n/t.played).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1}):null;
   return [t.rank,t.points,t.played,t.wins,t.draws,t.losses,t.played&&t.wins!=null?Math.round(t.wins*100/t.played)+' %':null,average(t.goals_for??row?.gf),average(t.goals_against??row?.ga),t.difference>0?'+'+t.difference:t.difference];
  });
- return <section className="ah-season"><h2>Avant-match</h2>
+ return <section className="ah-season ah-before-match"><h2>Avant-match</h2>
  <small>Classement FFHandball du {new Date(group.captured_at).toLocaleDateString('fr-FR')} · {match.pool_name}</small>
  <table className="ah-duel"><thead><tr><th>{match.home_name}</th><th>Comparatif</th><th>{match.away_name}</th></tr></thead>
- <tbody>{['Classement','Points officiels','Matchs joués','Victoires','Nuls','Défaites','Taux de victoire','Buts marqués / match','Buts encaissés / match','Différence de buts'].map((name,i)=>metrics.every(r=>r[i]!=null)&&<tr key={name}><td>{metrics[0][i]}</td><th scope="row">{name}</th><td>{metrics[1][i]}</td></tr>)}</tbody></table>
- {pair.some(t=>t.points!==3*t.wins+2*t.draws+t.losses)&&<small>Le total officiel diffère du barème sportif standard. Les points publiés par la Fédération sont conservés.</small>}
+ <tbody>{['Classement','Points officiels','Matchs joués','Victoires','Nuls','Défaites','Taux de victoire','Buts marqués / match','Buts encaissés / match','Différence de buts'].map((name,i)=>metrics.every(r=>r[i]!=null)&&<tr key={name}><td>{metrics[0][i]}</td><th scope="row">{name}</th><td>{metrics[1][i]}</td></tr>)}
  {group.rows.some(r=>r.own)&&<Form team={match.team_id} pool={id} names={pair.map(t=>t.federal_name)}/>}
+ </tbody></table>
+ {pair.some(t=>t.points!==3*t.wins+2*t.draws+t.losses)&&<small>Le total officiel diffère du barème sportif standard. Les points publiés par la Fédération sont conservés.</small>}
+ {group.rows.some(r=>r.own)&&<p className="ah-match-form-legend">Du plus ancien au plus récent · V victoire · N nul · D défaite</p>}
  </section>
 }

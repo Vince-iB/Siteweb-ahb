@@ -110,3 +110,8 @@ Les encarts de synthèse d'équipe passent à deux colonnes de largeur égale, a
 ## v1.1.11 — Cartes matches et résultats des équipes
 
 Les onglets Prochains matchs et Résultats réutilisent exactement le modèle 50/50 de la vue d’ensemble : informations et actions à gauche, adversaire et score centrés à droite, lieu harmonisé, issue du match à gauche. Les rencontres au côté non identifié restent affichées avec les deux clubs et leur score fédéral ; les listes générales, liens retour, données et fiche match restent inchangés.
+
+## v1.1.12 — Fiche rencontre : contraste et forme récente
+
+Panneaux lieu et arbitrage, boutons externes et comparatif avant-match en bleu nuit, textes et liens contrastés. Forme récente intégrée à la dernière ligne du comparatif, pastilles V/N/D du plus ancien au plus récent, chargement automatique via la source fédérale validée existante ; état indisponible explicite. Pastille restauration, agenda, cartes, liens et données inchangés. Aucun SQL ni dépendance.
+
