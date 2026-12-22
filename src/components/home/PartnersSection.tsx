@@ -46,7 +46,7 @@ export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds
 
         <InstitutionalPartners partners={institutional}/>
         {other.length>0&&<div
-          className="ah-home-partners-grid relative mt-12"
+          className="ah-home-partners-grid relative mt-12 min-w-0 max-w-full overflow-hidden"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
