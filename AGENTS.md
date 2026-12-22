@@ -131,3 +131,6 @@ Correctif strict de la section « Trouve ton handball » : cadres de groupe ivoi
 
 ## v1.2.0 — AH’Stages (recette)
 Calendrier de tous types de stages par saison, compatibilité des URL historiques, type de stage et lien externe Billetweb via RPC public minimaliste `ah_stage_public_details` (Régie v0.26.0). Le snapshot historique demeure fonctionnel sans migration. Aucun accès aux données d’inscription ou droits privés. Ne pas promouvoir sans recette du site et de la Régie.
+
+## v1.2.1 — AH’Stages : communication
+Carrousel sur option, lien WhatsApp, téléchargement agenda ICS et liste d’attente avec consentement. Données publiques limitées aux stages publiés. Migration Régie v0.26.1 requise.
