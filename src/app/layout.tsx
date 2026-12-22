@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import {Suspense} from "react";
 import {PageViewTracker} from "@/components/site/PageViewTracker";
 import "./globals.css";
+import "./loading.css";
 import {getHorde} from "@/lib/horde";
 import "./supporters/horde.css";
 import "./refonte-111.css";

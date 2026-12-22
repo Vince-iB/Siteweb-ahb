@@ -1,0 +1,74 @@
+/* Root navigation fallback: no fixed overlay or minimum display time. */
+.ah-club-loader {
+  flex: 1 0 auto;
+  min-height: calc(100vh - 64px);
+  min-height: calc(100svh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  background: radial-gradient(ellipse at 50% 44%, #1c315d 0%, #111e3b 48%, #080f24 100%);
+  color: #fff;
+}
+.ah-club-loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+  text-align: center;
+  max-width: 100%;
+  opacity: 0;
+  animation: ah-club-loader-reveal .25s ease-out .18s forwards;
+}
+.ah-club-loader__wolf {
+  width: clamp(100px, 30vw, 148px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 18px #0005);
+  animation: ah-club-loader-breathe 2.2s ease-in-out infinite;
+}
+.ah-club-loader__name {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.65rem, 5vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: .4rem 0 0;
+}
+.ah-club-loader__track {
+  width: min(174px, 62vw);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ffffff24;
+  margin-top: .3rem;
+}
+.ah-club-loader__track span {
+  display: block;
+  width: 43%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #dca72e, #ffe17c);
+  animation: ah-club-loader-progress 1.3s ease-in-out infinite;
+}
+.ah-club-loader__status {
+  color: #d8e2f5;
+  font-size: .85rem;
+  margin: 0;
+}
+@keyframes ah-club-loader-reveal {
+  to { opacity: 1; }
+}
+@keyframes ah-club-loader-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+@keyframes ah-club-loader-progress {
+  from { transform: translateX(-105%); }
+  to { transform: translateX(245%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-club-loader__content { opacity: 1; animation: none; }
+  .ah-club-loader__wolf, .ah-club-loader__track span { animation: none; }
+  .ah-club-loader__track span { transform: translateX(65%); }
+}

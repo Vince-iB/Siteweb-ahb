@@ -1,3 +1,7 @@
+# v1.2.4 — Transition de navigation
+
+Écran de chargement dédié bleu nuit et or, tête de loup existante, animation CSS discrète déclenchée après 180 ms pour les chargements persistants. Hauteur réservée sous l’en-tête pour éviter la remontée du pied de page dans le contenu, état accessible et animations réduites selon les préférences système. Aucun délai artificiel, changement des données, SQL, Régie ou dépendance.
+
 # v1.2.3 — Finitions audit public
 
 Pages Rejoindre, Contact, Stages : renseignements vérifiés, accès directs, SEO et lecture des données ciblée. Footer et sitemap mis à jour en respectant la visibilité de La Horde. Contenus éditoriaux complétés directement dans le CMS ; aucune date de stage, modalité de licence ni mention réglementaire non confirmée inventée.
