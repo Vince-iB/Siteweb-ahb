@@ -128,3 +128,6 @@ Quatre piliers éditoriaux alimentés par le CMS, chiffres clés librement rense
 ## v1.1.15 — Accueil : contraste des catégories
 
 Correctif strict de la section « Trouve ton handball » : cadres de groupe ivoire, titres de groupe bleu nuit, cartes bleu nuit, titres or et descriptions ivoire sans double fond. Logos, disposition, données CMS et autres pages inchangés. Aucun SQL ni dépendance.
+
+## v1.2.0 — AH’Stages (recette)
+Calendrier de tous types de stages par saison, compatibilité des URL historiques, type de stage et lien externe Billetweb via RPC public minimaliste `ah_stage_public_details` (Régie v0.26.0). Le snapshot historique demeure fonctionnel sans migration. Aucun accès aux données d’inscription ou droits privés. Ne pas promouvoir sans recette du site et de la Régie.
