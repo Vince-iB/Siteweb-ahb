@@ -1,3 +1,7 @@
+# v1.2.2 — La Horde
+
+Page supporters `/supporters` noir et or, logo et exemples fournis par le club. Rubriques configurables et masquables individuellement, ordre, texte, visuels, liens, accès accueil et menu. Carte historique `/la-horde` conservée. Administration : Studio Web → Vie sportive → La Horde (admin/manager). Migration Régie `V0.26.3_LA_HORDE.sql` nécessaire. Les rubriques non publiées sont protégées par RLS ; les images statiques et les médias publics restent accessibles par leur URL.
+
 # v1.1.13 — Nos labels FFHandball
 
 Gestion du catalogue fédéral de dix labels dans Studio Web → Vie sportive → Labels ; huit distinctions publiées selon l’attestation officielle, deux masquées. Logo officiel, accroche, texte détaillé, ordre, statut de publication et attestation configurables. Aucune période ou année affichée dans les interfaces ; le PDF officiel reste intact. Page /labels avec composition asymétrique bleu nuit/ivoire, menu Le club et rappel accueil. Migration Régie `V0.25.23_LABELS.sql` ; droits CMS existants conservés, lecture publique limitée aux labels publiés. Logos issus de la page fédérale officielle.

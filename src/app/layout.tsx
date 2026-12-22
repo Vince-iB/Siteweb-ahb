@@ -6,6 +6,8 @@ import { Footer } from "@/components/layout/Footer";
 import {Suspense} from "react";
 import {PageViewTracker} from "@/components/site/PageViewTracker";
 import "./globals.css";
+import {getHorde} from "@/lib/horde";
+import "./supporters/horde.css";
 import "./refonte-111.css";
 
 const bebasNeue = Bebas_Neue({
@@ -75,7 +77,7 @@ const ORGANIZATION_JSON_LD = {
   ],
 };
 
-export default async function RootLayout({ children }: {children:ReactNode}) {const data=await getSiteShell();const valid=(s?:string)=>s&&/^#[0-9a-f]{6}$/i.test(s)?s:undefined;const theme={"--color-club-blue":valid(data.settings.primary),"--color-club-yellow":valid(data.settings.accent)} as CSSProperties;
+export default async function RootLayout({ children }: {children:ReactNode}) {const [data,horde]=await Promise.all([getSiteShell(),getHorde()]);const valid=(s?:string)=>s&&/^#[0-9a-f]{6}$/i.test(s)?s:undefined;const theme={"--color-club-blue":valid(data.settings.primary),"--color-club-yellow":valid(data.settings.accent)} as CSSProperties;
   return (
     <html
       lang="fr"
@@ -98,7 +100,7 @@ export default async function RootLayout({ children }: {children:ReactNode}) {co
         >
           Aller au contenu
         </a>
-        <Header navigation={data.navigation} logo={data.settings.logo} configured={data.settings.menuConfigured}/>
+        <Header navigation={data.navigation} logo={data.settings.logo} configured={data.settings.menuConfigured} hordeMenu={horde.hero?.show_menu?horde.hero.title:''}/>
         {!data.available&&<p role="status" className="bg-club-blue text-white text-center px-4 py-3 text-sm">Les données du club sont temporairement indisponibles.</p>}
         {children}
         <Suspense fallback={null}><PageViewTracker/></Suspense>
