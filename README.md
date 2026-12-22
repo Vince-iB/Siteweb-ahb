@@ -1,3 +1,7 @@
+# v1.2.3 — Finitions audit public
+
+Pages Rejoindre, Contact, Stages : renseignements vérifiés, accès directs, SEO et lecture des données ciblée. Footer et sitemap mis à jour en respectant la visibilité de La Horde. Contenus éditoriaux complétés directement dans le CMS ; aucune date de stage, modalité de licence ni mention réglementaire non confirmée inventée.
+
 # v1.2.2 — La Horde
 
 Page supporters `/supporters` noir et or, logo et exemples fournis par le club. Rubriques configurables et masquables individuellement, ordre, texte, visuels, liens, accès accueil et menu. Carte historique `/la-horde` conservée. Administration : Studio Web → Vie sportive → La Horde (admin/manager). Migration Régie `V0.26.3_LA_HORDE.sql` nécessaire. Les rubriques non publiées sont protégées par RLS ; les images statiques et les médias publics restent accessibles par leur URL.

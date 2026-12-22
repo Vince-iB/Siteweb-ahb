@@ -104,7 +104,7 @@ export default async function RootLayout({ children }: {children:ReactNode}) {co
         {!data.available&&<p role="status" className="bg-club-blue text-white text-center px-4 py-3 text-sm">Les données du club sont temporairement indisponibles.</p>}
         {children}
         <Suspense fallback={null}><PageViewTracker/></Suspense>
-        <Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion}/>
+        <Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion} hordeMenu={horde.hero?.show_menu?horde.hero.title:undefined}/>
       </body>
     </html>
   );

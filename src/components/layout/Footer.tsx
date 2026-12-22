@@ -32,7 +32,7 @@ const SOCIAL_LINKS = [
     : []),
 ];
 
-export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;version:string}) {
+export function Footer({slogan,footer,version,hordeMenu}:{slogan?:string;footer?:string;version:string;hordeMenu?:string}) {
   const [hoveredSocial, setHoveredSocial] = useState<string | null>(null);
   const prefersReducedMotion = useSafeReducedMotion();
 
@@ -61,8 +61,8 @@ export function Footer({slogan,footer,version}:{slogan?:string;footer?:string;ve
         <div className="font-subtitle text-sm text-club-text">
           <p className="uppercase tracking-wide text-club-yellow mb-2">Suivre le club</p>
           <ul className="space-y-1">
-            <li><Link href="/matchs" className="hover:text-club-yellow">Matchs et résultats</Link></li><li><Link href="/la-horde" className="hover:text-club-yellow">Sur les traces de la Horde</Link></li><li><Link href="/actualites" className="hover:text-club-yellow">Actualités</Link></li>
-            <li><Link href="/contact" className="hover:text-club-yellow">Contact</Link></li>
+            <li><Link href="/matchs" className="hover:text-club-yellow">Matchs et résultats</Link></li>{hordeMenu&&<li><Link href="/supporters" className="hover:text-club-yellow">{hordeMenu}</Link></li>}<li><Link href="/la-horde" className="hover:text-club-yellow">Sur les traces de la Horde</Link></li><li><Link href="/actualites" className="hover:text-club-yellow">Actualités</Link></li>
+            <li><Link href="/stages-performance" className="hover:text-club-yellow">Stages</Link></li><li><Link href="/rejoindre" className="hover:text-club-yellow">Rejoindre le club</Link></li><li><Link href="/contact" className="hover:text-club-yellow">Contact</Link></li>
             <li><Link href="/installations" className="hover:text-club-yellow">Installations</Link></li>
             <li><Link href="/entrainements" className="hover:text-club-yellow">Entraînements</Link></li>
             
