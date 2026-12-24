@@ -25,15 +25,17 @@ export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds
   const batches = chunk(other, BATCH_SIZE);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [hovering,setHovering]=useState(false);
+  const [focused,setFocused]=useState(false);
   const prefersReducedMotion = useSafeReducedMotion();
 
   useEffect(() => {
-    if (batches.length <= 1 || paused || prefersReducedMotion) return;
+    if (batches.length <= 1 || paused || hovering || focused || prefersReducedMotion) return;
     const timer = setInterval(() => {
       setIndex((i) => (i + 1) % batches.length);
     }, Math.max(1,Number(seconds)||4)*1000);
     return () => clearInterval(timer);
-  }, [batches.length, paused, prefersReducedMotion,seconds]);
+  }, [batches.length, paused, hovering, focused, prefersReducedMotion,seconds]);
 
   if (partners.length === 0) return null;
 
@@ -47,13 +49,15 @@ export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds
         <InstitutionalPartners partners={institutional}/>
         {other.length>0&&<div
           className="ah-home-partners-grid relative mt-12 min-w-0 max-w-full overflow-hidden"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
+          onFocusCapture={()=>setFocused(true)}
+          onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}}
         >
           {prefersReducedMotion ? (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
               {current.map((partner) => (
-                <PartnerLogo key={partner.name} partner={partner} className="h-24" />
+                <PartnerLogo key={partner.id||partner.name} partner={partner} className="h-24" />
               ))}
             </div>
           ) : (
@@ -67,14 +71,14 @@ export function PartnersSection({partners,seconds=4}:{partners:Partner[];seconds
                 className="grid grid-cols-2 sm:grid-cols-4 gap-6"
               >
                 {current.map((partner) => (
-                  <PartnerLogo key={partner.name} partner={partner} className="h-24" />
+                  <PartnerLogo key={partner.id||partner.name} partner={partner} className="h-24" />
                 ))}
               </motion.div>
             </AnimatePresence>
           )}
         </div>}
 
-        {batches.length>1&&<div className="flex justify-center gap-3 mt-4"><button type="button" aria-label="Précédent" onClick={()=>{setPaused(true);setIndex(i=>(i-1+batches.length)%batches.length)}}>←</button><button type="button" onClick={()=>setPaused(v=>!v)}>{paused?"Reprendre":"Pause"}</button><button type="button" aria-label="Suivant" onClick={()=>{setPaused(true);setIndex(i=>(i+1)%batches.length)}}>→</button></div>}<div className="text-center mt-8">
+        {batches.length>1&&<div className="flex justify-center gap-3 mt-4"><button type="button" aria-label="Précédent" onClick={()=>{setPaused(true);setIndex(i=>(i-1+batches.length)%batches.length)}}>←</button>{!prefersReducedMotion&&<button type="button" onClick={()=>setPaused(v=>!v)}>{paused?"Reprendre":"Pause"}</button>}<button type="button" aria-label="Suivant" onClick={()=>{setPaused(true);setIndex(i=>(i+1)%batches.length)}}>→</button></div>}<div className="text-center mt-8">
           <Link
             href="/partenaires"
             className="inline-flex items-center gap-2 rounded-full border border-club-blue/20 px-6 py-3 font-subtitle text-sm font-semibold uppercase tracking-wide text-ink transition-colors hover:border-club-gold hover:text-club-gold"

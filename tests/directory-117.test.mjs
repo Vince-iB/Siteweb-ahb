@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('partner mosaic divides the list without duplication and links to the full map',()=>{
- const page=read('src/app/partenaires/page.tsx'),map=read('src/components/site/ClubMap.jsx'),atlas=read('src/components/site/Atlas.jsx'),horde=read('src/components/site/Horde.jsx');
- assert.match(page,/visible\.slice\(0,8\)\.map\(logo\)/);
- assert.match(page,/visible\.slice\(8\)/);
+ const page=read('src/app/partenaires/page.tsx'),directory=read('src/components/site/PartnerDirectory.tsx'),map=read('src/components/site/ClubMap.jsx'),atlas=read('src/components/site/Atlas.jsx'),horde=read('src/components/site/Horde.jsx');
+ assert.match(directory,/visible\.slice\(0,8\)\.map\(logo\)/);
+ assert.match(directory,/visible\.slice\(8\)/);
  assert.match(map,/vue=carte&secteur=Restauration#carte-partenaires/);
  assert.match(map,/vue=carte#carte-partenaires/);
  assert.match(page,/params\.secteur==="Restauration"/);

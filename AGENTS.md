@@ -134,3 +134,7 @@ Calendrier de tous types de stages par saison, compatibilité des URL historique
 
 ## v1.2.1 — AH’Stages : communication
 Carrousel sur option, lien WhatsApp, téléchargement agenda ICS et liste d’attente avec consentement. Données publiques limitées aux stages publiés. Migration Régie v0.26.1 requise.
+
+
+## v1.2.5 — Finitions publiques (Preview)
+Base v1.2.4. Curseur des actions, cadre externe du carrousel partenaires retiré, page Un club engagé harmonisée, icônes et survol de Rejoindre corrigés. Filtres de catégories partenaires côté navigateur ; liens historiques, carte et filtre secteur conservés. Actualités déjà filtrées côté navigateur, catégorie reflétée dans l’URL. Aucun changement de données, de SQL, de Régie ou de dépendance. Recette visuelle desktop/mobile requise.

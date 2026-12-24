@@ -1,4 +1,4 @@
-import React from 'react'
+import React,{cache} from 'react'
 import Link from 'next/link'
 import Atlas from './Atlas'
 import {fixtures} from '../../lib/horde.js'
@@ -8,7 +8,7 @@ import {teamOrigin} from '../../lib/navigationContext.js'
 import {Horde} from './Horde'
 import TravelMap from './TravelMap'
 import {parisClock} from '../../lib/homePulse.js'
-async function geography(partners){
+const geography=cache(async function geography(partners){
  const base=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL
  const key=process.env.SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
  if(!base||!key)return {}
@@ -16,7 +16,7 @@ async function geography(partners){
   const r=await fetch(base.replace(/\/$/,'')+'/rest/v1/rpc/ah_public_map_v1',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({partners_only:partners}),cache:'no-store',signal:AbortSignal.timeout(6000)})
   return r.ok?await r.json():{}
  }catch{return {}}
-}
+})
 export default async function ClubMap({data,mode,teamId='',day=today(),preview=false,initialCategory=''}){
  const partners=mode==='partners',geo=await geography(partners)
  const rows=partners?data.partners.map(p=>({id:p.id,name:p.name,phone:p.phone,site:safeLink(p.website||''),crest:safeImage(p.logo_url||''),xy:point(geo[p.id]),address:geo[p.id]?.label,category:geo[p.id]?.sector||'Autres'})):

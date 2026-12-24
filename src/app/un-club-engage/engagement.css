@@ -15,3 +15,27 @@
 .ah-engage-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.ah-engage-stats>div{flex:1;min-width:110px;padding:13px;border-left:3px solid #e8bc4e;background:#081d37;color:#fff6e2}.ah-engage-stats strong{display:block;color:#ffdb78;font-family:var(--font-display),Impact,sans-serif;font-size:clamp(1.4rem,3vw,2.25rem);line-height:1.05}.ah-engage-stats span{font-size:.82rem;display:block;margin-top:5px}.ah-engage-news{margin-top:20px;display:grid;gap:7px}.ah-engage-news a,.ah-engage-more{font-weight:750;text-decoration:underline;text-underline-offset:3px}.ah-engage-more{display:inline-block;margin-top:16px}
 .ah-engage-labels{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#f8f2e3;color:#142b49;padding:28px;margin-top:40px;border-left:4px solid #e8bc4e}.ah-engage-labels h2{font-size:2rem;margin-bottom:8px}.ah-engage-labels a{background:#e8bc4e;padding:12px 18px;color:#112745;font-weight:800}
 @media(max-width:700px){.ah-engage-hero{grid-template-columns:1fr;padding:30px 22px 40px}.ah-engage-hero-mark{min-height:130px;transform:none;display:flex;align-items:center;justify-content:center;gap:16px;padding:15px}.ah-engage-hero-mark img{max-width:120px}.ah-engage-hero-mark span{font-size:1.8rem}.ah-engage-nav{margin:12px 0 26px}.ah-engage-nav a{font-size:.85rem;padding:10px;min-width:130px}.ah-engage-feature,.ah-engage-feature:nth-child(even){grid-template-columns:1fr;margin:0;gap:20px;padding:20px}.ah-engage-feature:nth-child(even) .ah-engage-visual,.ah-engage-feature:nth-child(even) .ah-engage-copy{grid-column:auto;grid-row:auto}.ah-engage-visual{min-height:140px}.ah-engage-stats>div{min-width:95px}.ah-engage-list{gap:20px}}
+
+/* Reprise du bleu nuit / or et des panneaux ivoire du site public. */
+.ah-engage-page{background:linear-gradient(116deg,#060e30 0%,#13285b 76%,#203f78 100%);color:#fff}
+.ah-engage-hero{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:linear-gradient(125deg,#101d35,#234c91);color:#fff;padding:clamp(24px,4vw,48px);border-bottom:3px solid #e5ad28;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%)}
+.ah-engage-kicker{color:#f5cf68}
+.ah-engage-hero h1{font-size:clamp(2.6rem,5vw,4.8rem);margin:10px 0 16px}
+.ah-engage-hero p:last-child{color:#dfebfa}
+.ah-engage-hero-mark{background:transparent;transform:none;border:0;clip-path:none;min-height:0;padding:16px;gap:12px}
+.ah-engage-hero-mark img{max-width:180px}
+.ah-engage-hero-mark span{font-size:clamp(1.7rem,3vw,2.7rem)}
+.ah-engage-nav{margin:18px 0 28px;gap:8px}
+.ah-engage-nav a{background:#e8eef6;color:#172c4a;border:1px solid #aebdd2;border-radius:7px;box-shadow:none;transition:background-color .2s,border-color .2s}
+.ah-engage-nav a:hover,.ah-engage-nav a:focus-visible{background:#e5ad28;border-color:#e5ad28;color:#102340}
+.ah-engage-feature,.ah-engage-feature:nth-child(even){margin:0;background:#f8fafc;color:#14294a;border:1px solid #b8c6da;border-left:3px solid #e5ad28;border-radius:8px;clip-path:none;padding:clamp(18px,3vw,32px)}
+.ah-engage-visual{border-radius:7px;clip-path:none;background:linear-gradient(125deg,#152f56,#28528a);color:#f5cf68;border:1px solid #365985}
+.ah-engage-copy h2,.ah-engage-labels h2{color:#14294a;font-size:clamp(1.9rem,3.8vw,2.7rem)}
+.ah-engage-feature .ah-engage-objectives,.ah-engage-feature:nth-child(even) .ah-engage-objectives{color:#785719}
+.ah-engage-news a,.ah-engage-more{color:#234c91}
+.ah-engage-stats>div{border-radius:4px;background:#152f56}
+.ah-engage-labels{border:1px solid #b8c6da;border-left:3px solid #e5ad28;background:#f8fafc;border-radius:8px}
+.ah-engage-labels a{border-radius:7px}
+.ah-engage-page a:focus-visible{outline:3px solid #e5ad28;outline-offset:3px}
+@media(max-width:700px){.ah-engage-hero{grid-template-columns:1fr;padding:24px 20px;gap:10px}.ah-engage-hero-mark{justify-content:flex-start;padding:0 0 10px}.ah-engage-hero-mark img{max-width:100px}.ah-engage-hero-mark span{font-size:1.65rem}.ah-engage-nav{margin:12px 0 24px}.ah-engage-feature,.ah-engage-feature:nth-child(even){grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ah-engage-nav a{transition:none}}

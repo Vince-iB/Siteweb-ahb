@@ -1,3 +1,8 @@
+# v1.2.5 — Finitions publiques (Preview)
+
+- Corrections ciblées depuis v1.2.4 : curseurs, carrousel, page Un club engagé, page Rejoindre et filtres Actualités/Partenaires. La carte et les URL directes sont conservées.
+- Aucun SQL, aucune migration, aucune dépendance nouvelle. Vérifier le build Next/Vercel puis les interactions et contrastes sur ordinateur et mobile avant promotion.
+
 # v1.0.57 — Encadrement des fiches équipes (recette)
 
 - Coach principal en premier, adjoints selon la chronologie de leur affectation enregistrée, autres fonctions ensuite. L’identifiant et la date d’une affectation sont conservés lorsqu’un membre du Staff est modifié. Les dates antérieures déjà remplacées ne peuvent pas être reconstituées.
