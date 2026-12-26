@@ -1,0 +1,76 @@
+# Historique des versions
+
+Une ligne par version, de la plus récente à la plus ancienne. Dates : enregistrement dans GitHub, année 2026.
+Les notes détaillées d'origine sont dans `archives/documentation/`.
+
+**Pour ajouter une version :** une seule ligne en haut du tableau concerné.
+
+## 1.2 — Stages et supporters
+
+| Version | Date | Contenu |
+|---|---|---|
+| 1.2.5 | 26/12 | Finitions publiques : filtres des partenaires, carrousel, pages Rejoindre et Un club engagé |
+| 1.2.4 | 22/12 | Transition de navigation aux couleurs du club |
+| 1.2.3 | 22/12 | Finitions des pages Rejoindre, Contact et Stages |
+| 1.2.2 | 22/12 | Page supporters La Horde |
+| 1.2.1 | 22/12 | AH'Stages : agenda, carrousel, liste d'attente |
+| 1.2.0 | 22/12 | AH'Stages : calendrier de tous les stages, lien Billetweb |
+
+## 1.1 — Navigation et fiches
+
+| Version | Date | Contenu |
+|---|---|---|
+| 1.1.15 | 20/12 | Contraste des catégories sur l'accueil |
+| 1.1.14 | 20/12 | Page Un club engagé |
+| 1.1.13 | 20/12 | Page Nos labels |
+| 1.1.12 | 20/12 | Fiche match : contrastes et forme récente |
+| 1.1.11 | 20/12 | Listes de matchs et résultats uniformisées |
+| 1.1.10 | 20/12 | Fiches équipe et match sur fond bleu nuit |
+| 1.1.9 | 20/12 | Fiches équipe et match, lieux harmonisés |
+| 1.1.8 | 19/12 | Raccourci restauration sur les fiches match |
+| 1.1.7 | 19/12 | Annuaire et carte des partenaires |
+| 1.1.6 | 19/12 | Ordre de l'encadrement choisi dans la Régie |
+| 1.1.5 | 19/12 | Annuaire des équipes et activités |
+| 1.1.4 | 19/12 | Tailles et polices de la Régie |
+| 1.1.3 | 19/12 | Descriptions enrichies, dépôt de photos de match |
+| 1.1.2 | 19/12 | Documents fédéraux masqués quand ils sont désactivés |
+| 1.1.1 | 19/12 | Refonte de la navigation, lisibilité, rapidité |
+| 1.1.0 | 19/12 | Parcours publics et fiches équipes plus fluides |
+
+## 1.0 — Construction du site
+
+| Version | Date | Contenu |
+|---|---|---|
+| 1.0.57 | 19/12 | Ordre des coachs et avatars. SQL |
+| 1.0.56 | 18/12 | Écusson de secours |
+| 1.0.55 | 18/12 | Continuité des phases et classement par poule |
+| 1.0.53 – 1.0.54 | 18/12 | Site institutionnel séparé de la Régie, page conventions |
+| 1.0.51 – 1.0.52 | 18/12 | Entente Avenir 84, conventions. SQL |
+| 1.0.49 – 1.0.50 | 17/12 | Bilan du week-end, cartes des matchs, gymnases et partenaires. SQL |
+| 1.0.47 | 16/12 | Onglet Stats des équipes |
+| 1.0.46 | 16/12 | Feuille de match FFHandball |
+| 1.0.45 | 16/12 | Agenda par équipe, records, avant-match |
+| 1.0.43 – 1.0.44 | 16/12 | Découpes de l'accueil, mesure d'audience |
+| 1.0.42 | 16/12 | Raccord de l'accueil et vignettes |
+| 1.0.41 | 15/12 | Bandeau institutionnel, partenaires à égalité |
+| 1.0.40 | 15/12 | Actualités harmonisées |
+| 1.0.36 – 1.0.39 | 15/12 | Refonte de l'accueil : ville et parquet, champagne et or |
+| 1.0.28 – 1.0.35 | 15/12 | Accueil vivant et bloc AH'Week-end |
+| 1.0.27 | 07/12 | Articles de presse et visionneuse |
+| 1.0.25 – 1.0.26 | 06/12 | Avatars du clan, activités dans l'organigramme |
+| 1.0.22 – 1.0.24 | 06/12 | Staff, organigramme et liens vers les équipes |
+| 1.0.21 | 06/12 | Actualités unifiées, dégradés |
+| 1.0.18 – 1.0.20 | 06/12 | Recette, personnalisation, édition directe |
+| 1.0.17 | 06/12 | Stages Performance, Un club engagé |
+| 1.0.16 | 06/12 | Carrousel multimédia |
+| 1.0.14 – 1.0.15 | 05/12 | Paroles de coach, staff, planning, installations |
+| 1.0.13 | 05/12 | Contact public, identité des fiches équipes |
+| 1.0.12 | 05/12 | Partenaires, fiches équipes, entraînements |
+| 1.0.11 | 05/12 | Refonte des fiches match |
+| 1.0.10 | 05/12 | Installations, entraînements, organigramme |
+| 1.0.9 | 05/12 | Itinéraires, partenaires, matchs de la saison |
+| 1.0.6 – 1.0.8 | 04/12 | Données FFHandball |
+| 1.0.5 | 04/12 | Actualités, galeries, paroles de coach |
+| 1.0.3 – 1.0.4 | 04/12 | Pages administrables, images partagées |
+| 1.0.1 – 1.0.2 | 03/12 | Pages paramétrables |
+| 0.1.0 | 03/12 | Première mise en ligne |
