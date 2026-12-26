@@ -47,7 +47,6 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
 | v1.2.5 — Finitions publiques | ChatGPT | `preview-finitions-125` | En attente de recette mobile et ordinateur |
-| Mise en place de `PASSATION.md` | Claude | `claude/passation` | À valider, puis fusionner |
 
 ## Migrations SQL
 
