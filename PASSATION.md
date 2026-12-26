@@ -9,7 +9,7 @@ Dernière mise à jour : 26 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.2.4 — Transition de navigation | `main` | `aff4c61` |
+| Production | v1.2.4 — Transition de navigation | `main` | `7afcbd3` |
 | Aperçu à valider | v1.2.5 — Finitions publiques et filtres partenaires | `preview-finitions-125` | `4ce43e8` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
@@ -47,7 +47,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
 | v1.2.5 — Finitions publiques | ChatGPT | `preview-finitions-125` | En attente de recette mobile et ordinateur |
-| Rangement du dépôt et réécriture de la documentation | Claude | `claude/nettoyage` | En cours |
+| Rangement du dépôt et réécriture de la documentation | Claude | `claude/nettoyage` | Terminé, en attente d'accord pour `main` |
 
 ## Migrations SQL
 
@@ -80,7 +80,9 @@ Aucune n'est autorisée d'avance.
 
 ## Points de vigilance
 
-- Lire aussi `AGENTS.md` : règles permanentes du projet et historique des versions.
+- Lire aussi `AGENTS.md` (règles permanentes) et `README.md` (fonctionnement). Ne pas créer d'autre document à la racine.
+- `archives/` ne contient que d'anciennes notes : ne pas s'en servir comme consigne.
+- La v1.2.5 modifie `AGENTS.md` et `README_DEPLOIEMENT.md`, réécrits ou archivés depuis. En la mettant à jour avec `main`, garder les nouveaux documents et ajouter une ligne 1.2.5 dans `docs/HISTORIQUE.md`.
 - Toute évolution des données ou des fonctions SQL doit être vérifiée des deux côtés, Régie et site.
 
 ## Journal
@@ -88,3 +90,4 @@ Aucune n'est autorisée d'avance.
 | Date | Assistant | Action |
 |---|---|---|
 | 26/12/2026 | Claude | Création de ce fichier. Aucun changement du site ni de la base. |
+| 26/12/2026 | Claude | Documentation réécrite (README, AGENTS, historique), anciennes notes dans `archives/`, `.gitignore` ajouté. Aucun changement du site ni de la base. |
