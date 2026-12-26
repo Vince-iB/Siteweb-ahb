@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| Tests automatiques à chaque envoi | Claude | `claude/tests-automatiques` | En cours |
+| Tests automatiques à chaque envoi | Claude | `claude/tests-automatiques` | Terminé, en attente d'accord pour `main` |
 
 ## Migrations SQL
 
@@ -54,25 +54,21 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 ## Tests (26 décembre 2026)
 
-- v1.2.4 : 162 tests, 158 réussis, 4 échecs.
-- v1.2.5 : 165 tests, 162 réussis, 3 échecs, tous déjà présents en v1.2.4.
+- v1.2.5 : 165 tests, 165 réussis.
+- `.github/workflows/tests.yml` les lance à chaque envoi de code, sur toutes les branches, sauf si seuls des `.md` ou `archives/` changent. Résultat dans l'onglet Actions de GitHub. La compilation est contrôlée par Vercel.
+- Un échec n'empêche pas Vercel de déployer : **attendre le vert avant de fusionner dans `main`**.
 - Déploiements Vercel v1.2.4 et v1.2.5 : prêts.
 - Pas de recette dans le navigateur lors de ce contrôle.
 
 ## Anomalies connues
 
-Trois tests cherchent un texte précis qui n'est plus dans le code. Ils semblent dépassés par les refontes, à confirmer avant de les modifier :
-
-1. `tests/navigation-110.test.mjs` — « navigation et chargement public »
-2. `tests/stages-engagement.test.mjs` — « New pages have editable native slots… »
-3. `tests/team-partner-redesign.test.mjs` — « pas de statistiques individuelles… »
+Aucune connue côté tests.
 
 ## Prochaines actions proposées
 
 Aucune n'est autorisée d'avance.
 
 1. Mise à jour des dépendances, sur une branche à part avec aperçu.
-2. Remise à niveau des trois tests ci-dessus.
 
 ## Points de vigilance
 
@@ -87,3 +83,4 @@ Aucune n'est autorisée d'avance.
 | 26/12/2026 | Claude | Création de ce fichier. Aucun changement du site ni de la base. |
 | 26/12/2026 | Claude | Documentation réécrite (README, AGENTS, historique), anciennes notes dans `archives/`, `.gitignore` ajouté. Aucun changement du site ni de la base. |
 | 26/12/2026 | Claude | v1.2.5 mise à jour avec `main` et publiée après accord. Aucun SQL. |
+| 26/12/2026 | Claude | Trois tests dépassés adaptés au code actuel, tests lancés automatiquement par GitHub. Site et base inchangés. |
