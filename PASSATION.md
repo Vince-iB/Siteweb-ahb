@@ -9,7 +9,7 @@ Dernière mise à jour : 26 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.2.4 — Transition de navigation | `main` | `7afcbd3` |
+| Production | v1.2.4 — Transition de navigation | `main` | dernier commit de `main` |
 | Aperçu à valider | v1.2.5 — Finitions publiques et filtres partenaires | `preview-finitions-125` | `4ce43e8` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
@@ -47,7 +47,6 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
 | v1.2.5 — Finitions publiques | ChatGPT | `preview-finitions-125` | En attente de recette mobile et ordinateur |
-| Rangement du dépôt et réécriture de la documentation | Claude | `claude/nettoyage` | Terminé, en attente d'accord pour `main` |
 
 ## Migrations SQL
 
