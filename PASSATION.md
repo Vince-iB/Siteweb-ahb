@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| Tests automatiques à chaque envoi | Claude | `claude/tests-automatiques` | Terminé, en attente d'accord pour `main` |
+| Aucun | — | — | — |
 
 ## Migrations SQL
 
