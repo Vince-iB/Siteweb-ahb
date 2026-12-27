@@ -2,12 +2,11 @@
 export const FIRST_YEAR=1950
 export const validYear=(y,now)=>Number.isInteger(y)&&y>=FIRST_YEAR&&y<=now
 const plural=n=>n>1?'s':''
-/** Années à afficher (repères du club, photos, cartes postales) et trous de plus de 4 ans entre deux. */
-export function timeline(milestones,photos,cards=[]){
- const years=new Map(),at=y=>years.get(y)||years.set(y,{year:y,milestones:[],photos:[],cards:[]}).get(y)
+/** Années à afficher (repères du club, photos) et trous de plus de 4 ans entre deux. */
+export function timeline(milestones,photos){
+ const years=new Map(),at=y=>years.get(y)||years.set(y,{year:y,milestones:[],photos:[]}).get(y)
  for(const m of milestones){const y=Number(String(m.year||'').match(/\d{4}/)?.[0]);if(y)at(y).milestones.push(m.text)}
  for(const p of photos)at(p.year).photos.push(p)
- for(const c of cards)at(c.year).cards.push(c)
  const rows=[...years.values()].sort((a,b)=>a.year-b.year)
  return rows.map((r,i)=>({...r,gap:i&&r.year-rows[i-1].year>4?{from:rows[i-1].year,to:r.year}:null}))
 }

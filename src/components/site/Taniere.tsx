@@ -6,7 +6,7 @@ import {deposit,placement,timeline,when,FIRST_YEAR} from '@/lib/taniere.js';
 import type {TanierePhoto} from '@/lib/taniereData';
 import './taniere.css';
 type Precision='year'|'day'|'about';
-type Row={year:number;milestones:string[];photos:TanierePhoto[];cards:{year:number;city:string}[];gap:{from:number;to:number}|null};
+type Row={year:number;milestones:string[];photos:TanierePhoto[];gap:{from:number;to:number}|null};
 const src=(p:TanierePhoto)=>'/api/taniere?photo='+p.id;
 const s=(n:number)=>n>1?'s':'';
 const empty={precision:'year' as Precision,year:'',date:'',title:'',anecdote:'',author:'',consent:false};
@@ -14,8 +14,8 @@ async function send(body:FormData){
  const r=await fetch('/api/taniere',{method:'POST',body});
  if(!r.ok)throw Error(((await r.json().catch(()=>null)) as {error?:string}|null)?.error||'Envoi impossible pour le moment.');
 }
-export function Taniere({milestones,photos,cards,open,now}:{milestones:{year:string;text:string}[];photos:TanierePhoto[];cards:{year:number;city:string}[];open:boolean;now:number}){
- const rows=useMemo(()=>timeline(milestones,photos,cards) as Row[],[milestones,photos,cards]);
+export function Taniere({milestones,photos,open,now}:{milestones:{year:string;text:string}[];photos:TanierePhoto[];open:boolean;now:number}){
+ const rows=useMemo(()=>timeline(milestones,photos) as Row[],[milestones,photos]);
  const decades=[...new Set(rows.map(r=>Math.floor(r.year/10)*10))];
  const addRef=useRef<HTMLDialogElement>(null),viewRef=useRef<HTMLDialogElement>(null),fileRef=useRef<HTMLInputElement>(null);
  const [form,setForm]=useState(empty),[file,setFile]=useState<File|null>(null),[trap,setTrap]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[sent,setSent]=useState('');
@@ -50,13 +50,10 @@ export function Taniere({milestones,photos,cards,open,now}:{milestones:{year:str
    {r.gap&&<div className="ah-tree-gap">{open?<button type="button" onClick={()=>add(Math.round((r.gap!.from+r.gap!.to)/2),'about')}>Rien entre {r.gap.from} et {r.gap.to}. Une photo dort dans un carton ?</button>:<span aria-hidden="true"/>}</div>}
    <div className="ah-tree-year" id={'annee-'+r.year}><i aria-hidden="true"/><h2>{r.year}{r.photos.length>0&&<small>{r.photos.length} photo{s(r.photos.length)}</small>}</h2>
    {r.milestones.map(m=><p key={m}>{m}</p>)}
-   {(open||r.photos.length+r.cards.length>0)&&<div className="ah-branch"><svg viewBox="0 0 44 46" aria-hidden="true"><path d="M0 3C2 28 10 43 44 43"/></svg><div className="ah-branch-row" tabIndex={0} role="group" aria-label={'Photos de '+r.year}>
+   {(open||r.photos.length>0)&&<div className="ah-branch"><svg viewBox="0 0 44 46" aria-hidden="true"><path d="M0 3C2 28 10 43 44 43"/></svg><div className="ah-branch-row" tabIndex={0} role="group" aria-label={'Photos de '+r.year}>
     {r.photos.map(p=><button type="button" key={p.id} className="ah-leaf" data-about={p.precision==='about'||undefined} onClick={()=>view(p)}>
      {/* eslint-disable-next-line @next/next/no-img-element */}
      <img src={src(p)} alt="" loading="lazy"/><strong>{p.title}</strong><span>{when(p)}{p.author&&', par '+p.author}</span>{p.memories.length>0&&<span>{p.memories.length} souvenir{s(p.memories.length)}</span>}</button>)}
-    {r.cards.map(c=><Link key={c.city} className="ah-leaf ah-leaf-card" href="/la-horde/grand-voyage">
-     {/* eslint-disable-next-line @next/next/no-img-element */}
-     <img src="/images/wolf-standing.png" alt="" loading="lazy"/><strong>Carte postale de {c.city}</strong><span>La meute y est passée pendant son Grand Voyage.</span></Link>)}
     {open&&<button type="button" className="ah-leaf-add" onClick={()=>add(r.year)}><b aria-hidden="true">+</b>{r.photos.length?`J’ai aussi une photo de ${r.year}`:`On cherche une photo de ${r.year}`}</button>}
    </div></div>}</div>
   </li>)}</ol>

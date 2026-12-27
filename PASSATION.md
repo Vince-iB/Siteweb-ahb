@@ -9,7 +9,7 @@ Dernière mise à jour : 27 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.4.0 — La Tanière, frise du club | `main` | dernier commit de `main` |
+| Production | v1.4.1 — La Tanière sans cartes postales | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -76,6 +76,7 @@ Aucune connue côté tests.
 
 - Page `/taniere`, liée depuis Projet club. Repères : ceux de l'histoire du club, sans double saisie. Photos et souvenirs : base partagée, après validation dans la Régie.
 - `src/lib/taniere.js` : années, trous, place annoncée, contrôle d'un dépôt. `src/app/api/taniere/route.ts` : dépôt et lecture.
+- La frise ne montre que les repères et les photos du club : aucune carte postale du Grand Voyage, retirées à la demande du responsable.
 - Sans la migration, ou dépôt fermé : la frise s'affiche avec les repères, sans formulaire.
 
 ## Grand Voyage de la Horde (v1.3.0)
@@ -105,5 +106,6 @@ Aucune n'est autorisée d'avance.
 | 26/12/2026 | Claude | v1.2.5 mise à jour avec `main` et publiée après accord. Aucun SQL. |
 | 26/12/2026 | Claude | Trois tests dépassés adaptés au code actuel, tests lancés automatiquement par GitHub. Site et base inchangés. |
 | 27/12/2026 | Claude | v1.2.6 sur branche : fonctions à Paris, lectures gardées 60 s, calendrier ouvert sur la prochaine semaine jouée, deux images allégées. Aucun SQL. Publiée après accord. |
+| 27/12/2026 | Claude | v1.4.1 : cartes postales du Grand Voyage retirées de la frise, à la demande du responsable. 179 tests réussis. Aucun SQL. |
 | 27/12/2026 | Claude | v1.4.0 sur branche : frise « La Tanière ». 179 tests réussis ; parcours complet essayé sur une base en mémoire. Publiée après accord, migration `ah_taniere_v0270` appliquée, dépôt ouvert. |
 | 27/12/2026 | Claude | v1.3.0 sur branche : page « Le Grand Voyage de la Horde », lien depuis La Horde. Aucun SQL. Publiée après accord. |

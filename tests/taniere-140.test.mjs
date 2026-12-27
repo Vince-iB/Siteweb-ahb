@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {timeline,placement,deposit,when} from '../src/lib/taniere.js'
-const rows=timeline([{year:'1971',text:'A'},{year:'1993',text:'B'},{year:'sans date',text:'X'}],[{id:'1',year:1993},{id:'2',year:1993},{id:'3',year:1995}],[{year:2026,city:'Pékin'}])
+const rows=timeline([{year:'1971',text:'A'},{year:'1993',text:'B'},{year:'sans date',text:'X'}],[{id:'1',year:1993},{id:'2',year:1993},{id:'3',year:1995},{id:'4',year:2026}])
 test('une branche par année, année absente insérée à sa place, trous signalés',()=>{
- assert.deepEqual(rows.map(r=>[r.year,r.photos.length]),[[1971,0],[1993,2],[1995,1],[2026,0]])
+ assert.deepEqual(rows.map(r=>[r.year,r.photos.length]),[[1971,0],[1993,2],[1995,1],[2026,1]])
  assert.deepEqual(rows.map(r=>r.gap),[null,{from:1971,to:1993},null,{from:1995,to:2026}])
 })
 test('la place annoncée correspond à la frise',()=>{
