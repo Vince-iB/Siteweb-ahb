@@ -1,0 +1,38 @@
+.ah-voyage-back a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.ah-voyage header h1{color:#fff;font:900 clamp(27px,5vw,46px)/1.05 var(--font-display,Arial),sans-serif;text-transform:uppercase;margin:8px 0 12px}
+.ah-voyage h2{color:#0b2854;font-size:20px;font-weight:800;line-height:1.25;margin:0}
+.ah-voyage>h2{margin-top:32px}
+.ah-voyage .ah-voyage-lead{max-width:70ch;font-size:16px}
+.ah-voyage-map{position:relative;height:clamp(320px,42vw,500px);margin:18px 0;border-radius:6px;background:#0d2a61;overflow:hidden}
+.ah-voyage-map svg{display:block;width:100%;height:100%}
+.ah-voyage-map button:focus-visible{outline-color:#ffc942}
+.ah-voyage-map button{position:absolute;right:12px;bottom:12px;min-height:44px;padding:8px 16px;border-radius:10px;background:#061938;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.ah-voyage-land{fill:#3b62ae}
+.ah-voyage-todo,.ah-voyage-done{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.ah-voyage-todo{stroke:#b4c8f2;stroke-width:2;stroke-dasharray:2 7}
+.ah-voyage-done{stroke:#ffc942;stroke-width:4}
+.ah-voyage-seen{fill:#ffc942}.ah-voyage-ahead{fill:#fff}
+.ah-voyage-map text{fill:#fff;font-weight:700;paint-order:stroke;stroke:#0d2a61;stroke-linejoin:round}
+.ah-voyage-dash{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px 44px}
+.ah-voyage .ah-voyage-km{margin:0;font:900 clamp(50px,9vw,84px)/1 var(--font-display,Arial),sans-serif;font-variant-numeric:tabular-nums}
+.ah-voyage .ah-voyage-where{font-size:20px;font-weight:700;line-height:1.3}
+.ah-voyage-play{flex-wrap:nowrap}
+.ah-voyage-play button{flex:none;background:#ffcf50;color:#09244c;min-height:46px}
+.ah-voyage-play input{width:100%;min-width:0;height:44px;accent-color:#ffc942}
+.ah-voyage-trips,.ah-voyage-bars{list-style:none;margin:8px 0 0;padding:0}
+.ah-voyage-trips li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #0b285426}
+.ah-voyage-trips small{display:block;color:#435a82;font-size:14px}
+.ah-voyage-trips b,.ah-voyage-bars b{white-space:nowrap}
+.ah-voyage-bars{columns:2;column-gap:44px}
+.ah-voyage-bars li{break-inside:avoid}
+.ah-voyage-bars a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 0;color:#0b2854}
+.ah-voyage-bars a:hover span{text-decoration:underline}
+.ah-voyage-bars i{grid-column:1/-1;height:7px;min-width:3px;background:#e5ab1c}
+.ah-voyage :focus-visible,.ah-voyage-banner:focus-visible{outline:3px solid #0b2854;outline-offset:3px}
+.ah-voyage-banner{display:flex;align-items:center;gap:14px;width:min(1160px,94%);margin:0 auto 18px;padding:10px 18px;border-radius:4px 18px;background:#ffcf50;color:#081d41}
+.ah-voyage-banner img{flex:none;width:64px;height:64px}
+.ah-voyage-banner span{flex:1;min-width:0;line-height:1.35}
+.ah-voyage-banner strong{display:block;font-size:20px;line-height:1.2}
+.ah-voyage-banner b{font-size:24px}
+.ah-voyage-banner:hover strong{text-decoration:underline}
+@media(max-width:760px){.ah-voyage-dash{grid-template-columns:minmax(0,1fr)}.ah-voyage-bars{columns:1}}
