@@ -1,7 +1,6 @@
 "use client";
 import {DescriptionText} from '@/components/site/DescriptionText';
 
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence,motion } from "motion/react";
 import { Container } from "@/components/ui/Container";
@@ -13,6 +12,7 @@ import {useEffect,useRef,useState} from 'react';
 import type {SiteSettings,SiteBanner} from '@/lib/site';
 import {resolveEffect,durationMs,bannerVideo,bannerTime} from '@/lib/bannerTransitions';
 import {safeImage,safeLink} from '@/lib/sitePresentation';
+const BRIDGE='/images/pont-avignon-coucher-soleil.jpg';
 export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,coverPosition}:{settings?:SiteSettings;banners?:SiteBanner[];teamCount?:number;coachCount?:number;wins?:number;goals?:number;coverPosition?:string}) {
   const [index,setIndex]=useState(0);const [paused,setPaused]=useState(false);const [focused,setFocused]=useState(false);const [hovered,setHovered]=useState(false);
   const [mobileView,setMobileView]=useState(false),[ready,setReady]=useState(false),[ended,setEnded]=useState<number|null>(null),[saveData,setSaveData]=useState(false),[sound,setSound]=useState(false),[videoFailed,setVideoFailed]=useState(false),[playing,setPlaying]=useState(false);const videoRef=useRef<HTMLVideoElement>(null);
@@ -27,8 +27,9 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
   useEffect(()=>{if(banners.length<2||stopped)return;if(ended===index){setIndex(i=>i+1);return;}if(video&&playing&&banner?.play_full!==false)return;const t=setTimeout(()=>setIndex(i=>i+1),bannerTime(banner,settings));return()=>clearTimeout(t)},[banners.length,index,banner?.duration,banner?.play_full,settings.heroSeconds,stopped,video,playing,ended]);
   const effect=resolveEffect(banner,settings,index);const variants= {fade:{initial:{opacity:0},exit:{opacity:0}},slide:{initial:{x:'100%'},exit:{x:'-100%'}},vertical:{initial:{y:'100%'},exit:{y:'-100%'}},zoom:{initial:{scale:1.15,opacity:0},exit:{opacity:0}},crosszoom:{initial:{scale:.8,opacity:0},exit:{scale:1.2,opacity:0}},diagonal:{initial:{clipPath:'polygon(0 0,0 0,0 0)'},exit:{opacity:0}},blur:{initial:{filter:'blur(18px)',opacity:0},exit:{filter:'blur(12px)',opacity:0}},curtain:{initial:{clipPath:'inset(0 50%)'},exit:{opacity:0}}};const v=variants[effect as keyof typeof variants]||variants.fade;const target={opacity:1,x:0,y:0,scale:1,filter:'blur(0px)',clipPath:effect==='diagonal'?'polygon(0 0,200% 0,0 200%)':'inset(0 0)'};
   const pos=banner?.position||coverPosition;const position=pos&&/^(center|top|bottom|left|right|(?:100|[0-9]{1,2})% (?:100|[0-9]{1,2})%)$/.test(pos)?pos:"center";const overlay=typeof banner?.overlay==='number'?Math.min(90,Math.max(0,banner.overlay))/100:undefined;
-  const image=safeImage(banner?.image_url||settings.heroImage,'/images/pont-avignon-coucher-soleil.jpg');
-  const mobile=banner?.mobile_image_url||settings.heroMobileImage;
+  const image=safeImage(banner?.image_url||settings.heroImage,BRIDGE);
+  const chosen=banner?.mobile_image_url||settings.heroMobileImage;
+  const mobile=chosen?safeImage(chosen):image===BRIDGE?'/images/pont-avignon-mobile.webp':'';
   const initial = prefersReducedMotion ? undefined : { opacity: 0, y: 24 };
   const animate = prefersReducedMotion ? undefined : { opacity: 1, y: 0 };
 
@@ -36,8 +37,9 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
     <section className="ah-home-hero relative overflow-hidden" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
       <div className="absolute inset-0">
         <AnimatePresence initial={false}><motion.div key={banner?.id||'fixed'} className="absolute inset-0" initial={prefersReducedMotion?false:v.initial} animate={target} exit={prefersReducedMotion?{opacity:0}:v.exit} transition={{duration:prefersReducedMotion?0:durationMs(banner,settings)/1000,ease:'easeInOut'}}>
-        <Image src={image} alt="" aria-hidden fill priority={index===0} sizes="100vw" className={`object-cover ${mobile?'hidden sm:block':''}`} style={{objectPosition:position}}/>
-        {mobile&&<Image src={safeImage(mobile)} alt="" fill sizes="100vw" className="object-cover sm:hidden" style={{objectPosition:position}}/>}
+        <picture>{mobile&&<source media="(max-width: 639px)" srcSet={mobile}/>}
+          <img src={image} alt="" aria-hidden fetchPriority={index===0?'high':'auto'} className="absolute inset-0 h-full w-full object-cover" style={{objectPosition:position}}/>
+        </picture>
         {video&&<video key={video} ref={videoRef} className="ah-hero-media" src={video} muted={!sound} playsInline autoPlay preload="metadata" loop={banners.length<2} onPlaying={()=>setPlaying(true)} onError={()=>setVideoFailed(true)} onEnded={()=>{if(banners.length>1&&banner?.play_full!==false)setEnded(index)}} style={{objectPosition:position}}/>}
         </motion.div></AnimatePresence>
         <div
@@ -93,7 +95,7 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
       </Container>
 
       {video&&<button type="button" className="ah-round-control ah-hero-video-toggle" aria-label={sound?'Couper le son':'Activer le son'} onClick={()=>setSound(v=>!v)}><i className={`fa-solid ${sound?'fa-volume-high':'fa-volume-xmark'}`}/></button>}
-      {image==="/images/pont-avignon-coucher-soleil.jpg"&&<p className="ah-home-hero-credit absolute right-3 rounded bg-club-blue-darkest/70 px-2 py-0.5 font-sans text-xs text-club-text-muted">
+      {image===BRIDGE&&<p className="ah-home-hero-credit absolute right-3 rounded bg-club-blue-darkest/70 px-2 py-0.5 font-sans text-xs text-club-text-muted">
         Photo : Morin Gwendal (Wikimedia Commons, CC BY-SA 3.0)
       </p>}
     </section>

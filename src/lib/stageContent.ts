@@ -1,4 +1,5 @@
 import {cache} from 'react';
+import {cachedRead} from './publicCache';
 export type StageCoach={name:string;photo?:string|null};
 export type Stage={id:string;slug:string;title:string;season?:string;stage_type?:string;external_registration_url?:string;show_in_carousel?:boolean;show_in_agenda?:boolean;waitlist_enabled?:boolean;intro?:string;description?:string;programme?:string;audience?:string;equipment?:string;conditions?:string;report?:string;starts_on:string;ends_on:string;hours?:string;facility?:string;facility_id?:string;cover_url?:string;gallery:string[];capacity?:number|null;registration_open:boolean;registration_token?:string;payment_mode?:string;tariffs:{name:string;price?:number|null}[];coaches:StageCoach[]};
 export type Engagement={id:string;slug:string;title:string;season?:string;category?:string;establishment?:string;location?:string;action_date?:string;description?:string;objectives?:string;report?:string;children_count?:number|null;sessions_count?:number|null;hours_count?:number|null;cover_url?:string;gallery:string[];coaches:StageCoach[]};
@@ -11,4 +12,8 @@ export const getStageContent=cache(async():Promise<{available:boolean;stages:Sta
  return {...d,stages,available:true};
 }}}catch{/* do not fabricate data */}
  return {available:false,stages:[],engagements:[]};
+});
+// L'accueil n'affiche que l'annonce des stages : lecture gardée 60 s. Les pages de stage et d'inscription restent en direct.
+export const getHomeStages=cache(async()=>{
+ try{return await cachedRead('home-stages',async()=>{const d=await getStageContent();if(!d.available)throw Error('Stages indisponibles');return d.stages;});}catch{return [];}
 });

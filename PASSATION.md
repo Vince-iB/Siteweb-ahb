@@ -72,6 +72,11 @@ Aucune connue côté tests.
 - Les lectures publiques sont gardées 60 s, partagées entre visiteurs (`src/lib/publicCache.ts`). Une valeur de plus de 10 min n'est jamais affichée : elle est relue. Une erreur n'est jamais gardée.
 - Un changement fait dans la Régie, retrait compris, peut donc mettre jusqu'à 10 min à apparaître. Stages, contact, trajets et attestation des labels restent lus en direct.
 
+## Images réduites (v1.4.2)
+
+- `src/lib/vignettes.js` remplace, à la lecture de la base, les adresses des logos et photos déposés dans la Régie par `/vignettes/…`. La route `src/app/vignettes` en sert une copie WebP réduite, gardée 30 jours par Vercel. Les originaux ne changent pas ; si la copie échoue, l'original s'affiche.
+- Accueil : photo principale chargée en priorité, version téléphone dédiée ; annonces de stages gardées 60 s (`getHomeStages`), pages de stage en direct.
+
 ## La Tanière (v1.4.0)
 
 - Page `/taniere`, liée depuis Projet club. Repères : ceux de l'histoire du club, sans double saisie. Photos et souvenirs : base partagée, après validation dans la Régie.

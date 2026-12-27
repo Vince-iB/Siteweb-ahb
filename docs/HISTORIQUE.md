@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.4.2 | 27/12 | Accueil plus rapide : images réduites, photo principale prioritaire |
 | 1.4.1 | 27/12 | La Tanière : retrait des cartes postales du Grand Voyage |
 | 1.4.0 | 27/12 | La Tanière : frise du club en photos, avec dépôt public validé par le club |
 | 1.3.0 | 27/12 | Le Grand Voyage de la Horde : les km de toutes les équipes sur une carte du monde |

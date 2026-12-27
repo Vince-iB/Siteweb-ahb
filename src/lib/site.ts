@@ -2,6 +2,7 @@ import {comparePendingRounds} from './weekModel';
 import {editorialThumbnail} from './editorialModel';
 import { cache } from 'react';
 import {cachedRead} from './publicCache';
+import {lightImages} from './vignettes.js';
 import type { NewsItem, Partner, TeamSummary } from '@/data/types';
 export type SitePage={id:string;slug:string;title:string;intro?:string;body?:string;cover_url?:string;mobile_cover_url?:string;cover_position?:string;seo_title?:string;seo_description?:string;layout?:unknown};
 export type SitePost={source_url?:string;id:string;slug:string;title:string;excerpt?:string;body?:string;cover_url?:string;created_at:string;published_at?:string;team_refs:string[];partner_refs?:string[];coach_ref?:string;body_format?:string;gallery?:{url:string;alt?:string;caption?:string}[];category?:string;tags?:string[];author_name?:string;seo_title?:string;seo_description?:string;featured?:boolean};
@@ -23,7 +24,7 @@ const empty:SiteData={available:false,sportsAvailable:false,calendarComplete:fal
 // Request-local deduplication: the navigation and page share the same public RPCs.
 const liveRpc=async(name:string)=>{
  const base=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL;const key=process.env.SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;if(!base||!key)throw Error('Configuration publique indisponible');
- const r=await fetch(`${base.replace(/\/$/,'')}/rest/v1/${name}`,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(`Supabase HTTP ${r.status}`);return r.json();
+ const r=await fetch(`${base.replace(/\/$/,'')}/rest/v1/${name}`,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(`Supabase HTTP ${r.status}`);return JSON.parse(lightImages(await r.text(),base));
 };
 const publicRpc=cache((name:string)=>cachedRead(name,()=>liveRpc(name)));
 // Public reads are kept 60 s (10 min at most, see cachePolicy.js). The shell no longer waits for all the sports, staff and partner requests.
