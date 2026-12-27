@@ -9,7 +9,7 @@ Dernière mise à jour : 27 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.4.1 — La Tanière sans cartes postales | `main` | dernier commit de `main` |
+| Production | v1.4.2 — accueil plus rapide, images réduites | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -54,6 +54,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 ## Tests (27 décembre 2026)
 
+- v1.4.2 : 182 tests, 182 réussis.
 - v1.4.0 : 179 tests, 179 réussis.
 - v1.3.0 : 175 tests, 175 réussis.
 - v1.2.6 : 169 tests, 169 réussis.
@@ -70,7 +71,7 @@ Aucune connue côté tests.
 
 - Les fonctions Vercel tournent à Paris (`vercel.json`), près de la base.
 - Les lectures publiques sont gardées 60 s, partagées entre visiteurs (`src/lib/publicCache.ts`). Une valeur de plus de 10 min n'est jamais affichée : elle est relue. Une erreur n'est jamais gardée.
-- Un changement fait dans la Régie, retrait compris, peut donc mettre jusqu'à 10 min à apparaître. Stages, contact, trajets et attestation des labels restent lus en direct.
+- Un changement fait dans la Régie, retrait compris, peut donc mettre jusqu'à 10 min à apparaître. Stages (sauf leur annonce sur l'accueil), contact, trajets et attestation des labels restent lus en direct.
 
 ## Images réduites (v1.4.2)
 
@@ -111,6 +112,7 @@ Aucune n'est autorisée d'avance.
 | 26/12/2026 | Claude | v1.2.5 mise à jour avec `main` et publiée après accord. Aucun SQL. |
 | 26/12/2026 | Claude | Trois tests dépassés adaptés au code actuel, tests lancés automatiquement par GitHub. Site et base inchangés. |
 | 27/12/2026 | Claude | v1.2.6 sur branche : fonctions à Paris, lectures gardées 60 s, calendrier ouvert sur la prochaine semaine jouée, deux images allégées. Aucun SQL. Publiée après accord. |
+| 27/12/2026 | Claude | v1.4.2 : images réduites, photo principale prioritaire, annonces de stages gardées 60 s. 182 tests réussis. Aucun SQL. Publiée après accord. |
 | 27/12/2026 | Claude | v1.4.1 : cartes postales du Grand Voyage retirées de la frise, à la demande du responsable. 179 tests réussis. Aucun SQL. |
 | 27/12/2026 | Claude | v1.4.0 sur branche : frise « La Tanière ». 179 tests réussis ; parcours complet essayé sur une base en mémoire. Publiée après accord, migration `ah_taniere_v0270` appliquée, dépôt ouvert. |
 | 27/12/2026 | Claude | v1.3.0 sur branche : page « Le Grand Voyage de la Horde », lien depuis La Horde. Aucun SQL. Publiée après accord. |
