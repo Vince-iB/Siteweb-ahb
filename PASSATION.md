@@ -1,7 +1,7 @@
 # PASSATION — Site public Avignon Handball
 
 Carnet de liaison entre Claude et ChatGPT. **À lire avant toute intervention, à mettre à jour après.**
-Dernière mise à jour : 26 décembre 2026, par Claude.
+Dernière mise à jour : 27 décembre 2026, par Claude.
 
 > **Ce dépôt est public.** Ne jamais écrire ici de secret, de donnée personnelle ni de détail de sécurité. Ces sujets vont dans le `PASSATION.md` de la Régie, dont le dépôt est privé.
 
@@ -9,7 +9,7 @@ Dernière mise à jour : 26 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.2.5 — Finitions publiques et filtres partenaires | `main` | dernier commit de `main` |
+| Production | v1.2.6 — Vitesse et ouverture du calendrier | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| v1.2.6 : vitesse et ouverture du calendrier | Claude | `claude/vitesse-calendrier` | Prêt à tester, mise en production non autorisée |
+| Aucun | — | — | — |
 
 ## Migrations SQL
 
@@ -52,9 +52,9 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 - **Ne pas lancer `supabase db push`** : les numéros de fichiers ne correspondent pas tous à l'historique Supabase.
 - En attente : aucune connue.
 
-## Tests (26 décembre 2026)
+## Tests (27 décembre 2026)
 
-- v1.2.5 : 165 tests, 165 réussis.
+- v1.2.6 : 169 tests, 169 réussis.
 - `.github/workflows/tests.yml` les lance à chaque envoi de code, sur toutes les branches, sauf si seuls des `.md` ou `archives/` changent. Résultat dans l'onglet Actions de GitHub. La compilation est contrôlée par Vercel.
 - Un échec n'empêche pas Vercel de déployer : **attendre le vert avant de fusionner dans `main`**.
 - Déploiements Vercel v1.2.4 et v1.2.5 : prêts.
@@ -90,4 +90,4 @@ Aucune n'est autorisée d'avance.
 | 26/12/2026 | Claude | Documentation réécrite (README, AGENTS, historique), anciennes notes dans `archives/`, `.gitignore` ajouté. Aucun changement du site ni de la base. |
 | 26/12/2026 | Claude | v1.2.5 mise à jour avec `main` et publiée après accord. Aucun SQL. |
 | 26/12/2026 | Claude | Trois tests dépassés adaptés au code actuel, tests lancés automatiquement par GitHub. Site et base inchangés. |
-| 27/12/2026 | Claude | v1.2.6 sur branche : fonctions à Paris, lectures gardées 60 s, calendrier ouvert sur la prochaine semaine jouée, deux images allégées. Aucun SQL, non publiée. |
+| 27/12/2026 | Claude | v1.2.6 sur branche : fonctions à Paris, lectures gardées 60 s, calendrier ouvert sur la prochaine semaine jouée, deux images allégées. Aucun SQL. Publiée après accord. |
