@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.2.6 | 27/12 | Pages plus rapides, calendrier ouvert sur la prochaine semaine jouée |
 | 1.2.5 | 26/12 | Finitions publiques : filtres des partenaires, carrousel, pages Rejoindre et Un club engagé |
 | 1.2.4 | 22/12 | Transition de navigation aux couleurs du club |
 | 1.2.3 | 22/12 | Finitions des pages Rejoindre, Contact et Stages |

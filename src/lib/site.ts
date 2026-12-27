@@ -1,6 +1,7 @@
 import {comparePendingRounds} from './weekModel';
 import {editorialThumbnail} from './editorialModel';
 import { cache } from 'react';
+import {cachedRead} from './publicCache';
 import type { NewsItem, Partner, TeamSummary } from '@/data/types';
 export type SitePage={id:string;slug:string;title:string;intro?:string;body?:string;cover_url?:string;mobile_cover_url?:string;cover_position?:string;seo_title?:string;seo_description?:string;layout?:unknown};
 export type SitePost={source_url?:string;id:string;slug:string;title:string;excerpt?:string;body?:string;cover_url?:string;created_at:string;published_at?:string;team_refs:string[];partner_refs?:string[];coach_ref?:string;body_format?:string;gallery?:{url:string;alt?:string;caption?:string}[];category?:string;tags?:string[];author_name?:string;seo_title?:string;seo_description?:string;featured?:boolean};
@@ -20,13 +21,14 @@ export type SiteQuote={id:string;team_id:string;text:string;date:string;coach_na
 export type SiteData={team_sources:SiteFederalSource[];available?:boolean;sportsAvailable?:boolean;calendarComplete?:boolean;standings:SiteStanding[];player_stats:SitePlayerStats[];settings:SiteSettings;pages:SitePage[];posts:SitePost[];teams:SiteTeam[];matches:SiteMatch[];banners:SiteBanner[];partners:SitePartner[];navigation:{title:string;href:string;group?:string;group_order?:number;sort_order?:number}[];activities:SiteTeam[];coach_count?:number;facilities:SiteFacility[];training:{id:string;team_id?:string;team_refs?:string[];session_kind?:'team'|'activity';activity_id?:string;activity_name?:string;team_name:string;weekday:number;start_time:string;end_time:string;facility_id?:string;season?:string;valid_from?:string;valid_until?:string;note?:string;coaches?:string[]}[];labels:{id:string;title:string;description?:string;image_url?:string;award_year?:string}[];people:{id:string;staff_id?:string;name:string;role:string;photo_url?:string;avatar_id?:string|null;section?:string;org_row?:number;sort_order?:number;team_refs?:string[];activity_refs?:string[]}[];conventions:{id:string;title:string;description?:string;season?:string;team_refs:string[];facility_refs?:string[];clubs:{name:string;logo_url?:string}[]}[];exceptions:{id:string;training_id:string;session_date:string;cancelled:boolean;start_time?:string;end_time?:string;note?:string}[];topics:{id:string;title:string}[];coaches:{team_id:string;name:string;role:string;display_order?:number;avatar_id?:string|null;photo_url?:string;email?:string;phone?:string}[];quotes:SiteQuote[];redirects:{old_path:string;new_path:string}[]};
 const empty:SiteData={available:false,sportsAvailable:false,calendarComplete:false,team_sources:[],standings:[],player_stats:[],settings:{},pages:[],posts:[],teams:[],matches:[],banners:[],partners:[],navigation:[],activities:[],facilities:[],training:[],labels:[],people:[],conventions:[],exceptions:[],topics:[],coaches:[],quotes:[],redirects:[]};
 // Request-local deduplication: the navigation and page share the same public RPCs.
-const publicRpc=cache(async(name:string)=>{
+const liveRpc=async(name:string)=>{
  const base=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL;const key=process.env.SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;if(!base||!key)throw Error('Configuration publique indisponible');
  const r=await fetch(`${base.replace(/\/$/,'')}/rest/v1/${name}`,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(`Supabase HTTP ${r.status}`);return r.json();
-});
-// Keep publication flags, photos, contacts and scores live. The shell no longer waits for all the sports, staff and partner requests.
+};
+const publicRpc=cache((name:string)=>cachedRead(name,()=>liveRpc(name)));
+// Public reads are kept 60 s (10 min at most, see cachePolicy.js). The shell no longer waits for all the sports, staff and partner requests.
 export const getSiteShell=cache(async ():Promise<Pick<SiteData,'settings'|'navigation'|'available'>>=>{
- try{const [d,extras,corrections]=await Promise.all([publicRpc('rpc/ah_site_public_snapshot'),publicRpc('rpc/ah_site_audit_extras').catch(()=>null),publicRpc('rpc/ah_site_public_corrections').catch(()=>null)]);if(!d||!Array.isArray(d.teams)||!Array.isArray(d.posts))return empty;return {available:true,settings:{...d.settings,...extras?.settings,...corrections?.settings},navigation:Array.isArray(extras?.navigation)?extras.navigation:d.navigation||[]};}catch{return empty;}
+ try{const [d,extras]=await Promise.all([publicRpc('rpc/ah_site_public_snapshot'),publicRpc('rpc/ah_site_audit_extras').catch(()=>null)]);if(!d||!Array.isArray(d.teams)||!Array.isArray(d.posts))return empty;return {available:true,settings:{...d.settings,...extras?.settings},navigation:Array.isArray(extras?.navigation)?extras.navigation:d.navigation||[]};}catch{return empty;}
 });
 type SiteScope='all'|'core'|'directory'|'team'|'sport'|'editorial'|'club'|'partners'|'home';
 const baseReads=['ah_site_public_snapshot','ah_site_audit_extras','ah_site_public_corrections'];
@@ -68,4 +70,4 @@ export const getPublicLabels=cache(async ():Promise<{labels:PublicLabel[];logo?:
 
 export type PublicEngagement={id:string;slug:string;title:string;category?:string;description?:string;objectives?:string;report?:string;cover_url?:string;gallery?:string[];key_figures?:string;children_count?:number;sessions_count?:number;hours_count?:number;news?:{slug:string;title:string}[]};
 export const getPublicEngagements=cache(async():Promise<PublicEngagement[]|null>=>{try{const rows=await publicRpc('rpc/ah_site_engagements_public');return Array.isArray(rows)?rows:null;}catch{return null;}});
-export async function getPublicCertificate():Promise<string|null>{try{return await publicRpc('rpc/ah_site_certificate_public');}catch{return null;}}
+export async function getPublicCertificate():Promise<string|null>{try{return await liveRpc('rpc/ah_site_certificate_public');}catch{return null;}}

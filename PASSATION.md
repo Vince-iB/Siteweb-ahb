@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| Aucun | — | — | — |
+| v1.2.6 : vitesse et ouverture du calendrier | Claude | `claude/vitesse-calendrier` | Prêt à tester, mise en production non autorisée |
 
 ## Migrations SQL
 
@@ -63,6 +63,12 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 ## Anomalies connues
 
 Aucune connue côté tests.
+
+## Lecture des données (v1.2.6)
+
+- Les fonctions Vercel tournent à Paris (`vercel.json`), près de la base.
+- Les lectures publiques sont gardées 60 s, partagées entre visiteurs (`src/lib/publicCache.ts`). Une valeur de plus de 10 min n'est jamais affichée : elle est relue. Une erreur n'est jamais gardée.
+- Un changement fait dans la Régie, retrait compris, peut donc mettre jusqu'à 10 min à apparaître. Stages, contact, trajets et attestation des labels restent lus en direct.
 
 ## Prochaines actions proposées
 
@@ -84,3 +90,4 @@ Aucune n'est autorisée d'avance.
 | 26/12/2026 | Claude | Documentation réécrite (README, AGENTS, historique), anciennes notes dans `archives/`, `.gitignore` ajouté. Aucun changement du site ni de la base. |
 | 26/12/2026 | Claude | v1.2.5 mise à jour avec `main` et publiée après accord. Aucun SQL. |
 | 26/12/2026 | Claude | Trois tests dépassés adaptés au code actuel, tests lancés automatiquement par GitHub. Site et base inchangés. |
+| 27/12/2026 | Claude | v1.2.6 sur branche : fonctions à Paris, lectures gardées 60 s, calendrier ouvert sur la prochaine semaine jouée, deux images allégées. Aucun SQL, non publiée. |
