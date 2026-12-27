@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {tripPlace,voyageWeeks,position,stage} from '../src/lib/voyage.js'
+import {seasonVoyage,tripPlace,voyageWeeks,position,stage} from '../src/lib/voyage.js'
 import {STOPS,LEGS} from '../src/data/voyage.js'
 import {TOWNS,CLUB_TOWNS} from '../src/data/voyageTowns.js'
 const row=o=>({away:true,done:true,skip:false,team:'a',name:'A',date:'2026-12-12',city:'83260 LA CRAU',opponent:'LA CRAU',...o})
@@ -35,4 +35,9 @@ test('page reliée, sans total affiché si une source manque',()=>{
  const page=fs.readFileSync('src/app/la-horde/grand-voyage/page.tsx','utf8')
  assert.match(page,/calendarComplete&&places/);assert.match(fs.readFileSync('src/app/la-horde/page.tsx','utf8'),/VoyageBanner/)
  assert.match(fs.readFileSync('src/app/sitemap.ts','utf8'),/grand-voyage/);assert.ok(fs.existsSync('public/voyage/monde.svg'))
+})
+test('entente au côté inconnu comptée à l’extérieur seulement',()=>{
+ const m=(id,home_name,away_name)=>({id,home_name,away_name,team_id:id,team_side:'unknown',match_date:'2027-01-23',home_score:20,away_score:21})
+ const v=seasonVoyage({teams:[],matches:[m('a','NARBONNE','AVENIR 84'),m('b','AVENIR 84','MONTPELLIER HB (U17)'),m('c','AVIGNON 1','AVIGNON 2'),m('d','ALC LONGVIC','AVIGNON - AVENIR 84 (U18)')]},{},'2027-02-01')
+ assert.deepEqual(v.weeks[0].trips.map(t=>t.town),['Longvic','Narbonne'])
 })

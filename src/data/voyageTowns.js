@@ -57,7 +57,11 @@ export const TOWNS={
  "Valréas":{km:68,est:true},
  "Vedène":{km:8,est:true},
  "Velaux":{km:76,est:true},
- "Vitrolles":{km:83,est:true}
+ "Vitrolles":{km:83,est:true},
+ "Aramon":{km:19,est:true},
+ "Annecy":{km:320,est:true},
+ "Longvic":{km:496,est:true},
+ "Montpellier":{km:114,est:true}
 };
 // Quand la ville du match est inconnue : ville du club qui reçoit, repérée dans son nom affiché.
 export const CLUB_TOWNS=[
@@ -73,5 +77,6 @@ export const CLUB_TOWNS=[
  [/SANARY/,'Sanary'],[/GIGNAC/,'Gignac-la-Nerthe'],[/GARDEEN/,'La Garde'],[/EYGUIERES/,'Eyguières'],[/ISTRES/,'Istres'],
  [/MANOSQUE/,'Manosque'],[/CAVAILLON/,'Cavaillon'],[/GARDANNE/,'Gardanne'],[/CAGN/,'Cagnes-sur-Mer'],[/HYERES/,'Hyères'],
  [/PORT DE BOUC/,'Port-de-Bouc'],[/VOCONCES/,'Vaison-la-Romaine'],[/VITROLLES/,'Vitrolles'],[/ANTIBES/,'Antibes'],
+ [/ARAMON/,'Aramon'],[/ANNECY/,'Annecy'],[/LONGVIC/,'Longvic'],[/MONTPELLIER/,'Montpellier'],
  [/NARBONNE/,'Narbonne'],[/\bNICE\b/,'Nice']
 ];

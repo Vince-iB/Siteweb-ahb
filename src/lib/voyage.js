@@ -38,7 +38,10 @@ export function voyageWeeks(rows,day,ahead=4){
   trips:played.length,estimated:played.filter(t=>t.est).length,unknown,
   teams:Object.values(played.reduce((o,t)=>{(o[t.team]??={id:t.team,name:t.name,km:0}).km+=t.km;return o},{})).sort((a,b)=>b.km-a.km)}
 }
-export const seasonVoyage=(data,places,day)=>voyageWeeks(fixtures(data.matches,data.teams,places,day),day)
+// Équipes en entente (« AVENIR 84 ») : la source laisse parfois le côté inconnu en deuxième phase.
+const ours=v=>/\b(AVIGNON|AVENIR 84)\b/.test(norm(v))
+const withSide=m=>m.team_side==='home'||m.team_side==='away'||!ours(m.away_name)||ours(m.home_name)?m:{...m,team_side:'away'}
+export const seasonVoyage=(data,places,day)=>voyageWeeks(fixtures(data.matches.map(withSide),data.teams,places,day),day)
 /** Position sur la carte pour un total de km : étape quittée, part du tronçon, point et tracé parcouru. */
 export function position(km){
  const last=STOPS.length-1

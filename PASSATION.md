@@ -55,7 +55,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 ## Tests (27 décembre 2026)
 
-- v1.3.0 (branche) : 174 tests, 174 réussis.
+- v1.3.0 (branche) : 175 tests, 175 réussis.
 - v1.2.6 : 169 tests, 169 réussis.
 - `.github/workflows/tests.yml` les lance à chaque envoi de code, sur toutes les branches, sauf si seuls des `.md` ou `archives/` changent. Résultat dans l'onglet Actions de GitHub. La compilation est contrôlée par Vercel.
 - Un échec n'empêche pas Vercel de déployer : **attendre le vert avant de fusionner dans `main`**.
