@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| La Tanière, frise de photos | Claude | `claude/taniere` | En préparation. Demandera une migration, donc un accord |
+| La Tanière, frise de photos | Claude | `claude/taniere` | v1.4.0 prête et testée. En attente d'accord : migration `V0.27.0_TANIERE.sql` (dépôt Régie), puis Régie 0.27.0, puis site |
 
 ## Migrations SQL
 
@@ -70,6 +70,12 @@ Aucune connue côté tests.
 - Les fonctions Vercel tournent à Paris (`vercel.json`), près de la base.
 - Les lectures publiques sont gardées 60 s, partagées entre visiteurs (`src/lib/publicCache.ts`). Une valeur de plus de 10 min n'est jamais affichée : elle est relue. Une erreur n'est jamais gardée.
 - Un changement fait dans la Régie, retrait compris, peut donc mettre jusqu'à 10 min à apparaître. Stages, contact, trajets et attestation des labels restent lus en direct.
+
+## La Tanière (v1.4.0, non publiée)
+
+- Page `/taniere`, liée depuis Projet club. Repères : ceux de l'histoire du club, sans double saisie. Photos et souvenirs : base partagée, après validation dans la Régie.
+- `src/lib/taniere.js` : années, trous, place annoncée, contrôle d'un dépôt. `src/app/api/taniere/route.ts` : dépôt et lecture.
+- Sans la migration, ou dépôt fermé : la frise s'affiche avec les repères, sans formulaire.
 
 ## Grand Voyage de la Horde (v1.3.0)
 
@@ -98,4 +104,5 @@ Aucune n'est autorisée d'avance.
 | 26/12/2026 | Claude | v1.2.5 mise à jour avec `main` et publiée après accord. Aucun SQL. |
 | 26/12/2026 | Claude | Trois tests dépassés adaptés au code actuel, tests lancés automatiquement par GitHub. Site et base inchangés. |
 | 27/12/2026 | Claude | v1.2.6 sur branche : fonctions à Paris, lectures gardées 60 s, calendrier ouvert sur la prochaine semaine jouée, deux images allégées. Aucun SQL. Publiée après accord. |
+| 27/12/2026 | Claude | v1.4.0 sur branche : frise « La Tanière ». 179 tests réussis ; parcours complet essayé sur une base en mémoire. Non publiée, accord à demander. |
 | 27/12/2026 | Claude | v1.3.0 sur branche : page « Le Grand Voyage de la Horde », lien depuis La Horde. Aucun SQL. Publiée après accord. |

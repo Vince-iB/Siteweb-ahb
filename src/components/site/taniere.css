@@ -1,0 +1,69 @@
+.ah-taniere{--trunk:#0b2854;--gold:#e5ad28;color:#10203f;max-width:1160px;margin:0 auto}
+.ah-taniere>header{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.ah-taniere h1{font:400 clamp(36px,6vw,58px)/1 var(--font-display,Arial),sans-serif;text-transform:uppercase;color:#0b2854;margin:0}
+.ah-taniere>header p{max-width:60ch;margin-top:10px;color:#435a82}
+.ah-taniere .ah-action{min-height:46px;font-size:1rem;cursor:pointer}
+.ah-taniere .ah-action:disabled{opacity:.6;cursor:default}
+.ah-taniere nav{display:flex;gap:8px;overflow-x:auto;padding:20px 3px 12px}
+.ah-taniere nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#dfe7f6;color:#0b2854;font-weight:700}
+.ah-tree{list-style:none;margin:14px 0 0;padding:0}
+.ah-tree-year,.ah-tree-gap{position:relative;padding-left:60px}
+.ah-tree-year{padding-bottom:36px;scroll-margin-top:110px}
+.ah-tree-year:before,.ah-tree-gap:before{content:"";position:absolute;left:20px;top:0;bottom:0;width:6px;background:var(--trunk)}
+.ah-tree>li:first-child .ah-tree-year:before{top:22px}
+.ah-tree-gap{padding-block:8px 32px;min-height:72px}
+.ah-tree-gap:before{background:repeating-linear-gradient(var(--trunk) 0 8px,transparent 8px 16px)}
+.ah-tree-gap button{min-height:44px;text-align:left;font-weight:600;color:#0b2854;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ah-tree-year>i{position:absolute;left:11px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--gold);border:5px solid var(--trunk);z-index:1}
+.ah-tree-year>h2{font:400 50px/1 var(--font-display,Arial),sans-serif;color:#0b2854;margin:0}
+.ah-tree-year>h2 small{font:600 16px var(--font-subtitle,Arial),sans-serif;color:#435a82;margin-left:9px}
+.ah-tree-year>p{font-weight:600;max-width:62ch;margin-top:4px}
+.ah-branch{position:relative;margin:4px 0 0 -37px}
+.ah-branch>svg{position:absolute;left:0;top:0;width:44px;height:46px;pointer-events:none}
+.ah-branch>svg path{fill:none;stroke:var(--gold);stroke-width:6}
+.ah-branch-row{display:flex;gap:18px;overflow-x:auto;margin-left:37px;padding:59px 16px 12px 4px;background:linear-gradient(var(--gold),var(--gold)) 0 40px/100% 6px no-repeat local}
+.ah-leaf,.ah-leaf-add{position:relative;text-align:left;color:#10203f;cursor:pointer}
+.ah-leaf{flex:0 0 226px;display:block;background:#fff;padding:8px 8px 12px;box-shadow:0 2px 12px #0a1a3f38}
+.ah-leaf:nth-child(odd){rotate:-.8deg}.ah-leaf:nth-child(even){rotate:.7deg}
+.ah-leaf[data-about]{outline:2px dashed #0b2854;outline-offset:-2px}
+.ah-leaf:before,.ah-leaf-add:before{content:"";position:absolute;left:50%;top:-16px;width:4px;height:16px;background:var(--gold)}
+.ah-leaf img{display:block;width:100%;height:150px;object-fit:cover;background:#dfe6f4}
+.ah-leaf-card img{object-position:top;background:#0d2a61}
+.ah-leaf strong{display:block;font:700 20px/1.15 var(--font-subtitle,Arial),sans-serif;margin-top:9px;overflow-wrap:anywhere}
+.ah-leaf span{display:block;font-size:14px;color:#435a82;overflow-wrap:anywhere}
+.ah-leaf-add{flex:0 0 150px;min-height:124px;display:grid;place-content:center;justify-items:center;text-align:center;gap:4px;padding:12px;background:#f4f7fd;border:2px dashed #7288b6;color:#0b2854;font-weight:700;line-height:1.25}
+.ah-leaf-add:before{top:-18px}
+.ah-leaf-add b{font-size:34px;line-height:1}
+.ah-taniere-note{margin-top:14px;font-size:15px;color:#435a82}
+.ah-taniere-note a{text-decoration:underline;color:#0b2854;font-weight:600}
+.ah-taniere :focus-visible{outline:3px solid #0b2854;outline-offset:2px}
+.ah-taniere dialog{border:0;padding:0;width:min(620px,100%);max-width:100%;max-height:94dvh;margin:auto;border-radius:10px;background:#fff;color:#10203f}
+.ah-taniere dialog::backdrop{background:#0a1a3fcc}
+.ah-dialog{padding:20px clamp(16px,4vw,28px) 26px}
+.ah-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ah-dialog-top h2{font:400 34px/1.05 var(--font-display,Arial),sans-serif;color:#0b2854;margin:0;overflow-wrap:anywhere}
+.ah-dialog-top button{flex:none;width:44px;height:44px;border-radius:50%;background:#e6ecf8;font-size:22px;cursor:pointer}
+.ah-dialog form>label,.ah-dialog legend{display:block;font-weight:600;margin-top:14px}
+.ah-dialog label small{font-weight:400;color:#435a82}
+.ah-dialog form>input,.ah-dialog textarea{width:100%;min-height:46px;margin-top:4px;padding:10px 12px;border:1.5px solid #7486a8;border-radius:6px;background:#fff;font-size:16px}
+.ah-dialog h3{font-weight:700;font-size:19px;margin-top:20px}
+.ah-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.ah-seg label{position:relative}
+.ah-seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ah-seg span{display:grid;place-items:center;text-align:center;min-height:46px;padding:4px;border-radius:6px;background:#e6ecf8;font-size:15px;line-height:1.15}
+.ah-seg input:checked+span{background:#0b2854;color:#fff}
+.ah-seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.ah-where{background:#0b2854;color:#fff;border-left:6px solid var(--gold);padding:11px 14px;margin-top:12px;font-weight:500}
+.ah-dialog form>.ah-consent{display:flex;gap:10px;font-weight:400;font-size:15px}
+.ah-consent input{flex:none;width:22px;height:22px;margin-top:1px}
+.ah-trap{position:absolute;left:-9999px}
+.ah-error{color:#a81220;font-weight:600;margin-top:10px}
+.ah-dialog form>.ah-action{width:100%;margin-top:16px}
+.ah-dialog-actions{margin-top:16px}
+.ah-small{font-size:14px;color:#435a82;margin-top:6px}
+.ah-story{white-space:pre-wrap;margin-top:8px;overflow-wrap:anywhere}
+.ah-dialog ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.ah-dialog li{background:#edf2fb;padding:9px 12px;border-radius:6px;overflow-wrap:anywhere}
+.ah-dialog li small{display:block;color:#435a82}
+.ah-view{display:block;width:100%;max-height:52dvh;object-fit:contain;background:#081a38}
+@media(max-width:760px){.ah-tree-year,.ah-tree-gap{padding-left:42px}.ah-tree-year:before,.ah-tree-gap:before{left:4px}.ah-tree-year>i{left:-5px}.ah-branch{margin-left:-35px}.ah-branch-row{margin-left:35px}.ah-leaf{flex-basis:200px}.ah-leaf img{height:130px}.ah-taniere dialog{margin-bottom:0;border-radius:14px 14px 0 0}}

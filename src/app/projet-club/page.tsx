@@ -56,7 +56,7 @@ export default async function ProjetClubPage() {const data=await getSite('club')
                 </div>
                 <p className="font-subtitle text-xs uppercase tracking-[0.15em] text-ink-muted mt-3">
                   <NativeText field="historyCaption">Gymnase André Gimard — notre salle historique</NativeText>
-                </p><ProjectGallery fallback={data.settings.historyGallery}/>
+                </p><ProjectGallery fallback={data.settings.historyGallery}/><p className="mt-4"><Link className="ah-action" href="/taniere">La Tanière : notre histoire en photos</Link></p>
               </Reveal>
             </div>
           </div>

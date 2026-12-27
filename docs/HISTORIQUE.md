@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.4.0 | 27/12 | La Tanière : frise du club en photos, avec dépôt public validé par le club |
 | 1.3.0 | 27/12 | Le Grand Voyage de la Horde : les km de toutes les équipes sur une carte du monde |
 | 1.2.6 | 27/12 | Pages plus rapides, calendrier ouvert sur la prochaine semaine jouée |
 | 1.2.5 | 26/12 | Finitions publiques : filtres des partenaires, carrousel, pages Rejoindre et Un club engagé |
