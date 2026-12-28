@@ -44,6 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
+| La Tanière : plusieurs photos par encadré, vignette au choix | Claude | `claude/taniere-evenements` (Régie **et** site) | v1.5.0 sur branche, version d’essai à valider par Vince. Après le SQL `V0.32.0` et la Régie v0.32.0 |
 | Photos du public : dépôt confié à la Régie, images validées servies par le serveur d’images du club | Claude | `claude/photos-publiques` | En production (v1.4.5). Reste à confirmer un vrai dépôt. |
 
 ## Migrations SQL
@@ -114,6 +115,7 @@ Aucune n'est autorisée d'avance.
 | 26/12/2026 | Claude | v1.2.5 mise à jour avec `main` et publiée après accord. Aucun SQL. |
 | 26/12/2026 | Claude | Trois tests dépassés adaptés au code actuel, tests lancés automatiquement par GitHub. Site et base inchangés. |
 | 27/12/2026 | Claude | v1.2.6 sur branche : fonctions à Paris, lectures gardées 60 s, calendrier ouvert sur la prochaine semaine jouée, deux images allégées. Aucun SQL. Publiée après accord. |
+| 28/12/2026 | Claude | v1.5.0 sur branche : encadrés de plusieurs photos sur La Tanière, envoi groupé jusqu’à 10 photos, encadrés et repères de l’année proposés. Fonctionne aussi avec la base actuelle. |
 | 28/12/2026 | Claude | v1.4.4 sur branche : Next.js 16.4.3 vers 16.4.6 (correctifs de sécurité) et outils de développement. Aucun SQL. Publiée après accord. |
 | 27/12/2026 | Claude | v1.4.3 sur branche : le site se met à jour dès un enregistrement dans la Régie (v0.27.1). 186 tests réussis, parcours essayé dans un navigateur. Aucun SQL. Publiée après accord. |
 | 27/12/2026 | Claude | v1.4.2 : images réduites, photo principale prioritaire, annonces de stages gardées 60 s. 182 tests réussis. Aucun SQL. Publiée après accord. |

@@ -2,84 +2,112 @@
 import Link from 'next/link';
 import {useMemo,useRef,useState,type FormEvent} from 'react';
 import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
-import {deposit,placement,timeline,when,FIRST_YEAR} from '@/lib/taniere.js';
-import type {TanierePhoto} from '@/lib/taniereData';
+import {choices,deposit,frames,frameWhen,photoCount,placement,timeline,when,FIRST_YEAR} from '@/lib/taniere.js';
+import type {TanierePhoto,TaniereEvent} from '@/lib/taniereData';
 import './taniere.css';
 type Precision='year'|'day'|'about';
-type Row={year:number;milestones:string[];photos:TanierePhoto[];gap:{from:number;to:number}|null};
-const src=(p:TanierePhoto)=>p.image;
+type Frame={id:string;event:string;year:number;title:string;photos:TanierePhoto[];cover:TanierePhoto;focus:string};
+type Row={year:number;milestones:string[];frames:Frame[];gap:{from:number;to:number}|null};
+const MAX_FILES=10;
 const s=(n:number)=>n>1?'s':'';
-const empty={precision:'year' as Precision,year:'',date:'',title:'',anecdote:'',author:'',consent:false};
+// `into` : encadré choisi. Vide = nouvel encadré, avec un titre à écrire.
+const empty={precision:'year' as Precision,year:'',date:'',into:'',title:'',anecdote:'',author:'',consent:false};
 async function send(body:FormData){
  const r=await fetch('/api/taniere',{method:'POST',body});
  if(!r.ok)throw Error(((await r.json().catch(()=>null)) as {error?:string}|null)?.error||'Envoi impossible pour le moment.');
 }
-export function Taniere({milestones,photos,open,now}:{milestones:{year:string;text:string}[];photos:TanierePhoto[];open:boolean;now:number}){
- const rows=useMemo(()=>timeline(milestones,photos) as Row[],[milestones,photos]);
+export function Taniere({milestones,photos,events,open,now}:{milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number}){
+ const rows=useMemo(()=>timeline(milestones,frames(photos,events)) as Row[],[milestones,photos,events]);
  const decades=[...new Set(rows.map(r=>Math.floor(r.year/10)*10))];
  const addRef=useRef<HTMLDialogElement>(null),viewRef=useRef<HTMLDialogElement>(null),fileRef=useRef<HTMLInputElement>(null);
- const [form,setForm]=useState(empty),[file,setFile]=useState<File|null>(null),[trap,setTrap]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[sent,setSent]=useState('');
- const [photo,setPhoto]=useState<TanierePhoto|null>(null),[memory,setMemory]=useState({body:'',author:''}),[note,setNote]=useState('');
+ const [form,setForm]=useState(empty),[files,setFiles]=useState<File[]>([]),[trap,setTrap]=useState(''),[busy,setBusy]=useState(''),[error,setError]=useState(''),[sent,setSent]=useState('');
+ const [shown,setShown]=useState<{frame:Frame;index:number}|null>(null),[memory,setMemory]=useState({body:'',author:''}),[note,setNote]=useState('');
  const set=<K extends keyof typeof empty>(k:K,v:(typeof empty)[K])=>setForm(f=>({...f,[k]:v}));
- const year=form.precision==='day'?Number(form.date.slice(0,4)):Number(form.year),where=placement(year,rows,now);
- function add(y?:number,precision:Precision='year'){setError('');setSent('');if(y)setForm(f=>({...f,year:String(y),precision}));addRef.current?.showModal();}
- function view(p:TanierePhoto){setPhoto(p);setNote('');setMemory({body:'',author:''});viewRef.current?.showModal();}
+ // Changer d'année remet le choix à zéro : les encadrés proposés ne sont plus les mêmes.
+ const setDate=(v:Partial<typeof empty>)=>setForm(f=>({...f,...v,into:''}));
+ const year=form.precision==='day'?Number(form.date.slice(0,4)):Number(form.year),known=choices(year,rows) as {frames:Frame[];ideas:string[]};
+ const target=known.frames.find(f=>f.id===form.into),where=placement(year,rows,now,target);
+ const photo=shown?.frame.photos[shown.index];
+ function add(v:Partial<typeof empty>={}){setError('');setSent('');if(v.year)setForm(f=>({...f,precision:'year',into:'',...v}));viewRef.current?.close();addRef.current?.showModal();}
+ function view(frame:Frame){setShown({frame,index:0});setNote('');setMemory({body:'',author:''});viewRef.current?.showModal();}
+ function go(index:number){setShown(x=>x&&{...x,index:(index+x.frame.photos.length)%x.frame.photos.length});setNote('');}
+ function pick(list:FileList|null){const all=[...(list||[])];setFiles(all.slice(0,MAX_FILES));setError(all.length>MAX_FILES?`${MAX_FILES} photos au maximum par envoi : les ${MAX_FILES} premières sont gardées.`:'');}
  async function submit(e:FormEvent){
   e.preventDefault();if(busy)return;setError('');
+  const title=target?.title||form.title.trim(),total=files.length;let done=0;
   try{
-   if(!file)throw Error('Choisissez une photo.');
-   deposit(form,now);setBusy(true);
-   const body=new FormData();
-   for(const [k,v] of Object.entries(form))body.set(k,k==='consent'?'yes':String(v));
-   body.set('site',trap);body.set('file',await compressMatchPhoto(file),'photo.jpg');
-   await send(body);
-   setSent(`Merci ! Votre photo « ${form.title.trim()} » rejoindra la branche ${year} dès que le club l’aura validée.`);
-   setForm(empty);setFile(null);if(fileRef.current)fileRef.current.value='';
-  }catch(x){setError(x instanceof Error?x.message:'Envoi interrompu.')}finally{setBusy(false)}
+   if(!total)throw Error('Choisissez au moins une photo.');
+   deposit({...form,title,event:target?.event},now);
+   for(const file of files){
+    setBusy(total>1?`Envoi ${done+1} sur ${total}…`:'Envoi en cours…');
+    const body=new FormData();
+    // L'anecdote raconte l'ensemble : elle accompagne la première photo seulement.
+    for(const [k,v] of Object.entries({precision:form.precision,year:form.year,date:form.date,title,event:target?.event||'',anecdote:done?'':form.anecdote,author:form.author,consent:'yes',site:trap}))body.set(k,v);
+    body.set('file',await compressMatchPhoto(file),'photo.jpg');
+    await send(body);done++;
+   }
+   setSent(`Merci ! ${total>1?`Vos ${total} photos rejoindront`:'Votre photo rejoindra'} « ${title} » (${year}) dès que le club ${total>1?'les':'l’'}${total>1?' ':''}aura validée${s(total)}.`);
+   setForm(empty);setFiles([]);if(fileRef.current)fileRef.current.value='';
+  }catch(x){
+   const m=x instanceof Error?x.message:'Envoi interrompu.';
+   // Les photos déjà parties ne sont pas renvoyées.
+   if(done){setFiles(f=>f.slice(done));set('anecdote','');if(fileRef.current)fileRef.current.value='';}
+   setError(done?`${done} photo${s(done)} sur ${total} envoyée${s(done)}. ${m} Appuyez de nouveau pour envoyer la suite.`:m);
+  }finally{setBusy('')}
  }
  async function share(e:FormEvent){
-  e.preventDefault();if(busy||!photo||!memory.body.trim())return;setBusy(true);setNote('');
+  e.preventDefault();if(busy||!photo||!memory.body.trim())return;setBusy('Envoi en cours…');setNote('');
   try{const body=new FormData();body.set('photo',photo.id);body.set('body',memory.body);body.set('author',memory.author);body.set('site',trap);await send(body);setMemory({body:'',author:''});setNote('Merci ! Votre souvenir apparaîtra après validation par le club.');}
-  catch(x){setNote(x instanceof Error?x.message:'Envoi interrompu.')}finally{setBusy(false)}
+  catch(x){setNote(x instanceof Error?x.message:'Envoi interrompu.')}finally{setBusy('')}
  }
  return <section className="ah-taniere">
-  <header><div><h1>La Tanière, notre histoire en photos</h1><p>Chaque année du club fait pousser une branche, et chaque photo l’allonge.{open&&' Ouvrez une photo pour lire son histoire, ou ajoutez la vôtre.'}</p></div>
-  {open&&<button type="button" className="ah-action" onClick={()=>add()}>Ajouter une photo</button>}</header>
+  <header><div><h1>La Tanière, notre histoire en photos</h1><p>Chaque année du club fait pousser une branche, et chaque souvenir y ajoute une feuille.{open&&' Ouvrez une feuille pour voir ses photos, ou ajoutez les vôtres.'}</p></div>
+  {open&&<button type="button" className="ah-action" onClick={()=>add()}>Ajouter des photos</button>}</header>
   {decades.length>1&&<nav aria-label="Décennies">{decades.map(d=><a key={d} href={'#annee-'+rows.find(r=>r.year>=d)!.year}>Années {d}</a>)}</nav>}
-  <ol className="ah-tree">{rows.map(r=><li key={r.year}>
-   {r.gap&&<div className="ah-tree-gap">{open?<button type="button" onClick={()=>add(Math.round((r.gap!.from+r.gap!.to)/2),'about')}>Rien entre {r.gap.from} et {r.gap.to}. Une photo dort dans un carton ?</button>:<span aria-hidden="true"/>}</div>}
-   <div className="ah-tree-year" id={'annee-'+r.year}><i aria-hidden="true"/><h2>{r.year}{r.photos.length>0&&<small>{r.photos.length} photo{s(r.photos.length)}</small>}</h2>
+  <ol className="ah-tree">{rows.map(r=>{const n=photoCount(r);return <li key={r.year}>
+   {r.gap&&<div className="ah-tree-gap">{open?<button type="button" onClick={()=>add({year:String(Math.round((r.gap!.from+r.gap!.to)/2)),precision:'about'})}>Rien entre {r.gap.from} et {r.gap.to}. Une photo dort dans un carton ?</button>:<span aria-hidden="true"/>}</div>}
+   <div className="ah-tree-year" id={'annee-'+r.year}><i aria-hidden="true"/><h2>{r.year}{n>0&&<small>{n} photo{s(n)}</small>}</h2>
    {r.milestones.map(m=><p key={m}>{m}</p>)}
-   {(open||r.photos.length>0)&&<div className="ah-branch"><svg viewBox="0 0 44 46" aria-hidden="true"><path d="M0 3C2 28 10 43 44 43"/></svg><div className="ah-branch-row" tabIndex={0} role="group" aria-label={'Photos de '+r.year}>
-    {r.photos.map(p=><button type="button" key={p.id} className="ah-leaf" data-about={p.precision==='about'||undefined} onClick={()=>view(p)}>
+   {(open||n>0)&&<div className="ah-branch"><svg viewBox="0 0 44 46" aria-hidden="true"><path d="M0 3C2 28 10 43 44 43"/></svg><div className="ah-branch-row" tabIndex={0} role="group" aria-label={'Souvenirs de '+r.year}>
+    {r.frames.map(f=>{const talks=f.photos.reduce((t,p)=>t+p.memories.length,0),many=f.photos.length;return <button type="button" key={f.id} className="ah-leaf" data-many={many>1||undefined} data-about={f.photos.every(p=>p.precision==='about')||undefined} onClick={()=>view(f)}>
      {/* eslint-disable-next-line @next/next/no-img-element */}
-     <img src={src(p)} alt="" loading="lazy"/><strong>{p.title}</strong><span>{when(p)}{p.author&&', par '+p.author}</span>{p.memories.length>0&&<span>{p.memories.length} souvenir{s(p.memories.length)}</span>}</button>)}
-    {open&&<button type="button" className="ah-leaf-add" onClick={()=>add(r.year)}><b aria-hidden="true">+</b>{r.photos.length?`J’ai aussi une photo de ${r.year}`:`On cherche une photo de ${r.year}`}</button>}
+     <span className="ah-leaf-photo"><img src={f.cover.image} alt="" loading="lazy" style={{objectPosition:f.focus}}/>{many>1&&<b>{many} photos</b>}</span><strong>{f.title}</strong><span>{frameWhen(f)}{many===1&&f.photos[0].author&&', par '+f.photos[0].author}</span>{talks>0&&<span>{talks} souvenir{s(talks)}</span>}</button>})}
+    {open&&<button type="button" className="ah-leaf-add" onClick={()=>add({year:String(r.year)})}><b aria-hidden="true">+</b>{n?`J’ai aussi des photos de ${r.year}`:`On cherche des photos de ${r.year}`}</button>}
    </div></div>}</div>
-  </li>)}</ol>
+  </li>})}</ol>
   <p className="ah-taniere-note">Vous êtes sur une photo et souhaitez son retrait ? <Link href="/contact">Écrivez au club</Link>, elle sera retirée.</p>
-  <dialog ref={addRef} aria-labelledby="ah-add-title"><div className="ah-dialog"><div className="ah-dialog-top"><h2 id="ah-add-title">Ajouter une photo</h2><button type="button" onClick={()=>addRef.current?.close()} aria-label="Fermer">×</button></div>
-  {sent?<><p role="status">{sent}</p><div className="ah-dialog-actions"><button type="button" className="ah-action" onClick={()=>setSent('')}>Ajouter une autre photo</button></div></>:
+  <dialog ref={addRef} aria-labelledby="ah-add-title"><div className="ah-dialog"><div className="ah-dialog-top"><h2 id="ah-add-title">Ajouter des photos</h2><button type="button" onClick={()=>addRef.current?.close()} aria-label="Fermer">×</button></div>
+  {sent?<><p role="status">{sent}</p><div className="ah-dialog-actions"><button type="button" className="ah-action" onClick={()=>setSent('')}>Ajouter d’autres photos</button></div></>:
   <form onSubmit={submit} noValidate>
-   <label htmlFor="t-photo">Votre photo</label><input ref={fileRef} id="t-photo" type="file" accept="image/*" onChange={e=>setFile(e.target.files?.[0]||null)}/>
-   <fieldset><legend>Vous connaissez la date ?</legend><div className="ah-seg">{([['year','L’année'],['day','Le jour exact'],['about','À peu près']] as const).map(([k,l])=><label key={k}><input type="radio" name="t-precision" checked={form.precision===k} onChange={()=>set('precision',k)}/><span>{l}</span></label>)}</div></fieldset>
-   {form.precision==='day'?<><label htmlFor="t-date">Date</label><input id="t-date" type="date" min={FIRST_YEAR+'-01-01'} value={form.date} onChange={e=>set('date',e.target.value)}/></>:<><label htmlFor="t-year">{form.precision==='about'?'Vers quelle année ?':'Année'}</label><input id="t-year" type="number" inputMode="numeric" min={FIRST_YEAR} max={now} placeholder="Par exemple 2004" value={form.year} onChange={e=>set('year',e.target.value)}/></>}
-   <p className="ah-where" aria-live="polite">{where||'Indiquez une date pour voir où votre photo se placera.'}</p>
-   <label htmlFor="t-title">Titre</label><input id="t-title" maxLength={60} value={form.title} onChange={e=>set('title',e.target.value)}/>
-   <label htmlFor="t-anecdote">L’anecdote <small>(facultatif)</small></label><textarea id="t-anecdote" rows={3} maxLength={600} placeholder="Ce qu’on ne voit pas sur la photo" value={form.anecdote} onChange={e=>set('anecdote',e.target.value)}/>
-   <label htmlFor="t-author">Votre prénom <small>(facultatif, affiché avec la photo)</small></label><input id="t-author" maxLength={40} autoComplete="given-name" value={form.author} onChange={e=>set('author',e.target.value)}/>
+   <label htmlFor="t-photo">Vos photos <small>(jusqu’à {MAX_FILES} du même moment)</small></label><input ref={fileRef} id="t-photo" type="file" accept="image/*" multiple disabled={!!busy} onChange={e=>pick(e.target.files)}/>
+   {files.length>0&&<p className="ah-small">{files.length} photo{s(files.length)} à envoyer</p>}
+   <fieldset><legend>Vous connaissez la date ?</legend><div className="ah-seg">{([['year','L’année'],['day','Le jour exact'],['about','À peu près']] as const).map(([k,l])=><label key={k}><input type="radio" name="t-precision" checked={form.precision===k} onChange={()=>setDate({precision:k})}/><span>{l}</span></label>)}</div></fieldset>
+   {form.precision==='day'?<><label htmlFor="t-date">Date</label><input id="t-date" type="date" min={FIRST_YEAR+'-01-01'} value={form.date} onChange={e=>setDate({date:e.target.value})}/></>:<><label htmlFor="t-year">{form.precision==='about'?'Vers quelle année ?':'Année'}</label><input id="t-year" type="number" inputMode="numeric" min={FIRST_YEAR} max={now} placeholder="Par exemple 2004" value={form.year} onChange={e=>setDate({year:e.target.value})}/></>}
+   {known.frames.length+known.ideas.length>0&&<fieldset><legend>C’était à cette occasion ?</legend><div className="ah-into">
+    {known.frames.map(f=><label key={f.id}><input type="radio" name="t-into" checked={form.into===f.id} onChange={()=>set('into',f.id)}/>
+     {/* eslint-disable-next-line @next/next/no-img-element */}
+     <span><img src={f.cover.image} alt="" style={{objectPosition:f.focus}}/><b>{f.title}<small>{f.photos.length} photo{s(f.photos.length)} déjà là</small></b></span></label>)}
+    {known.ideas.map(t=><label key={t}><input type="radio" name="t-into" checked={form.into==='idea:'+t} onChange={()=>setForm(f=>({...f,into:'idea:'+t,title:t}))}/><span><b>{t}<small>Pas encore de photo</small></b></span></label>)}
+    <label><input type="radio" name="t-into" checked={!form.into} onChange={()=>setForm(f=>({...f,into:'',title:f.into.startsWith('idea:')?'':f.title}))}/><span><b>Non, un autre souvenir</b></span></label>
+   </div></fieldset>}
+   {!form.into&&<><label htmlFor="t-title">Titre</label><input id="t-title" maxLength={60} placeholder="Un match, un stage, une soirée…" value={form.title} onChange={e=>set('title',e.target.value)}/></>}
+   <p className="ah-where" aria-live="polite">{where||'Indiquez une date pour voir où vos photos se placeront.'}</p>
+   <label htmlFor="t-anecdote">L’anecdote <small>(facultatif)</small></label><textarea id="t-anecdote" rows={3} maxLength={600} placeholder="Ce qu’on ne voit pas sur les photos" value={form.anecdote} onChange={e=>set('anecdote',e.target.value)}/>
+   <label htmlFor="t-author">Votre prénom <small>(facultatif, affiché avec les photos)</small></label><input id="t-author" maxLength={40} autoComplete="given-name" value={form.author} onChange={e=>set('author',e.target.value)}/>
    <div className="ah-trap" aria-hidden="true"><label htmlFor="t-site">Ne pas remplir</label><input id="t-site" tabIndex={-1} autoComplete="off" value={trap} onChange={e=>setTrap(e.target.value)}/></div>
-   <label className="ah-consent"><input type="checkbox" checked={form.consent} onChange={e=>set('consent',e.target.checked)}/><span>J’ai le droit de partager cette photo et les personnes reconnaissables acceptent sa publication (les parents pour les mineurs). Aucune photo privée ou de vestiaire.</span></label>
+   <label className="ah-consent"><input type="checkbox" checked={form.consent} onChange={e=>set('consent',e.target.checked)}/><span>J’ai le droit de partager ces photos et les personnes reconnaissables acceptent leur publication (les parents pour les mineurs). Aucune photo privée ou de vestiaire.</span></label>
    {error&&<p className="ah-error" role="alert">{error}</p>}
-   <button className="ah-action" disabled={busy}>{busy?'Envoi en cours…':'Envoyer au club'}</button><p className="ah-small">Votre photo sera visible après validation par le club.</p>
+   <button className="ah-action" disabled={!!busy}>{busy||'Envoyer au club'}</button><p className="ah-small">Vos photos seront visibles après validation par le club.</p>
   </form>}</div></dialog>
-  <dialog ref={viewRef} aria-labelledby="ah-view-title">{photo&&<>
+  <dialog ref={viewRef} aria-labelledby="ah-view-title">{shown&&photo&&<>
    {/* eslint-disable-next-line @next/next/no-img-element */}
-   <img className="ah-view" src={src(photo)} alt={photo.title}/><div className="ah-dialog"><div className="ah-dialog-top"><h2 id="ah-view-title">{photo.title}</h2><button type="button" onClick={()=>viewRef.current?.close()} aria-label="Fermer">×</button></div>
+   <div className="ah-stage"><img className="ah-view" src={photo.image} alt={shown.frame.title}/>{shown.frame.photos.length>1&&<><button type="button" onClick={()=>go(shown.index-1)} aria-label="Photo précédente">‹</button><button type="button" onClick={()=>go(shown.index+1)} aria-label="Photo suivante">›</button><span aria-live="polite">{shown.index+1} / {shown.frame.photos.length}</span></>}</div>
+   <div className="ah-dialog"><div className="ah-dialog-top"><h2 id="ah-view-title">{shown.frame.title}</h2><button type="button" onClick={()=>viewRef.current?.close()} aria-label="Fermer">×</button></div>
    <p className="ah-small">{when(photo)}{photo.author&&', par '+photo.author}</p>{photo.anecdote&&<p className="ah-story">{photo.anecdote}</p>}
    {photo.memories.length>0&&<ul>{photo.memories.map((m,i)=><li key={i}>{m.body}{m.author&&<small>{m.author}</small>}</li>)}</ul>}
+   {open&&shown.frame.event&&<div className="ah-dialog-actions"><button type="button" className="ah-more" onClick={()=>add({year:String(shown.frame.year),into:shown.frame.id})}>Ajouter mes photos à « {shown.frame.title} »</button></div>}
    {open&&<form onSubmit={share}><h3>Moi aussi j’y étais</h3><label htmlFor="m-body">Un souvenir, un nom oublié, une date à corriger</label><textarea id="m-body" rows={2} maxLength={240} value={memory.body} onChange={e=>setMemory({...memory,body:e.target.value})}/><label htmlFor="m-author">Votre prénom <small>(facultatif)</small></label><input id="m-author" maxLength={40} value={memory.author} onChange={e=>setMemory({...memory,author:e.target.value})}/>
-   <button className="ah-action" disabled={busy||!memory.body.trim()}>{busy?'Envoi en cours…':'Partager'}</button></form>}{note&&<p role="status">{note}</p>}
+   <button className="ah-action" disabled={!!busy||!memory.body.trim()}>{busy||'Partager'}</button></form>}{note&&<p role="status">{note}</p>}
   </div></>}</dialog>
  </section>;
 }

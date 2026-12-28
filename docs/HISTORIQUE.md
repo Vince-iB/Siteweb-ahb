@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.5.0 | 28/12 | La Tanière : plusieurs photos par encadré, envoi groupé, encadrés de l’année proposés |
 | 1.4.5 | 28/12 | Photos du public confiées à la Régie ; photos validées servies par le serveur d’images du club |
 | 1.4.4 | 28/12 | Mise à jour de sécurité de Next.js (16.4.6) |
 | 1.4.3 | 27/12 | Mise à jour aussitôt après un enregistrement dans la Régie |
