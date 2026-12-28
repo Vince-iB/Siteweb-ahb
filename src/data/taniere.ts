@@ -48,4 +48,6 @@ export const questions:{text:string;year:number;options:number[];after:string}[]
  {text:'Champions de France de Nationale 3, sans une défaite.',year:2016,options:[2012,2016,2020],after:'23 matchs, 23 victoires.'},
 ];
 /** Vidéos à voir ailleurs, posées sur l'année dont elles parlent. */
-export const videos:{year:number;title:string;detail:string;href:string}[]=[];
+export const videos:{year:number;title:string;detail:string;href:string}[]=[
+ {year:2016,title:'Interview de Bernard Lorenzi, président de l’OGAHB',detail:'Décembre 2016, par Hand’Fauteuil Mazan',href:'https://www.youtube.com/watch?v=TOr9ieLqe1M'},
+];
