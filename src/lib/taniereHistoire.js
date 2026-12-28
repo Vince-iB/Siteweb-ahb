@@ -1,11 +1,23 @@
 // La Tanière, partie histoire : règles sans affichage.
 export const START=1968
-const yearOf=m=>Number(String(m.year||'').match(/\d{4}/)?.[0])||0
-/** Repères de la Régie, complétés par ceux du code pour les années qu'elle ne couvre pas. */
-export function mergeReperes(club,extra){
- const have=new Set(club.map(yearOf))
- return [...club,...extra.filter(m=>!have.has(yearOf(m))).map(m=>({year:m.year,text:m.text+(m.check?' (à confirmer)':'')}))]
+const list=v=>Array.isArray(v)?v:[],str=v=>typeof v==='string'?v:typeof v==='number'?String(v):''
+/** Contenus saisis dans la Régie (La Tanière, « Textes et dates »). Tout ce qui est incomplet est ignoré. */
+export function pageContent(raw){
+ const c=raw&&typeof raw==='object'?raw:{},t=c.textes||{}
+ const part=k=>({show:t[k]?.show!==false,title:str(t[k]?.title),text:str(t[k]?.text)})
+ return {
+  textes:{intro:str(t.intro),recits:part('recits'),enigmes:part('enigmes'),jeu:part('jeu'),mur:part('mur')},
+  dates:list(c.dates).filter(d=>str(d?.year)&&str(d.text)).map(d=>({year:str(d.year),text:str(d.text),major:d.major===true,check:d.check===true})),
+  recits:list(c.recits).filter(r=>str(r?.key)&&str(r.title)).map(r=>({key:str(r.key),when:str(r.when),title:str(r.title),body:str(r.body).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),source:str(r.source),check:r.check===true})),
+  enigmes:list(c.enigmes).filter(e=>str(e?.key)&&str(e.title)).map(e=>({key:str(e.key),title:str(e.title),body:str(e.body)})),
+  questions:list(c.questions).filter(q=>str(q?.text)&&Number(q.year)&&list(q.wrong).length===2).map(q=>({text:str(q.text),year:Number(q.year),options:[Number(q.year),...q.wrong.map(Number)].sort((a,b)=>a-b),after:str(q.after)})),
+  videos:list(c.videos).filter(v=>str(v?.title)&&/^https:\/\//.test(str(v.href))).map(v=>({year:Number(v.year),title:str(v.title),detail:str(v.detail),href:str(v.href)})),
+ }
 }
+/** Page Projet club : les grandes dates seulement, jamais une date à confirmer. */
+export const majorDates=dates=>dates.filter(d=>d.major&&!d.check).map(({year,text})=>({year,text}))
+/** La Tanière : toutes les dates, avec leurs doutes. */
+export const allDates=dates=>dates.map(d=>({year:d.year,text:d.text+(d.check?' (à confirmer)':'')}))
 /** Une empreinte par année : photo retrouvée, histoire connue, ou rien encore. */
 export function paws(rows,now){
  const by=new Map(rows.map(r=>[r.year,r]))

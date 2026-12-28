@@ -4,8 +4,8 @@ import {plainRichText} from "@/lib/richDescription";
 import {useNativeContent} from './VisualPage';
 import {PhotoGallery} from './PhotoGallery';
 import type {ReactNode} from 'react';
-export function ProjectHistory({fallback}:{fallback:{year:string;text:string}[]}){
- const data=useNativeContent();const rows:{year:string;text:string}[]=data.historyMilestones??fallback;
+export function ProjectHistory({rows:given=[],fallback}:{rows?:{year:string;text:string}[];fallback:{year:string;text:string}[]}){
+ const data=useNativeContent();const rows:{year:string;text:string}[]=given.length?given:data.historyMilestones??fallback;
  const isRecord=(text:string)=>/\b(palmarès|champion(?:ne|nat)?s? de france|vice.champion|finale|demi.finale|quart|titre|coupe de france|accession|montée|division|nationale|podium|vainqueur|victoire)\b/i.test(text);
  return <div className="ah-history-chart"><div className="ah-history-labels"><h3>Histoire du club</h3><span aria-hidden="true"/><h3>Palmarès sportif</h3></div><ol>{rows.map((m,i)=>{const record=isRecord(plainRichText(m.text));return <li key={i} data-side={record?'record':'history'}><div className="ah-history-date">{m.year}</div><article><p><DescriptionText value={m.text}/></p></article></li>})}</ol></div>
 }

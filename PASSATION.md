@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| La Tanière : empreintes, récits, énigmes, jeu, mur des anciens, nouveaux menus | Claude | `claude/taniere-histoire` (site) et `claude/taniere-anciens` (Régie) | Version d’essai v1.7.0, accord de Vince attendu avant production. SQL `V0.40.0_TANIERE_ANCIENS.sql` (dépôt de la Régie) **pas encore appliquée** : à passer avant la mise en production |
+| La Tanière : empreintes, récits, énigmes, jeu, mur des anciens, nouveaux menus | Claude | `claude/taniere-histoire` (site) et `claude/taniere-anciens` (Régie) | Version d’essai v1.7.0, accord de Vince attendu avant production. SQL `V0.41.0_TANIERE_ANCIENS.sql` (dépôt de la Régie) **pas encore appliquée** : à passer avant la mise en production |
 | Statistiques : visites, logos de partenaires, clics, formulaires | Claude | `claude/statistiques` (site) et `claude/tableau-de-bord` (Régie) | En production (v1.6.0), avec l’accord de Vince le 28/12. SQL `V0.39.0_STATISTIQUES.sql` (dépôt de la Régie) appliquée le 28/12 |
 | La Tanière : plusieurs photos par encadré, vignette au choix | Claude | `claude/taniere-evenements` (Régie **et** site) | En production (v1.5.0), avec l’accord de Vince le 28/12. SQL `V0.32.0` appliqué, Régie v0.32.0 publiée |
 | Photos du public : dépôt confié à la Régie, images validées servies par le serveur d’images du club | Claude | `claude/photos-publiques` | En production (v1.4.5). Reste à confirmer un vrai dépôt. |
@@ -91,9 +91,9 @@ Aucune connue côté tests.
 
 ## La Tanière, partie histoire (v1.7.0)
 
-- `src/data/taniere.ts` : repères complémentaires, récits, énigmes, questions du jeu, vidéos. Une année saisie dans la Régie l'emporte sur le repère du code. Un fait n'y entre que si sa source a été relue ; `check` affiche « à confirmer ».
+- Aucun contenu dans le code : dates, récits, énigmes, questions, vidéos, titres et rubriques affichées se règlent dans la Régie (La Tanière, « Textes et dates »), colonne `content` de `ah_taniere_settings`, lue par `ah_taniere_page`. Projet club affiche les « grandes dates », jamais une date à confirmer.
 - Aucune photo ancienne dans ce dépôt : elles passent par la Régie, avec l'accord des auteurs et des personnes. Une photo validée dore l'empreinte de son année.
-- Mur des anciens et réponses : `src/app/api/taniere/voix`, base `ah_taniere_voices`, validés dans la Régie (La Tanière, « Mur et réponses »). Une réponse n'est jamais publiée. Sans la migration : essai sans enregistrement hors production, sections fermées en production.
+- Mur des anciens et réponses : `src/app/api/taniere/voix`, base `ah_taniere_voices`, validés dans la Régie (La Tanière, « Mur et réponses »). Une réponse n'est jamais publiée. Sans la migration : l'arbre et les photos seulement, avec les anciens repères.
 
 ## La Tanière (v1.4.0)
 

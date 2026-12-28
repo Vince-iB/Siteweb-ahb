@@ -1,10 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {draw,mergeReperes,paws,reply,together,wallEntry} from '../src/lib/taniereHistoire.js'
-test('la Régie l’emporte sur les repères du code, un doute se voit',()=>{
- const m=mergeReperes([{year:'2016',text:'Régie'}],[{year:'2016',text:'Code'},{year:'2018',text:'Titre.',check:true}])
- assert.deepEqual(m,[{year:'2016',text:'Régie'},{year:'2018',text:'Titre. (à confirmer)'}])
+import {allDates,draw,majorDates,pageContent,paws,reply,together,wallEntry} from '../src/lib/taniereHistoire.js'
+test('dates : tout dans La Tanière, les grandes dates sûres dans Projet club',()=>{
+ const {dates}=pageContent({dates:[{year:'1968',text:'A',major:false},{year:'2016',text:'B',major:true},{year:'2018',text:'C.',major:true,check:true},{year:'',text:'X'}]})
+ assert.deepEqual(allDates(dates).map(d=>d.text),['A','B','C. (à confirmer)']);assert.deepEqual(majorDates(dates),[{year:'2016',text:'B'}])
+})
+test('contenus incomplets ou dangereux ignorés, base vide sans erreur',()=>{
+ const c=pageContent({recits:[{key:'a',title:'T',body:'un\n\ndeux'},{title:'sans clé'}],videos:[{year:2016,title:'V',href:'javascript:alert(1)'},{year:2016,title:'V',href:'https://a.fr'}],questions:[{text:'Q',year:2016,wrong:[2020,2010]},{text:'Q',year:2016}]})
+ assert.deepEqual(c.recits[0].body,['un','deux']);assert.equal(c.recits.length,1);assert.equal(c.videos.length,1);assert.deepEqual(c.questions.map(q=>q.options),[[2010,2016,2020]])
+ assert.deepEqual(pageContent(null).dates,[])
 })
 test('une empreinte par année, de la fondation à aujourd’hui',()=>{
  const p=paws([{year:1968,frames:[]},{year:2025,frames:[{photos:[1,2]}]}],2026)
@@ -20,10 +25,8 @@ test('réponse à une énigme : sujet connu, texte borné',()=>{
  assert.equal(reply({topic:'q-coupe',body:' Un quart '}).body,'Un quart')
  for(const bad of [{topic:'<b>'},{body:' '},{body:'x'.repeat(1001)},{author:'x'.repeat(41)}])assert.throws(()=>reply({topic:'le-h',body:'a',...bad}))
 })
-test('jeu : la bonne année est toujours proposée',()=>{
- const src=fs.readFileSync('src/data/taniere.ts','utf8'),q=[...src.matchAll(/year:(\d{4}),options:\[([\d,]+)\]/g)]
- assert.ok(q.length>=5);for(const [,y,o] of q)assert.ok(o.split(',').includes(y))
- assert.equal(new Set(draw([1,2,3,4,5,6],5)).size,5)
+test('jeu tiré au sort ; aucun contenu écrit dans le code',()=>{
+ assert.equal(new Set(draw([1,2,3,4,5,6],5)).size,5);assert.equal(fs.existsSync('src/data/taniere.ts'),false)
 })
 test('menus : Tanière, Horde et Contact présents, arbre et vignettes gardés',()=>{
  const h=fs.readFileSync('src/components/layout/Header.tsx','utf8'),f=fs.readFileSync('src/components/layout/Footer.tsx','utf8')

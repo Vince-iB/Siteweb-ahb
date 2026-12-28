@@ -13,6 +13,8 @@ import { DotPattern } from "@/components/ui/DotPattern";
 import { Watermark } from "@/components/ui/Watermark";
 import { clubHistory } from "@/data/club";
 import Link from 'next/link';
+import {getTanierePage} from '@/lib/taniereData';
+import {majorDates} from '@/lib/taniereHistoire.js';
 import {CoachGroups,Facilities} from '@/components/site/ClubLife';
 import {getSite,pageOf,safeImage,clubLifeData} from "@/lib/site";
 
@@ -32,7 +34,7 @@ const QUICK_LINKS = [
   { href: "#installations", label: "Installations" },
 ];
 
-export default async function ProjetClubPage() {const data=await getSite('club');const page=pageOf(data,"projet-club");const ffhbLabels=data.labels;const history=data.settings.historyMilestones??clubHistory;const technical=data.settings.technicalSections;
+export default async function ProjetClubPage() {const [data,taniere]=await Promise.all([getSite('club'),getTanierePage()]);const page=pageOf(data,"projet-club");const ffhbLabels=data.labels;const history=data.settings.historyMilestones??clubHistory;const technical=data.settings.technicalSections;
   return (
     <VisualPage slug="projet-club" page={page} hero={<ProjetClubVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="CLUB" />
@@ -43,7 +45,7 @@ export default async function ProjetClubPage() {const data=await getSite('club')
             <SectionTitle visualTitle="historyTitle" eyebrow="Depuis 1971" title="HISTOIRE & PALMARÈS" align="left" />
 
             <div className="ah-project-history mt-8">
-              <ProjectHistory fallback={history}/>
+              <ProjectHistory rows={majorDates(taniere.content.dates)} fallback={history}/>
               <Reveal delay={0.15} className="ah-history-gallery">
                 <div className="clip-corner relative aspect-[4/3] w-full overflow-hidden drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]">
                   <NativeImage field="historyImage"

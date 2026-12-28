@@ -1,5 +1,6 @@
 import {cache} from 'react';
 import {cachedRead} from './publicCache';
+import {pageContent} from './taniereHistoire.js';
 export type Memory={body:string;author:string};
 export type TaniereEvent={id:string;year:number;title:string;cover:string|null;x:number;y:number};
 export type TanierePhoto={id:string;event?:string|null;image:string;year:number;date:string|null;precision:'day'|'year'|'about';title:string;anecdote:string;author:string;memories:Memory[]};
@@ -19,7 +20,8 @@ export const getTaniere=cache(async():Promise<{open:boolean;photos:TanierePhoto[
  try{const d=await cachedRead('taniere',()=>taniereRpc('public'));return {open:d?.open===true,photos:Array.isArray(d?.photos)?d.photos.filter((p:TanierePhoto)=>p.image):[],events:Array.isArray(d?.events)?d.events:[]};}catch{return {open:false,photos:[],events:[]};}
 });
 export type WallEntry={name:string;role:string;from:number;to:number};
-/** Mur des anciens. `trial` : version d'essai sans la base, où rien n'est enregistré. */
-export const getWall=cache(async():Promise<{open:boolean;trial:boolean;wall:WallEntry[]}>=>{
- try{const d=await cachedRead('taniere-wall',()=>taniereRpc('wall'));return {open:d?.open===true,trial:false,wall:Array.isArray(d?.wall)?d.wall:[]};}catch{return {open:false,trial:process.env.VERCEL_ENV!=='production',wall:[]};}
+export type PageContent=ReturnType<typeof pageContent>;
+/** Contenus réglés dans la Régie et mur des anciens. `ready` : la base répond ; sinon la page garde l'arbre et ses photos. */
+export const getTanierePage=cache(async():Promise<{ready:boolean;open:boolean;wall:WallEntry[];content:PageContent}>=>{
+ try{const d=await cachedRead('taniere-page',()=>taniereRpc('page'));return {ready:true,open:d?.open===true,wall:Array.isArray(d?.wall)?d.wall:[],content:pageContent(d?.content)};}catch{return {ready:false,open:false,wall:[],content:pageContent(null)};}
 });

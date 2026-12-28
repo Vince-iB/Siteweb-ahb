@@ -3,10 +3,9 @@ import Link from 'next/link';
 import {useEffect,useMemo,useRef,useState,type FormEvent} from 'react';
 import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
 import {choices,deposit,frames,frameWhen,photoCount,placement,timeline,when,FIRST_YEAR} from '@/lib/taniere.js';
-import type {TanierePhoto,TaniereEvent} from '@/lib/taniereData';
+import type {PageContent,TanierePhoto,TaniereEvent} from '@/lib/taniereData';
 import {useFormStats} from '@/lib/stats';
 import {paws,START} from '@/lib/taniereHistoire.js';
-import {recits,videos} from '@/data/taniere';
 import {SharePhoto} from './SharePhoto';
 import {Patte} from './Patte';
 import './taniere.css';
@@ -21,7 +20,7 @@ async function send(body:FormData){
  const r=await fetch('/api/taniere',{method:'POST',body});
  if(!r.ok)throw Error(((await r.json().catch(()=>null)) as {error?:string}|null)?.error||'Envoi impossible pour le moment.');
 }
-export function Taniere({milestones,photos,events,open,now,first}:{milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number;first?:string}){
+export function Taniere({milestones,photos,events,open,now,first,intro,recits,videos}:{intro:string;recits:PageContent['recits'];videos:PageContent['videos'];milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number;first?:string}){
  const rows=useMemo(()=>timeline(milestones,frames(photos,events)) as Row[],[milestones,photos,events]);
  const steps=paws(rows,now),lit=steps.filter(p=>p.photos).length;
  const addRef=useRef<HTMLDialogElement>(null),viewRef=useRef<HTMLDialogElement>(null),fileRef=useRef<HTMLInputElement>(null);
@@ -70,7 +69,7 @@ export function Taniere({milestones,photos,events,open,now,first}:{milestones:{y
   catch(x){setNote(x instanceof Error?x.message:'Envoi interrompu.')}finally{setBusy('')}
  }
  return <section className="ah-taniere">
-  <div className="ah-den"><header><div><h1>La Tanière</h1><p>Ici dort la mémoire du club. Chaque empreinte est une année, et une photo la remplit d’or. Touchez une année pour la retrouver sur l’arbre.</p>
+  <div className="ah-den"><header><div><h1>La Tanière</h1>{intro&&<p>{intro}</p>}
   {open&&<button type="button" className="ah-action" onClick={()=>add()}>Ajouter des photos</button>}</div>
   {/* eslint-disable-next-line @next/next/no-img-element */}
   <img src="/images/staff-avatars/h1.webp" alt="" width={220} height={220}/></header>
@@ -87,7 +86,7 @@ export function Taniere({milestones,photos,events,open,now,first}:{milestones:{y
      {/* eslint-disable-next-line @next/next/no-img-element */}
      <span className="ah-leaf-photo"><img src={f.cover.image} alt="" loading="lazy" style={{objectPosition:f.focus}}/>{many>1&&<b>{many} photos</b>}</span><strong>{f.title}</strong><span>{frameWhen(f)}{many===1&&f.photos[0].author&&', par '+f.photos[0].author}</span>{talks>0&&<span>{talks} souvenir{s(talks)}</span>}</button>})}
     {told.map(x=><button type="button" key={x.key} className="ah-leaf" onClick={()=>window.dispatchEvent(new CustomEvent('ah-recit',{detail:x.key}))}><span className="ah-leaf-story" aria-hidden="true">{x.when}</span><strong>{x.title}</strong><span>Lire l’histoire</span></button>)}
-    {seen.map(v=><a key={v.href} className="ah-leaf ah-leaf-video" href={v.href} target="_blank" rel="noopener noreferrer"><span className="ah-leaf-play" aria-hidden="true">▶</span><strong>{v.title}</strong><span>{v.detail}</span><span>Voir sur YouTube</span></a>)}
+    {seen.map(v=><a key={v.href} className="ah-leaf ah-leaf-video" href={v.href} target="_blank" rel="noopener noreferrer"><span className="ah-leaf-play" aria-hidden="true">▶</span><strong>{v.title}</strong><span>{v.detail}</span><span>Voir la vidéo</span></a>)}
     {open&&<button type="button" className="ah-leaf-add" onClick={()=>add({year:String(r.year)})}><b aria-hidden="true">+</b>{n?`J’ai aussi des photos de ${r.year}`:`On cherche des photos de ${r.year}`}</button>}
    </div></div>}</div>
   </li>})}</ol>
