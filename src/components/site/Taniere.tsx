@@ -5,7 +5,10 @@ import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
 import {choices,deposit,frames,frameWhen,photoCount,placement,timeline,when,FIRST_YEAR} from '@/lib/taniere.js';
 import type {TanierePhoto,TaniereEvent} from '@/lib/taniereData';
 import {useFormStats} from '@/lib/stats';
+import {paws,START} from '@/lib/taniereHistoire.js';
+import {recits,videos} from '@/data/taniere';
 import {SharePhoto} from './SharePhoto';
+import {Patte} from './Patte';
 import './taniere.css';
 type Precision='year'|'day'|'about';
 type Frame={id:string;event:string;year:number;title:string;photos:TanierePhoto[];cover:TanierePhoto;focus:string};
@@ -20,7 +23,7 @@ async function send(body:FormData){
 }
 export function Taniere({milestones,photos,events,open,now,first}:{milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number;first?:string}){
  const rows=useMemo(()=>timeline(milestones,frames(photos,events)) as Row[],[milestones,photos,events]);
- const decades=[...new Set(rows.map(r=>Math.floor(r.year/10)*10))];
+ const steps=paws(rows,now),lit=steps.filter(p=>p.photos).length;
  const addRef=useRef<HTMLDialogElement>(null),viewRef=useRef<HTMLDialogElement>(null),fileRef=useRef<HTMLInputElement>(null);
  const [form,setForm]=useState(empty),[files,setFiles]=useState<File[]>([]),[trap,setTrap]=useState(''),[busy,setBusy]=useState(''),[error,setError]=useState(''),[sent,setSent]=useState('');
  const [shown,setShown]=useState<{frame:Frame;index:number}|null>(()=>{for(const r of rows)for(const frame of r.frames){const index=frame.photos.findIndex(p=>p.id===first);if(first&&index>=0)return {frame,index};}return null;}),[memory,setMemory]=useState({body:'',author:''}),[note,setNote]=useState('');
@@ -67,17 +70,24 @@ export function Taniere({milestones,photos,events,open,now,first}:{milestones:{y
   catch(x){setNote(x instanceof Error?x.message:'Envoi interrompu.')}finally{setBusy('')}
  }
  return <section className="ah-taniere">
-  <header><div><h1>La Tanière, notre histoire en photos</h1><p>Chaque année du club fait pousser une branche, et chaque souvenir y ajoute une feuille.{open&&' Ouvrez une feuille pour voir ses photos, ou ajoutez les vôtres.'}</p></div>
-  {open&&<button type="button" className="ah-action" onClick={()=>add()}>Ajouter des photos</button>}</header>
-  {decades.length>1&&<nav aria-label="Décennies">{decades.map(d=><a key={d} href={'#annee-'+rows.find(r=>r.year>=d)!.year}>Années {d}</a>)}</nav>}
-  <ol className="ah-tree">{rows.map(r=>{const n=photoCount(r);return <li key={r.year}>
+  <div className="ah-den"><header><div><h1>La Tanière</h1><p>Ici dort la mémoire du club. Chaque empreinte est une année, et une photo la remplit d’or. Touchez une année pour la retrouver sur l’arbre.</p>
+  {open&&<button type="button" className="ah-action" onClick={()=>add()}>Ajouter des photos</button>}</div>
+  {/* eslint-disable-next-line @next/next/no-img-element */}
+  <img src="/images/staff-avatars/h1.webp" alt="" width={220} height={220}/></header>
+  <p className="ah-den-count"><b>{lit}</b> {lit>1?'années ont':'année a'} retrouvé {lit>1?'leurs':'ses'} photos, sur {steps.length}</p>
+  <ol className="ah-paws" aria-label={`Les années du club depuis ${START}`}>{steps.map(p=><li key={p.year}>{p.state==='empty'&&!open?<span data-state="empty"><Patte/>{p.year}</span>:<button type="button" data-state={p.state} aria-label={`${p.year}, ${p.photos?`${p.photos} photo${s(p.photos)}`:p.state==='known'?'une histoire, pas encore de photo':'rien encore, ajouter une photo'}`} onClick={()=>p.state==='empty'?add({year:String(p.year)}):document.getElementById('annee-'+p.year)?.scrollIntoView({block:'start'})}><Patte/>{p.year}</button>}</li>)}</ol>
+  <p className="ah-paws-key"><span data-state="photo"><Patte/>photo retrouvée</span><span data-state="known"><Patte/>histoire connue, photo cherchée</span><span data-state="empty"><Patte/>tout reste à raconter</span></p></div>
+  <ol className="ah-tree">{rows.map(r=>{const n=photoCount(r),told=recits.filter(x=>x.when===String(r.year)),seen=videos.filter(v=>v.year===r.year),full=n+told.length+seen.length>0;return <li key={r.year}>
    {r.gap&&<div className="ah-tree-gap">{open?<button type="button" onClick={()=>add({year:String(Math.round((r.gap!.from+r.gap!.to)/2)),precision:'about'})}>Rien entre {r.gap.from} et {r.gap.to}. Une photo dort dans un carton ?</button>:<span aria-hidden="true"/>}</div>}
    <div className="ah-tree-year" id={'annee-'+r.year}><i aria-hidden="true"/><h2>{r.year}{n>0&&<small>{n} photo{s(n)}</small>}</h2>
    {r.milestones.map(m=><p key={m}>{m}</p>)}
-   {(open||n>0)&&<div className="ah-branch"><svg viewBox="0 0 44 46" aria-hidden="true"><path d="M0 3C2 28 10 43 44 43"/></svg><div className="ah-branch-row" tabIndex={0} role="group" aria-label={'Souvenirs de '+r.year}>
+   {!full&&open&&<button type="button" className="ah-tree-ask" onClick={()=>add({year:String(r.year)})}>On cherche des photos de {r.year}</button>}
+   {full&&<div className="ah-branch"><svg viewBox="0 0 44 46" aria-hidden="true"><path d="M0 3C2 28 10 43 44 43"/></svg><div className="ah-branch-row" tabIndex={0} role="group" aria-label={'Souvenirs de '+r.year}>
     {r.frames.map(f=>{const talks=f.photos.reduce((t,p)=>t+p.memories.length,0),many=f.photos.length;return <button type="button" key={f.id} className="ah-leaf" data-many={many>1||undefined} data-about={f.photos.every(p=>p.precision==='about')||undefined} onClick={()=>view(f)}>
      {/* eslint-disable-next-line @next/next/no-img-element */}
      <span className="ah-leaf-photo"><img src={f.cover.image} alt="" loading="lazy" style={{objectPosition:f.focus}}/>{many>1&&<b>{many} photos</b>}</span><strong>{f.title}</strong><span>{frameWhen(f)}{many===1&&f.photos[0].author&&', par '+f.photos[0].author}</span>{talks>0&&<span>{talks} souvenir{s(talks)}</span>}</button>})}
+    {told.map(x=><button type="button" key={x.key} className="ah-leaf" onClick={()=>window.dispatchEvent(new CustomEvent('ah-recit',{detail:x.key}))}><span className="ah-leaf-story" aria-hidden="true">{x.when}</span><strong>{x.title}</strong><span>Lire l’histoire</span></button>)}
+    {seen.map(v=><a key={v.href} className="ah-leaf ah-leaf-video" href={v.href} target="_blank" rel="noopener noreferrer"><span className="ah-leaf-play" aria-hidden="true">▶</span><strong>{v.title}</strong><span>{v.detail}</span><span>Voir sur YouTube</span></a>)}
     {open&&<button type="button" className="ah-leaf-add" onClick={()=>add({year:String(r.year)})}><b aria-hidden="true">+</b>{n?`J’ai aussi des photos de ${r.year}`:`On cherche des photos de ${r.year}`}</button>}
    </div></div>}</div>
   </li>})}</ol>

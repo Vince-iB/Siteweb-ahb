@@ -18,3 +18,8 @@ export async function taniereRpc(name:string,args:Record<string,unknown>={}){
 export const getTaniere=cache(async():Promise<{open:boolean;photos:TanierePhoto[];events:TaniereEvent[]}>=>{
  try{const d=await cachedRead('taniere',()=>taniereRpc('public'));return {open:d?.open===true,photos:Array.isArray(d?.photos)?d.photos.filter((p:TanierePhoto)=>p.image):[],events:Array.isArray(d?.events)?d.events:[]};}catch{return {open:false,photos:[],events:[]};}
 });
+export type WallEntry={name:string;role:string;from:number;to:number};
+/** Mur des anciens. `trial` : version d'essai sans la base, où rien n'est enregistré. */
+export const getWall=cache(async():Promise<{open:boolean;trial:boolean;wall:WallEntry[]}>=>{
+ try{const d=await cachedRead('taniere-wall',()=>taniereRpc('wall'));return {open:d?.open===true,trial:false,wall:Array.isArray(d?.wall)?d.wall:[]};}catch{return {open:false,trial:process.env.VERCEL_ENV!=='production',wall:[]};}
+});

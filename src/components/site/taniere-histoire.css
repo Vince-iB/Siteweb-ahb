@@ -1,0 +1,47 @@
+.ah-histoire{color:#10203f;max-width:1160px;margin:0 auto}
+.ah-histoire>section{padding-block:clamp(36px,6vw,64px) 0;scroll-margin-top:70px}
+.ah-histoire h2{font:400 clamp(34px,5vw,48px)/1 var(--font-display,Arial),sans-serif;color:#0b2854;margin:0}
+.ah-histoire h3{font:400 27px/1.05 var(--font-display,Arial),sans-serif;color:#0b2854}
+.ah-histoire>section>p{max-width:62ch;margin-top:8px;color:#435a82}
+.ah-histoire .ah-action{min-height:48px;font-size:1rem;cursor:pointer;gap:8px}
+.ah-histoire :focus-visible{outline:3px solid #e5ad28;outline-offset:3px}
+.ah-recits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.ah-recits button{display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:190px;padding:18px;text-align:left;background:#0b2854;color:#fff;border-radius:10px;cursor:pointer}
+.ah-recits button:hover{background:#17469e}
+.ah-recits b{font:400 46px/.95 var(--font-display,Arial),sans-serif;color:#e9ae27}
+.ah-recits span{font:600 21px/1.12 var(--font-subtitle,Arial),sans-serif}
+.ah-histoire>.ah-enigmes,.ah-histoire>.ah-quiz{margin-top:clamp(36px,6vw,64px);padding:clamp(22px,4vw,40px);border-radius:14px}
+.ah-histoire>.ah-enigmes{background:#e9ae27}.ah-histoire>.ah-enigmes>p{color:#33260a}
+.ah-enigmes>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.ah-enigmes article{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:10px;padding:18px}
+.ah-enigmes article p{margin-bottom:auto}
+.ah-enigmes article button,.ah-enigmes article a{display:grid;place-items:center;min-height:46px;margin-top:8px;padding:6px 14px;border-radius:6px;background:#0b2854;color:#fff;font:600 17px/1.15 var(--font-subtitle,Arial),sans-serif;cursor:pointer}
+.ah-histoire>.ah-quiz{background:#0b2854}.ah-quiz h2,.ah-histoire>.ah-quiz p{color:#fff}.ah-quiz .ah-action{margin-top:16px}
+.ah-histoire .ah-quiz .ah-quiz-text{font:600 clamp(25px,4vw,36px)/1.12 var(--font-subtitle,Arial),sans-serif;color:#e9ae27;margin:8px 0 16px;max-width:none}
+.ah-quiz-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;max-width:620px}
+.ah-quiz-options button{min-height:62px;border:2px solid #fff;border-radius:8px;color:#fff;font:400 34px/1 var(--font-display,Arial),sans-serif;cursor:pointer}
+.ah-quiz-options [data-state]{cursor:default}.ah-quiz-options [data-state=good]{background:#e9ae27;border-color:#e9ae27;color:#0b1c45}.ah-quiz-options [data-state=bad]{text-decoration:line-through}.ah-quiz-options [data-state=other]{opacity:.5}
+.ah-mur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;margin-top:22px}
+.ah-histoire form{display:grid;gap:12px;align-content:start}
+.ah-mur form>div:not(.ah-histoire-trap){display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ah-histoire label{font-weight:600}.ah-histoire label small{font-weight:400;color:#435a82}
+.ah-histoire input,.ah-histoire select,.ah-histoire textarea{display:block;width:100%;min-height:48px;margin-top:4px;padding:9px 12px;border:1.5px solid #7486a8;border-radius:6px;background:#fff;color:#10203f;font-size:16px;font-weight:400}
+.ah-mur form .ah-action{justify-content:center}.ah-mur .ah-action svg{width:22px;height:22px;fill:currentColor}
+.ah-mur ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ah-mur li>span{display:block;font-weight:600;overflow-wrap:anywhere}.ah-mur li small{font-weight:400;font-size:14px;color:#435a82}
+.ah-mur li i{display:block;position:relative;height:18px;margin-top:4px;border-radius:9px;background:#e6ecf8;overflow:hidden}
+.ah-mur li i b{position:absolute;inset-block:0;min-width:8px;border-radius:9px;background:#17469e}.ah-mur li[data-mine] i b{background:#e5ad28}
+.ah-mur-axis{display:flex;justify-content:space-between;font-weight:600;font-size:14px;color:#435a82;margin-bottom:10px}
+.ah-histoire-ok{background:#e6ecf8;border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.ah-histoire-error{color:#a81220;font-weight:600}
+.ah-histoire-small{font-size:14px;color:#435a82}
+.ah-histoire-trap{position:absolute;left:-9999px}
+.ah-histoire dialog{border:0;padding:0;width:min(640px,calc(100% - 24px));max-height:90dvh;margin:auto;border-radius:12px;background:#fff;color:#10203f}
+.ah-histoire dialog::backdrop{background:#0a1a3fcc}
+.ah-histoire dialog>div{position:relative;padding:22px clamp(18px,5vw,30px) 26px;display:grid;gap:12px;justify-items:start}
+.ah-histoire dialog h2{padding-right:52px}.ah-histoire dialog form{width:100%}
+.ah-histoire-when{font:600 20px var(--font-subtitle,Arial),sans-serif;color:#17469e}.ah-histoire-when small{margin-left:10px;padding:2px 10px;border-radius:12px;background:#fff1cc;color:#6a4700;font-size:15px}
+.ah-histoire-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#e6ecf8;font-size:22px;cursor:pointer}
+@media(max-width:980px){.ah-recits{grid-template-columns:repeat(2,minmax(0,1fr))}.ah-enigmes>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ah-mur{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ah-enigmes>div{grid-template-columns:minmax(0,1fr)}.ah-recits{gap:10px}.ah-recits button{min-height:160px;padding:14px}.ah-recits b{font-size:38px}.ah-recits span{font-size:19px}}

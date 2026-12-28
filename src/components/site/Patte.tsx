@@ -1,0 +1,2 @@
+/** Empreinte de loup. */
+export const Patte=()=><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 15c4 0 8 5 8 9 0 3-2.5 4-5 3.3-2-.6-4-.6-6 0C10.500 28 8 27 8 24c0-4 4-9 8-9z"/><ellipse cx="6" cy="14" rx="2.700" ry="3.900" transform="rotate(-22 6 14)"/><ellipse cx="12" cy="7.500" rx="2.800" ry="4.200" transform="rotate(-7 12 7.500)"/><ellipse cx="20" cy="7.500" rx="2.800" ry="4.200" transform="rotate(7 20 7.500)"/><ellipse cx="26" cy="14" rx="2.700" ry="3.900" transform="rotate(22 26 14)"/></svg>;

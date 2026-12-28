@@ -1,11 +1,7 @@
 .ah-taniere{--trunk:#0b2854;--gold:#e5ad28;color:#10203f;max-width:1160px;margin:0 auto}
-.ah-taniere>header{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
-.ah-taniere h1{font:400 clamp(36px,6vw,58px)/1 var(--font-display,Arial),sans-serif;text-transform:uppercase;color:#0b2854;margin:0}
-.ah-taniere>header p{max-width:60ch;margin-top:10px;color:#435a82}
 .ah-taniere .ah-action{min-height:46px;font-size:1rem;cursor:pointer}
+.ah-taniere h1{font:400 clamp(36px,6vw,58px)/1 var(--font-display,Arial),sans-serif;text-transform:uppercase;color:#0b2854;margin:0}
 .ah-taniere .ah-action:disabled{opacity:.6;cursor:default}
-.ah-taniere nav{display:flex;gap:8px;overflow-x:auto;padding:20px 3px 12px}
-.ah-taniere nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#dfe7f6;color:#0b2854;font-weight:700}
 .ah-tree{list-style:none;margin:14px 0 0;padding:0}
 .ah-tree-year,.ah-tree-gap{position:relative;padding-left:60px}
 .ah-tree-year{padding-bottom:36px;scroll-margin-top:110px}
@@ -99,3 +95,24 @@
 .ah-join summary{list-style:none}.ah-join summary::-webkit-details-marker{display:none}
 .ah-join details[open]{flex:1 0 100%}
 @media(max-width:760px){.ah-taniere .ah-lightbox{width:100%;max-height:100dvh}.ah-view{max-height:calc(100dvh - 210px)}.ah-share a,.ah-share button{padding:0 13px}}
+/* Entrée de la Tanière : une empreinte par année, au-dessus de l'arbre et de ses vignettes. */
+.ah-den{padding:clamp(20px,4vw,40px) clamp(16px,4vw,40px) 24px;border-radius:14px;background:radial-gradient(110% 130% at 85% 10%,#1c55b8 0,#123277 45%,#0a1b46 85%);color:#fff;margin-bottom:26px}
+.ah-den header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.ah-den header img{width:clamp(96px,20vw,210px);height:auto}
+.ah-taniere .ah-den h1{color:#fff;font-size:clamp(44px,8vw,74px)}
+.ah-den header p{max-width:54ch;margin:10px 0 16px;color:#dce7ff}
+.ah-den-count{margin-top:16px;font:600 20px/1.2 var(--font-subtitle,Arial),sans-serif}.ah-den-count b{font:400 42px/1 var(--font-display,Arial),sans-serif;color:var(--gold)}
+.ah-paws{display:flex;flex-wrap:wrap;list-style:none;margin:10px 0 0;padding:0;row-gap:6px}
+.ah-paws button,.ah-paws span{display:grid;justify-items:center;align-content:start;width:48px;height:72px;border-radius:8px;color:#fff;font:600 15px/1 var(--font-subtitle,Arial),sans-serif}
+.ah-paws button{cursor:pointer}.ah-paws button:hover{background:#ffffff26}
+.ah-paws svg{width:32px;height:32px;margin-block:4px 3px;transform:rotate(74deg)}.ah-paws li:nth-child(even) svg{margin-block:16px 3px;transform:rotate(106deg)}
+.ah-den [data-state] svg{fill:none;stroke:#8fa9e0;stroke-width:1.4}.ah-den [data-state=known] svg{fill:#fff;stroke:#fff}.ah-den [data-state=photo] svg{fill:var(--gold);stroke:var(--gold)}
+.ah-paws-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:14px;color:#dce7ff}.ah-paws-key svg{display:inline;width:18px;height:18px;margin-right:5px;vertical-align:-4px}
+.ah-taniere .ah-den :focus-visible{outline-color:var(--gold)}
+.ah-leaf .ah-leaf-play{display:grid;place-items:center;height:150px;background:#0b2854;color:var(--gold);font-size:52px}
+@media(max-width:760px){.ah-leaf .ah-leaf-play{height:130px}}
+@media(max-width:480px){.ah-paws li{width:calc(100%/7)}.ah-paws button,.ah-paws span{width:100%}}
+.ah-leaf .ah-leaf-story{display:grid;place-items:center;height:150px;background:linear-gradient(150deg,#17469e,#0b2854);color:var(--gold);font:400 64px/1 var(--font-display,Arial),sans-serif}
+.ah-tree-ask{min-height:44px;margin-top:2px;color:#0b2854;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ah-tree-year:has(>.ah-tree-ask){padding-bottom:20px}
+@media(max-width:760px){.ah-leaf .ah-leaf-story{height:130px}}
