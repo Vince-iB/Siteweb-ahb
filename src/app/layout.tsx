@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import {Suspense} from "react";
 import {connection} from "next/server";
 import {PageViewTracker} from "@/components/site/PageViewTracker";
+import {StatsTracker} from "@/components/site/StatsTracker";
 import "./globals.css";
 import "./loading.css";
 import {getHorde} from "@/lib/horde";
@@ -105,7 +106,7 @@ export default async function RootLayout({ children }: {children:ReactNode}) {aw
         <Header navigation={data.navigation} logo={data.settings.logo} configured={data.settings.menuConfigured} hordeMenu={horde.hero?.show_menu?horde.hero.title:''}/>
         {!data.available&&<p role="status" className="bg-club-blue text-white text-center px-4 py-3 text-sm">Les données du club sont temporairement indisponibles.</p>}
         {children}
-        <Suspense fallback={null}><PageViewTracker/></Suspense>
+        <Suspense fallback={null}><PageViewTracker/><StatsTracker/></Suspense>
         <Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion} hordeMenu={horde.hero?.show_menu?horde.hero.title:undefined}/>
       </body>
     </html>

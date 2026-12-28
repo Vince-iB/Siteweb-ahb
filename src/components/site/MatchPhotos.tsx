@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
+import {useFormStats} from '@/lib/stats';
 import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
 import {PhotoGallery,type GalleryImage} from './PhotoGallery';
 type Photo={id:string;match_id:string;image:string};
@@ -10,10 +11,11 @@ export function MatchPhotos({matchId,teamId,existingImages=[]}:{matchId?:string;
  load();const timer=matchId?window.setInterval(load,60000):undefined;
  return()=>{active=false;controller.abort();if(timer)clearInterval(timer)};
  },[matchId,teamId]);
+ const {ref:statsRef,start:statsStart,sent:statsSent}=useFormStats('photos-match',form);
  async function send(){
   if(!matchId||!files.length||!consent||busy)return;setBusy(true);setMessage('');let sent=0;
   try{for(const file of files){const jpeg=await compressMatchPhoto(file);const r=await fetch('/api/match-photos',{method:'POST',headers:{'Content-Type':'image/jpeg','x-match-id':matchId,'x-photo-code':code.trim().toUpperCase(),'x-consent':'yes'},body:jpeg});if(!r.ok){const d=await r.json();throw new Error(d.error||'Envoi impossible.')}sent++;setMessage(sent+' photo(s) transmise(s) pour validation.');}
-    setFiles([]);setForm(false);setConsent(false);
+    statsSent();setFiles([]);setForm(false);setConsent(false);
   }catch(e){setFiles(files.slice(sent));setMessage((sent?sent+' photo(s) transmise(s). ':'')+(e instanceof Error?e.message:'Envoi interrompu.'))}
   finally{setBusy(false)}
  }
@@ -22,7 +24,7 @@ export function MatchPhotos({matchId,teamId,existingImages=[]}:{matchId?:string;
  return <section className="ah-match-panel ah-collab-photos"><h2><i className="fa-solid fa-camera" aria-hidden="true"/> {matchId?'Les photos du match':'Galerie photos'}</h2>
  {gallery.length>0&&<PhotoGallery images={gallery} label={matchId?'Photos du match':'Photos de l’équipe'}/>}
  {open&&matchId&&<><button className="ah-action" type="button" onClick={()=>setForm(!form)}>Partager mes photos</button>
- {form&&<form onSubmit={e=>{e.preventDefault();void send()}}><p>Vos photos seront visibles uniquement après validation par le club.</p><label>Code transmis par votre équipe<input value={code} onChange={e=>setCode(e.target.value)} maxLength={12} autoComplete="off" required/></label><label>Choisir jusqu’à 5 photos<input type="file" accept="image/*" multiple disabled={busy} onChange={e=>{setFiles(Array.from(e.target.files||[]).slice(0,5));e.target.value=''}}/></label><p>{files.length} photo(s) sélectionnée(s)</p><label className="ah-photo-consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} required/> Je dispose des autorisations nécessaires pour transmettre ces photos et permettre leur publication, notamment pour les mineurs. Aucune photo privée ou de vestiaire.</label><button className="ah-action" type="submit" disabled={busy||!files.length||!consent||!code}> {busy?'Envoi en cours…':'Envoyer au club'}</button></form>}</>}
+ {form&&<form ref={statsRef} onInput={statsStart} onSubmit={e=>{e.preventDefault();void send()}}><p>Vos photos seront visibles uniquement après validation par le club.</p><label>Code transmis par votre équipe<input value={code} onChange={e=>setCode(e.target.value)} maxLength={12} autoComplete="off" required/></label><label>Choisir jusqu’à 5 photos<input type="file" accept="image/*" multiple disabled={busy} onChange={e=>{setFiles(Array.from(e.target.files||[]).slice(0,5));e.target.value=''}}/></label><p>{files.length} photo(s) sélectionnée(s)</p><label className="ah-photo-consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} required/> Je dispose des autorisations nécessaires pour transmettre ces photos et permettre leur publication, notamment pour les mineurs. Aucune photo privée ou de vestiaire.</label><button className="ah-action" type="submit" disabled={busy||!files.length||!consent||!code}> {busy?'Envoi en cours…':'Envoyer au club'}</button></form>}</>}
  {message&&<p role="status">{message}</p>}
  </section>
 }

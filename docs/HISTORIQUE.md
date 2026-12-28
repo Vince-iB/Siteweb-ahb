@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.6.0 | 28/12 | Statistiques anonymes : visites et provenance, logos de partenaires vus et cliqués, liens sortants, formulaires ouverts, commencés et envoyés. SQL `V0.39.0_STATISTIQUES.sql`, dans la Régie |
 | 1.5.1 | 28/12 | La Tanière : photo en grand, partage par WhatsApp, Facebook ou lien direct vers la photo |
 | 1.5.0 | 28/12 | La Tanière : plusieurs photos par encadré, envoi groupé, encadrés de l’année proposés |
 | 1.4.5 | 28/12 | Photos du public confiées à la Régie ; photos validées servies par le serveur d’images du club |

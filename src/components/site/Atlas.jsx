@@ -68,7 +68,7 @@ export default function Atlas({rows,partners,week,onPick,selected,logo,preview=f
   const image=badge?<img src={badge} alt=""/>:<b>{(partners?r.name:r.away?r.opponent:'Avignon')?.slice(0,2)}</b>
   const position={left:x,top:y,background:'white',color:'#11264d'}
   if(preview)return <span key={r.id} className="ah-pin" aria-hidden="true" style={position}>{image}</span>
-  if(partners&&group.length===1)return <a key={r.id} className="ah-pin" aria-label={label} title={label} style={position} href={'/partenaires/'+encodeURIComponent(r.id)} rel="noreferrer">{image}</a>
+  if(partners&&group.length===1)return <a key={r.id} data-stat-partner={r.id} data-stat-map className="ah-pin" aria-label={label} title={label} style={position} href={'/partenaires/'+encodeURIComponent(r.id)} rel="noreferrer">{image}</a>
   const counts=[['win','victoires'],['draw','nuls'],['loss','défaites']].map(([key,title])=>({key,title,n:group.filter(a=>a.done&&a.outcome===key).length})).filter(a=>a.n)
   const pending=group.filter(a=>!a.done).length
   if(pending&&!partners)counts.push({key:'pending',title:'sans résultat',n:pending})

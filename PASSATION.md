@@ -44,6 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
+| Statistiques : visites, logos de partenaires, clics, formulaires | Claude | `claude/statistiques` (site) et `claude/tableau-de-bord` (Régie) | Prêt, attend l’accord de Vince. SQL `V0.39.0_STATISTIQUES.sql` (dépôt de la Régie) à appliquer avant la publication |
 | La Tanière : plusieurs photos par encadré, vignette au choix | Claude | `claude/taniere-evenements` (Régie **et** site) | En production (v1.5.0), avec l’accord de Vince le 28/12. SQL `V0.32.0` appliqué, Régie v0.32.0 publiée |
 | Photos du public : dépôt confié à la Régie, images validées servies par le serveur d’images du club | Claude | `claude/photos-publiques` | En production (v1.4.5). Reste à confirmer un vrai dépôt. |
 
@@ -81,6 +82,12 @@ Aucune connue côté tests.
 - `src/lib/vignettes.js` remplace, à la lecture de la base, les adresses des logos et photos déposés dans la Régie par `/vignettes/…`. La route `src/app/vignettes` en sert une copie WebP réduite, gardée 30 jours par Vercel. Les originaux ne changent pas ; si la copie échoue, l'original s'affiche.
 - Accueil : photo principale chargée en priorité, version téléphone dédiée ; annonces de stages gardées 60 s (`getHomeStages`), pages de stage en direct.
 
+## Statistiques (v1.6.0)
+
+- `src/lib/stats.ts` : file d'attente et compteurs, `src/lib/statsModel.js` : règles, `StatsTracker` : arrivées et clics, `api/stats` : envoi à la base (`ah_stats_record`). Totaux par jour, sans cookie, sans stockage dans l'appareil, sans identifiant.
+- Un logo compte quand il reste visible une seconde, une fois par page. `PartnerLogo` le fait seul ; ailleurs, poser `data-stat-partner` (et `data-stat-map` sur une carte) pour compter les clics.
+- Nouveau formulaire : `useFormStats`, et son nom à ajouter dans la fonction SQL. Nouvelle page fixe : l'ajouter à la liste de `ah_site_record_page_view`, sinon elle n'est pas comptée.
+
 ## La Tanière (v1.4.0)
 
 - Page `/taniere`, liée depuis Projet club. Repères : ceux de l'histoire du club, sans double saisie. Photos et souvenirs : base partagée, après validation dans la Régie.
@@ -110,6 +117,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 28/12/2026 | Claude | v1.6.0 sur branche : statistiques anonymes des visites, partenaires, liens et formulaires. Parcours essayé dans un navigateur avec une base fictive. |
 | 26/12/2026 | Claude | Création de ce fichier. Aucun changement du site ni de la base. |
 | 26/12/2026 | Claude | Documentation réécrite (README, AGENTS, historique), anciennes notes dans `archives/`, `.gitignore` ajouté. Aucun changement du site ni de la base. |
 | 26/12/2026 | Claude | v1.2.5 mise à jour avec `main` et publiée après accord. Aucun SQL. |

@@ -4,6 +4,7 @@ import {useEffect,useMemo,useRef,useState,type FormEvent} from 'react';
 import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
 import {choices,deposit,frames,frameWhen,photoCount,placement,timeline,when,FIRST_YEAR} from '@/lib/taniere.js';
 import type {TanierePhoto,TaniereEvent} from '@/lib/taniereData';
+import {useFormStats} from '@/lib/stats';
 import {SharePhoto} from './SharePhoto';
 import './taniere.css';
 type Precision='year'|'day'|'about';
@@ -36,6 +37,7 @@ export function Taniere({milestones,photos,events,open,now,first}:{milestones:{y
  function view(frame:Frame){setShown({frame,index:0});setNote('');setMemory({body:'',author:''});viewRef.current?.showModal();}
  function go(index:number){setShown(x=>x&&{...x,index:(index+x.frame.photos.length)%x.frame.photos.length});setNote('');}
  function pick(list:FileList|null){const all=[...(list||[])];setFiles(all.slice(0,MAX_FILES));setError(all.length>MAX_FILES?`${MAX_FILES} photos au maximum par envoi : les ${MAX_FILES} premières sont gardées.`:'');}
+ const {ref:statsRef,start:statsStart,sent:statsSent}=useFormStats('taniere',!sent);
  async function submit(e:FormEvent){
   e.preventDefault();if(busy)return;setError('');
   const title=target?.title||form.title.trim(),total=files.length;let done=0;
@@ -50,7 +52,7 @@ export function Taniere({milestones,photos,events,open,now,first}:{milestones:{y
     body.set('file',await compressMatchPhoto(file),'photo.jpg');
     await send(body);done++;
    }
-   setSent(`Merci ! ${total>1?`Vos ${total} photos rejoindront`:'Votre photo rejoindra'} « ${title} » (${year}) dès que le club ${total>1?'les':'l’'}${total>1?' ':''}aura validée${s(total)}.`);
+   statsSent();setSent(`Merci ! ${total>1?`Vos ${total} photos rejoindront`:'Votre photo rejoindra'} « ${title} » (${year}) dès que le club ${total>1?'les':'l’'}${total>1?' ':''}aura validée${s(total)}.`);
    setForm(empty);setFiles([]);if(fileRef.current)fileRef.current.value='';
   }catch(x){
    const m=x instanceof Error?x.message:'Envoi interrompu.';
@@ -82,7 +84,7 @@ export function Taniere({milestones,photos,events,open,now,first}:{milestones:{y
   <p className="ah-taniere-note">Vous êtes sur une photo et souhaitez son retrait ? <Link href="/contact">Écrivez au club</Link>, elle sera retirée.</p>
   <dialog ref={addRef} aria-labelledby="ah-add-title"><div className="ah-dialog"><div className="ah-dialog-top"><h2 id="ah-add-title">Ajouter des photos</h2><button type="button" onClick={()=>addRef.current?.close()} aria-label="Fermer">×</button></div>
   {sent?<><p role="status">{sent}</p><div className="ah-dialog-actions"><button type="button" className="ah-action" onClick={()=>setSent('')}>Ajouter d’autres photos</button></div></>:
-  <form onSubmit={submit} noValidate>
+  <form ref={statsRef} onInput={statsStart} onSubmit={submit} noValidate>
    <label htmlFor="t-photo">Vos photos <small>(jusqu’à {MAX_FILES} du même moment)</small></label><input ref={fileRef} id="t-photo" type="file" accept="image/*" multiple disabled={!!busy} onChange={e=>pick(e.target.files)}/>
    {files.length>0&&<p className="ah-small">{files.length} photo{s(files.length)} à envoyer</p>}
    <fieldset><legend>Vous connaissez la date ?</legend><div className="ah-seg">{([['year','L’année'],['day','Le jour exact'],['about','À peu près']] as const).map(([k,l])=><label key={k}><input type="radio" name="t-precision" checked={form.precision===k} onChange={()=>setDate({precision:k})}/><span>{l}</span></label>)}</div></fieldset>
