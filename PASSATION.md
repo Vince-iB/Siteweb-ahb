@@ -9,7 +9,7 @@ Dernière mise à jour : 27 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.6.0 — statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
+| Production | v1.7.0 — La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| La Tanière : empreintes, récits, énigmes, jeu, mur des anciens, nouveaux menus | Claude | `claude/taniere-histoire` (site) et `claude/taniere-anciens` (Régie) | Version d’essai v1.7.0, accord de Vince attendu avant production. SQL `V0.41.0_TANIERE_ANCIENS.sql` (dépôt de la Régie) appliquée le 29/12 avec son accord |
+| La Tanière : empreintes, récits, énigmes, jeu, mur des anciens, nouveaux menus | Claude | `claude/taniere-histoire` (site) et `claude/taniere-anciens` (Régie) | En production (v1.7.0), avec l’accord de Vince le 29/12. SQL `V0.41.0_TANIERE_ANCIENS.sql` (dépôt de la Régie) appliquée le 29/12 avec son accord |
 | Statistiques : visites, logos de partenaires, clics, formulaires | Claude | `claude/statistiques` (site) et `claude/tableau-de-bord` (Régie) | En production (v1.6.0), avec l’accord de Vince le 28/12. SQL `V0.39.0_STATISTIQUES.sql` (dépôt de la Régie) appliquée le 28/12 |
 | La Tanière : plusieurs photos par encadré, vignette au choix | Claude | `claude/taniere-evenements` (Régie **et** site) | En production (v1.5.0), avec l’accord de Vince le 28/12. SQL `V0.32.0` appliqué, Régie v0.32.0 publiée |
 | Photos du public : dépôt confié à la Régie, images validées servies par le serveur d’images du club | Claude | `claude/photos-publiques` | En production (v1.4.5). Reste à confirmer un vrai dépôt. |
