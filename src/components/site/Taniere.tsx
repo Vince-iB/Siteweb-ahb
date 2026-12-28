@@ -7,7 +7,7 @@ import type {TanierePhoto} from '@/lib/taniereData';
 import './taniere.css';
 type Precision='year'|'day'|'about';
 type Row={year:number;milestones:string[];photos:TanierePhoto[];gap:{from:number;to:number}|null};
-const src=(p:TanierePhoto)=>'/api/taniere?photo='+p.id;
+const src=(p:TanierePhoto)=>p.image;
 const s=(n:number)=>n>1?'s':'';
 const empty={precision:'year' as Precision,year:'',date:'',title:'',anecdote:'',author:'',consent:false};
 async function send(body:FormData){

@@ -19,6 +19,6 @@ test('dépôt contrôlé : date, titre, accord',()=>{
  assert.equal(when({precision:'about',year:1995}),'vers 1995')
 })
 test('rien de public sans validation, page reliée',()=>{
- const api=fs.readFileSync('src/app/api/taniere/route.ts','utf8');assert.match(api,/ah-taniere\/approved\//);assert.match(api,/ah-taniere\/pending\//);assert.doesNotMatch(api,/SERVICE_ROLE/)
+ const api=fs.readFileSync('src/app/api/taniere/route.ts','utf8');assert.match(api,/sendDeposit\('taniere'/);assert.doesNotMatch(api,/storage\/v1/);assert.doesNotMatch(api,/SERVICE_ROLE/)
  assert.match(fs.readFileSync('src/app/projet-club/page.tsx','utf8'),/href="\/taniere"/)
 })

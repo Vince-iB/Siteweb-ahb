@@ -2,7 +2,7 @@
 import {useEffect,useState} from 'react';
 import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
 import {PhotoGallery,type GalleryImage} from './PhotoGallery';
-type Photo={id:string;match_id:string};
+type Photo={id:string;match_id:string;image:string};
 export function MatchPhotos({matchId,teamId,existingImages=[]}:{matchId?:string;teamId?:string;existingImages?:GalleryImage[]}){
  const [images,setImages]=useState<Photo[]>([]),[open,setOpen]=useState(false),[form,setForm]=useState(false),[files,setFiles]=useState<File[]>([]),[code,setCode]=useState(''),[consent,setConsent]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  useEffect(()=>{const controller=new AbortController();let active=true;
@@ -17,7 +17,7 @@ export function MatchPhotos({matchId,teamId,existingImages=[]}:{matchId?:string;
   }catch(e){setFiles(files.slice(sent));setMessage((sent?sent+' photo(s) transmise(s). ':'')+(e instanceof Error?e.message:'Envoi interrompu.'))}
   finally{setBusy(false)}
  }
- const gallery=[...existingImages,...images.map(p=>({url:'/api/match-photos?photo='+p.id,alt:'Photo de match'}))];
+ const gallery=[...existingImages,...images.filter(p=>p.image).map(p=>({url:p.image,alt:'Photo de match'}))];
  if(!gallery.length&&!open&&!message)return null;
  return <section className="ah-match-panel ah-collab-photos"><h2><i className="fa-solid fa-camera" aria-hidden="true"/> {matchId?'Les photos du match':'Galerie photos'}</h2>
  {gallery.length>0&&<PhotoGallery images={gallery} label={matchId?'Photos du match':'Photos de l’équipe'}/>}

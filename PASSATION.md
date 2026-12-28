@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| Aucun | — | — | — |
+| Photos du public : dépôt confié à la Régie, images validées servies par le serveur d’images du club | Claude | `claude/photos-publiques` | Version d’essai. À publier après la Régie (voir son `PASSATION.md`). |
 
 ## Migrations SQL
 

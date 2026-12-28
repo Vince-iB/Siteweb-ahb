@@ -1,4 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server';
+import {sendDeposit} from '@/lib/regieDeposit';
+export const maxDuration=30;
 export const dynamic='force-dynamic';
 const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 function config(){
@@ -14,14 +16,8 @@ async function rpc(name:string,args:Record<string,unknown>){
 }
 const json=(value:unknown,status=200)=>NextResponse.json(value,{status,headers:{'Cache-Control':'no-store'}});
 export async function GET(req:NextRequest){
- const query=req.nextUrl.searchParams,photo=query.get('photo'),match=query.get('match'),team=query.get('team');
+ const query=req.nextUrl.searchParams,match=query.get('match'),team=query.get('team');
  try{
-  if(photo&&uuid.test(photo)){
-   const {base,headers}=config();
-   const r=await fetch(base+'/storage/v1/object/authenticated/ah-match-photos/approved/'+photo+'.jpg',{headers,cache:'no-store',signal:AbortSignal.timeout(8000)});
-   if(!r.ok)return json({error:'Photo indisponible'},404);
-   return new NextResponse(r.body,{headers:{'Content-Type':'image/jpeg','X-Content-Type-Options':'nosniff','Cache-Control':'private, no-store','Content-Security-Policy':"default-src 'none'; sandbox"}});
-  }
   if((!!match===!!team)||!uuid.test(match||team||''))return json({error:'Identifiant invalide'},400);
   const [images,open]=await Promise.all([rpc('ah_photo_gallery',{p_match:match,p_team:team}),match?rpc('ah_photo_window_open',{p_match:match}):Promise.resolve(false)]);
   return json({open:open===true,images:Array.isArray(images)?images:[]});
@@ -38,10 +34,7 @@ export async function POST(req:NextRequest){
   const data=new Uint8Array(total);let offset=0;for(const p of parts){data.set(p,offset);offset+=p.length}
   if(total<4||data[0]!==255||data[1]!==216||data[total-2]!==255||data[total-1]!==217)return json({error:'JPEG invalide.'},400);
   const id=await rpc('ah_photo_reserve',{p_match:match,p_code:code,p_consent:consent});if(typeof id!=='string'||!uuid.test(id))throw new Error();
-  const {base,headers}=config();
-  const upload=await fetch(base+'/storage/v1/object/ah-match-photos/pending/'+id+'.jpg',{method:'POST',headers:{...headers,'Content-Type':'image/jpeg','x-upsert':'false'},body:data,signal:AbortSignal.timeout(12000)});
-  if(!upload.ok)throw new Error();
-  if(await rpc('ah_photo_finish',{p_id:id})!==true)throw new Error();
+  await sendDeposit('match',id,data);
   return json({ok:true});
  }catch{return json({error:'Envoi non confirmé. Vérifiez le code, la période de dépôt et la connexion.'},400)}
 }
