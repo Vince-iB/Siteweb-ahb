@@ -9,7 +9,7 @@ Dernière mise à jour : 27 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.5.0 — La Tanière : plusieurs photos par encadré | `main` | dernier commit de `main` |
+| Production | v1.5.1 — La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -115,6 +115,7 @@ Aucune n'est autorisée d'avance.
 | 26/12/2026 | Claude | v1.2.5 mise à jour avec `main` et publiée après accord. Aucun SQL. |
 | 26/12/2026 | Claude | Trois tests dépassés adaptés au code actuel, tests lancés automatiquement par GitHub. Site et base inchangés. |
 | 27/12/2026 | Claude | v1.2.6 sur branche : fonctions à Paris, lectures gardées 60 s, calendrier ouvert sur la prochaine semaine jouée, deux images allégées. Aucun SQL. Publiée après accord. |
+| 28/12/2026 | Claude | v1.5.1 en production : photo en grand sur La Tanière, formulaire replié, partage. Lien direct `/taniere/photo/[id]` (non référencé, aperçu JPEG `/apercu`), retour à la frise si la photo a été retirée. |
 | 28/12/2026 | Claude | v1.5.0 sur branche : encadrés de plusieurs photos sur La Tanière, envoi groupé jusqu’à 10 photos, encadrés et repères de l’année proposés. Publiée après accord. |
 | 28/12/2026 | Claude | v1.4.4 sur branche : Next.js 16.4.3 vers 16.4.6 (correctifs de sécurité) et outils de développement. Aucun SQL. Publiée après accord. |
 | 27/12/2026 | Claude | v1.4.3 sur branche : le site se met à jour dès un enregistrement dans la Régie (v0.27.1). 186 tests réussis, parcours essayé dans un navigateur. Aucun SQL. Publiée après accord. |

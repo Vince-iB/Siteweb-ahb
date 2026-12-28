@@ -1,9 +1,10 @@
 'use client';
 import Link from 'next/link';
-import {useMemo,useRef,useState,type FormEvent} from 'react';
+import {useEffect,useMemo,useRef,useState,type FormEvent} from 'react';
 import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
 import {choices,deposit,frames,frameWhen,photoCount,placement,timeline,when,FIRST_YEAR} from '@/lib/taniere.js';
 import type {TanierePhoto,TaniereEvent} from '@/lib/taniereData';
+import {SharePhoto} from './SharePhoto';
 import './taniere.css';
 type Precision='year'|'day'|'about';
 type Frame={id:string;event:string;year:number;title:string;photos:TanierePhoto[];cover:TanierePhoto;focus:string};
@@ -16,18 +17,21 @@ async function send(body:FormData){
  const r=await fetch('/api/taniere',{method:'POST',body});
  if(!r.ok)throw Error(((await r.json().catch(()=>null)) as {error?:string}|null)?.error||'Envoi impossible pour le moment.');
 }
-export function Taniere({milestones,photos,events,open,now}:{milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number}){
+export function Taniere({milestones,photos,events,open,now,first}:{milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number;first?:string}){
  const rows=useMemo(()=>timeline(milestones,frames(photos,events)) as Row[],[milestones,photos,events]);
  const decades=[...new Set(rows.map(r=>Math.floor(r.year/10)*10))];
  const addRef=useRef<HTMLDialogElement>(null),viewRef=useRef<HTMLDialogElement>(null),fileRef=useRef<HTMLInputElement>(null);
  const [form,setForm]=useState(empty),[files,setFiles]=useState<File[]>([]),[trap,setTrap]=useState(''),[busy,setBusy]=useState(''),[error,setError]=useState(''),[sent,setSent]=useState('');
- const [shown,setShown]=useState<{frame:Frame;index:number}|null>(null),[memory,setMemory]=useState({body:'',author:''}),[note,setNote]=useState('');
+ const [shown,setShown]=useState<{frame:Frame;index:number}|null>(()=>{for(const r of rows)for(const frame of r.frames){const index=frame.photos.findIndex(p=>p.id===first);if(first&&index>=0)return {frame,index};}return null;}),[memory,setMemory]=useState({body:'',author:''}),[note,setNote]=useState('');
  const set=<K extends keyof typeof empty>(k:K,v:(typeof empty)[K])=>setForm(f=>({...f,[k]:v}));
  // Changer d'année remet le choix à zéro : les encadrés proposés ne sont plus les mêmes.
  const setDate=(v:Partial<typeof empty>)=>setForm(f=>({...f,...v,into:''}));
  const year=form.precision==='day'?Number(form.date.slice(0,4)):Number(form.year),known=choices(year,rows) as {frames:Frame[];ideas:string[]};
  const target=known.frames.find(f=>f.id===form.into),where=placement(year,rows,now,target);
  const photo=shown?.frame.photos[shown.index];
+ // Arrivée par un lien partagé : la photo s'ouvre tout de suite.
+ useEffect(()=>{const d=viewRef.current;if(first&&d&&!d.open&&d.childElementCount)d.showModal();},[first]);
+ const touch=useRef<number|null>(null),many=(shown?.frame.photos.length||0)>1;
  function add(v:Partial<typeof empty>={}){setError('');setSent('');if(v.year)setForm(f=>({...f,precision:'year',into:'',...v}));viewRef.current?.close();addRef.current?.showModal();}
  function view(frame:Frame){setShown({frame,index:0});setNote('');setMemory({body:'',author:''});viewRef.current?.showModal();}
  function go(index:number){setShown(x=>x&&{...x,index:(index+x.frame.photos.length)%x.frame.photos.length});setNote('');}
@@ -99,15 +103,15 @@ export function Taniere({milestones,photos,events,open,now}:{milestones:{year:st
    {error&&<p className="ah-error" role="alert">{error}</p>}
    <button className="ah-action" disabled={!!busy}>{busy||'Envoyer au club'}</button><p className="ah-small">Vos photos seront visibles après validation par le club.</p>
   </form>}</div></dialog>
-  <dialog ref={viewRef} aria-labelledby="ah-view-title">{shown&&photo&&<>
+  <dialog ref={viewRef} className="ah-lightbox" aria-labelledby="ah-view-title" onKeyDown={e=>{if(!many||!shown||(e.target as HTMLElement).matches('input,textarea'))return;if(e.key==='ArrowLeft')go(shown.index-1);if(e.key==='ArrowRight')go(shown.index+1);}}>{shown&&photo&&<>
    {/* eslint-disable-next-line @next/next/no-img-element */}
-   <div className="ah-stage"><img className="ah-view" src={photo.image} alt={shown.frame.title}/>{shown.frame.photos.length>1&&<><button type="button" onClick={()=>go(shown.index-1)} aria-label="Photo précédente">‹</button><button type="button" onClick={()=>go(shown.index+1)} aria-label="Photo suivante">›</button><span aria-live="polite">{shown.index+1} / {shown.frame.photos.length}</span></>}</div>
-   <div className="ah-dialog"><div className="ah-dialog-top"><h2 id="ah-view-title">{shown.frame.title}</h2><button type="button" onClick={()=>viewRef.current?.close()} aria-label="Fermer">×</button></div>
-   <p className="ah-small">{when(photo)}{photo.author&&', par '+photo.author}</p>{photo.anecdote&&<p className="ah-story">{photo.anecdote}</p>}
+   <div className="ah-stage" onTouchStart={e=>{touch.current=e.touches.length===1?e.touches[0].clientX:null;}} onTouchEnd={e=>{const from=touch.current;touch.current=null;if(from===null||!many)return;const d=e.changedTouches[0].clientX-from;if(Math.abs(d)>50)go(shown.index+(d<0?1:-1));}}><img className="ah-view" src={photo.image} alt={shown.frame.title}/><button type="button" className="ah-close" onClick={()=>viewRef.current?.close()} aria-label="Fermer">×</button>{many&&<><button type="button" className="ah-prev" onClick={()=>go(shown.index-1)} aria-label="Photo précédente">‹</button><button type="button" className="ah-next" onClick={()=>go(shown.index+1)} aria-label="Photo suivante">›</button><span aria-live="polite">{shown.index+1} / {shown.frame.photos.length}</span></>}</div>
+   <div className="ah-dialog"><div className="ah-caption"><div><h2 id="ah-view-title">{shown.frame.title}</h2><p className="ah-small">{when(photo)}{photo.author&&', par '+photo.author}</p></div><SharePhoto key={photo.id} id={photo.id} title={shown.frame.title} when={when(photo)}/></div>
+   {photo.anecdote&&<p className="ah-story">{photo.anecdote}</p>}
    {photo.memories.length>0&&<ul>{photo.memories.map((m,i)=><li key={i}>{m.body}{m.author&&<small>{m.author}</small>}</li>)}</ul>}
-   {open&&shown.frame.event&&<div className="ah-dialog-actions"><button type="button" className="ah-more" onClick={()=>add({year:String(shown.frame.year),into:shown.frame.id})}>Ajouter mes photos à « {shown.frame.title} »</button></div>}
-   {open&&<form onSubmit={share}><h3>Moi aussi j’y étais</h3><label htmlFor="m-body">Un souvenir, un nom oublié, une date à corriger</label><textarea id="m-body" rows={2} maxLength={240} value={memory.body} onChange={e=>setMemory({...memory,body:e.target.value})}/><label htmlFor="m-author">Votre prénom <small>(facultatif)</small></label><input id="m-author" maxLength={40} value={memory.author} onChange={e=>setMemory({...memory,author:e.target.value})}/>
-   <button className="ah-action" disabled={!!busy||!memory.body.trim()}>{busy||'Partager'}</button></form>}{note&&<p role="status">{note}</p>}
+   {open&&<div className="ah-join"><details key={photo.id}><summary>Moi aussi j’y étais</summary><form onSubmit={share}><label htmlFor="m-body">Un souvenir, un nom oublié, une date à corriger</label><textarea id="m-body" rows={2} maxLength={240} value={memory.body} onChange={e=>setMemory({...memory,body:e.target.value})}/><label htmlFor="m-author">Votre prénom <small>(facultatif)</small></label><input id="m-author" maxLength={40} value={memory.author} onChange={e=>setMemory({...memory,author:e.target.value})}/>
+   <button className="ah-action" disabled={!!busy||!memory.body.trim()}>{busy||'Envoyer mon souvenir'}</button></form></details>
+   {shown.frame.event&&<button type="button" onClick={()=>add({year:String(shown.frame.year),into:shown.frame.id})}>Ajouter mes photos</button>}</div>}{note&&<p role="status">{note}</p>}
   </div></>}</dialog>
  </section>;
 }
