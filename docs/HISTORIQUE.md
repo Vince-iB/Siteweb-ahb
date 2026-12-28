@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.4.4 | 28/12 | Mise à jour de sécurité de Next.js (16.4.6) |
 | 1.4.3 | 27/12 | Mise à jour aussitôt après un enregistrement dans la Régie |
 | 1.4.2 | 27/12 | Accueil plus rapide : images réduites, photo principale prioritaire |
 | 1.4.1 | 27/12 | La Tanière : retrait des cartes postales du Grand Voyage |

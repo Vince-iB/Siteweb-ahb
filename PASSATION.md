@@ -54,6 +54,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 ## Tests (27 décembre 2026)
 
+- v1.4.4 : 186 tests, 186 réussis ; accueil identique au pixel près à la version précédente (essai local).
 - v1.4.3 : 186 tests, 186 réussis.
 - v1.4.2 : 182 tests, 182 réussis.
 - v1.4.0 : 179 tests, 179 réussis.
@@ -113,6 +114,7 @@ Aucune n'est autorisée d'avance.
 | 26/12/2026 | Claude | v1.2.5 mise à jour avec `main` et publiée après accord. Aucun SQL. |
 | 26/12/2026 | Claude | Trois tests dépassés adaptés au code actuel, tests lancés automatiquement par GitHub. Site et base inchangés. |
 | 27/12/2026 | Claude | v1.2.6 sur branche : fonctions à Paris, lectures gardées 60 s, calendrier ouvert sur la prochaine semaine jouée, deux images allégées. Aucun SQL. Publiée après accord. |
+| 28/12/2026 | Claude | v1.4.4 sur branche : Next.js 16.4.3 vers 16.4.6 (correctifs de sécurité) et outils de développement. Aucun SQL. |
 | 27/12/2026 | Claude | v1.4.3 sur branche : le site se met à jour dès un enregistrement dans la Régie (v0.27.1). 186 tests réussis, parcours essayé dans un navigateur. Aucun SQL. Publiée après accord. |
 | 27/12/2026 | Claude | v1.4.2 : images réduites, photo principale prioritaire, annonces de stages gardées 60 s. 182 tests réussis. Aucun SQL. Publiée après accord. |
 | 27/12/2026 | Claude | v1.4.1 : cartes postales du Grand Voyage retirées de la frise, à la demande du responsable. 179 tests réussis. Aucun SQL. |
