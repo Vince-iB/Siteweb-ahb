@@ -9,7 +9,7 @@ Dernière mise à jour : 27 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.4.4 — mise à jour de sécurité de Next.js | `main` | dernier commit de `main` |
+| Production | v1.4.5 — photos du public confiées à la Régie | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
