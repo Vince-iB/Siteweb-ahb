@@ -9,7 +9,7 @@ Dernière mise à jour : 27 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.8.4 — Adresses lisibles des matchs, partenaires et activités, Carrousel à hauteur fixe, Adresses courtes des équipes, Mur des anciens avec réseaux et retrait par la personne, Réseaux sociaux sur la fiche partenaire, La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
+| Production | v1.9.0 — Bande des partenaires sur les pages d’équipes et de matchs, Adresses lisibles des matchs, partenaires et activités, Carrousel à hauteur fixe, Adresses courtes des équipes, Mur des anciens avec réseaux et retrait par la personne, Réseaux sociaux sur la fiche partenaire, La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| Bande des partenaires sur les pages d’équipes et de matchs | Claude | `claude/bande-sponsors` (site **et** Régie) | Version d’essai (v1.9.0), en attente de l’accord de Vince. SQL `V0.45.0_SPONSORS_BANDE.sql` (dépôt de la Régie) **à appliquer avant** de publier le site, sinon les vues de ces pages ne sont pas comptées |
+| Bande des partenaires sur les pages d’équipes et de matchs | Claude | `claude/bande-sponsors` (site **et** Régie) | En production (v1.9.0), avec l’accord de Vince le 29/12. SQL `V0.45.0_SPONSORS_BANDE.sql` (dépôt de la Régie) appliquée le 29/12 |
 | Fiche partenaire : réseaux sociaux | Claude | `claude/sponsors-reseaux` | Demandé en production par Vince le 29/12 (v1.8.0). SQL `V0.42.0_SPONSORS_RESEAUX.sql`, dépôt de la Régie |
 | La Tanière : empreintes, récits, énigmes, jeu, mur des anciens, nouveaux menus | Claude | `claude/taniere-histoire` (site) et `claude/taniere-anciens` (Régie) | En production (v1.7.0), avec l’accord de Vince le 29/12. SQL `V0.41.0_TANIERE_ANCIENS.sql` (dépôt de la Régie) appliquée le 29/12 avec son accord |
 | Statistiques : visites, logos de partenaires, clics, formulaires | Claude | `claude/statistiques` (site) et `claude/tableau-de-bord` (Régie) | En production (v1.6.0), avec l’accord de Vince le 28/12. SQL `V0.39.0_STATISTIQUES.sql` (dépôt de la Régie) appliquée le 28/12 |
@@ -139,7 +139,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
-| 29/12/2026 | Claude | v1.9.0 sur branche : bande des partenaires en bas des pages d’équipes et de matchs. Vues et clics essayés dans un navigateur avec une base fictive. SQL à appliquer. |
+| 29/12/2026 | Claude | v1.9.0 sur branche : bande des partenaires en bas des pages d’équipes et de matchs. Vues et clics essayés dans un navigateur avec une base fictive. SQL appliqué, publiée après accord. |
 | 29/12/2026 | Claude | v1.8.4 : adresses lisibles des matchs, partenaires et activités, à la demande de Vince. Aucun SQL. |
 | 29/12/2026 | Claude | v1.8.3 : hauteur du carrousel fixe. Les textes des autres bannières sont posés invisibles (`ah-home-hero-ghost`) pour réserver la place du plus haut. Mesuré de 320 à 2560 px. Aucun SQL. Petite modification publiée directement, selon la consigne du responsable. |
 | 29/12/2026 | Claude | v1.8.2 : adresses courtes des équipes, à la demande de Vince. Aucun SQL. |
