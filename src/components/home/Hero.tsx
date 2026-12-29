@@ -11,6 +11,7 @@ import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 import {useEffect,useRef,useState} from 'react';
 import type {SiteSettings,SiteBanner} from '@/lib/site';
 import {resolveEffect,durationMs,bannerVideo,bannerTime} from '@/lib/bannerTransitions';
+import {verticalBannerOpacity} from '@/lib/bannerOverlay';
 import {safeImage,safeLink} from '@/lib/sitePresentation';
 const BRIDGE='/images/pont-avignon-coucher-soleil.jpg';
 export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,coverPosition}:{settings?:SiteSettings;banners?:SiteBanner[];teamCount?:number;coachCount?:number;wins?:number;goals?:number;coverPosition?:string}) {
@@ -27,6 +28,7 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
   useEffect(()=>{if(banners.length<2||stopped)return;if(ended===index){setIndex(i=>i+1);return;}if(video&&playing&&banner?.play_full!==false)return;const t=setTimeout(()=>setIndex(i=>i+1),bannerTime(banner,settings));return()=>clearTimeout(t)},[banners.length,index,banner?.duration,banner?.play_full,settings.heroSeconds,stopped,video,playing,ended]);
   const effect=resolveEffect(banner,settings,index);const variants= {fade:{initial:{opacity:0},exit:{opacity:0}},slide:{initial:{x:'100%'},exit:{x:'-100%'}},vertical:{initial:{y:'100%'},exit:{y:'-100%'}},zoom:{initial:{scale:1.15,opacity:0},exit:{opacity:0}},crosszoom:{initial:{scale:.8,opacity:0},exit:{scale:1.2,opacity:0}},diagonal:{initial:{clipPath:'polygon(0 0,0 0,0 0)'},exit:{opacity:0}},blur:{initial:{filter:'blur(18px)',opacity:0},exit:{filter:'blur(12px)',opacity:0}},curtain:{initial:{clipPath:'inset(0 50%)'},exit:{opacity:0}}};const v=variants[effect as keyof typeof variants]||variants.fade;const target={opacity:1,x:0,y:0,scale:1,filter:'blur(0px)',clipPath:effect==='diagonal'?'polygon(0 0,200% 0,0 200%)':'inset(0 0)'};
   const pos=banner?.position||coverPosition;const position=pos&&/^(center|top|bottom|left|right|(?:100|[0-9]{1,2})% (?:100|[0-9]{1,2})%)$/.test(pos)?pos:"center";const overlay=typeof banner?.overlay==='number'?Math.min(90,Math.max(0,banner.overlay))/100:undefined;
+  const verticalOverlay=verticalBannerOpacity(banner?.overlay_vertical);
   const image=safeImage(banner?.image_url||settings.heroImage,BRIDGE);
   const chosen=banner?.mobile_image_url||settings.heroMobileImage;
   const mobile=chosen?safeImage(chosen):image===BRIDGE?'/images/pont-avignon-mobile.webp':'';
@@ -49,6 +51,7 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
         <div
           aria-hidden
           className="ah-home-hero-shade absolute inset-0 bg-gradient-to-t from-club-blue-darkest/60 via-transparent to-transparent"
+          style={verticalOverlay===undefined?undefined:{background:`linear-gradient(0deg,rgba(16,29,53,${verticalOverlay}),transparent 58%)`}}
         />
       </div>
 
