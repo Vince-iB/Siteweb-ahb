@@ -1,3 +1,4 @@
+import {teamHref} from '@/lib/teamLinks';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {getSite,safeImage,isSenior} from '@/lib/site';
@@ -15,7 +16,7 @@ export default async function TeamsPage({searchParams}:{searchParams:Promise<{vu
   const group=beach?'Les autres activités':loisir?'Seniors':baby?'Les Louveteaux':stage?.name||(isSenior(t)?'Seniors':t.activity?'Les autres activités':'Autres équipes');
   const convention=d.conventions.find(c=>c.team_refs.includes(t.id));
   const badge=beach?'/images/logo-cat-beachhand.png':loisir?'/images/logo-cat-loisirs.png':stage?.icon||'/images/logo-cat-seniors.png';
-  return {id:t.id,name:t.name,category:group,convention:convention?.title||'',activity:!!t.activity,image:t.photo_url?safeImage(t.photo_url,''):'',badge,href:beach?'/beach-hand':loisir?'/loisirs':t.activity?'/activites/'+encodeURIComponent(t.id):'/equipes/'+encodeURIComponent(t.id)+(sport?'?onglet=classement':'')};
+  return {id:t.id,name:t.name,category:group,convention:convention?.title||'',activity:!!t.activity,image:t.photo_url?safeImage(t.photo_url,''):'',badge,href:beach?'/beach-hand':loisir?'/loisirs':t.activity?'/activites/'+encodeURIComponent(t.id):teamHref(t)+(sport?'?onglet=classement':'')};
  });
  if(!sport){
   if(!rows.some(t=>t.href==='/loisirs'))rows.push({id:'loisirs',name:'Loisirs',category:'Seniors',convention:'',activity:true,image:'',badge:'/images/logo-cat-loisirs.png',href:'/loisirs'});

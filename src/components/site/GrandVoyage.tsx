@@ -6,7 +6,7 @@ import './horde.css';
 import './voyage.css';
 type Trip={team:string;name:string;date:string;town:string;km:number;est:boolean};
 type Week={sat:string;km:number;total:number;trips:Trip[];future:boolean};
-export type VoyageData={weeks:Week[];now:number;total:number;trips:number;estimated:number;unknown:number;teams:{id:string;name:string;km:number}[]};
+export type VoyageData={weeks:Week[];now:number;total:number;trips:number;estimated:number;unknown:number;teams:{id:string;slug:string;name:string;km:number}[]};
 type View=[number,number,number];
 const nf=(n:number)=>Math.round(n).toLocaleString('fr-FR');
 const label=(d:string)=>new Date(d+'T12:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long',timeZone:'UTC'});
@@ -93,7 +93,7 @@ export function GrandVoyage({data}:{data:VoyageData}){
    {rest.length>0&&<li><span>Et {rest.length} autre{s(rest.length)} déplacement{s(rest.length)}</span><b>{nf(rest.reduce((n,t)=>n+t.km,0))} km</b></li>}</ul>
   </div></div>
   <h2>Qui fait avancer la meute ?</h2>
-  <ul className="ah-voyage-bars">{data.teams.map(t=><li key={t.id}><a href={`/equipes/${t.id}?onglet=deplacements`}><span>{t.name}</span><b>{nf(t.km)} km</b><i style={{width:`${t.km/data.teams[0].km*100}%`}}/></a></li>)}</ul>
+  <ul className="ah-voyage-bars">{data.teams.map(t=><li key={t.id}><a href={`/equipes/${t.slug}?onglet=deplacements`}><span>{t.name}</span><b>{nf(t.km)} km</b><i style={{width:`${t.km/data.teams[0].km*100}%`}}/></a></li>)}</ul>
   <p className="ah-voyage-note">{data.trips} déplacement{s(data.trips)} joué{s(data.trips)} cette saison{data.estimated>0&&`, dont ${data.estimated} avec une distance estimée d’après la ville`}. {data.unknown>0&&`${data.unknown} non compté${s(data.unknown)}, faute de lieu connu. `}Un déplacement compte dès que le résultat est publié. Entre les villes olympiques, le trajet est à vol d’oiseau.</p></>}
  </section>;
 }

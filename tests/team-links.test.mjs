@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {teamSlug,withTeamSlugs,findTeam,teamHref} from '../src/lib/teamLinks.js';
+import {matchReturn} from '../src/lib/navigationContext.js';
+const id='7b81a8e6-0000-4000-8000-000000000000';
+const teams=withTeamSlugs([{id,name:'N3F'},{id:'aaaa1111-0000',name:'U13 MIXTE #1'},{id:'bbbb2222-0000',name:'U13 MIXTE #2'},{id:'cccc3333-0000',name:'U15F Élite'}]);
+test('adresses courtes tirées du nom court',()=>assert.deepEqual(teams.map(teamHref),['/equipes/n3f','/equipes/u13-mixte-1','/equipes/u13-mixte-2','/equipes/u15f-elite']));
+test('anciens liens et autres écritures mènent à la bonne équipe',()=>{for(const k of [id,id.toUpperCase(),'n3f','N3F'])assert.equal(findTeam(teams,k)?.id,id);assert.equal(findTeam(teams,'inconnue'),undefined);assert.equal(findTeam(teams,''),undefined);assert.equal(findTeam(teams,'%'),undefined);});
+test('deux équipes de même nom gardent chacune leur adresse',()=>{const twins=withTeamSlugs([{id:'aaaa1111',name:'U11'},{id:'bbbb2222',name:'U11'},{id:'cccc3333',name:'#'}]);assert.deepEqual(twins.map(t=>t.slug),['u11-aaaa','u11-bbbb','cccc3333']);for(const t of twins)assert.equal(findTeam(twins,t.slug),t);assert.equal(findTeam(twins,'u11')?.id,'aaaa1111');assert.equal(teamSlug(' É '),'e');});
+test('retour d’un match vers l’adresse courte, même depuis un ancien lien',()=>{for(const k of [id,'n3f'])assert.equal(matchReturn('/equipes/'+k+'?onglet=resultats',id,true,'N3F','n3f').href,'/equipes/n3f?onglet=resultats');});

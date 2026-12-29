@@ -10,7 +10,7 @@ export function fixtures(matches,teams,geo,day){
   const g=geo[m.id]||{},dest=g.destination||m,xy=point(dest),origin=away?point(g.origin):null
   const city=m.city||dest.city||'',venue=m.venue||dest.name||''
   const dep=city.match(/\b(\d{2})\d{3}\b/)||String(m.address||'').match(/\b(\d{2})\d{3}\b/)
-  out.push({id:m.id,team:m.team_id,name:team?.name||'Avignon',category:team?.category||team?.name||'Autres',
+  out.push({id:m.id,team:m.team_id,slug:team?.slug||m.team_id,name:team?.name||'Avignon',category:team?.category||team?.name||'Autres',
    side,away,date:m.match_date,time:m.match_time?.slice(0,5),opponent:away?m.home_name:side==='home'?m.away_name:m.home_name+' / '+m.away_name,
    crest:away?m.home_logo:m.away_logo,club:away?m.away_logo:m.home_logo,
    venue,city,dep:dep?.[1],address:m.address||dest.address,xy,origin,line:origin&&xy&&g.line?.length?[origin,...g.line,xy]:[],

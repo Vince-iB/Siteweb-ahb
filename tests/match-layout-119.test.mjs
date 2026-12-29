@@ -12,8 +12,8 @@ test('lieu harmonisé sans modifier les données ni les accents',()=>{
 test('les deux résumés et les deux listes équipe partagent le modèle validé',()=>{
  const page=read('src/app/equipes/[id]/page.tsx'),cards=read('src/components/site/MatchList.tsx');
  assert.equal((page.match(/<MatchList summary/g)||[]).length,4);
- assert.match(page,/<MatchList summary matches=\{next\}[^>]*origin=\{teamOrigin\(id,'prochains'\)\}/);
- assert.match(page,/<MatchList summary matches=\{results\}[^>]*origin=\{teamOrigin\(id,'resultats'\)\}/);
+ assert.match(page,/<MatchList summary matches=\{next\}[^>]*origin=\{teamOrigin\(slug,'prochains'\)\}/);
+ assert.match(page,/<MatchList summary matches=\{results\}[^>]*origin=\{teamOrigin\(slug,'resultats'\)\}/);
  assert.match(cards,/summary&&focused&&outcome/);
  assert.match(cards,/!summary&&<small>Notre équipe/);
  assert.match(cards,/venueLabel\(m.venue\|\|m.city\)/);
