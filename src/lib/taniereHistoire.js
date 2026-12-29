@@ -52,9 +52,11 @@ export function wallEntry(v,now=new Date().getFullYear()){
  if(!name||name.length>40)throw Error('Écrivez votre prénom.')
  for(const y of [from,to])if(!Number.isInteger(y)||y<1950||y>now)throw Error(`Indiquez des années entre 1950 et ${now}.`)
  if(from>to)[from,to]=[to,from]
- const contact=profile(v.network,v.profile)
- if(contact&&v.agree!==true)throw Error('Cochez la case pour afficher votre profil, ou laissez-le vide.')
- return {name,role,from,to,contact}
+ // Un réseau coché attend son identifiant ; les liens gardent toujours l'ordre de NETWORKS.
+ const ids=v.profiles&&typeof v.profiles==='object'?v.profiles:{},contacts=[]
+ for(const n of NETWORKS)if(typeof ids[n]==='string'){const url=profile(n,ids[n]);if(!url)throw Error(`Indiquez votre profil ${n}, ou décochez-le.`);contacts.push(url)}
+ if(contacts.length&&v.agree!==true)throw Error('Acceptez que vos profils soient visibles, ou décochez-les.')
+ return {name,role,from,to,contacts}
 }
 /** Qui était là en même temps. */
 export const together=(me,wall)=>wall.filter(p=>p.from<=me.to&&p.to>=me.from)

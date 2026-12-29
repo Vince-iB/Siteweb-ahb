@@ -5,6 +5,7 @@ import {draw,networkOf,NETWORKS,reply,ROLES,START,together,wallEntry} from '@/li
 import type {PageContent,WallEntry} from '@/lib/taniereData';
 import {Patte} from './Patte';
 import './taniere-histoire.css';
+const ICONS:Record<string,string>={Facebook:'fa-brands fa-facebook',Instagram:'fa-brands fa-instagram',LinkedIn:'fa-brands fa-linkedin'};
 type Panel={topic:string;title:string;story?:PageContent['recits'][number];write:boolean};
 async function send(body:Record<string,unknown>){
  const r=await fetch('/api/taniere/voix',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -57,12 +58,13 @@ function Quiz({questions,texte}:{questions:PageContent['questions'];texte:PageCo
  </section>;
 }
 function Wall({open,wall,now,texte}:{open:boolean;wall:WallEntry[];now:number;texte:PageContent['textes']['mur']}){
- const blank={name:'',role:ROLES[0],from:'',to:'',network:'',profile:'',agree:false},[form,setForm]=useState(blank),[me,setMe]=useState<WallEntry|null>(null),[key,setKey]=useState(''),[copied,setCopied]=useState(false),[leaving,setLeaving]=useState(''),[left,setLeft]=useState(''),[trap,setTrap]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const blank={name:'',role:ROLES[0],from:'',to:'',profiles:{} as Record<string,string>,agree:false},[form,setForm]=useState(blank),[me,setMe]=useState<WallEntry|null>(null),[key,setKey]=useState(''),[copied,setCopied]=useState(false),[leaving,setLeaving]=useState(''),[left,setLeft]=useState(''),[trap,setTrap]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
  // Lien personnel : la personne arrive sur le mur avec sa clé et confirme le retrait.
  useEffect(()=>{const read=()=>{const k=new URLSearchParams(location.hash.slice(1)).get('retirer');if(k){setLeaving(k);setLeft('');document.getElementById('mur-des-anciens')?.scrollIntoView();}},t=setTimeout(read,300);window.addEventListener('hashchange',read);return()=>{clearTimeout(t);window.removeEventListener('hashchange',read)};},[]);
  async function leave(){if(busy)return;setBusy(true);try{await send({kind:'remove',key:leaving});history.replaceState(null,'',location.pathname);setLeft('C’est fait, votre patte est retirée.');}catch(x){setLeft(x instanceof Error?x.message:'Envoi interrompu.')}finally{setBusy(false)}}
  const link=()=>`${location.origin}/taniere#retirer=${key}`;
  const set=(v:Partial<typeof blank>)=>setForm(f=>({...f,...v}));
+ const tick=(n:string,on:boolean)=>setForm(f=>{const profiles={...f.profiles};if(on)profiles[n]='';else delete profiles[n];return {...f,profiles,agree:f.agree&&Object.keys(profiles).length>0}});
  const first=Math.min(START,...wall.map(p=>p.from),me?.from??START),at=(y:number)=>(y-first)/(now-first+1)*100;
  async function submit(e:FormEvent){
   e.preventDefault();if(busy)return;setBusy(true);setError('');
@@ -70,16 +72,16 @@ function Wall({open,wall,now,texte}:{open:boolean;wall:WallEntry[];now:number;te
   catch(x){setError(x instanceof Error?x.message:'Envoi interrompu.')}finally{setBusy(false)}
  }
  const with_=me?together(me,wall) as WallEntry[]:[];
- const line=(p:WallEntry,k:string,mine=false)=><li key={k} data-mine={mine||undefined}><span>{p.name} <small>{p.role}, {p.from===p.to?p.from:`${p.from} à ${p.to}`}</small>{networkOf(p.contact)&&<a href={p.contact} target="_blank" rel="nofollow noopener noreferrer" aria-label={`Retrouver ${p.name} sur ${networkOf(p.contact)}`}>{networkOf(p.contact)}</a>}</span><i><b style={{left:at(p.from)+'%',width:at(p.to+1)-at(p.from)+'%'}}/></i></li>;
+ const line=(p:WallEntry,k:string,mine=false)=><li key={k} data-mine={mine||undefined}><span>{p.name} <small>{p.role}, {p.from===p.to?p.from:`${p.from} à ${p.to}`}</small>{(p.contacts||[]).filter(networkOf).map(c=><a key={c} href={c} target="_blank" rel="nofollow noopener noreferrer" aria-label={`Retrouver ${p.name} sur ${networkOf(c)}`} title={networkOf(c)}><em className={ICONS[networkOf(c)]} aria-hidden="true"/></a>)}</span><i><b style={{left:at(p.from)+'%',width:at(p.to+1)-at(p.from)+'%'}}/></i></li>;
  return <section id="mur-des-anciens"><h2>{texte.title}</h2><p>{texte.text}</p>
-  {leaving&&<div className="ah-mur-retrait" role="status">{left?<p>{left}</p>:<><p>Retirer votre patte du mur ? Votre prénom, vos années et votre profil seront effacés.</p><button type="button" className="ah-action" disabled={busy} onClick={leave}>Retirer ma patte</button></>}</div>}
+  {leaving&&<div className="ah-mur-retrait" role="status">{left?<p>{left}</p>:<><p>Retirer votre patte du mur ? Votre prénom, vos années et vos profils seront effacés.</p><button type="button" className="ah-action" disabled={busy} onClick={leave}>Retirer ma patte</button></>}</div>}
   <div className="ah-mur">{open&&<form onSubmit={submit} noValidate>
    <label>Votre prénom<input maxLength={40} autoComplete="given-name" value={form.name} onChange={e=>set({name:e.target.value})}/></label>
    <div><label>Année<input type="number" inputMode="numeric" min={1950} max={now} placeholder="1996" value={form.from} onChange={e=>set({from:e.target.value})}/></label><label>À <small>(si plusieurs)</small><input type="number" inputMode="numeric" min={1950} max={now} placeholder="2003" value={form.to} onChange={e=>set({to:e.target.value})}/></label></div>
    <label>Vous étiez<select value={form.role} onChange={e=>set({role:e.target.value})}>{ROLES.map(r=><option key={r}>{r}</option>)}</select></label>
-   <label>Pour vous retrouver <small>(facultatif)</small><select value={form.network} onChange={e=>set({network:e.target.value,profile:'',agree:false})}><option value="">Ne rien afficher</option>{NETWORKS.map(n=><option key={n}>{n}</option>)}</select></label>
-   {form.network&&<><label>{form.network==='Instagram'?'Votre nom Instagram':`Lien de votre profil ${form.network}`}<input maxLength={300} autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder={form.network==='Instagram'?'@prenom.nom':form.network==='Facebook'?'facebook.com/prenom.nom':'linkedin.com/in/prenom-nom'} value={form.profile} onChange={e=>set({profile:e.target.value})}/></label>
-    <label className="ah-mur-accord"><input type="checkbox" checked={form.agree} onChange={e=>set({agree:e.target.checked})}/><span>J’ai 18 ans ou plus et j’accepte que ce profil soit visible par tous sur le site.</span></label></>}
+   <fieldset className="ah-mur-reseaux"><legend>Pour vous retrouver <small>(facultatif)</small></legend><div>{NETWORKS.map(n=><label key={n}><input type="checkbox" checked={n in form.profiles} onChange={e=>tick(n,e.target.checked)}/><span><em className={ICONS[n]} aria-hidden="true"/> {n}</span></label>)}</div>
+    {NETWORKS.filter(n=>n in form.profiles).map(n=><label key={n}>{n==='Instagram'?'Votre nom Instagram':`Lien de votre profil ${n}`}<input maxLength={300} autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder={n==='Instagram'?'@prenom.nom':n==='Facebook'?'facebook.com/prenom.nom':'linkedin.com/in/prenom-nom'} value={form.profiles[n]} onChange={e=>set({profiles:{...form.profiles,[n]:e.target.value}})}/></label>)}
+    {Object.keys(form.profiles).length>0&&<label className="ah-mur-accord"><input type="checkbox" checked={form.agree} onChange={e=>set({agree:e.target.checked})}/><span>J’ai 18 ans ou plus et j’accepte que ces profils soient visibles par tous sur le site.</span></label>}</fieldset>
    <div className="ah-histoire-trap" aria-hidden="true"><label>Ne pas remplir<input tabIndex={-1} autoComplete="off" value={trap} onChange={e=>setTrap(e.target.value)}/></label></div>
    {error&&<p role="alert" className="ah-histoire-error">{error}</p>}
    <button className="ah-action" disabled={busy}><Patte/>{busy?'Envoi en cours…':'Poser ma patte'}</button>

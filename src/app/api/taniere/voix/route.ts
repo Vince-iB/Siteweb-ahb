@@ -20,7 +20,7 @@ export async function POST(req:NextRequest){
  }
  let call:[string,Record<string,unknown>];
  try{
-  if(v.kind==='wall'){const w=wallEntry(v);call=['add_wall',{p_name:w.name,p_role:w.role,p_from:w.from,p_to:w.to,...(w.contact&&{p_contact:w.contact})}];}
+  if(v.kind==='wall'){const w=wallEntry(v);call=['add_wall',{p_name:w.name,p_role:w.role,p_from:w.from,p_to:w.to,...(w.contacts.length&&{p_contacts:w.contacts})}];}
   else{const r=reply(v);call=['add_reply',{p_topic:r.topic,p_body:r.body,p_author:r.author}];}
  }catch(e){return json({error:(e as Error).message},400)}
  try{const key=await taniereRpc(...call);return json({ok:true,...(uuid.test(String(key))&&{key})})}catch(e){return json({error:reason(e)},400)}
