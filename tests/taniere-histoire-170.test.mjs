@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {allDates,draw,majorDates,pageContent,paws,profile,reply,together,wallEntry} from '../src/lib/taniereHistoire.js'
+import {timeline} from '../src/lib/taniere.js'
+import {allDates,draw,initials,majorDates,mandate,pageContent,paws,profile,reply,together,wallEntry} from '../src/lib/taniereHistoire.js'
 test('dates : tout dans La Tanière, les grandes dates sûres dans Projet club',()=>{
  const {dates}=pageContent({dates:[{year:'1968',text:'A',major:false},{year:'2016',text:'B',major:true},{year:'2018',text:'C.',major:true,check:true},{year:'',text:'X'}]})
  assert.deepEqual(allDates(dates).map(d=>d.text),['A','B','C. (à confirmer)']);assert.deepEqual(majorDates(dates),[{year:'2016',text:'B'}])
@@ -40,4 +41,10 @@ test('menus : Tanière, Horde et Contact présents, arbre et vignettes gardés',
  const h=fs.readFileSync('src/lib/siteMenu.js','utf8'),f=fs.readFileSync('src/components/layout/Footer.tsx','utf8')
  for(const x of ['/taniere#histoires','/la-horde/grand-voyage','/contact'])assert.ok(h.includes('|'+x))
  assert.match(f,/footerMenu\(/);assert.match(h,/n.href===\x27\/taniere\x27/);assert.match(fs.readFileSync('src/components/site/Taniere.tsx','utf8'),/className="ah-tree"/)
+})
+test('présidents : réglés dans la Régie, rangés par début, photo sûre, année ajoutée à l’arbre',()=>{
+ const {presidents:p}=pageContent({presidents:[{name:'Paul Martin',from:2012,photo:'javascript:x'},{name:'Léa Du Roux',from:'1990',to:2004,photo:'https://a.fr/p.webp'},{name:'Sans date'}]})
+ assert.deepEqual(p.map(x=>[x.name,x.photo,mandate(x),initials(x.name)]),[['Léa Du Roux','https://a.fr/p.webp','1990-2004','LR'],['Paul Martin','','dès 2012','PM']])
+ assert.deepEqual(timeline([{year:'1993',text:'A'}],[],p.map(x=>x.from)).map(r=>[r.year,r.milestones.length]),[[1990,0],[1993,1],[2012,0]])
+ assert.deepEqual(pageContent({}).presidents,[])
 })

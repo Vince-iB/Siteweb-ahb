@@ -14,11 +14,12 @@ export function frames(photos,events=[]){
  return [...out.values()]
 }
 export const photoCount=row=>row.frames.reduce((n,f)=>n+f.photos.length,0)
-/** Années à afficher (repères du club, encadrés) et trous de plus de 4 ans entre deux. */
-export function timeline(milestones,list){
+/** Années à afficher (repères du club, encadrés, autres années à marquer) et trous de plus de 4 ans entre deux. */
+export function timeline(milestones,list,others=[]){
  const years=new Map(),at=y=>years.get(y)||years.set(y,{year:y,milestones:[],frames:[]}).get(y)
  for(const m of milestones){const y=Number(String(m.year||'').match(/\d{4}/)?.[0]);if(y)at(y).milestones.push(m.text)}
  for(const f of list)at(f.year).frames.push(f)
+ others.forEach(at)
  const rows=[...years.values()].sort((a,b)=>a.year-b.year)
  return rows.map((r,i)=>({...r,gap:i&&r.year-rows[i-1].year>4?{from:rows[i-1].year,to:r.year}:null}))
 }

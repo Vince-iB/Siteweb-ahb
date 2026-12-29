@@ -12,8 +12,13 @@ export function pageContent(raw){
   enigmes:list(c.enigmes).filter(e=>str(e?.key)&&str(e.title)).map(e=>({key:str(e.key),title:str(e.title),body:str(e.body)})),
   questions:list(c.questions).filter(q=>str(q?.text)&&Number(q.year)&&list(q.wrong).length===2).map(q=>({text:str(q.text),year:Number(q.year),options:[Number(q.year),...q.wrong.map(Number)].sort((a,b)=>a-b),after:str(q.after)})),
   videos:list(c.videos).filter(v=>str(v?.title)&&/^https:\/\//.test(str(v.href))).map(v=>({year:Number(v.year),title:str(v.title),detail:str(v.detail),href:str(v.href)})),
+  presidents:list(c.presidents).filter(p=>str(p?.name)&&Number(p.from)).map(p=>({name:str(p.name),role:str(p.role)||'Président',from:Number(p.from),to:Number(p.to)||null,photo:/^(https:\/\/|\/(?!\/))[^\s"\\]+$/.test(str(p.photo))?str(p.photo):'',check:p.check===true})).sort((a,b)=>a.from-b.from),
  }
 }
+/** « 1968-2004 », « dès 2012 » quand la fin n'est pas connue ou que le mandat est en cours. */
+export const mandate=p=>p.to&&p.to!==p.from?`${p.from}-${p.to}`:p.to?String(p.from):`dès ${p.from}`
+/** Initiales affichées tant que la photo manque. */
+export const initials=name=>name.split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()).filter((_,i,a)=>i===0||i===a.length-1).join('')
 /** Page Projet club : les grandes dates seulement, jamais une date à confirmer. */
 export const majorDates=dates=>dates.filter(d=>d.major&&!d.check).map(({year,text})=>({year,text}))
 /** La Tanière : toutes les dates, avec leurs doutes. */

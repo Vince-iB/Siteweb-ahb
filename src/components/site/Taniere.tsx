@@ -8,7 +8,7 @@ import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
 import {choices,deposit,frames,frameWhen,photoCount,placement,timeline,when,FIRST_YEAR} from '@/lib/taniere.js';
 import type {PageContent,TanierePhoto,TaniereEvent} from '@/lib/taniereData';
 import {useFormStats} from '@/lib/stats';
-import {paws,START} from '@/lib/taniereHistoire.js';
+import {initials,mandate,paws,START} from '@/lib/taniereHistoire.js';
 import {SharePhoto} from './SharePhoto';
 import {Patte} from './Patte';
 import './taniere.css';
@@ -23,8 +23,8 @@ async function send(body:FormData){
  const r=await fetch('/api/taniere',{method:'POST',body});
  if(!r.ok)throw Error(((await r.json().catch(()=>null)) as {error?:string}|null)?.error||'Envoi impossible pour le moment.');
 }
-export function Taniere({milestones,photos,events,open,now,first,recits,videos}:{recits:PageContent['recits'];videos:PageContent['videos'];milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number;first?:string}){
- const rows=useMemo(()=>timeline(milestones,frames(photos,events)) as Row[],[milestones,photos,events]);
+export function Taniere({milestones,photos,events,open,now,first,recits,videos,presidents}:{presidents:PageContent['presidents'];recits:PageContent['recits'];videos:PageContent['videos'];milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number;first?:string}){
+ const rows=useMemo(()=>timeline(milestones,frames(photos,events),presidents.map(p=>p.from)) as Row[],[milestones,photos,events,presidents]);
  const steps=paws(rows,now),lit=steps.filter(p=>p.photos).length;
  const addRef=useRef<HTMLDialogElement>(null),viewRef=useRef<HTMLDialogElement>(null),fileRef=useRef<HTMLInputElement>(null);
  const [form,setForm]=useState(empty),[files,setFiles]=useState<File[]>([]),[trap,setTrap]=useState(''),[busy,setBusy]=useState(''),[error,setError]=useState(''),[sent,setSent]=useState('');
@@ -78,9 +78,13 @@ export function Taniere({milestones,photos,events,open,now,first,recits,videos}:
   <ol className="ah-paws" aria-label={`Les années du club depuis ${START}`}>{steps.map(p=><li key={p.year}>{p.state==='empty'&&!open?<span data-state="empty"><Patte/>{p.year}</span>:<button type="button" data-state={p.state} aria-label={`${p.year}, ${p.photos?`${p.photos} photo${s(p.photos)}`:p.state==='known'?'une histoire, pas encore de photo':'rien encore, ajouter une photo'}`} onClick={()=>p.state==='empty'?add({year:String(p.year)}):document.getElementById('annee-'+p.year)?.scrollIntoView({block:'start'})}><Patte/>{p.year}</button>}</li>)}</ol>
   <p className="ah-paws-key"><span data-state="photo"><Patte/>photo retrouvée</span><span data-state="known"><Patte/>histoire connue, photo cherchée</span><span data-state="empty"><Patte/>tout reste à raconter</span></p></div></IvoryCard></Container>
   <ClearBand>
-  <ol className="ah-tree">{rows.map(r=>{const n=photoCount(r),told=recits.filter(x=>x.when===String(r.year)),seen=videos.filter(v=>v.year===r.year),full=n+told.length+seen.length>0;return <li key={r.year}>
+  <ol className="ah-tree">{rows.map(r=>{const n=photoCount(r),told=recits.filter(x=>x.when===String(r.year)),seen=videos.filter(v=>v.year===r.year),chiefs=presidents.filter(p=>p.from===r.year),full=n+told.length+seen.length>0;return <li key={r.year}>
    {r.gap&&<div className="ah-tree-gap">{open?<button type="button" onClick={()=>add({year:String(Math.round((r.gap!.from+r.gap!.to)/2)),precision:'about'})}>Rien entre {r.gap.from} et {r.gap.to}. Une photo dort dans un carton ?</button>:<span aria-hidden="true"/>}</div>}
-   <div className="ah-tree-year" id={'annee-'+r.year}><i aria-hidden="true"/><h2>{r.year}{n>0&&<small>{n} photo{s(n)}</small>}</h2>
+   <div className="ah-tree-year" id={'annee-'+r.year}><i aria-hidden="true"/>
+   {chiefs.length>0&&<div className="ah-chiefs">{chiefs.map(p=><figure key={p.name}><span className="ah-chief" data-photo={!!p.photo||undefined}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    {p.photo?<img src={p.photo} alt="" loading="lazy"/>:<b aria-hidden="true">{initials(p.name)}</b>}</span><figcaption><strong>{p.name}</strong><span>{p.role}</span><span>{mandate(p)}{p.check&&', à confirmer'}</span></figcaption></figure>)}</div>}
+   <h2>{r.year}{n>0&&<small>{n} photo{s(n)}</small>}</h2>
    {r.milestones.map(m=><p key={m}>{m}</p>)}
    {!full&&open&&<button type="button" className="ah-tree-ask" onClick={()=>add({year:String(r.year)})}>On cherche des photos de {r.year}</button>}
    {full&&<div className="ah-branch"><svg viewBox="0 0 44 46" aria-hidden="true"><path d="M0 3C2 28 10 43 44 43"/></svg><div className="ah-branch-row" tabIndex={0} role="group" aria-label={'Souvenirs de '+r.year}>
