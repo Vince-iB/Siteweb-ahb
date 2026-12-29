@@ -44,6 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
+| Bande des partenaires sur les pages d’équipes et de matchs | Claude | `claude/bande-sponsors` (site **et** Régie) | Version d’essai (v1.9.0), en attente de l’accord de Vince. SQL `V0.45.0_SPONSORS_BANDE.sql` (dépôt de la Régie) **à appliquer avant** de publier le site, sinon les vues de ces pages ne sont pas comptées |
 | Fiche partenaire : réseaux sociaux | Claude | `claude/sponsors-reseaux` | Demandé en production par Vince le 29/12 (v1.8.0). SQL `V0.42.0_SPONSORS_RESEAUX.sql`, dépôt de la Régie |
 | La Tanière : empreintes, récits, énigmes, jeu, mur des anciens, nouveaux menus | Claude | `claude/taniere-histoire` (site) et `claude/taniere-anciens` (Régie) | En production (v1.7.0), avec l’accord de Vince le 29/12. SQL `V0.41.0_TANIERE_ANCIENS.sql` (dépôt de la Régie) appliquée le 29/12 avec son accord |
 | Statistiques : visites, logos de partenaires, clics, formulaires | Claude | `claude/statistiques` (site) et `claude/tableau-de-bord` (Régie) | En production (v1.6.0), avec l’accord de Vince le 28/12. SQL `V0.39.0_STATISTIQUES.sql` (dépôt de la Régie) appliquée le 28/12 |
@@ -90,6 +91,11 @@ Aucune connue côté tests.
 - Un logo compte quand il reste visible une seconde, une fois par page. `PartnerLogo` le fait seul ; ailleurs, poser `data-stat-partner` (et `data-stat-map` sur une carte) pour compter les clics.
 - Nouveau formulaire : `useFormStats`, et son nom à ajouter dans la fonction SQL. Nouvelle page fixe : l'ajouter à la liste de `ah_site_record_page_view`, sinon elle n'est pas comptée.
 
+## Bande des partenaires (v1.9.0)
+
+- `SponsorBand` (serveur), règle dans `src/lib/partnerBand.js` : six logos, partenaires liés à l'équipe d'abord, puis tirage au hasard. Même règle que `smartPartnerIds` dans la Régie, avec le hasard en plus.
+- `ah_site_partner_rotation` donne la part de chacun : fréquence réglée dans la Régie, relevée pour les moins vus des 30 derniers jours. Si elle ne répond pas, toutes les chances sont égales.
+
 ## Adresses lisibles (équipes v1.8.2, matchs, partenaires et activités v1.8.4)
 
 - `/equipes/n3f` : adresse tirée du nom court de l'équipe (`src/lib/teamLinks.js`), sans SQL. Dans le code, toujours passer par `teamHref`, `partnerHref`, `activityHref`, et `matchHref(m.slug||m.id)`.
@@ -133,6 +139,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 29/12/2026 | Claude | v1.9.0 sur branche : bande des partenaires en bas des pages d’équipes et de matchs. Vues et clics essayés dans un navigateur avec une base fictive. SQL à appliquer. |
 | 29/12/2026 | Claude | v1.8.4 : adresses lisibles des matchs, partenaires et activités, à la demande de Vince. Aucun SQL. |
 | 29/12/2026 | Claude | v1.8.3 : hauteur du carrousel fixe. Les textes des autres bannières sont posés invisibles (`ah-home-hero-ghost`) pour réserver la place du plus haut. Mesuré de 320 à 2560 px. Aucun SQL. Petite modification publiée directement, selon la consigne du responsable. |
 | 29/12/2026 | Claude | v1.8.2 : adresses courtes des équipes, à la demande de Vince. Aucun SQL. |

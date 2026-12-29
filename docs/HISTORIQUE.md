@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.9.0 | 29/12 | Bande « Ils soutiennent le club » en bas des pages d’équipes et de matchs : partenaires de l’équipe d’abord, puis tirage équilibré. SQL `V0.45.0_SPONSORS_BANDE.sql`, dans la Régie |
 | 1.8.4 | 29/12 | Adresses lisibles des matchs, partenaires et activités ; les anciens liens y mènent |
 | 1.8.3 | 29/12 | Carrousel de l’accueil : même hauteur pour toutes les bannières, quelle que soit la longueur du titre |
 | 1.8.2 | 29/12 | Adresses courtes des équipes (`/equipes/n3f`), tirées du nom court de la Régie ; les anciens liens y mènent. Titre de page au nom de l’équipe |

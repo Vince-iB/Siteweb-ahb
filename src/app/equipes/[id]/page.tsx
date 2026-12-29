@@ -1,3 +1,5 @@
+import {Suspense} from 'react';
+import {SponsorBand} from '@/components/partners/SponsorBand';
 import {MatchPhotos} from '@/components/site/MatchPhotos';
 import {DescriptionText} from '@/components/site/DescriptionText';
 import ClubMap from '@/components/site/ClubMap';
@@ -50,5 +52,6 @@ export default async function TeamPage({params,searchParams}:{params:Promise<{id
 
  {d.conventions.some(c=>c.team_refs.includes(id))&&<section className="ah-match-panel"><h2>CONVENTIONS SPORTIVES</h2><ConventionList data={clubLifeData(d)} teamId={id}/></section>}
  </div>}
+ <Suspense fallback={null}><SponsorBand teamId={id}/></Suspense>
  </Container></main>;
 }

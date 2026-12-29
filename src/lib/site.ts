@@ -42,6 +42,8 @@ const scopes:Record<Exclude<SiteScope,'all'>,string[]>={
  editorial:['ah_site_coach_quotes_v2'],club:[...lifeReads,'ah243_public_org_categories','ah244_public_org_people'],
  partners:['ah_site_partners_v2'],home:[...sportReads,'ah_site_partners_v2','ah_site_coach_quotes_v2']
 };
+/** Chances de sortir de chaque partenaire dans la bande ; `null` : toutes égales. */
+export const getPartnerShares=cache(():Promise<Record<string,number>|null>=>publicRpc('rpc/ah_site_partner_rotation').catch(()=>null));
 export const getSite=cache(async (scope:SiteScope='all'):Promise<SiteData>=>{
  const needed=scope==='all'?null:new Set([...baseReads,...scopes[scope]]);
  const rpc=(name:string)=>!needed||needed.has(name.replace('rpc/',''))?publicRpc(name):Promise.resolve(null);

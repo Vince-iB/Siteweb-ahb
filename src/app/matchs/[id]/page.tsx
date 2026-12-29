@@ -1,3 +1,4 @@
+import {SponsorBand} from '@/components/partners/SponsorBand';
 import {findMatch,queryString,teamHref} from '@/lib/teamLinks';
 import {MatchPhotos} from '@/components/site/MatchPhotos';
 import {matchHref,matchReturn} from '@/lib/navigationContext';
@@ -40,5 +41,6 @@ export default async function MatchPage({params,searchParams}:{params:Promise<{i
     <Suspense fallback={<p className="ah-match-note ah-match-facts-loading" role="status">Chargement des informations de la rencontre…</p>}><DeferredFacts match={m}/></Suspense>
     {!scored&&<Suspense fallback={null}><BeforeMatch match={m} groups={data.standings}/></Suspense>}
     <MatchPhotos matchId={m.id}/>
+    <Suspense fallback={null}><SponsorBand teamId={m.team_id}/></Suspense>
   </Container></main>;
 }

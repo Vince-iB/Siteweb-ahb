@@ -36,6 +36,8 @@ export function placeOf(path,map=false){
  if(path==='/'||path==='/home2')return 'accueil';
  if(path==='/partenaires')return 'partenaires';
  if(path.startsWith('/partenaires/'))return 'fiche';
+ if(path.startsWith('/equipes/'))return 'equipe';
+ if(path.startsWith('/matchs/'))return 'match';
  return path.startsWith('/actualites/')?'article':'autre';
 }
 /** @param {unknown} raw */
