@@ -33,6 +33,25 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
   const initial = prefersReducedMotion ? undefined : { opacity: 0, y: 24 };
   const animate = prefersReducedMotion ? undefined : { opacity: 1, y: 0 };
 
+  // Réserve : le texte des autres bannières est posé au même endroit, invisible, pour que la hauteur soit celle de la plus haute et ne bouge jamais.
+  const copy=(b:SiteBanner|undefined,ghost=false)=>{const Title=ghost?'div':'h1';const main="rounded-full bg-club-yellow px-6 py-3 font-subtitle text-sm font-semibold uppercase tracking-wide text-club-blue-darkest transition-colors hover:bg-club-yellow-hover",second="rounded-full border border-white/30 px-6 py-3 font-subtitle text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:border-club-yellow hover:text-club-yellow";
+    const label=<><i className="fa-regular fa-calendar" aria-hidden="true"/> {b?.button_label||settings.heroButtonText||"Nos matchs"}</>,project=<>Le projet club <span aria-hidden="true">→</span></>;
+    return <div>
+      <Title className="ah-home-hero-title font-display text-6xl sm:text-7xl md:text-8xl leading-[0.95] text-white mt-5">
+        {b?.title|| (settings.title&&settings.title!=='Avignon Handball'?settings.title:null)||<>AVIGNON<br/><span className="text-club-yellow">HANDBALL</span></>}
+      </Title>
+      <p className="ah-home-hero-slogan font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase mt-4">
+        {settings.slogan||"La Force d'un Clan"}
+      </p>
+      <p className="ah-home-hero-intro font-sans text-lg text-club-text mt-4 max-w-md leading-relaxed">
+        <DescriptionText value={b?.subtitle||settings.publicIntro||"Du cœur du Vaucluse aux parquets de France, l’Avignon Handball cultive l’exigence, forme des générations de passionnés et fait vibrer toute une ville."}/>
+      </p>
+      <div className="ah-home-hero-actions flex flex-wrap gap-4 mt-8">
+        {ghost?<a className={main}>{label}</a>:<Link href={safeLink(b?.link_url||settings.heroButtonHref,"/matchs")} className={main}>{label}</Link>}
+        {ghost?<a className={second}>{project}</a>:<Link href="/projet-club" className={second}>{project}</Link>}
+      </div>
+    </div>;};
+
   return (
     <section className="ah-home-hero relative overflow-hidden" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
       <div className="absolute inset-0">
@@ -61,33 +80,10 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
           className="ah-home-hero-grid"
         >
           <div className="ah-home-hero-copy">
-          
-          <h1 className="ah-home-hero-title font-display text-6xl sm:text-7xl md:text-8xl leading-[0.95] text-white mt-5">
-            {banner?.title|| (settings.title&&settings.title!=='Avignon Handball'?settings.title:null)||<>AVIGNON<br/><span className="text-club-yellow">HANDBALL</span></>}
-          </h1>
-          <p className="ah-home-hero-slogan font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase mt-4">
-            {settings.slogan||"La Force d'un Clan"}
-          </p>
-          <p className="ah-home-hero-intro font-sans text-lg text-club-text mt-4 max-w-md leading-relaxed">
-            <DescriptionText value={banner?.subtitle||settings.publicIntro||"Du cœur du Vaucluse aux parquets de France, l’Avignon Handball cultive l’exigence, forme des générations de passionnés et fait vibrer toute une ville."}/>
-          </p>
-
-          <div className="ah-home-hero-actions flex flex-wrap gap-4 mt-8">
-            <Link
-              href={safeLink(banner?.link_url||settings.heroButtonHref,"/matchs")}
-              className="rounded-full bg-club-yellow px-6 py-3 font-subtitle text-sm font-semibold uppercase tracking-wide text-club-blue-darkest transition-colors hover:bg-club-yellow-hover"
-            >
-              <i className="fa-regular fa-calendar" aria-hidden="true"/> {banner?.button_label||settings.heroButtonText||"Nos matchs"}
-            </Link>
-            <Link
-              href="/projet-club"
-              className="rounded-full border border-white/30 px-6 py-3 font-subtitle text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:border-club-yellow hover:text-club-yellow"
-            >
-              Le projet club <span aria-hidden="true">→</span>
-            </Link>
+          <div className="ah-home-hero-stack">
+            {copy(banner)}
+            {banners.filter(b=>b!==banner).map(b=><div key={b.id} className="ah-home-hero-ghost" aria-hidden="true">{copy(b,true)}</div>)}
           </div>
-
-
           {(banners.length>1||video)&&<div className="flex gap-3 mt-4"><button disabled={banners.length<2} onClick={()=>setIndex(i=>i+banners.length-1)} aria-label="Bannière précédente" className="ah-round-control"><i className="fa-solid fa-chevron-left"/></button><button disabled={banners.length<2} onClick={()=>setIndex(i=>i+1)} aria-label="Bannière suivante" className="ah-round-control"><i className="fa-solid fa-chevron-right"/></button><button type="button" onClick={()=>setPaused(v=>!v)} className="ah-action ah-action-outline">{paused?"Reprendre":"Pause"}</button><span className="text-white" aria-live="off">{index%banners.length+1} / {banners.length}</span></div>}
           </div>
           {settings.showStats!==false&&<div className="ah-home-hero-figures"><p className="ah-home-season">SAISON {settings.season||`${new Date().getFullYear()-(new Date().getMonth()<6?1:0)}-${new Date().getFullYear()+(new Date().getMonth()<6?0:1)}`}</p><div className="ah-home-stats">{STATS.map(stat=><div key={stat.label}><strong>{stat.value??'—'}</strong><span>{stat.label}</span></div>)}</div></div>}

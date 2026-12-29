@@ -9,7 +9,7 @@ Dernière mise à jour : 27 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.8.1 — Mur des anciens avec réseaux et retrait par la personne, Réseaux sociaux sur la fiche partenaire, La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
+| Production | v1.8.2 — Carrousel à hauteur fixe, Mur des anciens avec réseaux et retrait par la personne, Réseaux sociaux sur la fiche partenaire, La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -125,6 +125,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 29/12/2026 | Claude | v1.8.2 : hauteur du carrousel fixe. Les textes des autres bannières sont posés invisibles (`ah-home-hero-ghost`) pour réserver la place du plus haut. Mesuré de 320 à 2560 px. Aucun SQL. Petite modification publiée directement, selon la consigne du responsable. |
 | 28/12/2026 | Claude | v1.7.0 sur branche : La Tanière racontée et nouveaux menus. Trois repères d’histoire corrigés dans la Régie. SQL à appliquer. |
 | 28/12/2026 | Claude | v1.6.0 sur branche : statistiques anonymes des visites, partenaires, liens et formulaires. Parcours essayé dans un navigateur avec une base fictive. |
 | 26/12/2026 | Claude | Création de ce fichier. Aucun changement du site ni de la base. |

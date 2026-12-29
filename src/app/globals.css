@@ -333,6 +333,9 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 .ah-home-hero-content{padding-top:clamp(54px,7vw,100px);padding-bottom:122px}
 .ah-home-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:end}
 .ah-home-hero-copy{max-width:36rem;min-width:0}
+.ah-home-hero-stack{display:grid;grid-template-columns:minmax(0,1fr);align-items:end}
+.ah-home-hero-stack>*{grid-area:1/1;min-width:0}
+.ah-home-hero-ghost{visibility:hidden;pointer-events:none}
 .ah-home-hero-figures{min-width:0}
 .ah-home-hero-figures .ah-home-season{margin-top:0;font-size:.82rem;letter-spacing:.06em}
 .ah-home-hero-figures .ah-home-stats{margin-top:.55rem;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}

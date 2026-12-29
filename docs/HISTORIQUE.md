@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.8.2 | 29/12 | Carrousel de l’accueil : même hauteur pour toutes les bannières, quelle que soit la longueur du titre |
 | 1.8.1 | 29/12 | Mur des anciens : une seule année suffit, profil Facebook, Instagram ou LinkedIn facultatif avec accord, lien personnel pour retirer sa patte. SQL `V0.41.1_TANIERE_CONTACTS.sql`, dans la Régie |
 | 1.8.0 | 29/12 | Fiche partenaire : boutons Instagram, Facebook et LinkedIn. SQL `V0.42.0_SPONSORS_RESEAUX.sql`, dans la Régie |
 | 1.7.0 | 29/12 | La Tanière : empreintes par année, récits, avis de recherche, jeu, mur des anciens ; menus La Tanière et La Horde. SQL `V0.41.0_TANIERE_ANCIENS.sql`, dans la Régie |
