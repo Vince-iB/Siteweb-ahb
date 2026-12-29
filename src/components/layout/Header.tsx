@@ -30,7 +30,7 @@ export function Header({navigation=[],logo,configured=false,hordeMenu=''}:{navig
        <button type="button" className={`ah-nav-item ${item.primaryHref?'ah-clan-chevron':''} ${marked?'active':''}`} aria-label={item.primaryHref?'Ouvrir les rubriques de '+item.title:undefined} aria-expanded={selected} aria-controls={'ah-menu-'+k} onClick={e=>setGroup(g=>g===item.title&&(e.detail===0||!window.matchMedia('(hover: hover)').matches)?'':item.title)}>{!item.primaryHref&&item.title} {chevron}</button>
       </div>
       {selected&&<div id={'ah-menu-'+k} className={`ah-clan-dropdown ${wide?'ah-clan-mega':''} ${item.title==='Le Clan'?'ah-clan-mega-clan':''} ${item.title==='La Meute'?'ah-clan-mega-meute':''}`}>
-       {item.subtitle&&<p className="ah-clan-subtitle">{item.subtitle}</p>}
+       {item.subtitle&&<div className="ah-clan-section-heading"><i className="fa-solid fa-newspaper" aria-hidden="true"/><div><p>{item.subtitle}</p></div></div>}
        <div className="ah-clan-columns" style={wide?{gridTemplateColumns:`repeat(${Math.min(item.sections.length,4)},minmax(0,1fr))`}:undefined}>
         {item.sections.map(s=><section key={s.title} className="ah-clan-section">
          {s.title&&<div className="ah-clan-section-heading">{s.icon&&<i className={'fa-solid '+s.icon} aria-hidden="true"/>}<div><p>{s.title}</p>{s.subtitle&&<small>{s.subtitle}</small>}</div></div>}
@@ -46,8 +46,9 @@ export function Header({navigation=[],logo,configured=false,hordeMenu=''}:{navig
   </Container>
   {open&&<nav id="ah-mobile-nav" className="ah-clan-mobile" aria-label="Menu mobile" onKeyDown={e=>{if(e.key==='Escape'){close();e.currentTarget.closest('header')?.querySelector<HTMLButtonElement>('.ah-clan-mobile-toggle')?.focus()}}}>
    {items.map((item,k)=>item.group?<div key={item.title} className="ah-clan-mobile-group">
-    <button type="button" className="ah-clan-mobile-summary" aria-expanded={mobileGroup===item.title} aria-controls={'ah-mobile-group-'+k} onClick={()=>setMobileGroup(g=>g===item.title?'':item.title)}><span>{item.title}{item.subtitle&&<small>{item.subtitle}</small>}</span>{chevron}</button>
+    <button type="button" className="ah-clan-mobile-summary" aria-expanded={mobileGroup===item.title} aria-controls={'ah-mobile-group-'+k} onClick={()=>setMobileGroup(g=>g===item.title?'':item.title)}><span>{item.title}</span>{chevron}</button>
     {mobileGroup===item.title&&<div id={'ah-mobile-group-'+k} className="ah-clan-mobile-content">
+     {item.subtitle&&<div className="ah-clan-section-heading"><i className="fa-solid fa-newspaper" aria-hidden="true"/><div><p>{item.subtitle}</p></div></div>}
      {item.primaryHref&&<Link className="ah-clan-overview" href={safeLink(item.primaryHref)} onClick={close}>Toutes les équipes et activités <i className="fa-solid fa-arrow-right" aria-hidden="true"/></Link>}
      {item.sections.map(s=>item.sections.length>1?<details key={s.title} className="ah-clan-mobile-section">
       <summary>{s.icon&&<i className={'fa-solid '+s.icon} aria-hidden="true"/>}<span>{s.title}{s.subtitle&&<small>{s.subtitle}</small>}</span>{chevron}</summary>

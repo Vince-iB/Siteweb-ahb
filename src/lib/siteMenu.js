@@ -5,13 +5,13 @@
 const grouped=(group,rows)=>rows.map(x=>({title:x.split('|')[0],href:x.split('|')[1],group}));
 
 /** @type {NavLink[]} */
-export const defaultMenu=[...['Projet club|/projet-club','Organigramme|/organigramme','Installations|/installations','Conventions sportives|/conventions','Un club engagé|/un-club-engage','Nos labels|/labels','Contact|/contact'].map(x=>({title:x.split('|')[0],href:x.split('|')[1],group:'Le club'})),...grouped('La Tanière',['L’arbre des années|/taniere','Les grandes histoires|/taniere#histoires','Avis de recherche|/taniere#avis-de-recherche','Devinez l’année|/taniere#devinez','Le mur des anciens|/taniere#mur-des-anciens']),...grouped('Équipes & activités',['Toutes les équipes|/equipes','AH’KADÉMIE|/ahkademie','Seniors|/seniors','Loisirs|/loisirs','Beach Handball|/beach-hand','Entraînements|/entrainements','Stages|/stages-performance']),...grouped('Matchs & résultats',['Calendrier|/matchs','Résultats|/matchs?mode=resultats','Classements & stats|/equipes?vue=classement']),...grouped('La Horde',['Supporters|/supporters','Carte des déplacements|/la-horde','Le Grand Voyage|/la-horde/grand-voyage']),...grouped('Actualités',['Toutes les actualités|/actualites','Vie du club|/actualites?categorie=Vie%20du%20club','Paroles de coach|/actualites?categorie=Parole%20du%20coach','Revue de presse|/actualites?categorie=Article%20de%20presse']),...grouped('Partenaires',['Tous nos partenaires|/partenaires','Partenaires institutionnels|/partenaires?vue=institutionnels','Partenaires solidaires|/partenaires?vue=solidaires','Carte des partenaires|/partenaires?vue=carte']),{title:'Rejoindre le club',href:'/rejoindre'}];
+export const defaultMenu=[...['Projet club|/projet-club','Organigramme|/organigramme','Installations|/installations','Conventions sportives|/conventions','Un club engagé|/un-club-engage','Nos labels|/labels','Contact|/contact'].map(x=>({title:x.split('|')[0],href:x.split('|')[1],group:'Le club'})),...grouped('La Tanière',['L’arbre des années|/taniere','Les grandes histoires|/taniere#histoires','Avis de recherche|/taniere#avis-de-recherche','Devinez l’année|/taniere#devinez','Le mur des anciens|/taniere#mur-des-anciens']),...grouped('Équipes & activités',['Toutes les équipes|/equipes','AH’KADÉMIE|/ahkademie','Seniors|/seniors','Loisirs|/loisirs','Beach Handball|/beach-hand','Spécifique Gardien|/activites/specifique-gardien','Entraînements|/entrainements','Stages|/stages-performance']),...grouped('Matchs & résultats',['Calendrier|/matchs','Résultats|/matchs?mode=resultats','Classements & stats|/equipes?vue=classement']),...grouped('La Horde',['Supporters|/supporters','Carte des déplacements|/la-horde','Le Grand Voyage|/la-horde/grand-voyage']),...grouped('Actualités',['Toutes les actualités|/actualites','Vie du club|/actualites?categorie=Vie%20du%20club','Paroles de coach|/actualites?categorie=Parole%20du%20coach','Revue de presse|/actualites?categorie=Article%20de%20presse']),...grouped('Partenaires',['Tous nos partenaires|/partenaires','Partenaires institutionnels|/partenaires?vue=institutionnels','Partenaires solidaires|/partenaires?vue=solidaires','Carte des partenaires|/partenaires?vue=carte']),{title:'Rejoindre le club',href:'/rejoindre'}];
 
 /** @typedef {{title:string,subtitle?:string,icon?:string,links:NavLink[]}} MenuSection */
 /** @typedef {{title:string,subtitle?:string,primaryHref?:string,links:NavLink[],sections:MenuSection[],group:boolean}} PublicMenuItem */
 function legacyMenu({navigation=[],configured=false,hordeMenu=''}={}){
  const legacy={'/projet-club':'Le club','/projet-club#histoire':'Le club','/organigramme':'Le club','/installations':'Le club','/un-club-engage':'Le club','/stages-performance':'Équipes & activités','/ahkademie':'Équipes & activités','/seniors':'Équipes & activités','/loisirs':'Équipes & activités','/beach-hand':'Équipes & activités','/entrainements':'Équipes & activités','/matchs':'Matchs & résultats','/paroles-coachs':''};
- const fallback=(!configured&&navigation.length)?[...navigation,...defaultMenu.filter(n=>['/projet-club#histoire','/entrainements','/organigramme','/installations','/matchs?mode=resultats','/stages-performance','/un-club-engage','/equipes','/equipes?vue=classement','/conventions','/la-horde','/la-horde/grand-voyage','/taniere','/contact','/rejoindre'].includes(n.href)&&!navigation.some(x=>x.href===n.href))]:navigation;
+ const fallback=(!configured&&navigation.length)?[...navigation,...defaultMenu.filter(n=>['/projet-club#histoire','/entrainements','/organigramme','/installations','/matchs?mode=resultats','/stages-performance','/un-club-engage','/equipes','/equipes?vue=classement','/activites/specifique-gardien','/conventions','/la-horde','/la-horde/grand-voyage','/taniere','/contact','/rejoindre'].includes(n.href)&&!navigation.some(x=>x.href===n.href))]:navigation;
  const source=(fallback.length||configured?fallback:defaultMenu);
  const revised=source.filter(n=>n.href!=='/projet-club#histoire').map(n=>n.href==='/stages-performance'&&n.title==='Stages Performance'?{...n,title:'Stages'}:n.href==='/partenaires'?{...n,title:'Tous nos partenaires',group:'Partenaires'}:n.href.includes('categorie=Parole')?{...n,title:'Paroles de coach'}:n);
  if(!revised.some(n=>n.href==='/un-club-engage'))revised.push({title:'Un club engagé',href:'/un-club-engage',group:'Le club'});
@@ -26,12 +26,13 @@ function legacyMenu({navigation=[],configured=false,hordeMenu=''}={}){
 }
 
 
-const order=['Le club','La Meute','En Piste','Le Clan','Actualités'];
-const descriptions={'En Piste':'Matchs & résultats','Actualités':'L’écho du Clan'};
-const groupAliases={'Le club':'Le club','La Meute':'La Meute','Équipes & activités':'La Meute','Matchs & résultats':'En Piste','En Piste':'En Piste','La Horde':'Le Clan','La Tanière':'Le Clan','Partenaires':'Le Clan','Le Clan':'Le Clan','Actualités':'Actualités'};
+const order=['Le club','La Meute','Le Clan','Matchs et Résultats','Actualités'];
+const descriptions={'Actualités':'L’écho du Clan'};
+const menuLabels={'/seniors':'Les seniors','/loisirs':'Les loisirs','/beach-hand':'Le Beach Handball','/activites/specifique-gardien':'Spécifique Gardien','/entrainements':'Les entraînements','/stages-performance':'Nos stages'};
+const groupAliases={'Le club':'Le club','La Meute':'La Meute','Équipes & activités':'La Meute','Matchs & résultats':'Matchs et Résultats','En Piste':'Matchs et Résultats','Matchs et Résultats':'Matchs et Résultats','La Horde':'Le Clan','La Tanière':'Le Clan','Partenaires':'Le Clan','Le Clan':'Le Clan','Actualités':'Actualités'};
 const sectionOrder={
  'La Meute':[
-  ['academy','AH’KADÉMIE','La relève','fa-graduation-cap'],
+  ['academy','AH’Kadémie','La relève','fa-graduation-cap'],
   ['senior','Seniors','La compétition','fa-people-group'],
   ['other','Le handball autrement','','fa-person-running'],
   ['training','Entraînement et perfectionnement','','fa-calendar-days'],
@@ -50,9 +51,9 @@ const academyLinks=[
 const route=(href)=>href.split(/[?#]/)[0];
 const routeGroup=(href,group)=>{
  const p=route(href);
- if(p==='/equipes'&&href.includes('vue=classement'))return 'En Piste';
+ if(p==='/equipes'&&href.includes('vue=classement'))return 'Matchs et Résultats';
  if(['/equipes','/ahkademie','/seniors','/loisirs','/beach-hand','/entrainements','/stages-performance','/activites'].some(x=>p===x||p.startsWith(x+'/')))return 'La Meute';
- if(p==='/matchs'||p.startsWith('/matchs/'))return 'En Piste';
+ if(p==='/matchs'||p.startsWith('/matchs/'))return 'Matchs et Résultats';
  if(['/supporters','/la-horde','/taniere','/partenaires'].some(x=>p===x||p.startsWith(x+'/')))return 'Le Clan';
  if(['/actualites','/paroles-coachs'].some(x=>p===x||p.startsWith(x+'/')))return 'Actualités';
  if(['/projet-club','/organigramme','/installations','/conventions','/un-club-engage','/labels'].includes(p))return 'Le club';
@@ -63,7 +64,7 @@ const sectionKey=(href,group)=>{
  if(group==='La Meute'){
   if(p==='/ahkademie')return 'academy';
   if(p==='/seniors')return 'senior';
-  if(['/loisirs','/beach-hand','/activites'].includes(p))return 'other';
+  if(['/loisirs','/beach-hand','/activites'].includes(p)||p.startsWith('/activites/'))return 'other';
   if(['/entrainements','/stages-performance'].includes(p))return 'training';
  }
  if(group==='Le Clan'){
@@ -90,7 +91,7 @@ export function siteMenu(options={}){
   if(n.href==='/contact')continue; // Contact reste dans le pied de page et la page Rejoindre.
   if(n.href==='/rejoindre'){join={...n,title:'Nous rejoindre',group:''};continue;}
   const title=routeGroup(n.href,n.group);
-  groups.get(title).push({...n,group:title});
+  groups.get(title).push({...n,title:menuLabels[n.href]||n.title,group:title});
  }
  /** @type {PublicMenuItem[]} */
  const items=[];
