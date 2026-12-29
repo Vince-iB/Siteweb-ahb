@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
+import {PageAnchors} from '@/components/site/PageAnchors';
 import {getHorde,hordeUrl} from '@/lib/horde';
 import {getSite} from '@/lib/site';
 import {parisDay,parisClock} from '@/lib/homePulse';
@@ -13,6 +14,7 @@ export default async function SupportersPage(){
  const date=(v:string)=>new Date(v+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Paris'});
  return <main id="main-content" className="horde-page">
  <div className="horde-hero"><div className="horde-hero-inner"><div className="horde-hero-copy"><h1>{hero.title}</h1><p className="horde-slogan">{hero.subtitle}</p>{hero.body&&<p className="horde-text">{hero.body}</p>}{hordeUrl(hero.link_url)&&hero.link_label&&<Link className="horde-button" href={hordeUrl(hero.link_url)}>{hero.link_label}</Link>}</div>{hordeUrl(hero.image_url)&&<img className="horde-mark" src={hordeUrl(hero.image_url)} alt="Identité visuelle de La Horde" fetchPriority="high"/>}</div></div>
+ <PageAnchors anchors={sections.map(s=>({id:s.id,label:s.title}))}/>
  <div className="horde-content">{sections.map(s=><section key={s.id} id={s.id} className={'horde-section horde-'+s.id}><div className="horde-section-copy"><h2>{s.title}</h2>{s.subtitle&&<p className="horde-subtitle">{s.subtitle}</p>}{s.body&&<p className="horde-text">{s.body}</p>}{hordeUrl(s.link_url)&&s.link_label&&<Link className="horde-button" href={hordeUrl(s.link_url)}>{s.link_label} <span aria-hidden="true">→</span></Link>}</div>{hordeUrl(s.image_url)&&<img className="horde-section-image" src={hordeUrl(s.image_url)} alt={s.title} loading="lazy"/>}{s.id==='tribunes'&&matches.length>0&&<div className="horde-fixtures">{matches.map(m=><article key={m.id}><time dateTime={m.match_date||undefined}>{date(m.match_date!)} {m.match_time?.slice(0,5)}</time><strong>{m.home_name} – {m.away_name}</strong><small>{data?.teams.find(t=>t.id===m.team_id)?.name}{m.venue?' · '+m.venue:''}</small></article>)}</div>}{s.gallery?.some(hordeUrl)&&<div className="horde-gallery">{s.gallery.filter(hordeUrl).map((src,i)=><a key={i} href={hordeUrl(src)} target="_blank" rel="noreferrer" aria-label={s.title+' – image '+(i+1)}><img src={hordeUrl(src)} alt={s.title+' – image '+(i+1)} loading="lazy"/></a>)}</div>}</section>)}</div>
  </main>
 }

@@ -6,8 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { DotPattern } from "@/components/ui/DotPattern";
-import { Watermark } from "@/components/ui/Watermark";
+import {IvoryCard} from '@/components/ui/IvoryCard';
 import { TeamCard } from "@/components/team/TeamCard";
 import {getSite,teamItems,isSenior,pageOf,safeImage} from "@/lib/site";
 
@@ -22,25 +21,22 @@ export async function generateMetadata():Promise<Metadata>{const page=pageOf(awa
 
 export default async function SeniorsPage() {const data=await getSite('directory');const seniorsTeams=teamItems(data.teams.filter(isSenior));const page=pageOf(data,"seniors");
   return (
-    <VisualPage slug="seniors" page={page} hero={<SeniorsVisualHero count={seniorsTeams.length}/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
-        <Watermark word="SENIORS" />
-        <DotPattern />
-
-        <Container className="relative">
+    <VisualPage slug="seniors" page={page} hero={<SeniorsVisualHero count={seniorsTeams.length}/>} slots={{'native-1':(<div className="ah-premium-body">
+        <Container><IvoryCard title="Nos équipes">
           <p className="font-subtitle text-xl sm:text-2xl text-club-gold italic font-semibold max-w-2xl">
             <NativeText field="seniorsText">Ici, on ne joue pas juste pour gagner — on joue pour faire vibrer Avignon.</NativeText>
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
             {!seniorsTeams.length&&<p>Aucune équipe senior disponible.</p>}{seniorsTeams.map((team, i) => (
               <Reveal key={team.slug} delay={i * 0.06}>
                 <TeamCard team={team} size="lg" badge={false} />
               </Reveal>
             ))}
           </div>
-        </Container>
+        </IvoryCard></Container>
       </div>),
-'native-2':(<section className="stripes-dark relative overflow-hidden py-20 sm:py-24">
+'native-2':(<section className="ah-premium-cta">
         <Container className="relative text-center max-w-2xl">
           <p className="font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase">Envie de jouer ?</p>
           <h2 className="font-display text-4xl sm:text-5xl text-white mt-3"><NativeText field="seniorsCtaTitle">REJOIGNEZ UNE ÉQUIPE</NativeText></h2>

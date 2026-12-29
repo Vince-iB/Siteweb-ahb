@@ -38,7 +38,7 @@ export function SectionTitle({
           {visualEyebrow?<NativeText field={visualEyebrow}>{eyebrow}</NativeText>:eyebrow}
         </p>
       )}
-      <h2 className={`font-display text-5xl sm:text-6xl tracking-wide ${titleColor} mt-1`}>{visualTitle?<NativeText field={visualTitle}>{title}</NativeText>:title}</h2>
+      <h2 className={`ah-section-title font-display text-5xl sm:text-6xl tracking-wide ${titleColor} mt-1`}>{visualTitle?<NativeText field={visualTitle}>{title}</NativeText>:title}</h2>
       {subtitle && (
         <p className={`font-subtitle text-xl sm:text-2xl ${textColor} mt-2`}>{subtitle}</p>
       )}

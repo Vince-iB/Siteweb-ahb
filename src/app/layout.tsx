@@ -12,6 +12,7 @@ import "./loading.css";
 import {getHorde} from "@/lib/horde";
 import "./supporters/horde.css";
 import "./refonte-111.css";
+import "./premium.css";
 
 const bebasNeue = Bebas_Neue({
   variable: "--font-display",

@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.11.0 | 29/12 | Aspect premium de l’accueil étendu à tout le site, bandeaux des pages abaissés, liens vers les parties de chaque page |
 | 1.10.3 | 29/12 | Fiche équipe : couleur du titre « Résultats à confirmer » |
 | 1.10.2 | 29/12 | Fiche équipe : titre « Résultats à confirmer » lisible sur fond sombre |
 | 1.10.1 | 29/12 | Audit éditorial : matchs passés sans résultat mis à part, une seule règle de catégories (U11-U13 Éclaireurs, U15-U18 Chasseurs), fin de la promesse de réponse sous 48 h, textes et vocabulaire harmonisés |

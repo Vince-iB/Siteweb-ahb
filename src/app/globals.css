@@ -685,10 +685,6 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 }
 
 /* Conventions sportives — a dedicated institutional presentation, scoped to this page. */
-.ah-conventions-page {background-color:#edf1f7}
-.ah-conventions-intro article {max-width:64rem;border-left:3px solid var(--color-club-yellow);padding-left:clamp(16px,3vw,34px)}
-.ah-conventions-intro article>div {margin-top:0;font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.75;color:#1c3150}
-.ah-convention-section {padding-block:clamp(12px,2.2vw,26px) clamp(48px,6vw,80px)}
 .ah-convention-list {display:grid;gap:clamp(24px,4vw,48px)}
 .ah-convention-card {min-width:0;position:relative;overflow:hidden;padding:clamp(21px,4vw,42px);color:#f3f6fc;background:radial-gradient(ellipse at 92% 5%,#263d63 0%,transparent 55%),linear-gradient(135deg,#10264b 0%,#0b1936 65%,#08152d);border-top:3px solid var(--color-club-yellow);clip-path:polygon(0 16px,16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
 .ah-convention-header{padding-bottom:clamp(15px,2vw,22px);margin-bottom:clamp(18px,2.8vw,30px);border-bottom:1px solid #ffffff25}

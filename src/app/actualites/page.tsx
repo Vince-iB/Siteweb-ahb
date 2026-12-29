@@ -3,8 +3,7 @@ import {VisualPage} from '@/components/site/VisualPage';
 import {ActualitesVisualHero} from '@/components/site/OriginalVisualHeroes';
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { DotPattern } from "@/components/ui/DotPattern";
-import { Watermark } from "@/components/ui/Watermark";
+import {IvoryCard} from '@/components/ui/IvoryCard';
 import {getSite,pageOf} from "@/lib/site";
 
 const defaultMetadata: Metadata = {
@@ -19,13 +18,10 @@ export async function generateMetadata():Promise<Metadata>{const page=pageOf(awa
 
 export default async function ActualitesPage({searchParams}:{searchParams:Promise<{categorie?:string}>}) {const [data,query]=await Promise.all([getSite('editorial'),searchParams]);const category=typeof query.categorie==='string'?query.categorie:'';const page=pageOf(data,"actualites");
   return (
-    <VisualPage slug="actualites" page={page} hero={<ActualitesVisualHero/>} slots={{'native-1':(<div className="ah-editorial-surface relative overflow-hidden py-20 sm:py-28">
-        <Watermark word="ACTUS" />
-        <DotPattern />
-
-        <Container className="relative">
+    <VisualPage slug="actualites" page={page} hero={<ActualitesVisualHero/>} slots={{'native-1':(<div className="ah-editorial-surface ah-premium-body">
+        <Container><IvoryCard>
           <EditorialNews key={category} initialCategory={category} posts={data.posts} teams={data.teams} quotes={data.quotes}/>
-        </Container>
+        </IvoryCard></Container>
       </div>)}}/>
   );
 }

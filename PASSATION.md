@@ -44,6 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
+| Aspect premium, bandeaux bas et sous-liens de page | Claude | `premium-pages` | v1.11.0, version d’essai. **Ne pas publier sans l’accord de Vince.** Suite prévue : bande page précédente / en cours / suivante, après validation de l’ordre du menu (`menu-source`) |
 | Audit éditorial du 29/12 | Claude | `claude/audit-francis` | v1.10.1, à la demande de Vince. Catégorie affichée : `publicCategory()` (`src/lib/academyStage.js`), jamais le groupe de la Régie. Matchs passés sans résultat : `unsettledMatches()`. Aucun SQL de structure ; textes modifiés en base |
 | Bilan des partenaires : articles liés, logos vus sur la carte et la carte restauration | Claude | `claude/bilan-partenaire` (site **et** Régie) | En production (v1.10.0), demandé en ligne par Vince le 29/12. SQL `V0.46.0_BILAN_PARTENAIRE.sql` (dépôt de la Régie) appliquée avant la publication |
 | Bande des partenaires sur les pages d’équipes et de matchs | Claude | `claude/bande-sponsors` (site **et** Régie) | En production (v1.9.0), avec l’accord de Vince le 29/12. SQL `V0.45.0_SPONSORS_BANDE.sql` (dépôt de la Régie) appliquée le 29/12 |
@@ -146,6 +147,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 29/12/2026 | Claude | v1.11.0 sur la branche `premium-pages`, non publiée : `premium.css`, `PageBanner`, `PageAnchors` et `IvoryCard` communs à toutes les pages. 219 tests réussis, compilation réussie, pages et sous-liens vérifiés en 1440 et 390 px. Aperçu du studio non essayé. Aucun SQL. |
 | 29/12/2026 | Claude | v1.10.1 : corrections issues de l’audit éditorial (matchs passés, catégories, textes, vocabulaire). Aucun SQL de structure. |
 | 29/12/2026 | Claude | v1.10.0 : articles liés aux partenaires, logos vus sur la carte et la carte restauration. Comptage vérifié dans un navigateur avec une base fictive. |
 | 29/12/2026 | Claude | v1.9.0 sur branche : bande des partenaires en bas des pages d’équipes et de matchs. Vues et clics essayés dans un navigateur avec une base fictive. SQL appliqué, publiée après accord. |

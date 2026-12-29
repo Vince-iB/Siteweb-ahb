@@ -5,6 +5,7 @@ import {getSite,safeImage,isSenior} from '@/lib/site';
 import {academyStage} from '@/lib/academyStage';
 import {ahKademieStages} from '@/data/ahkademie';
 import {Container} from '@/components/ui/Container';
+import {PageBanner} from '@/components/site/PageBanner';
 import {TeamDirectory} from '@/components/site/TeamDirectory';
 export const metadata:Metadata={title:'Équipes et activités',alternates:{canonical:'/equipes'}};
 export default async function TeamsPage({searchParams}:{searchParams:Promise<{vue?:string}>}){
@@ -23,5 +24,7 @@ export default async function TeamsPage({searchParams}:{searchParams:Promise<{vu
   if(!rows.some(t=>/baby/i.test(t.name)))rows.push({id:'louveteaux',name:'Babyhand',category:'Les Louveteaux',convention:'',activity:true,image:'',badge:'/images/logo-louvetaux.png',href:'/ahkademie#louveteaux'});
   if(!rows.some(t=>t.href==='/beach-hand'))rows.push({id:'beach',name:'Beach Handball',category:'Les autres activités',convention:'',activity:true,image:'',badge:'/images/logo-cat-beachhand.png',href:'/beach-hand'});
  }
- return <main id="main-content" className="ah-match-page ah-directory-page"><Container className="py-6 sm:py-8 space-y-5"><header className="ah-team-head ah-compact-page-head clip-corner"><div><h1>{sport?'Classements & statistiques':'Équipes & activités'}</h1></div><div className="ah-page-actions"><Link className="ah-action" href={sport?'/equipes':'/equipes?vue=classement'}>{sport?'Toutes les équipes':'Classements & stats'}</Link><Link className="ah-action ah-action-outline" href="/entrainements">Entraînements</Link></div></header><TeamDirectory rows={rows} sport={sport}/></Container></main>;
+ const has=(...names:string[])=>rows.some(r=>names.includes(r.category));
+ const anchors=[...(has('Seniors')?[{id:'seniors',label:'Seniors'}]:[]),...(has('Les Chasseurs','Les Éclaireurs','Les Louveteaux')?[{id:'ahkademie',label:'AH’KADÉMIE'}]:[]),...(has('Les autres activités')?[{id:'autrement',label:'Le handball autrement'}]:[])];
+ return <main id="main-content" className="ah-match-page ah-directory-page ah-premium"><PageBanner title={sport?'Classements & statistiques':'Équipes & activités'} intro={sport?undefined:'Du BabyHand aux seniors, trouvez votre équipe.'} image="/images/slider3.jpg" anchors={anchors} aside={<div className="ah-page-actions"><Link className="ah-action" href={sport?'/equipes':'/equipes?vue=classement'}>{sport?'Toutes les équipes':'Classements & stats'}</Link><Link className="ah-action ah-action-outline" href="/entrainements">Entraînements</Link></div>}/><Container className="ah-premium-body space-y-5"><TeamDirectory rows={rows} sport={sport}/></Container></main>;
 }

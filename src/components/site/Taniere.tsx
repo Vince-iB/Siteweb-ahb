@@ -20,7 +20,7 @@ async function send(body:FormData){
  const r=await fetch('/api/taniere',{method:'POST',body});
  if(!r.ok)throw Error(((await r.json().catch(()=>null)) as {error?:string}|null)?.error||'Envoi impossible pour le moment.');
 }
-export function Taniere({milestones,photos,events,open,now,first,intro,recits,videos}:{intro:string;recits:PageContent['recits'];videos:PageContent['videos'];milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number;first?:string}){
+export function Taniere({milestones,photos,events,open,now,first,recits,videos}:{recits:PageContent['recits'];videos:PageContent['videos'];milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number;first?:string}){
  const rows=useMemo(()=>timeline(milestones,frames(photos,events)) as Row[],[milestones,photos,events]);
  const steps=paws(rows,now),lit=steps.filter(p=>p.photos).length;
  const addRef=useRef<HTMLDialogElement>(null),viewRef=useRef<HTMLDialogElement>(null),fileRef=useRef<HTMLInputElement>(null);
@@ -69,11 +69,9 @@ export function Taniere({milestones,photos,events,open,now,first,intro,recits,vi
   catch(x){setNote(x instanceof Error?x.message:'Envoi interrompu.')}finally{setBusy('')}
  }
  return <section className="ah-taniere">
-  <div className="ah-den"><header><div><h1>La Tanière</h1>{intro&&<p>{intro}</p>}
-  {open&&<button type="button" className="ah-action" onClick={()=>add()}>Ajouter des photos</button>}</div>
-  {/* eslint-disable-next-line @next/next/no-img-element */}
-  <img src="/images/staff-avatars/h1.webp" alt="" width={220} height={220}/></header>
+  <div className="ah-den"><header>
   <p className="ah-den-count"><b>{lit}</b> {lit>1?'années ont':'année a'} retrouvé {lit>1?'leurs':'ses'} photos, sur {steps.length}</p>
+  {open&&<button type="button" className="ah-action" onClick={()=>add()}>Ajouter des photos</button>}</header>
   <ol className="ah-paws" aria-label={`Les années du club depuis ${START}`}>{steps.map(p=><li key={p.year}>{p.state==='empty'&&!open?<span data-state="empty"><Patte/>{p.year}</span>:<button type="button" data-state={p.state} aria-label={`${p.year}, ${p.photos?`${p.photos} photo${s(p.photos)}`:p.state==='known'?'une histoire, pas encore de photo':'rien encore, ajouter une photo'}`} onClick={()=>p.state==='empty'?add({year:String(p.year)}):document.getElementById('annee-'+p.year)?.scrollIntoView({block:'start'})}><Patte/>{p.year}</button>}</li>)}</ol>
   <p className="ah-paws-key"><span data-state="photo"><Patte/>photo retrouvée</span><span data-state="known"><Patte/>histoire connue, photo cherchée</span><span data-state="empty"><Patte/>tout reste à raconter</span></p></div>
   <ol className="ah-tree">{rows.map(r=>{const n=photoCount(r),told=recits.filter(x=>x.when===String(r.year)),seen=videos.filter(v=>v.year===r.year),full=n+told.length+seen.length>0;return <li key={r.year}>

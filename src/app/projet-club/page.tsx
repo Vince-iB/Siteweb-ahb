@@ -9,8 +9,7 @@ import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Reveal } from "@/components/ui/Reveal";
-import { DotPattern } from "@/components/ui/DotPattern";
-import { Watermark } from "@/components/ui/Watermark";
+import {IvoryCard} from '@/components/ui/IvoryCard';
 import { clubHistory } from "@/data/club";
 import Link from 'next/link';
 import {getTanierePage} from '@/lib/taniereData';
@@ -27,21 +26,11 @@ const defaultMetadata: Metadata = {
 export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite('club'),"projet-club");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
 
 
-const QUICK_LINKS = [
-  { href: "#histoire", label: "Histoire" },
-  { href: "#projet-technique", label: "Projet technique" },
-  { href: "#staff", label: "Le staff" },
-  { href: "#installations", label: "Installations" },
-];
-
 export default async function ProjetClubPage() {const [data,taniere]=await Promise.all([getSite('club'),getTanierePage()]);const page=pageOf(data,"projet-club");const ffhbLabels=data.labels;const history=data.settings.historyMilestones??clubHistory;const technical=data.settings.technicalSections;
   return (
-    <VisualPage slug="projet-club" page={page} hero={<ProjetClubVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
-        <Watermark word="CLUB" />
-        <DotPattern />
-
-        <Container className="relative space-y-24 sm:space-y-32">
-          <div id="histoire" className="scroll-mt-24">
+    <VisualPage slug="projet-club" page={page} hero={<ProjetClubVisualHero/>} slots={{'native-1':(<div className="ah-premium-body">
+        <Container className="ah-premium-stack">
+          <IvoryCard id="histoire">
             <SectionTitle visualTitle="historyTitle" eyebrow="Depuis 1971" title="HISTOIRE & PALMARÈS" align="left" />
 
             <div className="ah-project-history mt-8">
@@ -61,9 +50,9 @@ export default async function ProjetClubPage() {const [data,taniere]=await Promi
                 </p><ProjectGallery fallback={data.settings.historyGallery}/><p className="mt-4"><Link className="ah-action" href="/taniere">La Tanière : notre histoire en photos</Link></p>
               </Reveal>
             </div>
-          </div>
+          </IvoryCard>
 
-          <div id="projet-technique" className="scroll-mt-24 ah-project-technical">
+          <IvoryCard id="projet-technique" className="ah-project-technical">
             <SectionTitle visualTitle="projectTitle"
               eyebrow="Formation · Excellence · Engagement"
               title="NOTRE PROJET TECHNIQUE"
@@ -139,10 +128,10 @@ export default async function ProjetClubPage() {const [data,taniere]=await Promi
                 <span>COMPLÉMENTARITÉ</span>
               </p>
             </Reveal>
-          </div>
+          </IvoryCard>
         </Container>
       </div>),
-'native-2':(<section id="staff" className="stripes-dark relative overflow-hidden py-20 sm:py-28 scroll-mt-24">
+'native-2':(<section id="staff" className="ah-premium-body">
         <Container className="relative">
           <SectionTitle visualTitle="staffTitle" visualText="staffText"
             eyebrow="Engagement · Expertise · Transmission"
@@ -155,15 +144,14 @@ export default async function ProjetClubPage() {const [data,taniere]=await Promi
           <div className="mt-8"><CoachGroups data={clubLifeData(data)} dark staff/><Link href="/organigramme" className="ah-action mt-6">Voir l’organigramme du club</Link></div>
         </Container>
       </section>),
-'native-3':(<div id="installations" className="relative overflow-hidden py-20 sm:py-28 scroll-mt-24">
-        <DotPattern />
-        <Container className="relative">
+'native-3':(<div id="installations" className="ah-premium-body">
+        <Container><IvoryCard>
           <SectionTitle visualTitle="facilitiesTitle" eyebrow="Nos terrains" title="LES INSTALLATIONS" />
 
           <div className="mt-6"><Link href="/installations" className="ah-gold-link">Découvrir nos gymnases</Link></div>
-        </Container>
+        </IvoryCard></Container>
       </div>),
-'native-4':(<section className="relative overflow-hidden py-20 sm:py-28">
+'native-4':(<section className="ah-premium-cta relative overflow-hidden">
         <div className="absolute inset-0">
           <Image src="/images/fond2.png" alt="" aria-hidden fill sizes="100vw" className="object-cover" />
           <div

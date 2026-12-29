@@ -70,7 +70,6 @@ export function GrandVoyage({data}:{data:VoyageData}){
  const week=weeks[pos],before=week?week.total-week.km:0,at=stage(goal,before),rest=week?.trips.slice(5)||[];
  const caption=week?`${week.future?'À venir, week-end':'Week-end'} du ${label(week.sat)}`:'';
  return <section className="ah-horde ah-voyage">
-  <header><small>AVIGNON HANDBALL  /  LA HORDE</small><h1>Le Grand Voyage de la Horde</h1></header>
   <p className="ah-voyage-lead">Chaque fois qu’une de nos équipes part jouer, ses kilomètres aller-retour s’ajoutent au compteur du club et la meute avance. Des plus jeunes aux seniors, elle va d’Avignon à Sydney en passant par les villes olympiques du handball.</p>
   <div className="ah-voyage-map"><svg ref={svgRef} viewBox="100 0 400 240" role="img" aria-label={`Carte du voyage : la meute a passé ${at.here.name}`}>
    <use className="ah-voyage-land" href="/voyage/monde.svg#terres"/>

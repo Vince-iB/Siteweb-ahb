@@ -1,0 +1,84 @@
+/* Aspect premium commun : fond bleu nuit, cadres ivoire et or, rubans. Reprend le bloc AH'Week-end de l'accueil. */
+:root{--ah-night:radial-gradient(ellipse 90% 900px at 54% 0,#223d63 0%,#101f37 60%,#0b1930 100%);--ah-gold-edge:linear-gradient(135deg,#d9b364,#f2d89a 48%,#ac8540);--ah-ivory:linear-gradient(135deg,#f3e7cf,#e9d5af)}
+.ah-premium{flex:1;background:var(--ah-night) #0b1930;color:#fff5e0}
+.ah-premium [id]{scroll-margin-top:150px}
+
+/* Bandeau : bas, photo visible à droite, titre sur une ligne. */
+.ah-banner{position:relative;isolation:isolate;overflow:hidden;background:#0b1930;border-bottom:2px solid #d8b15e}
+.ah-banner>img{z-index:-2}
+.ah-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b1930f5 0%,#0f2240e0 45%,#12294a80 100%)}
+.ah-banner-inner{display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,4vw,56px);min-height:190px;padding-block:22px 24px}
+.ah-banner-copy{min-width:0}
+.ah-banner-eyebrow{display:flex;align-items:center;gap:10px;font:600 .82rem/1.2 var(--font-subtitle),sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f0c76e}
+.ah-banner-eyebrow::before{content:"";width:3px;height:15px;background:#d8b15e}
+.ah-banner h1{margin-top:8px;font:400 clamp(2.5rem,5vw,4rem)/1 var(--font-display),sans-serif;text-transform:uppercase;color:#fff;overflow-wrap:break-word}
+.ah-banner h1 span:not(.ah-studio-editable){color:#f0be4f}
+.ah-banner-intro{margin-top:10px;max-width:72ch;font-size:clamp(.93rem,1.2vw,1.02rem);line-height:1.5;color:#e3eaf5}
+.ah-banner-aside{flex:none}
+.ah-banner-compact .ah-banner-inner{min-height:0;padding-block:18px}
+.ah-banner-compact h1{margin:0;font-size:clamp(2.1rem,4vw,3rem)}
+.ah-banner-mascot{width:clamp(96px,12vw,150px);height:auto}
+.ah-banner-seal{display:flex;align-items:center;gap:16px;font-size:.86rem;line-height:1.3;color:#e3eaf5}
+.ah-banner-seal img{width:118px;height:auto}
+.ah-banner-seal p{max-width:9em}
+.ah-banner-seal strong{display:block;font:400 2.5rem/1 var(--font-display),sans-serif;color:#f0be4f}
+
+/* Liens vers les parties de la page. */
+.ah-anchors{position:sticky;top:82px;z-index:30;background:#0e1f3a;border-bottom:1px solid #b08a45;box-shadow:0 8px 18px #050d1c66}
+.ah-anchors-row{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-14px}
+.ah-anchors-row::-webkit-scrollbar{display:none}
+.ah-anchors a{flex:none;display:flex;align-items:center;min-height:46px;padding:0 14px;border-bottom:3px solid transparent;font:600 1rem/1 var(--font-subtitle),sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;color:#e8dcc0}
+.ah-anchors a:hover{color:#fff;border-color:#8a7040}
+.ah-anchors a[aria-current]{color:#f7cf72;border-color:#e9bd62}
+.ah-anchors a:focus-visible{outline:2px solid #f0c76e;outline-offset:-4px}
+
+/* Corps de page. */
+.ah-premium-body{padding-block:clamp(24px,3vw,40px) clamp(34px,4.5vw,60px)}
+.ah-premium-body+.ah-premium-body{padding-top:0}
+.ah-premium-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vw,38px)}
+.ah-premium-lead{padding-block:clamp(24px,3vw,38px) 0}
+.ah-premium-lead article{max-width:62rem;padding-left:clamp(14px,2vw,24px);border-left:3px solid #d8b15e;color:#f1ead9;font-size:clamp(1rem,1.3vw,1.1rem);line-height:1.7}
+.ah-premium-cta{padding-block:clamp(38px,5vw,60px);border-top:2px solid #b08a45}
+
+/* Cadre ivoire à onglet, bord or. */
+.ah-ivory{--color-ink:#101d35;--color-ink-muted:#45506a;--color-club-gold:#785319;position:relative;isolation:isolate;min-width:0;padding:clamp(24px,2.4vw,30px) clamp(14px,3vw,38px) clamp(20px,2.8vw,34px);color:#101d35;filter:drop-shadow(0 14px 18px #050d1c66)}
+.ah-ivory::before,.ah-ivory::after{content:"";position:absolute;pointer-events:none;border-radius:20px;clip-path:polygon(0 0,36% 0,39% 15px,100% 15px,100% 100%,0 100%)}
+.ah-ivory::before{inset:0;z-index:-2;background:var(--ah-gold-edge)}
+.ah-ivory::after{inset:2px;z-index:-1;background:var(--ah-ivory)}
+.ah-ribbon,.ah-ivory .ah-section-title{width:fit-content;max-width:100%;margin:0 0 18px;padding:10px clamp(28px,4vw,50px) 9px 15px;border-left:3px solid #b88a39;background:linear-gradient(115deg,#102440,#19375c);clip-path:polygon(0 0,calc(100% - 17px) 0,100% 100%,0 100%);font:400 clamp(1.65rem,3vw,2.5rem)/1.05 var(--font-display),sans-serif;letter-spacing:0;text-transform:uppercase;color:#fff3d4;overflow-wrap:anywhere}
+.ah-ivory .ah-section-title{margin-top:8px}
+
+/* Panneaux existants posés sur l'ivoire. */
+.ah-premium :is(.ah-editorial-surface,.ah-partners-directory,.ah-contact-page){background:none;border:0}
+.ah-ivory.ah-project-technical{background:none;border:0;margin:0}
+.ah-ivory .ah-project-history{margin-top:20px}
+.ah-ivory .drop-shadow-\[0_20px_40px_rgba\(0\,0\,0\,0\.55\)\]{filter:drop-shadow(0 8px 12px #101d3555)}
+.ah-ivory .ah-horde{margin:0;width:100%;max-width:none;background:none!important;border:0;padding:0;box-shadow:none}
+.ah-horde-map-page .ah-horde>header{display:none}
+.ah-ivory>.ah-taniere,.ah-ivory>.ah-histoire{max-width:none}
+.ah-ivory>.ah-histoire>section:first-child{padding-top:0}
+.ah-ivory .ah-den{padding-block:20px;background:linear-gradient(145deg,#172e4a,#0c192c 75%);border:1px solid #b19b69}
+.ah-ivory .ah-den header{display:flex;flex-wrap:wrap;justify-content:space-between}
+.ah-ivory .ah-den-count{margin:0}
+.ah-premium .ah-voyage-back a{color:#fff5e0}
+.ah-premium .ah-engage-feature,.ah-premium .ah-engage-feature:nth-child(even),.ah-premium .ah-engage-labels{background:var(--ah-ivory);border-color:#c9a45c}
+.ah-premium .ah-labels-list{padding-top:0}
+.ah-premium.ah-directory-page{background:var(--ah-night) #0b1930!important}
+
+@media(max-width:800px){
+ .ah-banner-inner{min-height:0;padding-block:18px 20px}
+ .ah-banner::before{background:linear-gradient(90deg,#0b1930f0,#0f2240b8)}
+ .ah-banner-intro{font-size:.92rem}
+ .ah-banner:not(.ah-banner-compact) .ah-banner-inner:has(.ah-page-actions,.ah-banner-seal){flex-direction:column;align-items:flex-start}
+ .ah-banner-seal img{width:74px}
+ .ah-banner-mascot{width:84px}
+ .ah-premium-body>.mx-auto,.ah-premium-body.mx-auto{padding-inline:10px}
+ .ah-ivory{padding:20px 12px 16px}
+ .ah-ivory::before,.ah-ivory::after{border-radius:13px;clip-path:polygon(0 0,46% 0,50% 9px,100% 9px,100% 100%,0 100%)}
+}
+@media(prefers-reduced-motion:no-preference){html:has(.ah-anchors){scroll-behavior:smooth}}
+
+/* Téléphone : le sceau des labels tient sur une ligne, les chiffres longs passent à la ligne. */
+@media(max-width:640px){.ah-banner-seal{gap:10px}.ah-banner-seal img{width:42px}.ah-banner-seal p{display:flex;align-items:baseline;gap:8px;max-width:none}.ah-banner-seal strong{font-size:1.6rem}.ah-premium .ah-engage-stats{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
+/* Page sans contenu complémentaire (mentions légales) : pas de cadre vide. */
+.ah-ivory:empty{display:none}
