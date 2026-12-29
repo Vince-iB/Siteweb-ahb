@@ -1,7 +1,5 @@
 import {ProjectHistory,ProjectGallery,ProjectTechnical} from '@/components/site/ProjectContent';
-import {PhotoGallery} from '@/components/site/PhotoGallery';
 import {NativeText} from "@/components/site/VisualPage";
-import {NativeImage} from "@/components/site/NativeImage";
 import {VisualPage} from '@/components/site/VisualPage';
 import {ProjetClubVisualHero} from '@/components/site/OriginalVisualHeroes';
 import type { Metadata } from "next";
@@ -35,100 +33,32 @@ export default async function ProjetClubPage() {const [data,taniere]=await Promi
 
             <div className="ah-project-history mt-8">
               <ProjectHistory rows={majorDates(taniere.content.dates)} fallback={history}/>
-              <Reveal delay={0.15} className="ah-history-gallery">
-                <div className="clip-corner relative aspect-[4/3] w-full overflow-hidden drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]">
-                  <NativeImage field="historyImage"
-                    src="/images/1-scaled.jpg"
-                    alt="Entrée du gymnase André Gimard, salle historique de l'Avignon Handball"
-                    fill
-                    sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="font-subtitle text-xs uppercase tracking-[0.15em] text-ink-muted mt-3">
-                  <NativeText field="historyCaption">Gymnase André Gimard — notre salle historique</NativeText>
-                </p><ProjectGallery fallback={data.settings.historyGallery}/><p className="mt-4"><Link className="ah-action" href="/taniere">La Tanière : notre histoire en photos</Link></p>
-              </Reveal>
+              <ProjectGallery fallback={data.settings.historyGallery}/>
+              <p className="mt-5"><Link className="ah-action" href="/taniere">La Tanière : notre histoire en photos</Link></p>
             </div>
           </IvoryCard>
 
-          <IvoryCard id="projet-technique" className="ah-project-technical">
+          <section id="projet-technique">
             <SectionTitle visualTitle="projectTitle"
               eyebrow="Formation · Excellence · Engagement"
               title="NOTRE PROJET TECHNIQUE"
               align="left"
+              theme="dark"
             />
+            <ProjectTechnical fallback={technical}/>
 
-            <ProjectTechnical fallback={technical}><div className="grid sm:grid-cols-2 gap-10 mt-12">
-              <Reveal className="relative">
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -top-10 -left-2 font-display text-8xl text-club-blue/[0.08] select-none"
-                >
-                  01
-                </span>
-                <p className="relative font-display uppercase text-2xl text-ink tracking-wide">
-                  Former &amp; Accompagner
-                </p>
-                <p className="relative font-sans text-ink-muted mt-3 leading-relaxed">
-                  Au cœur du projet sportif, la formation du jeune joueur est un axe prioritaire.
-                  Elle repose sur des objectifs comportementaux clairs, adaptés à chaque étape de
-                  progression, offrant des repères solides aux entraîneurs et garantissant une
-                  continuité pédagogique entre les catégories.
-                </p>
-              </Reveal>
-              <Reveal delay={0.08} className="relative">
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -top-10 -left-2 font-display text-8xl text-club-blue/[0.08] select-none"
-                >
-                  02
-                </span>
-                <p className="relative font-display uppercase text-2xl text-ink tracking-wide">
-                  Décloisonnement
-                </p>
-                <p className="relative font-sans text-ink-muted mt-3 leading-relaxed">
-                  Cette philosophie inclut une politique de décloisonnement : en fonction de ses
-                  aptitudes, un joueur peut évoluer ponctuellement dans une autre catégorie,
-                  enrichissant ainsi son expérience et sa vision du jeu collectif.
-                </p>
-              </Reveal>
-            </div></ProjectTechnical>
-
-            <Reveal delay={0.16} className="mt-14" >
-              <p className="font-subtitle text-sm tracking-[0.2em] text-club-gold uppercase mb-4">
-                Nos labels officiels FFHandball
-              </p>
-              <ul id="labels" className="flex flex-wrap gap-3 scroll-mt-24">
+            {ffhbLabels.length>0&&<div id="labels" className="ah-project-labels">
+              <h3>Nos labels officiels FFHandball</h3>
+              <ul>
                 {ffhbLabels.map((label) => (
-                  <li
-                    key={label.id}
-                    className="clip-corner bg-club-blue-darkest px-4 py-2 font-subtitle text-sm font-semibold uppercase tracking-wide text-club-yellow"
-                  >
-                    {label.image_url&&<img src={label.image_url} alt="" className="h-24 w-24 object-contain bg-white rounded p-2 mx-auto mb-2"/>}{label.title}
-                  </li>
+                  <li key={label.id}><Link href={`/labels#label-${label.id}`}>{label.image_url&&<img src={label.image_url} alt=""/>}{label.title}</Link></li>
                 ))}
               </ul>
-            </Reveal>
+              <Link href="/labels" className="ah-action">Découvrir nos labels</Link>
+            </div>}
 
-            <Reveal delay={0.22} className="mt-16 border-t border-club-blue/10 pt-10">
-              <p className="font-sans text-ink-muted max-w-xl leading-relaxed">
-                Ces distinctions sont le fruit de l&apos;engagement quotidien des bénévoles,
-                entraîneurs et dirigeants, fidèles aux valeurs du club&nbsp;:
-              </p>
-              <p className="font-display text-4xl sm:text-5xl text-club-blue tracking-wide mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
-                <span>FORCE</span>
-                <span className="text-club-gold text-2xl sm:text-3xl" aria-hidden>
-                  ·
-                </span>
-                <span>AGILITÉ</span>
-                <span className="text-club-gold text-2xl sm:text-3xl" aria-hidden>
-                  ·
-                </span>
-                <span>COMPLÉMENTARITÉ</span>
-              </p>
-            </Reveal>
-          </IvoryCard>
+            <p className="ah-project-values"><span>Force</span><span>Agilité</span><span>Complémentarité</span></p>
+          </section>
         </Container>
       </div>),
 'native-2':(<section id="staff" className="ah-premium-body">
@@ -145,11 +75,11 @@ export default async function ProjetClubPage() {const [data,taniere]=await Promi
         </Container>
       </section>),
 'native-3':(<div id="installations" className="ah-premium-body">
-        <Container><IvoryCard>
-          <SectionTitle visualTitle="facilitiesTitle" eyebrow="Nos terrains" title="LES INSTALLATIONS" />
+        <Container>
+          <SectionTitle visualTitle="facilitiesTitle" eyebrow="Nos terrains" title="LES INSTALLATIONS" align="left" theme="dark" />
 
           <div className="mt-6"><Link href="/installations" className="ah-gold-link">Découvrir nos gymnases</Link></div>
-        </IvoryCard></Container>
+        </Container>
       </div>),
 'native-4':(<section className="ah-premium-cta relative overflow-hidden">
         <div className="absolute inset-0">

@@ -78,16 +78,6 @@
 .ah-directory-card h3{font-size:1.3rem;line-height:1.12;color:#14294a!important;margin:0}.ah-directory-card p{color:#465b76;font-size:.72rem;margin:3px 0}.ah-directory-card span{display:block;margin-top:6px;font-size:.75rem;color:#234c91;font-weight:700}
 .ah-directory-academy{border:1px solid #c5d2e0;border-radius:10px;padding:12px;background:#f4f7fc}
 .ah-directory-academy>h2{font-family:var(--font-display);font-size:2.1rem;background:#102340;color:#f2ca65!important;padding:10px 16px;border-radius:7px;margin:0 0 10px}
-.ah-history-chart{max-width:980px;margin:22px auto 0;color:#14294a}
-.ah-history-labels,.ah-history-chart li{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);align-items:center;gap:12px}
-.ah-history-labels h3{text-align:center;background:#102340;color:#f4cf70;padding:10px;border-radius:7px;font-size:1.25rem;font-weight:800}
-.ah-history-chart ol{position:relative;padding:14px 0;list-style:none;margin:0}
-.ah-history-chart ol::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#d1a342;transform:translateX(-50%)}
-.ah-history-chart li{position:relative;min-height:68px;margin:6px 0}
-.ah-history-date{grid-column:2;grid-row:1;z-index:1;text-align:center;background:#e5ad28;color:#102340;font-size:.95rem;font-weight:800;padding:7px 4px;border-radius:6px;line-height:1.2}
-.ah-history-chart li article{grid-column:1;grid-row:1;background:#edf2f9;border:1px solid #becce0;padding:12px 14px;border-radius:7px;text-align:right;font-size:.93rem;line-height:1.45}
-.ah-history-chart li[data-side=record] article{grid-column:3;text-align:left;background:#fff6dd;border-color:#e0c782}
-.ah-history-chart article p{margin:0}
 .ah-facility-card{overflow:hidden;background:#fff;border:1px solid #c1ccdc;border-radius:9px;min-width:0}
 .ah-facility-card .ah-facility-heading{display:flex;align-items:center;gap:12px;padding:13px;color:white;background:linear-gradient(120deg,#102340,#234c91)}
 .ah-facility-card .ah-facility-photo{width:87px;height:78px;border-radius:5px;object-fit:cover;flex-shrink:0}
@@ -150,7 +140,7 @@
 .ah-home-page #categories .ah-home-paths .ah-home-category-card .ah-home-category-description{color:#fff7e6!important;background:transparent}
 .ah-home-page #categories .ah-home-paths .ah-home-category-card:focus-visible{outline:2px solid #14294a;outline-offset:3px}
 @media(max-width:1023px){.ah-team-page .ah-team-identity{align-items:flex-start;flex-direction:column}.ah-team-page .ah-team-tabs-v110{justify-content:flex-start}.ah-directory-group .ah-team-directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:767px){.ah-match-grid{grid-template-columns:1fr}.ah-team-page .ah-team-intro.ah-team-top-banner,.ah-team-page .ah-team-intro.no-team-photo{grid-template-columns:1fr}.ah-team-page .ah-team-head-v111{padding:13px}.ah-team-page .ah-team-tabs-v110{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.ah-team-page .ah-team-group .ah-photo-crop figure{min-height:180px}.ah-team-page .ah-team-staff .ah-coach-list{grid-auto-rows:auto}.ah-team-page .ah-team-intro .ah-coach-card strong{font-size:.9rem}.ah-directory-page .ah-compact-page-head{align-items:flex-start;flex-direction:column;padding:14px}.ah-directory-card{gap:8px;padding:8px;min-height:88px}.ah-directory-visual{flex-basis:50px;height:56px}.ah-directory-card h3{font-size:1.04rem}.ah-history-labels{display:none}.ah-history-chart ol::before{left:31px}.ah-history-chart li{grid-template-columns:62px minmax(0,1fr);gap:8px}.ah-history-date{grid-column:1}.ah-history-chart li article,.ah-history-chart li[data-side=record] article{grid-column:2;text-align:left}.ah-trips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ah-standing-legend ul{grid-template-columns:1fr}.ah-weekend-actions{justify-content:flex-start}}
+@media(max-width:767px){.ah-match-grid{grid-template-columns:1fr}.ah-team-page .ah-team-intro.ah-team-top-banner,.ah-team-page .ah-team-intro.no-team-photo{grid-template-columns:1fr}.ah-team-page .ah-team-head-v111{padding:13px}.ah-team-page .ah-team-tabs-v110{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.ah-team-page .ah-team-group .ah-photo-crop figure{min-height:180px}.ah-team-page .ah-team-staff .ah-coach-list{grid-auto-rows:auto}.ah-team-page .ah-team-intro .ah-coach-card strong{font-size:.9rem}.ah-directory-page .ah-compact-page-head{align-items:flex-start;flex-direction:column;padding:14px}.ah-directory-card{gap:8px;padding:8px;min-height:88px}.ah-directory-visual{flex-basis:50px;height:56px}.ah-directory-card h3{font-size:1.04rem}.ah-trips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ah-standing-legend ul{grid-template-columns:1fr}.ah-weekend-actions{justify-content:flex-start}}
 @media(max-width:420px){.ah-match-grid>.ah-compact-match.ah-match-card-v111{grid-template-columns:minmax(0,1fr);gap:9px;padding:11px}.ah-match-card-game{border-left:0;border-top:1px solid #ffffff35;padding:9px 0 0}.ah-match-card-v111 .ah-match-card-meta{gap:3px}.ah-match-card-actions{margin-top:2px}.ah-directory-group .ah-team-directory{grid-template-columns:1fr}.ah-directory-visual{flex-basis:62px;height:61px}.ah-trips-grid{grid-template-columns:1fr 1fr}.ah-match-page .ah-horde{padding:10px}}
 @media(prefers-reduced-motion:reduce){.ah-match-page a,.ah-editorial-surface a{transition:none}}
 
@@ -339,7 +329,7 @@
  .ah-match-detail-page .ah-match-form-badge{width:clamp(15px,4.2vw,22px);font-size:.65rem}
 }
 
-.ah-home-labels-link{display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(92%,1150px);margin:16px auto 28px;padding:18px 26px;background:linear-gradient(120deg,#fffcf0,#eaddbb);color:#132848!important;border-bottom:3px solid #dcb23b;clip-path:polygon(0 13px,13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}.ah-home-labels-link b{display:block;font-family:var(--font-display),Impact,sans-serif;font-size:1.8rem;line-height:1.15;text-transform:uppercase}.ah-home-labels-link small{display:block;color:#264461;font-size:.8rem;margin-top:4px}.ah-home-labels-link i{font-size:1.3rem;color:#77571b}
+
 
 /* v1.2.5 — finitions publiques, limitées aux composants concernés. */
 a[href],button:not(:disabled),summary,select,[role="button"]:not([aria-disabled="true"]){cursor:pointer}

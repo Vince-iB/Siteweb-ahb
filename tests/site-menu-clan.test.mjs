@@ -5,7 +5,7 @@ const options={hordeMenu:'La Horde'};
 const groups=siteMenu(options);
 const item=title=>groups.find(i=>i.title===title);
 test('cinq menus et un CTA distinct, toutes les URL historiques sont conservées sauf contact déplacé',()=>{
- assert.deepEqual(groups.map(i=>i.title),['Le club','La Meute','Le Clan','Matchs et Résultats','Actualités','Nous rejoindre']);
+ assert.deepEqual(groups.map(i=>i.title),['Le Club','La Meute','Le Clan','Matchs et Résultats','Actualités','Nous rejoindre']);
  const urls=groups.flatMap(i=>i.links.map(n=>n.href));
  for(const n of defaultMenu)if(n.href!=='/contact')assert.ok(urls.includes(n.href),n.href);
  assert.equal(new Set(urls).size,urls.length);

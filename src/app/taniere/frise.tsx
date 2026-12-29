@@ -4,9 +4,8 @@ import {normalizeLayout} from '@/lib/visualPageModel';
 import {plainRichText} from '@/lib/richDescription';
 import {getTaniere,getTanierePage} from '@/lib/taniereData';
 import {allDates} from '@/lib/taniereHistoire.js';
-import {Container} from '@/components/ui/Container';
 import {PageBanner} from '@/components/site/PageBanner';
-import {IvoryCard} from '@/components/ui/IvoryCard';
+import {ClearBand} from '@/components/ui/ClearBand';
 import {Taniere} from '@/components/site/Taniere';
 import {TaniereHistoire} from '@/components/site/TaniereHistoire';
 type Row={year:string;text:string};
@@ -25,5 +24,5 @@ export async function Frise({first}:{first?:string}){
  return <main id="main-content" className="ah-match-page ah-premium"><PageBanner eyebrow="La mémoire du club" title={<>La <span>Tanière</span></>} intro={textes.intro} image="/images/slider4.jpg" anchors={anchors}
   /* eslint-disable-next-line @next/next/no-img-element */
   aside={<img className="ah-banner-mascot" src="/images/staff-avatars/h1.webp" alt="" width={150} height={150}/>}/>
-  <Container className="ah-premium-body ah-premium-stack"><IvoryCard id="annees"><Taniere milestones={milestones} photos={photos} events={events} open={open} now={now} first={first} recits={textes.recits.show?recits:[]} videos={videos}/></IvoryCard>{page.ready&&<IvoryCard><TaniereHistoire {...page} now={now}/></IvoryCard>}</Container></main>;
+  <Taniere milestones={milestones} photos={photos} events={events} open={open} now={now} first={first} recits={textes.recits.show?recits:[]} videos={videos}/>{page.ready&&<ClearBand className="ah-taniere-suite"><TaniereHistoire {...page} now={now}/></ClearBand>}</main>;
 }

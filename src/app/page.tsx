@@ -1,7 +1,7 @@
 
-import Link from 'next/link';
-import {getHorde,hordeUrl} from '@/lib/horde';
+import {getHorde} from '@/lib/horde';
 import {HomePulse} from '@/components/home/HomePulse';
+import {HomeHorde} from '@/components/home/HomeHorde';
 import {HomeEvents} from '@/components/home/HomeEvents';
 import {getHomeStages} from '@/lib/stageContent';
 import {parisDay,parisClock,homePulse} from '@/lib/homePulse';
@@ -33,6 +33,6 @@ export default async function Home() {
 'native-3':(<><HomePulse matches={homeMatches} teams={data.teams.map(({id,name,flagship})=>({id,name,flagship}))} day={day} clock={parisClock(now)} complete={!!data.calendarComplete}/></>),
 'native-4':(<FlagshipTeams seniorsTeams={teamItems(data.teams)} />),
 'native-5':(<PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />),
-'native-6':(<>{data.labels?.length>0&&<Link href="/labels" className="ah-home-labels-link"><span><b>{data.labels.length} labels fédéraux</b><small>Notre engagement, une reconnaissance fédérale.</small></span><i className="fa-solid fa-arrow-right" aria-hidden="true"/></Link>}{horde.hero?.show_home&&<Link href="/supporters" className="horde-home-link"><span><b>{horde.hero.title}</b><small>{horde.hero.subtitle}</small></span>{hordeUrl(horde.hero.image_url)&&<img src={hordeUrl(horde.hero.image_url)} alt="" loading="lazy"/>}<span aria-hidden="true">→</span></Link>}<HomeEvents stages={stages} day={day}/><CtaBanner /></>)}}/>
+'native-6':(<><HomeEvents stages={stages} day={day}/>{horde.hero?.show_home&&<HomeHorde title={horde.hero.title} subtitle={horde.hero.subtitle}/>}<div className="ah-home-seam" aria-hidden="true"/><CtaBanner /></>)}}/>
   );
 }

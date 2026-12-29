@@ -28,7 +28,7 @@ export default async function AhKademiePage() {const data=await getSite('directo
     <VisualPage slug="ahkademie" page={page} hero={<AhkademieVisualHero/>} slots={{'native-1':(<div className="ah-premium-body">
         <Container className="ah-premium-stack">
             {ahKademieStages.map((stage, i) => (
-              <IvoryCard key={stage.slug} id={stage.slug}>
+              <IvoryCard key={stage.slug} id={stage.slug} className={i%2?'ah-ivory-light':''}>
                 <Reveal delay={i * 0.08}>
                   <div className="flex items-center gap-4">
                     <Image

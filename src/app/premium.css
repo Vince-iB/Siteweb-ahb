@@ -50,13 +50,11 @@
 
 /* Panneaux existants posés sur l'ivoire. */
 .ah-premium :is(.ah-editorial-surface,.ah-partners-directory,.ah-contact-page){background:none;border:0}
-.ah-ivory.ah-project-technical{background:none;border:0;margin:0}
 .ah-ivory .ah-project-history{margin-top:20px}
 .ah-ivory .drop-shadow-\[0_20px_40px_rgba\(0\,0\,0\,0\.55\)\]{filter:drop-shadow(0 8px 12px #101d3555)}
 .ah-ivory .ah-horde{margin:0;width:100%;max-width:none;background:none!important;border:0;padding:0;box-shadow:none}
 .ah-horde-map-page .ah-horde>header{display:none}
-.ah-ivory>.ah-taniere,.ah-ivory>.ah-histoire{max-width:none}
-.ah-ivory>.ah-histoire>section:first-child{padding-top:0}
+.ah-premium>.ah-taniere{max-width:none}
 .ah-ivory .ah-den{padding-block:20px;background:linear-gradient(145deg,#172e4a,#0c192c 75%);border:1px solid #b19b69}
 .ah-ivory .ah-den header{display:flex;flex-wrap:wrap;justify-content:space-between}
 .ah-ivory .ah-den-count{margin:0}
@@ -79,6 +77,101 @@
 @media(prefers-reduced-motion:no-preference){html:has(.ah-anchors){scroll-behavior:smooth}}
 
 /* Téléphone : le sceau des labels tient sur une ligne, les chiffres longs passent à la ligne. */
-@media(max-width:640px){.ah-banner-seal{gap:10px}.ah-banner-seal img{width:42px}.ah-banner-seal p{display:flex;align-items:baseline;gap:8px;max-width:none}.ah-banner-seal strong{font-size:1.6rem}.ah-premium .ah-engage-stats{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
+@media(max-width:640px){.ah-banner-seal{gap:10px}.ah-banner-seal img{width:42px}.ah-banner-seal p{display:flex;align-items:baseline;gap:8px;max-width:none}.ah-banner-seal strong{font-size:1.6rem}}
 /* Page sans contenu complémentaire (mentions légales) : pas de cadre vide. */
 .ah-ivory:empty{display:none}
+
+/* Bande claire : le fond habituel du site, pour ne pas mettre d'ivoire partout. */
+.ah-clear-band{--color-ink:#0f1635;--color-ink-muted:#4c5478;--color-club-gold:#785319;padding-block:clamp(28px,3.6vw,52px);background:linear-gradient(180deg,#edf0f7,#f6f7fa);border-top:2px solid #d8b15e;color:#0f1635}
+.ah-clear-band+.ah-clear-band{padding-top:0;border-top:0;background:#f6f7fa}
+.ah-taniere>.ah-clear-band{padding-bottom:10px}
+.ah-match-results>*+*{margin-top:18px}
+/* Ivoire plus clair, pour alterner deux cadres voisins. */
+.ah-ivory-light::after{background:linear-gradient(135deg,#fffdf8,#f8f1e2)}
+.ah-premium .ah-engage-feature:nth-child(even){background:linear-gradient(135deg,#fffdf8,#f8f1e2)}
+
+/* Accueil : bande La Horde et séparation dorée avant « Envie de jouer ». */
+.ah-home-page .ah-home-slot[data-ah-home-slot="native-6"]:has(.ah-home-horde):not(:has(.ah-home-events)){--home-edge:#060606}
+.ah-home-horde{position:relative;overflow:hidden}
+.ah-home-horde>a{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(330px,33vw,470px);padding-block:40px 64px;color:#fff!important;text-decoration:none;background:#060606}
+.ah-home-horde>a::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 46% 78% at 71% 48%,#8d6a10 0%,#3d2e08 45%,transparent 78%)}
+.ah-home-horde img{position:absolute;z-index:-1;left:71%;top:50%;height:138%;width:auto;max-width:none;transform:translate(-50%,-50%);transition:transform .6s}
+.ah-home-horde a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#060606 8%,#060606b0 38%,transparent 62%)}
+.ah-home-horde h2{font:400 clamp(4.4rem,13vw,11.5rem)/.86 var(--font-display),Impact,sans-serif;text-transform:uppercase;color:#f4c726;text-shadow:0 4px 26px #000c}
+.ah-home-horde p{margin-top:14px;max-width:11.5em;font:400 clamp(1.7rem,3.3vw,2.9rem)/1.06 var(--font-display),Impact,sans-serif;text-transform:uppercase;text-shadow:0 2px 14px #000}
+.ah-home-horde a>div>span{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:11px 22px;border-radius:99px;background:#f4c726;color:#0b0b0b;font-weight:700}
+.ah-home-horde a:focus-visible{outline:3px solid #f4c726;outline-offset:-6px}
+@media(prefers-reduced-motion:no-preference){.ah-home-horde a:hover img{transform:translate(-50%,-50%) scale(1.04)}}
+.ah-home-seam{position:relative;height:0;z-index:2}
+.ah-home-seam::before,.ah-home-seam::after{content:"";position:absolute;inset:calc(-1 * var(--home-seam-height,28px)) 0 auto;height:calc(var(--home-seam-height,28px) + 1px);clip-path:polygon(0 66%,52% 0,100% 58%,100% 100%,0 100%);background:linear-gradient(100deg,#a87d35,#f3d695 50%,#b3883e)}
+.ah-home-seam::after{top:calc(2px - var(--home-seam-height,28px));height:var(--home-seam-height,28px);background:#0a123c}
+@media(max-width:700px){.ah-home-horde>a{min-height:400px;align-items:flex-end;padding-block:30px 56px}.ah-home-horde img{left:62%;top:36%;height:112%}.ah-home-horde>a::before{background:radial-gradient(ellipse 90% 60% at 62% 34%,#8d6a10,#3d2e08 48%,transparent 82%)}.ah-home-horde a::after{background:linear-gradient(0deg,#060606 14%,#060606a8 46%,transparent 74%)}}
+
+/* Projet club : les grandes dates en cartes, le projet technique en panneaux bleu nuit. */
+.ah-history-path{display:flex;flex-wrap:wrap;gap:26px 14px;margin:0;padding:12px 0 0;list-style:none}
+.ah-history-path li{position:relative;flex:1 1 168px;padding:20px 16px 16px;border-top:4px solid #19375c;background:#fffaf0;box-shadow:0 5px 14px #6b4e1c26}
+.ah-history-path li::before{content:"";position:absolute;left:16px;top:-12px;width:20px;height:20px;border-radius:50%;background:#19375c;border:4px solid #f1d594}
+.ah-history-path li[data-side=record]{border-top-color:#d19a1f;background:linear-gradient(145deg,#17335a,#0d1f3c);color:#fff5e0}
+.ah-history-path li[data-side=record]::before{background:#d19a1f}
+.ah-history-path li>span{display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6f4e14}
+.ah-history-path li[data-side=record]>span{color:#f0c76e}
+.ah-history-path strong{display:block;font:400 3.1rem/1 var(--font-display),sans-serif;margin:4px 0 6px}
+.ah-history-path p{line-height:1.45;font-size:.96rem}
+.ah-project-pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px;margin-top:26px}
+.ah-project-pillars article{display:flex;flex-direction:column;padding:22px 20px;border-top:3px solid #d8b15e;background:linear-gradient(150deg,#1f3f69,#132848);color:#e6edf8}
+.ah-project-pillars article>i{font-size:1.5rem;color:#f0c76e}
+.ah-project-pillars h3{margin:12px 0 8px;font:400 1.85rem/1.05 var(--font-display),sans-serif;text-transform:uppercase;color:#fff}
+.ah-project-pillars p{line-height:1.55;font-size:.97rem}
+.ah-project-pillars a{margin-top:auto;padding-top:14px;font-weight:700;color:#f4d07a}
+.ah-project-pillars a:hover,.ah-beach a:hover{text-decoration:underline}
+.ah-premium-stack>#projet-technique{padding-top:14px}
+.ah-project-labels{margin-top:38px;scroll-margin-top:150px}
+.ah-project-labels h3{font:600 1.1rem/1.2 var(--font-subtitle),sans-serif;color:#f0c76e}
+.ah-project-labels ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin:14px 0 20px;padding:0;list-style:none}
+.ah-project-labels li a{display:block;height:100%;padding:8px 8px 12px;background:#0d1b35;border:1px solid #4b5d7c;text-align:center;font:600 .95rem/1.2 var(--font-subtitle),sans-serif;color:#f4d07a}
+.ah-project-labels li a:hover{border-color:#f0c76e}
+.ah-project-labels li img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;padding:8px;margin-bottom:9px}
+.ah-project-values{display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:40px;font:400 clamp(2.2rem,5vw,3.6rem)/1.05 var(--font-display),sans-serif;text-transform:uppercase;color:#f0be4f}
+
+/* Conventions : une carte ivoire, une carte bleu nuit. */
+.ah-premium .ah-convention-card:nth-child(odd){background:var(--ah-ivory);color:#132848}
+.ah-premium .ah-convention-card:nth-child(odd) :is(h2,h3,p,li,span,strong,a:not(.ah-convention-cta)){color:#132848}
+.ah-premium .ah-convention-card:nth-child(odd) .ah-convention-season{color:#785319}
+.ah-premium .ah-convention-card:nth-child(odd) .ah-convention-highlight{background:#fffaf0}
+
+/* Beach Handball. */
+.ah-beach>*+*{margin-top:20px}.ah-beach p{max-width:68ch;line-height:1.65}.ah-beach p+p{margin-top:12px}.ah-beach p a{font-weight:700;text-decoration:underline}
+.ah-beach-top{display:grid;gap:24px}.ah-beach-top img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ah-beach ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;padding:0;list-style:none}
+.ah-beach li{padding:18px;background:linear-gradient(150deg,#1f3f69,#132848);color:#e6edf8}
+.ah-beach li i{color:#f0c76e;font-size:1.3rem}.ah-beach li strong{display:block;margin:8px 0 2px;font:400 2rem/1 var(--font-display),sans-serif;color:#f4d07a}
+.ah-beach .ah-ribbon:last-child{margin-top:30px}
+@media(min-width:800px){.ah-beach-top{grid-template-columns:1.2fr 1fr;align-items:center}}
+
+/* Classements et statistiques du club. */
+.ah-club-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.ah-club-tiles>div{display:flex;flex-direction:column-reverse;padding:16px;background:linear-gradient(150deg,#1f3f69,#132848);color:#e6edf8}
+.ah-club-tiles dd{margin:0;font:400 2.9rem/1 var(--font-display),sans-serif;color:#f4d07a}
+.ah-club-table{overflow-x:auto;background:#fff;box-shadow:0 4px 16px #101d351f}
+.ah-club-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ah-club-table :is(th,td){padding:11px 12px;text-align:center}.ah-club-table :is(th,td):first-child{position:sticky;left:0;text-align:left;background:inherit}
+.ah-club-table thead tr{background:#132848;color:#f4d07a}.ah-club-table abbr{text-decoration:none}
+.ah-club-table tbody tr{background:#fff}.ah-club-table tbody tr:nth-child(even){background:#eef2f9}
+.ah-club-table tbody a{font-weight:700;color:#19375c;text-decoration:underline;text-underline-offset:3px}
+.ah-club-table td[data-first]{color:#7a5205}.ah-club-table td[data-first] b::before{content:"★ "}
+.ah-club-note{margin-top:14px;max-width:80ch;font-size:.93rem;color:#4c5478}
+
+/* Bas de page : précédente, en cours, suivante. */
+.ah-trail{border-top:2px solid #d8b15e;background:linear-gradient(135deg,#f3e7cf,#e9d5af);color:#132848}
+.ah-trail+footer{margin-top:0}
+.ah-trail-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:8px}
+.ah-trail-row>*{display:flex;align-items:center;gap:14px;min-width:0;min-height:74px;padding:10px 6px}
+.ah-trail-row>:last-child{justify-content:flex-end;text-align:right}
+.ah-trail-row>p{flex-direction:column;justify-content:center;gap:0;padding-inline:clamp(12px,3vw,40px);background:#132848;color:#f4d07a;text-align:center}
+.ah-trail small{display:block;font-size:.8rem;line-height:1.3;color:#5c4415}.ah-trail p small{color:#d5deec}
+.ah-trail b{display:block;font:400 clamp(1.15rem,2.2vw,1.7rem)/1.08 var(--font-display),sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.ah-trail a i{color:#8a6118}.ah-trail a:hover b{text-decoration:underline;text-underline-offset:4px}
+.ah-trail a:focus-visible{outline:3px solid #19375c;outline-offset:-3px}
+@media(max-width:640px){.ah-trail-row{gap:4px}.ah-trail-row>*{gap:7px;padding:8px 0;min-height:66px}.ah-trail-row>p{padding-inline:10px;max-width:38vw}.ah-trail small{font-size:.7rem}}
+@media(max-width:640px){.ah-premium .ah-engage-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.ah-premium .ah-engage-stats>div{min-width:0}}
+.ah-match-results h2+p{margin-bottom:18px}

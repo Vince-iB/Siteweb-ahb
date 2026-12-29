@@ -1,4 +1,7 @@
 'use client';
+import {Container} from '@/components/ui/Container';
+import {IvoryCard} from '@/components/ui/IvoryCard';
+import {ClearBand} from '@/components/ui/ClearBand';
 import Link from 'next/link';
 import {useEffect,useMemo,useRef,useState,type FormEvent} from 'react';
 import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
@@ -69,11 +72,12 @@ export function Taniere({milestones,photos,events,open,now,first,recits,videos}:
   catch(x){setNote(x instanceof Error?x.message:'Envoi interrompu.')}finally{setBusy('')}
  }
  return <section className="ah-taniere">
-  <div className="ah-den"><header>
+  <Container className="ah-premium-body"><IvoryCard id="annees"><div className="ah-den"><header>
   <p className="ah-den-count"><b>{lit}</b> {lit>1?'années ont':'année a'} retrouvé {lit>1?'leurs':'ses'} photos, sur {steps.length}</p>
   {open&&<button type="button" className="ah-action" onClick={()=>add()}>Ajouter des photos</button>}</header>
   <ol className="ah-paws" aria-label={`Les années du club depuis ${START}`}>{steps.map(p=><li key={p.year}>{p.state==='empty'&&!open?<span data-state="empty"><Patte/>{p.year}</span>:<button type="button" data-state={p.state} aria-label={`${p.year}, ${p.photos?`${p.photos} photo${s(p.photos)}`:p.state==='known'?'une histoire, pas encore de photo':'rien encore, ajouter une photo'}`} onClick={()=>p.state==='empty'?add({year:String(p.year)}):document.getElementById('annee-'+p.year)?.scrollIntoView({block:'start'})}><Patte/>{p.year}</button>}</li>)}</ol>
-  <p className="ah-paws-key"><span data-state="photo"><Patte/>photo retrouvée</span><span data-state="known"><Patte/>histoire connue, photo cherchée</span><span data-state="empty"><Patte/>tout reste à raconter</span></p></div>
+  <p className="ah-paws-key"><span data-state="photo"><Patte/>photo retrouvée</span><span data-state="known"><Patte/>histoire connue, photo cherchée</span><span data-state="empty"><Patte/>tout reste à raconter</span></p></div></IvoryCard></Container>
+  <ClearBand>
   <ol className="ah-tree">{rows.map(r=>{const n=photoCount(r),told=recits.filter(x=>x.when===String(r.year)),seen=videos.filter(v=>v.year===r.year),full=n+told.length+seen.length>0;return <li key={r.year}>
    {r.gap&&<div className="ah-tree-gap">{open?<button type="button" onClick={()=>add({year:String(Math.round((r.gap!.from+r.gap!.to)/2)),precision:'about'})}>Rien entre {r.gap.from} et {r.gap.to}. Une photo dort dans un carton ?</button>:<span aria-hidden="true"/>}</div>}
    <div className="ah-tree-year" id={'annee-'+r.year}><i aria-hidden="true"/><h2>{r.year}{n>0&&<small>{n} photo{s(n)}</small>}</h2>
@@ -88,7 +92,7 @@ export function Taniere({milestones,photos,events,open,now,first,recits,videos}:
     {open&&<button type="button" className="ah-leaf-add" onClick={()=>add({year:String(r.year)})}><b aria-hidden="true">+</b>{n?`J’ai aussi des photos de ${r.year}`:`On cherche des photos de ${r.year}`}</button>}
    </div></div>}</div>
   </li>})}</ol>
-  <p className="ah-taniere-note">Vous êtes sur une photo et souhaitez son retrait ? <Link href="/contact">Écrivez au club</Link>, elle sera retirée.</p>
+  <p className="ah-taniere-note">Vous êtes sur une photo et souhaitez son retrait ? <Link href="/contact">Écrivez au club</Link>, elle sera retirée.</p></ClearBand>
   <dialog ref={addRef} aria-labelledby="ah-add-title"><div className="ah-dialog"><div className="ah-dialog-top"><h2 id="ah-add-title">Ajouter des photos</h2><button type="button" onClick={()=>addRef.current?.close()} aria-label="Fermer">×</button></div>
   {sent?<><p role="status">{sent}</p><div className="ah-dialog-actions"><button type="button" className="ah-action" onClick={()=>setSent('')}>Ajouter d’autres photos</button></div></>:
   <form ref={statsRef} onInput={statsStart} onSubmit={submit} noValidate>

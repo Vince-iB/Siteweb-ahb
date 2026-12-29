@@ -10,6 +10,9 @@ import {safeImage} from '@/lib/sitePresentation';
 import TravelMap from './TravelMap';
 import {sessionTeamIds,facilityLabel} from '@/lib/clubLifeModel';
 import {PhotoGallery} from './PhotoGallery';
+import {Container} from '@/components/ui/Container';
+import {IvoryCard} from '@/components/ui/IvoryCard';
+import {ClearBand} from '@/components/ui/ClearBand';
 import {Crest} from './Crest';
 import {useNativeContent} from './VisualPage';
 import {organisationRows,publicTitles} from '@/lib/publicClubLayout';
@@ -46,7 +49,8 @@ function PersonCard({p,dark=false,data}:{p:Person;dark?:boolean;data:ClubLifeDat
 }
 function PersonRows({data,section,dark=false,staff=false}:{data:ClubLifeData;section:string;dark?:boolean;staff?:boolean}){const original=organisationRows(data.people,section);const members=original.flatMap(r=>r.members);const rows=staff?Array.from({length:Math.ceil(members.length/4)},(_,i)=>({row:i+1,members:members.slice(i*4,i*4+4)})):original;if(!rows.length)return null;return <div className={`ah-person-rows ${staff?'ah-staff-uniform':'ah-org-uniform'}`}>{rows.map(({row,members})=><div key={row} className="ah-person-row">{members.map((p:Person)=><PersonCard key={p.id} p={p} data={data} dark={dark}/>)}</div>)}</div>}
 export function CoachGroups({data,dark=false,staff=false}:{data:ClubLifeData;dark?:boolean;staff?:boolean}){return <PersonRows data={data} section="coaches" dark={dark} staff={staff}/>;}
-export function Organisation({data}:{data:ClubLifeData}){const edits=useNativeContent();return <div className="space-y-10">{organisationCategories(data.settings,data.people,edits.orgOrder||data.settings?.orgOrder||[]).map(({id:key,title})=>{if(!organisationRows(data.people,key).length)return null;return <section key={key} id={'equipe-'+key}><h2 className="ah-ribbon">{title}</h2><PersonRows data={data} section={key} dark/></section>})}</div>}
+/** Le bureau dans le cadre ivoire, les autres groupes sur le fond clair habituel. */
+export function Organisation({data}:{data:ClubLifeData}){const edits=useNativeContent();return <>{organisationCategories(data.settings,data.people,edits.orgOrder||data.settings?.orgOrder||[]).map(({id:key,title})=>{if(!organisationRows(data.people,key).length)return null;const rows=<PersonRows data={data} section={key} dark/>;return key==='bureau'?<Container key={key} className="ah-premium-body"><IvoryCard id={'equipe-'+key} title={title}>{rows}</IvoryCard></Container>:<ClearBand key={key} id={'equipe-'+key}><h2 className="ah-ribbon">{title}</h2>{rows}</ClearBand>})}</>}
 function ConventionClub({club,fullPage}:{club:{name:string;logo_url?:string};fullPage:boolean}){
  const logo=safeImage(club.logo_url,'');const [failed,setFailed]=useState(false);
  const hasLogo=!!logo&&!failed;

@@ -26,10 +26,10 @@ function legacyMenu({navigation=[],configured=false,hordeMenu=''}={}){
 }
 
 
-const order=['Le club','La Meute','Le Clan','Matchs et Résultats','Actualités'];
+const order=['Le Club','La Meute','Le Clan','Matchs et Résultats','Actualités'];
 const descriptions={'Actualités':'L’écho du Clan'};
 const menuLabels={'/seniors':'Les seniors','/loisirs':'Les loisirs','/beach-hand':'Le Beach Handball','/activites/specifique-gardien':'Spécifique Gardien','/entrainements':'Les entraînements','/stages-performance':'Nos stages'};
-const groupAliases={'Le club':'Le club','La Meute':'La Meute','Équipes & activités':'La Meute','Matchs & résultats':'Matchs et Résultats','En Piste':'Matchs et Résultats','Matchs et Résultats':'Matchs et Résultats','La Horde':'Le Clan','La Tanière':'Le Clan','Partenaires':'Le Clan','Le Clan':'Le Clan','Actualités':'Actualités'};
+const groupAliases={'Le club':'Le Club','Le Club':'Le Club','La Meute':'La Meute','Équipes & activités':'La Meute','Matchs & résultats':'Matchs et Résultats','En Piste':'Matchs et Résultats','Matchs et Résultats':'Matchs et Résultats','La Horde':'Le Clan','La Tanière':'Le Clan','Partenaires':'Le Clan','Le Clan':'Le Clan','Actualités':'Actualités'};
 const sectionOrder={
  'La Meute':[
   ['academy','AH’Kadémie','La relève','fa-graduation-cap'],
@@ -56,8 +56,8 @@ const routeGroup=(href,group)=>{
  if(p==='/matchs'||p.startsWith('/matchs/'))return 'Matchs et Résultats';
  if(['/supporters','/la-horde','/taniere','/partenaires'].some(x=>p===x||p.startsWith(x+'/')))return 'Le Clan';
  if(['/actualites','/paroles-coachs'].some(x=>p===x||p.startsWith(x+'/')))return 'Actualités';
- if(['/projet-club','/organigramme','/installations','/conventions','/un-club-engage','/labels'].includes(p))return 'Le club';
- return groupAliases[group]||'Le club';
+ if(['/projet-club','/organigramme','/installations','/conventions','/un-club-engage','/labels'].includes(p))return 'Le Club';
+ return groupAliases[group]||'Le Club';
 };
 const sectionKey=(href,group)=>{
  const p=route(href);

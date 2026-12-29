@@ -3,6 +3,7 @@ import { Bebas_Neue, Barlow_Condensed, Inter } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import {version as siteVersion} from "../../package.json";
 import { Footer } from "@/components/layout/Footer";
+import {PageTrail} from "@/components/layout/PageTrail";
 import {Suspense} from "react";
 import {connection} from "next/server";
 import {PageViewTracker} from "@/components/site/PageViewTracker";
@@ -109,7 +110,7 @@ export default async function RootLayout({ children }: {children:ReactNode}) {aw
         {!data.available&&<p role="status" className="bg-club-blue text-white text-center px-4 py-3 text-sm">Les données du club sont temporairement indisponibles.</p>}
         {children}
         <Suspense fallback={null}><PageViewTracker/><StatsTracker/></Suspense>
-        <Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion} hordeMenu={horde.hero?.show_menu?horde.hero.title:undefined} navigation={data.navigation} configured={data.settings.menuConfigured}/>
+        <Suspense fallback={null}><PageTrail navigation={data.navigation} configured={data.settings.menuConfigured} hordeMenu={horde.hero?.show_menu?horde.hero.title:''}/></Suspense><Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion} hordeMenu={horde.hero?.show_menu?horde.hero.title:undefined} navigation={data.navigation} configured={data.settings.menuConfigured}/>
       </body>
     </html>
   );
