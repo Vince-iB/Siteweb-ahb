@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.10.3 — Corrections de l’audit éditorial, Articles liés aux partenaires et logos de la carte comptés, Bande des partenaires sur les pages d’équipes et de matchs, Adresses lisibles des matchs, partenaires et activités, Carrousel à hauteur fixe, Adresses courtes des équipes, Mur des anciens avec réseaux et retrait par la personne, Réseaux sociaux sur la fiche partenaire, La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
+| Production | v1.11.2 — Navigation publique et finitions validées, aspect premium v1.11.0 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -44,8 +44,8 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| Navigation en cinq menus, méga-menu Clan, Meute et CTA | ChatGPT | `chatgpt/navigation-clan` | v1.11.2 : corrections strictes après validation visuelle de Vince de la v1.11.1. Publication autorisée par Vince après contrôles. Base premium-pages, branches Claude préservées. |
-| Aspect premium, bandeaux bas et sous-liens de page | Claude | `premium-pages` | v1.11.0, version d’essai. **Ne pas publier sans l’accord de Vince.** Suite prévue : bande page précédente / en cours / suivante, après validation de l’ordre du menu (`menu-source`) |
+| Navigation en cinq menus, méga-menu Clan, Meute et CTA | ChatGPT | `chatgpt/navigation-clan` | v1.11.2 : validation visuelle de la v1.11.1 par Vince, corrections demandées et publication autorisée. 225/225 tests GitHub réussis ; compilation Preview Vercel READY (`75de7cc`). Fiche Spécifique Gardien vérifiée sur le site public. Branches Claude préservées. |
+| Aspect premium, bandeaux bas et sous-liens de page | Claude | `premium-pages` | v1.11.0 intégrée à la v1.11.2 validée pour publication par Vince. Branche originale inchangée. Suite prévue : bande page précédente / en cours / suivante, après validation de l’ordre du menu (`menu-source`) |
 | Audit éditorial du 29/12 | Claude | `claude/audit-francis` | v1.10.1, à la demande de Vince. Catégorie affichée : `publicCategory()` (`src/lib/academyStage.js`), jamais le groupe de la Régie. Matchs passés sans résultat : `unsettledMatches()`. Aucun SQL de structure ; textes modifiés en base |
 | Bilan des partenaires : articles liés, logos vus sur la carte et la carte restauration | Claude | `claude/bilan-partenaire` (site **et** Régie) | En production (v1.10.0), demandé en ligne par Vince le 29/12. SQL `V0.46.0_BILAN_PARTENAIRE.sql` (dépôt de la Régie) appliquée avant la publication |
 | Bande des partenaires sur les pages d’équipes et de matchs | Claude | `claude/bande-sponsors` (site **et** Régie) | En production (v1.9.0), avec l’accord de Vince le 29/12. SQL `V0.45.0_SPONSORS_BANDE.sql` (dépôt de la Régie) appliquée le 29/12 |
@@ -148,7 +148,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
-| 29/12/2026 | ChatGPT | v1.11.2 : corrections des libellés, ajout de Spécifique Gardien, déplacement de Matchs et Résultats après Le Clan, titre Actualités harmonisé. Aucun SQL ni modification des contenus. |
+| 29/12/2026 | ChatGPT | v1.11.2 : corrections des libellés, ajout de Spécifique Gardien, déplacement de Matchs et Résultats après Le Clan, titre Actualités harmonisé. Aucun SQL ni modification des contenus. 225 tests réussis, compilation Preview READY, publication autorisée par Vince. |
 | 29/12/2026 | ChatGPT | v1.11.1 : navigation en cinq menus et CTA, méga-menus Clan et Meute, source unique `src/lib/siteMenu.js` avec `menuNeighbors`, pied de page partagé. Aucun SQL, aucune modification des URL ni production. 224 tests réussis, Vercel READY sur le commit `418fc82`. Recette navigateur non réalisée : accès protégé. |
 | 29/12/2026 | Claude | v1.11.0 sur la branche `premium-pages`, non publiée : `premium.css`, `PageBanner`, `PageAnchors` et `IvoryCard` communs à toutes les pages. 219 tests réussis, compilation réussie, pages et sous-liens vérifiés en 1440 et 390 px. Aperçu du studio non essayé. Aucun SQL. |
 | 29/12/2026 | Claude | v1.10.1 : corrections issues de l’audit éditorial (matchs passés, catégories, textes, vocabulaire). Aucun SQL de structure. |
