@@ -78,7 +78,7 @@
 @media(max-width:760px){.ah-tree{--side:82px}.ah-tree-year,.ah-tree-gap{padding-left:calc(var(--side) + 20px)}.ah-branch{margin-left:-20px}.ah-branch>svg{width:20px}.ah-branch-row{margin-left:20px;gap:12px}.ah-leaf{flex-basis:132px}.ah-taniere dialog{margin-bottom:0;border-radius:14px 14px 0 0}}
 .ah-dialog form fieldset{margin-top:18px}
 .ah-taniere .ah-lightbox{width:min(1180px,calc(100% - 24px));max-height:98dvh}
-.ah-view{display:block;width:100%;height:auto;max-height:calc(98dvh - 118px);object-fit:contain;background:#081a38}
+.ah-view{display:block;margin-inline:auto;width:100%;height:auto;max-height:calc(98dvh - 118px);object-fit:contain;background:#081a38}
 .ah-stage{touch-action:pan-y pinch-zoom}
 .ah-stage button{position:absolute;width:46px;height:46px;border-radius:50%;background:#fff;color:#0b2854;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 1px 8px #0a1a3f66}
 .ah-prev,.ah-next{top:50%;translate:0 -50%}.ah-prev{left:12px}.ah-next{right:12px}.ah-stage .ah-close{top:12px;right:12px;font-size:24px}
