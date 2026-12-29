@@ -1,7 +1,7 @@
 # PASSATION — Site public Avignon Handball
 
 Carnet de liaison entre Claude et ChatGPT. **À lire avant toute intervention, à mettre à jour après.**
-Dernière mise à jour : 27 décembre 2026, par Claude.
+Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 > **Ce dépôt est public.** Ne jamais écrire ici de secret, de donnée personnelle ni de détail de sécurité. Ces sujets vont dans le `PASSATION.md` de la Régie, dont le dépôt est privé.
 
@@ -44,6 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
+| Carrousel accueil : réglage des deux surcouches par bannière | ChatGPT | `chatgpt/carrousel-surcouches` (Régie et site) | En cours, sans fusion ni application SQL. Claude travaille sur La Tanière en parallèle. |
 | La Tanière : empreintes, récits, énigmes, jeu, mur des anciens, nouveaux menus | Claude | `claude/taniere-histoire` (site) et `claude/taniere-anciens` (Régie) | En production (v1.7.0), avec l’accord de Vince le 29/12. SQL `V0.41.0_TANIERE_ANCIENS.sql` (dépôt de la Régie) appliquée le 29/12 avec son accord |
 | Statistiques : visites, logos de partenaires, clics, formulaires | Claude | `claude/statistiques` (site) et `claude/tableau-de-bord` (Régie) | En production (v1.6.0), avec l’accord de Vince le 28/12. SQL `V0.39.0_STATISTIQUES.sql` (dépôt de la Régie) appliquée le 28/12 |
 | La Tanière : plusieurs photos par encadré, vignette au choix | Claude | `claude/taniere-evenements` (Régie **et** site) | En production (v1.5.0), avec l’accord de Vince le 28/12. SQL `V0.32.0` appliqué, Régie v0.32.0 publiée |
