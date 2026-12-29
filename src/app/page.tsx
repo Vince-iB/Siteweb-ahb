@@ -18,7 +18,7 @@ import { CtaBanner } from "@/components/home/CtaBanner";
 const defaultMetadata: Metadata = {
   title: "Avignon Handball — Club de handball à Avignon",
   description:
-    "Le site officiel de l'Avignon Handball : équipes seniors (Nationale 3, Excellence Région), Ah'Kademie, loisirs, actualités et vie du club depuis 1966.",
+    "Le site officiel de l'Avignon Handball : équipes seniors (Nationale 3, Excellence Région), AH'KADÉMIE, loisirs, actualités et vie du club depuis 1971.",
   alternates: { canonical: "/" },
 };
 

@@ -147,7 +147,7 @@ export default async function ProjetClubPage() {const [data,taniere]=await Promi
           <SectionTitle visualTitle="staffTitle" visualText="staffText"
             eyebrow="Engagement · Expertise · Transmission"
             title="LE STAFF"
-            text="Au cœur du club, une équipe experte mobilise son savoir-faire et son engagement pour accompagner les équipes et développer les activités."
+            text="Découvrez les entraîneurs et éducateurs qui accompagnent nos équipes."
             align="left"
             theme="dark"
           />

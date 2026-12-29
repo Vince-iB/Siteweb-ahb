@@ -16,9 +16,9 @@ import {TeamCard} from '@/components/team/TeamCard';
 import {getSite,isSenior,pageOf,teamItems} from "@/lib/site";
 
 const defaultMetadata: Metadata = {
-  title: "Ah'Kademie",
+  title: "AH'KADÉMIE",
   description:
-    "De nos Louveteaux aux Chasseurs, l'Ah'Kademie forme les jeunes handballeurs de l'Avignon Handball, de 3 à 17 ans.",
+    "De nos Louveteaux aux Chasseurs, l'AH'KADÉMIE forme les jeunes handballeurs de l'Avignon Handball, du BabyHand aux U18.",
   alternates: { canonical: "/ahkademie" },
 };
 export async function generateMetadata():Promise<Metadata>{const page=pageOf(await getSite('directory'),"ahkademie");return {...defaultMetadata,title:page?.seo_title||page?.title||defaultMetadata.title,description:page?.seo_description||page?.intro||defaultMetadata.description};}
@@ -29,7 +29,7 @@ const QUICK_LINKS = stageDesign.map((stage) => ({ href: `#${stage.slug}`, label:
 export default async function AhKademiePage() {const data=await getSite('directory');const page=pageOf(data,"ahkademie");const ahKademieStages=stageDesign.map(stage=>({...stage,categories:[...data.teams.filter(t=>!isSenior(t)&&stage.slug===academyStage(t)),...data.activities.filter(a=>academyStage(a)===stage.slug&&!data.teams.some(t=>/baby/i.test(t.name)&&/baby/i.test(a.name)))].map(t=>({...teamItems([t])[0],shieldUrl:stage.icon,href:t.activity?activityHref(t):teamHref(t)}))}));
   return (
     <VisualPage slug="ahkademie" page={page} hero={<AhkademieVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
-        <Watermark word="KADEMIE" />
+        <Watermark word="KADÉMIE" />
         <DotPattern />
 
         <Container className="relative">
@@ -70,10 +70,10 @@ export default async function AhKademiePage() {const data=await getSite('directo
 'native-2':(<section className="stripes-dark relative overflow-hidden py-20 sm:py-24">
         <Container className="relative text-center max-w-2xl">
           <p className="font-subtitle text-sm tracking-[0.3em] text-club-yellow uppercase">Rejoindre le club</p>
-          <h2 className="font-display text-4xl sm:text-5xl text-white mt-3"><NativeText field="academyCtaTitle">REJOIGNEZ L&apos;AH&apos;KADEMIE</NativeText></h2>
+          <h2 className="font-display text-4xl sm:text-5xl text-white mt-3"><NativeText field="academyCtaTitle">REJOIGNEZ L&apos;AH&apos;KADÉMIE</NativeText></h2>
           <p className="font-sans text-club-text mt-4 leading-relaxed">
             Une question sur les inscriptions, les horaires d&apos;entraînement ou la catégorie de votre
-            enfant&nbsp;? Notre équipe vous répond sous 48h.
+            enfant&nbsp;? Contactez le club.
           </p>
           <Link
             href="/contact"

@@ -34,7 +34,7 @@ import {getSiteShell,siteUrl} from "@/lib/site";
 import type {CSSProperties,ReactNode} from "react";
 const SITE_URL = siteUrl();
 const SITE_DESCRIPTION =
-  "Avignon Handball, club de handball du Vaucluse : équipes seniors (Nationale 3, Excellence Région), Ah'Kademie, loisirs et actualités du club. La Force d'un Clan.";
+  "Avignon Handball, club de handball du Vaucluse : équipes seniors (Nationale 3, Excellence Région), AH'KADÉMIE, loisirs et actualités du club. La Force d'un Clan.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     "club handball Vaucluse",
     "Avignon Handball",
     "Nationale 3 handball",
-    "Ah'Kademie",
+    "AH'KADÉMIE",
   ],
   openGraph: {
     type: "website",

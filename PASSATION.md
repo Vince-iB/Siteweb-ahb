@@ -9,7 +9,7 @@ Dernière mise à jour : 27 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.10.0 — Articles liés aux partenaires et logos de la carte comptés, Bande des partenaires sur les pages d’équipes et de matchs, Adresses lisibles des matchs, partenaires et activités, Carrousel à hauteur fixe, Adresses courtes des équipes, Mur des anciens avec réseaux et retrait par la personne, Réseaux sociaux sur la fiche partenaire, La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
+| Production | v1.10.1 — Corrections de l’audit éditorial, Articles liés aux partenaires et logos de la carte comptés, Bande des partenaires sur les pages d’équipes et de matchs, Adresses lisibles des matchs, partenaires et activités, Carrousel à hauteur fixe, Adresses courtes des équipes, Mur des anciens avec réseaux et retrait par la personne, Réseaux sociaux sur la fiche partenaire, La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -44,6 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
+| Audit éditorial du 29/12 | Claude | `claude/audit-francis` | v1.10.1, à la demande de Vince. Catégorie affichée : `publicCategory()` (`src/lib/academyStage.js`), jamais le groupe de la Régie. Matchs passés sans résultat : `unsettledMatches()`. Aucun SQL de structure ; textes modifiés en base |
 | Bilan des partenaires : articles liés, logos vus sur la carte et la carte restauration | Claude | `claude/bilan-partenaire` (site **et** Régie) | En production (v1.10.0), demandé en ligne par Vince le 29/12. SQL `V0.46.0_BILAN_PARTENAIRE.sql` (dépôt de la Régie) appliquée avant la publication |
 | Bande des partenaires sur les pages d’équipes et de matchs | Claude | `claude/bande-sponsors` (site **et** Régie) | En production (v1.9.0), avec l’accord de Vince le 29/12. SQL `V0.45.0_SPONSORS_BANDE.sql` (dépôt de la Régie) appliquée le 29/12 |
 | Fiche partenaire : réseaux sociaux | Claude | `claude/sponsors-reseaux` | Demandé en production par Vince le 29/12 (v1.8.0). SQL `V0.42.0_SPONSORS_RESEAUX.sql`, dépôt de la Régie |
@@ -145,6 +146,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 29/12/2026 | Claude | v1.10.1 : corrections issues de l’audit éditorial (matchs passés, catégories, textes, vocabulaire). Aucun SQL de structure. |
 | 29/12/2026 | Claude | v1.10.0 : articles liés aux partenaires, logos vus sur la carte et la carte restauration. Comptage vérifié dans un navigateur avec une base fictive. |
 | 29/12/2026 | Claude | v1.9.0 sur branche : bande des partenaires en bas des pages d’équipes et de matchs. Vues et clics essayés dans un navigateur avec une base fictive. SQL appliqué, publiée après accord. |
 | 29/12/2026 | Claude | v1.8.4 : adresses lisibles des matchs, partenaires et activités, à la demande de Vince. Aucun SQL. |

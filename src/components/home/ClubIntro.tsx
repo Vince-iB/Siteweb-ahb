@@ -29,8 +29,8 @@ export function ClubIntro() {
           </p>
           <h2 className="font-display text-4xl sm:text-5xl text-white tracking-wide mt-2">AVIGNON HANDBALL</h2>
           <p className="font-sans text-club-text mt-4 max-w-xl leading-relaxed">
-            Fondé en 1966, l&apos;Avignon Handball évolue avec ambition et convivialité. Devenu
-            L&apos;Avignon Handball en 2021, le club accueille joueuses et joueurs de tous âges dans un
+            Né en 1971, le handball avignonnais évolue avec ambition et convivialité. Devenu
+            Avignon Handball en 2020, le club accueille joueuses et joueurs de tous âges dans un
             esprit déterminé, solidaire et respectueux, ancré dans la cité des papes.
           </p>
           <Link

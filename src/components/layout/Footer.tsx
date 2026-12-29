@@ -52,7 +52,7 @@ export function Footer({slogan,footer,version,hordeMenu}:{slogan?:string;footer?
             <li><Link href="/projet-club" className="hover:text-club-yellow">Le Projet Club</Link></li>
             <li><Link href="/projet-club#histoire" className="hover:text-club-yellow">Histoire et palmarès</Link></li>
             <li><Link href="/taniere" className="hover:text-club-yellow">La Tanière</Link></li>
-            <li><Link href="/equipes" className="hover:text-club-yellow">Toutes les équipes &amp; activités</Link></li><li><Link href="/ahkademie" className="hover:text-club-yellow">Ah&apos;Kademie</Link></li>
+            <li><Link href="/equipes" className="hover:text-club-yellow">Toutes les équipes &amp; activités</Link></li><li><Link href="/ahkademie" className="hover:text-club-yellow">AH&apos;KADÉMIE</Link></li>
             <li><Link href="/seniors" className="hover:text-club-yellow">Seniors</Link></li>
             <li><Link href="/organigramme" className="hover:text-club-yellow">Organigramme</Link></li>
             <li><Link href="/partenaires" className="hover:text-club-yellow">Nos partenaires</Link></li>
