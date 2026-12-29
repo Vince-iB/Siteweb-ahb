@@ -44,6 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
+| Navigation en cinq menus, méga-menu Clan, Meute et CTA | ChatGPT | `chatgpt/navigation-clan` | En cours, essai uniquement, base premium-pages ; reprend l'architecture menu-source sans modifier les branches Claude. |
 | Aspect premium, bandeaux bas et sous-liens de page | Claude | `premium-pages` | v1.11.0, version d’essai. **Ne pas publier sans l’accord de Vince.** Suite prévue : bande page précédente / en cours / suivante, après validation de l’ordre du menu (`menu-source`) |
 | Audit éditorial du 29/12 | Claude | `claude/audit-francis` | v1.10.1, à la demande de Vince. Catégorie affichée : `publicCategory()` (`src/lib/academyStage.js`), jamais le groupe de la Régie. Matchs passés sans résultat : `unsettledMatches()`. Aucun SQL de structure ; textes modifiés en base |
 | Bilan des partenaires : articles liés, logos vus sur la carte et la carte restauration | Claude | `claude/bilan-partenaire` (site **et** Régie) | En production (v1.10.0), demandé en ligne par Vince le 29/12. SQL `V0.46.0_BILAN_PARTENAIRE.sql` (dépôt de la Régie) appliquée avant la publication |
