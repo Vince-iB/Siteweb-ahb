@@ -1,0 +1,46 @@
+
+/* Navigation du Clan — desktop compact, méga-menus et mobile */
+.ah-clan-header .ah-header-inner{max-width:1440px}
+.ah-clan-desktop{display:none;align-items:center;gap:clamp(.15rem,1vw,.65rem);position:relative}
+.ah-clan-mobile-toggle{cursor:pointer;min-width:44px;min-height:44px}
+.ah-clan-header .ah-nav-item{cursor:pointer;font-size:1rem}
+.ah-clan-header .ah-nav-join:hover{filter:brightness(1.09)}
+.ah-clan-nav-group{position:relative}
+.ah-clan-nav-wide{position:static}
+.ah-clan-trigger{display:flex;align-items:center;border-bottom:2px solid transparent}
+.ah-clan-trigger.active{border-color:var(--color-club-yellow)}
+.ah-clan-trigger.active .ah-nav-item{color:var(--color-club-yellow)}
+.ah-clan-header .ah-clan-primary{padding-right:.1rem}
+.ah-clan-header .ah-clan-chevron{padding-left:.3rem}
+.ah-clan-header .fa-chevron-down{font-size:.65rem;color:var(--color-club-yellow)}
+.ah-clan-header button[aria-expanded=true]>.fa-chevron-down{transform:rotate(180deg)}
+.ah-clan-dropdown{position:absolute;top:100%;left:0;min-width:230px;border-top:2px solid var(--color-club-yellow);background:#101d35;color:white;border-radius:0 0 .75rem .75rem;padding:.7rem;box-shadow:0 18px 42px #0007;max-height:calc(100dvh - 105px);overflow:auto}
+.ah-clan-nav-group:nth-last-child(-n+2)>.ah-clan-dropdown:not(.ah-clan-mega){left:auto;right:0}
+.ah-clan-mega{left:auto;right:0;width:min(860px,calc(100vw - 48px));padding:1.15rem}
+.ah-clan-mega-clan{width:min(800px,calc(100vw - 48px))}
+.ah-clan-columns{display:grid;grid-template-columns:1fr;gap:1rem}
+.ah-clan-mega .ah-clan-section{min-width:0;padding:0 .55rem;border-left:1px solid #ffffff20}
+.ah-clan-mega .ah-clan-section:first-child{border-left:0}
+.ah-clan-section-heading{display:flex;align-items:flex-start;gap:.55rem;color:var(--color-club-yellow);padding:.5rem .55rem .85rem;font-weight:750;font-size:.95rem;line-height:1.2}
+.ah-clan-section-heading>i{padding-top:.12rem;font-size:1.1rem}
+.ah-clan-section-heading small,.ah-clan-mobile-section small,.ah-clan-mobile-summary small{display:block;color:#bbc8dc;font-weight:400;font-size:.76rem;margin-top:.3rem}
+.ah-clan-section a,.ah-clan-mobile-content a{display:block;color:#fff;padding:.65rem .6rem;border-radius:.35rem;font-size:.88rem;line-height:1.35;overflow-wrap:anywhere}
+.ah-clan-section a:hover,.ah-clan-mobile-content a:hover{background:#234c91;color:white}
+.ah-clan-subtitle{color:var(--color-club-yellow);font-size:.78rem;font-weight:700;letter-spacing:.045em;padding:.35rem .6rem .65rem}
+.ah-clan-header .ah-clan-overview{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem;color:var(--color-club-yellow);font-size:.85rem;font-weight:700;border-radius:.4rem;border:1px solid #ffffff26;margin-top:.65rem}
+.ah-clan-overview:hover{background:#234c91}
+.ah-clan-header a:focus-visible,.ah-clan-header button:focus-visible,.ah-clan-header summary:focus-visible{outline:2px solid var(--color-club-yellow);outline-offset:2px}
+.ah-clan-mobile{background:#101d35;padding:.5rem 1rem 1.1rem;max-height:calc(100dvh - 5rem);overflow-y:auto;overscroll-behavior:contain}
+.ah-clan-mobile-group{border-bottom:1px solid #ffffff20}
+.ah-clan-mobile-summary,.ah-clan-mobile-section summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;min-height:48px;text-align:left;color:#fff;font-weight:700;padding:.75rem .3rem;cursor:pointer}
+.ah-clan-mobile-summary[aria-expanded=true]{color:var(--color-club-yellow)}
+.ah-clan-mobile-section{padding:0 .5rem;border-top:1px solid #ffffff18}
+.ah-clan-mobile-section summary{list-style:none;color:var(--color-club-yellow);font-size:.9rem}
+.ah-clan-mobile-section summary::-webkit-details-marker{display:none}
+.ah-clan-mobile-section summary span{flex:1}
+.ah-clan-mobile-section[open] summary>.fa-chevron-down{transform:rotate(180deg)}
+.ah-clan-mobile-content{padding:0 .35rem .55rem}
+.ah-clan-mobile-content a{min-height:44px;padding:.7rem .75rem}
+.ah-clan-mobile-join{display:block;text-align:center;margin:1rem 0 .65rem}
+.ah-clan-mobile-contact{display:block;color:#fff;text-align:center;padding:.65rem}
+@media(min-width:1000px){.ah-clan-desktop{display:flex}.ah-clan-mobile-toggle,.ah-clan-mobile{display:none}}

@@ -13,6 +13,7 @@ import {getHorde} from "@/lib/horde";
 import "./supporters/horde.css";
 import "./refonte-111.css";
 import "./premium.css";
+import "./navigation-clan.css";
 
 const bebasNeue = Bebas_Neue({
   variable: "--font-display",
@@ -108,7 +109,7 @@ export default async function RootLayout({ children }: {children:ReactNode}) {aw
         {!data.available&&<p role="status" className="bg-club-blue text-white text-center px-4 py-3 text-sm">Les données du club sont temporairement indisponibles.</p>}
         {children}
         <Suspense fallback={null}><PageViewTracker/><StatsTracker/></Suspense>
-        <Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion} hordeMenu={horde.hero?.show_menu?horde.hero.title:undefined}/>
+        <Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion} hordeMenu={horde.hero?.show_menu?horde.hero.title:undefined} navigation={data.navigation} configured={data.settings.menuConfigured}/>
       </body>
     </html>
   );

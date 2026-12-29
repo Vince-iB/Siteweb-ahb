@@ -37,7 +37,7 @@ test('jeu tiré au sort ; aucun contenu écrit dans le code',()=>{
  assert.equal(new Set(draw([1,2,3,4,5,6],5)).size,5);assert.equal(fs.existsSync('src/data/taniere.ts'),false)
 })
 test('menus : Tanière, Horde et Contact présents, arbre et vignettes gardés',()=>{
- const h=fs.readFileSync('src/components/layout/Header.tsx','utf8'),f=fs.readFileSync('src/components/layout/Footer.tsx','utf8')
+ const h=fs.readFileSync('src/lib/siteMenu.js','utf8'),f=fs.readFileSync('src/components/layout/Footer.tsx','utf8')
  for(const x of ['/taniere#histoires','/la-horde/grand-voyage','/contact'])assert.ok(h.includes('|'+x))
- assert.match(f,/href="\/taniere"/);assert.match(fs.readFileSync('src/components/site/Taniere.tsx','utf8'),/className="ah-tree"/)
+ assert.match(f,/footerMenu\(/);assert.match(h,/n.href===\x27\/taniere\x27/);assert.match(fs.readFileSync('src/components/site/Taniere.tsx','utf8'),/className="ah-tree"/)
 })

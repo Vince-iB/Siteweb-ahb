@@ -1,7 +1,61 @@
 "use client";
-import Link from 'next/link';import {usePathname} from 'next/navigation';import {useState} from 'react';import {Container} from '@/components/ui/Container';import {safeImage,safeLink} from '@/lib/sitePresentation';
+
+import Link from 'next/link';
+import {usePathname} from 'next/navigation';
+import {useState} from 'react';
+import {Container} from '@/components/ui/Container';
+import {safeImage,safeLink} from '@/lib/sitePresentation';
+import {siteMenu} from '@/lib/siteMenu';
+
 type Nav={title:string;href:string;group?:string;group_order?:number;sort_order?:number};
-const grouped=(group:string,rows:string[]):Nav[]=>rows.map(x=>({title:x.split('|')[0],href:x.split('|')[1],group}));
-const defaults:Nav[]=[...['Projet club|/projet-club','Organigramme|/organigramme','Installations|/installations','Conventions sportives|/conventions','Un club engagé|/un-club-engage','Nos labels|/labels','Contact|/contact'].map(x=>({title:x.split('|')[0],href:x.split('|')[1],group:'Le club'})),...grouped('La Tanière',['L’arbre des années|/taniere','Les grandes histoires|/taniere#histoires','Avis de recherche|/taniere#avis-de-recherche','Devinez l’année|/taniere#devinez','Le mur des anciens|/taniere#mur-des-anciens']),...grouped('Équipes & activités',['Toutes les équipes|/equipes','AH’KADÉMIE|/ahkademie','Seniors|/seniors','Loisirs|/loisirs','Beach Handball|/beach-hand','Entraînements|/entrainements','Stages|/stages-performance']),...grouped('Matchs & résultats',['Calendrier|/matchs','Résultats|/matchs?mode=resultats','Classements & stats|/equipes?vue=classement']),...grouped('La Horde',['Supporters|/supporters','Carte des déplacements|/la-horde','Le Grand Voyage|/la-horde/grand-voyage']),...grouped('Actualités',['Toutes les actualités|/actualites','Vie du club|/actualites?categorie=Vie%20du%20club','Paroles de coach|/actualites?categorie=Parole%20du%20coach','Revue de presse|/actualites?categorie=Article%20de%20presse']),...grouped('Partenaires',['Tous nos partenaires|/partenaires','Partenaires institutionnels|/partenaires?vue=institutionnels','Partenaires solidaires|/partenaires?vue=solidaires','Carte des partenaires|/partenaires?vue=carte']),{title:'Rejoindre le club',href:'/rejoindre'}];
 const active=(path:string,href:string)=>href.includes('vue=classement')?false:href==='/'?path==='/':path===href.split(/[?#]/)[0]||path.startsWith(href.split(/[?#]/)[0]+'/');
-export function Header({navigation=[],logo,configured=false,hordeMenu=''}:{navigation?:Nav[];logo?:string;configured?:boolean;hordeMenu?:string}){const pathname=usePathname();const [open,setOpen]=useState(false),[group,setGroup]=useState('');const legacy:Record<string,string>={'/projet-club':'Le club','/projet-club#histoire':'Le club','/organigramme':'Le club','/installations':'Le club','/un-club-engage':'Le club','/stages-performance':'Équipes & activités','/ahkademie':'Équipes & activités','/seniors':'Équipes & activités','/loisirs':'Équipes & activités','/beach-hand':'Équipes & activités','/entrainements':'Équipes & activités','/matchs':'Matchs & résultats','/paroles-coachs':''};const fallback=(!configured&&navigation.length)?[...navigation,...defaults.filter(n=>['/projet-club#histoire','/entrainements','/organigramme','/installations','/matchs?mode=resultats','/stages-performance','/un-club-engage','/equipes','/equipes?vue=classement','/conventions','/la-horde','/la-horde/grand-voyage','/taniere','/contact','/rejoindre'].includes(n.href)&&!navigation.some(x=>x.href===n.href))]:navigation;const source=(fallback.length||configured?fallback:defaults);const revised=source.filter(n=>n.href!=='/projet-club#histoire').map(n=>n.href==='/stages-performance'&&n.title==='Stages Performance'?{...n,title:'Stages'}:n.href==='/partenaires'?{...n,title:'Tous nos partenaires',group:'Partenaires'}:n.href.includes('categorie=Parole')?{...n,title:'Paroles de coach'}:n);if(!revised.some(n=>n.href==='/un-club-engage'))revised.push({title:'Un club engagé',href:'/un-club-engage',group:'Le club'});if(!revised.some(n=>n.href==='/labels'))revised.push({title:'Nos labels',href:'/labels',group:'Le club'});if(revised.some(n=>n.href==='/partenaires'))for(const n of defaults.filter(n=>n.group==='Partenaires'))if(!revised.some(x=>x.href===n.href))revised.push(n);if(hordeMenu&&!revised.some(n=>n.href==='/supporters'))revised.push({title:hordeMenu,href:'/supporters',group:'La Horde',sort_order:900});const links=revised.filter(n=>(n.href!=='/supporters'||!!hordeMenu)&&(configured||n.href!=='/paroles-coachs'||!source.some(x=>x.href==='/actualites'))).map(n=>({...n,group:n.group||(!configured?legacy[n.href]:'')||'',href:safeLink(n.href)}));const items:{title:string;links:Nav[];group:boolean}[]=[];links.forEach(n=>{if(n.group){const prev=items.find(i=>i.group&&i.title===n.group);if(prev)prev.links.push(n);else items.push({title:n.group,links:[n],group:true});}else items.push({title:n.title,links:[n],group:false});});return <header className="sticky top-0 z-50 border-b-2 border-club-yellow bg-club-blue-darkest"><Container className="ah-header-inner flex h-20 items-center justify-between gap-3"><Link href="/" className="flex shrink-0"><img src={safeImage(logo,'/images/logo-club.png')} alt="Avignon Handball" className="h-12 w-auto max-w-[180px] object-contain"/></Link><nav className="hidden min-[1280px]:flex items-center gap-1" aria-label="Menu principal" onKeyDown={e=>{if(e.key==='Escape')setGroup('')}}>{items.map((i,k)=>i.group?<div key={k} className="relative" onMouseEnter={()=>setGroup(i.title)} onMouseLeave={()=>setGroup('')}><button type="button" className={`ah-nav-item ${i.links.some(n=>active(pathname,n.href))?'active':''}`} aria-expanded={group===i.title} onClick={()=>setGroup(g=>g===i.title?'':i.title)}>{i.title} <i className="fa-solid fa-chevron-down"/></button>{group===i.title&&<div className="ah-nav-dropdown">{i.links.map((n,j)=><Link key={j} href={n.href} onClick={()=>setGroup('')}>{n.title}</Link>)}</div>}</div>:<Link key={k} className={`ah-nav-item ${i.links[0].href==='/rejoindre'?'ah-nav-join':''} ${active(pathname,i.links[0].href)?'active':''}`} href={i.links[0].href}>{i.title}</Link>)}</nav><button type="button" className="min-[1280px]:hidden text-white p-3" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}><i className={`fa-solid ${open?'fa-xmark':'fa-bars'}`}/></button></Container>{open&&<nav className="min-[1280px]:hidden bg-club-blue-darkest max-h-[calc(100dvh-5rem)] overflow-y-auto p-4" aria-label="Menu mobile">{items.map((i,k)=>i.group?<details key={k} className="ah-mobile-group"><summary>{i.title}</summary>{i.links.map((n,j)=><Link key={j} href={n.href} onClick={()=>setOpen(false)}>{n.title}</Link>)}</details>:<Link key={k} className={`ah-nav-item block ${i.links[0].href==='/rejoindre'?'ah-nav-join':''}`} href={i.links[0].href} onClick={()=>setOpen(false)}>{i.title}</Link>)}</nav>}</header>}
+const chevron=<i className="fa-solid fa-chevron-down" aria-hidden="true"/>;
+
+export function Header({navigation=[],logo,configured=false,hordeMenu=''}:{navigation?:Nav[];logo?:string;configured?:boolean;hordeMenu?:string}){
+ const pathname=usePathname();
+ const [open,setOpen]=useState(false),[group,setGroup]=useState(''),[mobileGroup,setMobileGroup]=useState('');
+ const items=siteMenu({navigation,configured,hordeMenu});
+ const close=()=>{setOpen(false);setGroup('');setMobileGroup('')};
+ const link=(n:Nav)=> <Link key={n.href} href={safeLink(n.href)} onClick={close}>{n.title}</Link>;
+ return <header className="ah-clan-header sticky top-0 z-50 border-b-2 border-club-yellow bg-club-blue-darkest">
+  <Container className="ah-header-inner flex h-20 items-center justify-between gap-3">
+   <Link href="/" className="flex shrink-0" onClick={close}><img src={safeImage(logo,'/images/logo-club.png')} alt="Avignon Handball" className="h-12 w-auto max-w-[180px] object-contain"/></Link>
+   <nav className="ah-clan-desktop" aria-label="Menu principal" onKeyDown={e=>{if(e.key==='Escape'){setGroup('');const trigger=e.currentTarget.querySelector<HTMLButtonElement>('[aria-expanded="true"]');trigger?.focus()}}}>
+    {items.map((item,k)=>{
+     if(!item.group)return <Link key={item.title} className={`ah-nav-item ah-nav-join ${active(pathname,item.links[0].href)?'active':''}`} href={safeLink(item.links[0].href)} onClick={close}>{item.title}</Link>;
+     const selected=group===item.title,wide=item.sections.length>1,marked=item.links.some(n=>active(pathname,n.href));
+     return <div key={item.title} className={`ah-clan-nav-group ${wide?'ah-clan-nav-wide':''}`} onPointerEnter={e=>{if(e.pointerType==='mouse')setGroup(item.title)}} onPointerLeave={e=>{if(e.pointerType==='mouse')setGroup('')}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setGroup('')}}>
+      <div className={`ah-clan-trigger ${marked?'active':''}`}>
+       {item.primaryHref?<Link href={safeLink(item.primaryHref)} className="ah-nav-item ah-clan-primary" onClick={close}>{item.title}</Link>:null}
+       <button type="button" className={`ah-nav-item ${item.primaryHref?'ah-clan-chevron':''} ${marked?'active':''}`} aria-label={item.primaryHref?'Ouvrir les rubriques de '+item.title:undefined} aria-expanded={selected} aria-controls={'ah-menu-'+k} onClick={e=>setGroup(g=>g===item.title&&(e.detail===0||!window.matchMedia('(hover: hover)').matches)?'':item.title)}>{!item.primaryHref&&item.title} {chevron}</button>
+      </div>
+      {selected&&<div id={'ah-menu-'+k} className={`ah-clan-dropdown ${wide?'ah-clan-mega':''} ${item.title==='Le Clan'?'ah-clan-mega-clan':''} ${item.title==='La Meute'?'ah-clan-mega-meute':''}`}>
+       {item.subtitle&&<p className="ah-clan-subtitle">{item.subtitle}</p>}
+       <div className="ah-clan-columns" style={wide?{gridTemplateColumns:`repeat(${Math.min(item.sections.length,4)},minmax(0,1fr))`}:undefined}>
+        {item.sections.map(s=><section key={s.title} className="ah-clan-section">
+         {s.title&&<div className="ah-clan-section-heading">{s.icon&&<i className={'fa-solid '+s.icon} aria-hidden="true"/>}<div><p>{s.title}</p>{s.subtitle&&<small>{s.subtitle}</small>}</div></div>}
+         {s.links.map(link)}
+        </section>)}
+       </div>
+       {item.primaryHref&&<Link className="ah-clan-overview" href={safeLink(item.primaryHref)} onClick={close}>Voir toutes les équipes et activités <i className="fa-solid fa-arrow-right" aria-hidden="true"/></Link>}
+      </div>}
+     </div>;
+    })}
+   </nav>
+   <button type="button" className="ah-clan-mobile-toggle text-white p-3" aria-label={open?'Fermer le menu':'Menu'} aria-controls="ah-mobile-nav" aria-expanded={open} onClick={()=>{setOpen(!open);setMobileGroup('')}}><i className={`fa-solid ${open?'fa-xmark':'fa-bars'}`} aria-hidden="true"/></button>
+  </Container>
+  {open&&<nav id="ah-mobile-nav" className="ah-clan-mobile" aria-label="Menu mobile" onKeyDown={e=>{if(e.key==='Escape'){close();e.currentTarget.closest('header')?.querySelector<HTMLButtonElement>('.ah-clan-mobile-toggle')?.focus()}}}>
+   {items.map((item,k)=>item.group?<div key={item.title} className="ah-clan-mobile-group">
+    <button type="button" className="ah-clan-mobile-summary" aria-expanded={mobileGroup===item.title} aria-controls={'ah-mobile-group-'+k} onClick={()=>setMobileGroup(g=>g===item.title?'':item.title)}><span>{item.title}{item.subtitle&&<small>{item.subtitle}</small>}</span>{chevron}</button>
+    {mobileGroup===item.title&&<div id={'ah-mobile-group-'+k} className="ah-clan-mobile-content">
+     {item.primaryHref&&<Link className="ah-clan-overview" href={safeLink(item.primaryHref)} onClick={close}>Toutes les équipes et activités <i className="fa-solid fa-arrow-right" aria-hidden="true"/></Link>}
+     {item.sections.map(s=>item.sections.length>1?<details key={s.title} className="ah-clan-mobile-section">
+      <summary>{s.icon&&<i className={'fa-solid '+s.icon} aria-hidden="true"/>}<span>{s.title}{s.subtitle&&<small>{s.subtitle}</small>}</span>{chevron}</summary>
+      {s.links.map(link)}
+     </details>:<div key={s.title}>{s.links.map(link)}</div>)}
+    </div>}
+   </div>:<Link key={item.title} className="ah-nav-item ah-nav-join ah-clan-mobile-join" href={safeLink(item.links[0].href)} onClick={close}>{item.title}</Link>)}
+   <Link href="/contact" className="ah-clan-mobile-contact" onClick={close}><i className="fa-solid fa-envelope" aria-hidden="true"/> Nous contacter</Link>
+  </nav>}
+ </header>;
+}

@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import {footerMenu} from "@/lib/siteMenu";
+import {safeLink} from "@/lib/sitePresentation";
+
+type Nav={title:string;href:string;group?:string;group_order?:number;sort_order?:number};
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { CircleScribble } from "@/components/ui/CircleScribble";
@@ -32,47 +36,32 @@ const SOCIAL_LINKS = [
     : []),
 ];
 
-export function Footer({slogan,footer,version,hordeMenu}:{slogan?:string;footer?:string;version:string;hordeMenu?:string}) {
+export function Footer({slogan,footer,version,hordeMenu,navigation=[],configured=false}:{slogan?:string;footer?:string;version:string;hordeMenu?:string;navigation?:Nav[];configured?:boolean}) {
   const [hoveredSocial, setHoveredSocial] = useState<string | null>(null);
   const prefersReducedMotion = useSafeReducedMotion();
+  const groups=footerMenu({navigation,configured,hordeMenu});
 
   return (
     <footer className="mt-auto border-t-2 border-club-yellow bg-club-blue-darkest">
-      <Container className="py-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <p className="font-display text-2xl text-white">
-            AVIGNON <span className="text-club-yellow">HANDBALL</span>
-          </p>
-          <p className="font-subtitle text-club-text-muted mt-2">{slogan||"La Force d’un Clan"}</p>
+      <Container className="py-8">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-display text-2xl text-white">AVIGNON <span className="text-club-yellow">HANDBALL</span></p>
+            <p className="font-subtitle text-club-text-muted mt-2">{slogan||"La Force d’un Clan"}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/rejoindre" className="ah-nav-item ah-nav-join">Nous rejoindre</Link>
+            <Link href="/contact" className="ah-nav-item">Nous contacter</Link>
+          </div>
         </div>
-
-        <div className="font-subtitle text-sm text-club-text">
-          <p className="uppercase tracking-wide text-club-yellow mb-2">Le club</p>
-          <ul className="space-y-1">
-            <li><Link href="/projet-club" className="hover:text-club-yellow">Le Projet Club</Link></li>
-            <li><Link href="/projet-club#histoire" className="hover:text-club-yellow">Histoire et palmarès</Link></li>
-            <li><Link href="/taniere" className="hover:text-club-yellow">La Tanière</Link></li>
-            <li><Link href="/equipes" className="hover:text-club-yellow">Toutes les équipes &amp; activités</Link></li><li><Link href="/ahkademie" className="hover:text-club-yellow">AH&apos;KADÉMIE</Link></li>
-            <li><Link href="/seniors" className="hover:text-club-yellow">Seniors</Link></li>
-            <li><Link href="/organigramme" className="hover:text-club-yellow">Organigramme</Link></li>
-            <li><Link href="/partenaires" className="hover:text-club-yellow">Nos partenaires</Link></li>
-          </ul>
-        </div>
-
-        <div className="font-subtitle text-sm text-club-text">
-          <p className="uppercase tracking-wide text-club-yellow mb-2">Suivre le club</p>
-          <ul className="space-y-1">
-            <li><Link href="/matchs" className="hover:text-club-yellow">Matchs et résultats</Link></li>{hordeMenu&&<li><Link href="/supporters" className="hover:text-club-yellow">{hordeMenu}</Link></li>}<li><Link href="/la-horde" className="hover:text-club-yellow">Carte des déplacements</Link></li><li><Link href="/la-horde/grand-voyage" className="hover:text-club-yellow">Le Grand Voyage</Link></li><li><Link href="/actualites" className="hover:text-club-yellow">Actualités</Link></li>
-            <li><Link href="/stages-performance" className="hover:text-club-yellow">Stages</Link></li><li><Link href="/rejoindre" className="hover:text-club-yellow">Rejoindre le club</Link></li><li><Link href="/contact" className="hover:text-club-yellow">Contact</Link></li>
-            <li><Link href="/installations" className="hover:text-club-yellow">Installations</Link></li>
-            <li><Link href="/entrainements" className="hover:text-club-yellow">Entraînements</Link></li>
-            
-            <li><Link href="/conventions" className="hover:text-club-yellow">Conventions</Link></li>
-            <li><Link href="/labels" className="hover:text-club-yellow">Labels</Link></li>
-            
-          </ul>
-        </div>
-        <div className="font-subtitle text-sm text-club-text"><p className="uppercase tracking-wide text-club-yellow mb-2">Informations</p><ul className="space-y-1">
+        <div className="grid gap-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 font-subtitle text-sm text-club-text">
+          {groups.map(g=><div key={g.title}>
+            <p className="uppercase tracking-wide text-club-yellow mb-2">{g.title}</p>
+            <ul className="space-y-1">
+              {g.links.map(n=><li key={n.href}><Link href={safeLink(n.href)} className="hover:text-club-yellow">{n.title}</Link></li>)}
+            </ul>
+          </div>)}
+          <div><p className="uppercase tracking-wide text-club-yellow mb-2">Informations</p><ul className="space-y-1">
             <li><Link href="/mentions-legales" className="hover:text-club-yellow">Mentions légales</Link></li>
             <li><Link href="/confidentialite" className="hover:text-club-yellow">Confidentialité</Link></li>
           </ul>
@@ -100,6 +89,7 @@ export function Footer({slogan,footer,version,hordeMenu}:{slogan?:string;footer?
               </a>
             ))}
           </div>
+        </div>
         </div>
       </Container>
 

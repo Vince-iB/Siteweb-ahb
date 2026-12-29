@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.11.1 | 29/12 | Navigation en cinq menus, La Meute, En Piste, méga-menu Le Clan, CTA Nous rejoindre et pied de page harmonisé (essai) |
 | 1.11.0 | 29/12 | Aspect premium de l’accueil étendu à tout le site, bandeaux des pages abaissés, liens vers les parties de chaque page |
 | 1.10.3 | 29/12 | Fiche équipe : couleur du titre « Résultats à confirmer » |
 | 1.10.2 | 29/12 | Fiche équipe : titre « Résultats à confirmer » lisible sur fond sombre |
