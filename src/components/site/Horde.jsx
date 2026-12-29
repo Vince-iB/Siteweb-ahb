@@ -1,5 +1,6 @@
 'use client'
 import {matchHref} from '../../lib/navigationContext.js'
+import {partnerHref} from '../../lib/teamLinks.js'
 import React,{useEffect,useState} from 'react'
 import {shiftDay,weekendStart} from '../../lib/homePulse.js'
 import {weekend,bilan,trips,unique,proximity,hordeWeekends,hordeInitialWeekend} from '../../lib/horde.js'
@@ -16,7 +17,7 @@ function Recap({rows,all,origin}){
  return <>
  <Figures items={[['Victoires',s.win],['Nuls',s.draw],['Défaites',s.loss],['Taux de victoire',s.n?Math.round(100*s.win/s.n)+' %':'—']]}/>
  {!s.n&&<p className="ah-horde-status">{rows.length?"Résultats en attente de publication.":"Aucune rencontre pour cette sélection."}</p>}<div className="ah-scoreline">{[['futbol','Marqués',s.scored],['shield','Encaissés',s.against],['plus-minus','Écart',s.scored-s.against]].map(([icon,title,value])=><span key={title}><i className={'fa-solid fa-'+icon} aria-hidden="true"/> {value} <small>{title}</small></span>)}</div>
- <div className="ah-highlights">{[['Plus large victoire',s.best],['Meilleure attaque',s.attack],['Meilleure défense',s.defence]].map(([label,r],i)=>r&&<a key={label} href={matchHref(r.id,origin)}><i className={'fa-solid fa-'+['medal','bullseye','shield-halved'][i]} aria-hidden="true"/><small>{label}</small><strong>{r.score}</strong>{r.name} · {r.opponent}</a>)}
+ <div className="ah-highlights">{[['Plus large victoire',s.best],['Meilleure attaque',s.attack],['Meilleure défense',s.defence]].map(([label,r],i)=>r&&<a key={label} href={matchHref(r.link,origin)}><i className={'fa-solid fa-'+['medal','bullseye','shield-halved'][i]} aria-hidden="true"/><small>{label}</small><strong>{r.score}</strong>{r.name} · {r.opponent}</a>)}
  {s.streak&&<span><small>Série de victoires</small>{s.streak.name} · {s.streak.n}</span>}</div>
  </>
 }
@@ -24,7 +25,7 @@ function Directory({items,partners,origin}){
  return <div className="ah-map-list">{items.map(r=>{
  const link=travelLinks({destination:{latitude:r.xy?.[1],longitude:r.xy?.[0],name:r.venue,city:r.city,address:r.address}})
  return <article key={r.id} data-stat-partner={partners?r.id:undefined} data-stat-map={partners?'':undefined}>
- <a className="ah-map-name" href={partners?'/partenaires/'+encodeURIComponent(r.id):matchHref(r.id,origin)}>
+ <a className="ah-map-name" href={partners?partnerHref(r):matchHref(r.link,origin)}>
  {r.crest&&<img alt="" src={r.crest}/>}<span>{r.name}{!partners&&<small>{date(r.date)} {r.time} · {r.opponent} {r.score&&' · '+r.score}</small>}</span></a>
  <p>{partners?r.address||r.category:[r.venue,r.city,r.km!=null&&!r.skip?km(r.km)+' A/R':null].filter(Boolean).join(' · ')||'Lieu à confirmer'}{r.distance!=null?' · '+r.distance.toFixed(1)+' km à vol d’oiseau':''}</p>
  <div className="ah-directions">{link&&<><a href={link.google} target="_blank" rel="noreferrer">Google Maps</a><a href={link.waze} target="_blank" rel="noreferrer">Waze</a></>}
@@ -73,13 +74,13 @@ export function Horde({rows,day,clock,mode,logo,complete,origin,initialCategory=
  say('Recherche de votre position…')
  navigator.geolocation.getCurrentPosition(p=>{locate([p.coords.longitude,p.coords.latitude]);say('Tri par proximité · position utilisée sur cet appareil uniquement');pick([])},()=>say('Position indisponible. Tous les partenaires restent consultables.'),{timeout:8000})
  }}>{here?'Annuler le tri':'Autour de moi'}</button>}</div>}
- {partners&&rows.some(r=>r.category==='Restauration')&&<aside className="ah-meal-panel"><button className="ah-meal" aria-pressed={meals} onClick={()=>{reset();choose(meals?'':'Restauration')}}><i className="fa-solid fa-utensils" aria-hidden="true"/> <span>Une petite ou une grande faim ?</span> <b aria-hidden="true">{meals?'×':'→'}</b></button>{meals&&<div className="ah-meal-logos">{rows.filter(r=>r.category==='Restauration').map(r=><a key={r.id} data-stat-partner={r.id} data-stat-map='' href={r.site||'/partenaires/'+encodeURIComponent(r.id)} target={r.site?'_blank':undefined} rel="noreferrer" title={r.name}>{r.crest?<img src={r.crest} alt={r.name}/>:r.name}</a>)}<button onClick={()=>{reset();choose('')}}>Tous les partenaires</button></div>}</aside>}
+ {partners&&rows.some(r=>r.category==='Restauration')&&<aside className="ah-meal-panel"><button className="ah-meal" aria-pressed={meals} onClick={()=>{reset();choose(meals?'':'Restauration')}}><i className="fa-solid fa-utensils" aria-hidden="true"/> <span>Une petite ou une grande faim ?</span> <b aria-hidden="true">{meals?'×':'→'}</b></button>{meals&&<div className="ah-meal-logos">{rows.filter(r=>r.category==='Restauration').map(r=><a key={r.id} data-stat-partner={r.id} data-stat-map='' href={r.site||partnerHref(r)} target={r.site?'_blank':undefined} rel="noreferrer" title={r.name}>{r.crest?<img src={r.crest} alt={r.name}/>:r.name}</a>)}<button onClick={()=>{reset();choose('')}}>Tous les partenaires</button></div>}</aside>}
  {notice&&<p role="status">{notice}</p>}
  {recap&&<section className="ah-horde-recap"><h3>Bilan du week-end</h3><Recap origin={origin} rows={list} all={rows}/></section>}<>
  {!partners&&<>
  {!recap&&<Figures items={week?[['Matchs',list.length],['Gymnases',unique(list.map(r=>r.xy?.join(',')||r.venue)).length],['Domicile',list.filter(r=>r.side==='home').length],...(full(tally)?[['Km A/R',km(tally.km)]]:[['Extérieur',tally.n]])]:
  [['Victoires',stats.win],['Nuls',stats.draw],['Défaites',stats.loss],...(full(actual)?[['Km A/R',km(actual.km)]]:[['Matchs joués',stats.n]])]}/>}
- {!partners&&tally.n>0&&(!full(tally)?<p className="ah-route-note"><i className="fa-solid fa-route" aria-hidden="true"/> {tally.known}/{tally.n} trajets calculés</p>:<div className="ah-route-note"><i className="fa-solid fa-route" aria-hidden="true"/> Moy. {km(tally.avg)} A/R{tally.max&&<> · Plus long <a href={matchHref(tally.max.id,origin)}>{tally.max.opponent} · {km(tally.max.km)}</a></>}</div>)}
+ {!partners&&tally.n>0&&(!full(tally)?<p className="ah-route-note"><i className="fa-solid fa-route" aria-hidden="true"/> {tally.known}/{tally.n} trajets calculés</p>:<div className="ah-route-note"><i className="fa-solid fa-route" aria-hidden="true"/> Moy. {km(tally.avg)} A/R{tally.max&&<> · Plus long <a href={matchHref(tally.max.link,origin)}>{tally.max.opponent} · {km(tally.max.km)}</a></>}</div>)}
  {season&&<details><summary>Déplacements par équipe</summary><div className="ah-trips-grid">{unique(list.map(r=>r.team)).map(id=>{const group=list.filter(r=>r.team===id),s=trips(group.filter(r=>r.done));return <p key={id}><a href={'/equipes/'+group[0].slug+'?onglet=deplacements'}><strong>{group[0].name}</strong> <b>{s.n}</b> déplacement{s.n>1?'s':''}{full(s)?' · '+km(s.km):''}</a></p>})}</div></details>}
  {team&&played.length>0&&<div className="ah-tools"><button onClick={()=>{pick([]);replay(frame==null?1:null)}}>{frame==null?'Rejouer la saison':'Voir toute la saison'}</button>{frame!=null&&<span>{date(played[frame-1].date)} · {played[frame-1].opponent} · {played[frame-1].score}</span>}</div>}
  </>}

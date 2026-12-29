@@ -9,7 +9,7 @@ import {PressCard} from '@/components/site/PressCard';
 import {CoachInterview} from '@/components/site/CoachInterview';
 import type {Metadata} from 'next';
 import {notFound,redirect} from 'next/navigation';
-import {findTeam,teamHref} from '@/lib/teamLinks';
+import {findTeam,queryString,teamHref} from '@/lib/teamLinks';
 import Link from 'next/link';
 import {getSite,today,safeLink,dateLabel,clubLifeData} from '@/lib/site';
 import {upcomingMatches,resultMatches} from '@/lib/scheduleModel';
@@ -25,12 +25,11 @@ import {TeamCoachPortrait} from '@/components/site/TeamCoachPortrait';
 import {ArticleRichText} from '@/components/site/ArticleRichText';
 const tabs=[['fiche','fa-id-card','Vue d’ensemble'],['prochains','fa-calendar-days','Matchs'],['classement','fa-chart-line','Classements & stats'],['infos','fa-circle-info','Infos pratiques']] as const;
 const family=(a:string)=>a==='resultats'?'prochains':a==='stats'?'classement':a==='deplacements'?'infos':a;
-const search=(q:Record<string,string|string[]|undefined>)=>{const s=new URLSearchParams();for(const [k,v] of Object.entries(q))for(const x of [v??[]].flat())s.append(k,x);return s.size?'?'+s:'';};
 export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{const t=findTeam((await getSite('core')).teams,(await params).id);return t?{title:t.name,alternates:{canonical:teamHref(t)}}:{};}
 export default async function TeamPage({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{onglet?:string;[key:string]:string|string[]|undefined}>}){
  const key=(await params).id,query=await searchParams;const active=teamTab(query.onglet);const d=await getSite(active==='fiche'||active==='infos'?'team':'sport');const t=findTeam(d.teams,key);if(!t)notFound();const id=t.id,slug=t.slug||id;
  // Ancien lien ou autre écriture : même équipe, à son adresse courte.
- if(key!==slug)redirect(teamHref(t)+search(query));
+ if(key!==slug)redirect(teamHref(t)+queryString(query));
  const matches=d.matches.filter(m=>m.team_id===id);const next=upcomingMatches(matches,today());const results=resultMatches(matches);const now=today();const year=Number(now.slice(0,4))-(Number(now.slice(5,7))<7?1:0);const seasonKey=String(year)+String(year+1);const standings=d.standings.filter(g=>g.team_id===id).filter(g=>!g.season||g.season.replace(/[^0-9]/g,'')===seasonKey);const games=seasonGames(results);
  const groups=phaseGroups(matches,standings,today());const rankingGroups=groups.filter(g=>g.ranking);const orderedStandings=[...standings].sort((a,b)=>{const rank=(id:string)=>{const i=groups.findIndex(g=>g.id===String(id));return i<0?9999:i};return rank(a.pool_id)-rank(b.pool_id);});
  const posts=d.posts.filter(p=>p.team_refs.includes(id));const coaches=orderedTeamCoaches(d.coaches,id);const quotes=d.quotes.filter(c=>c.team_id===id);const gallery=[...(t.gallery||[]).filter(url=>safeLink(url,'')).map(url=>({url,alt:t.name,caption:''})),...posts.filter(p=>p.category!=='Article de presse').flatMap(p=>(p.gallery||[]).filter(g=>g?.url&&safeLink(g.url,'')).map(g=>({...g,alt:g.alt||p.title,caption:g.caption||p.title})))];const photos=Array.from(new Map(gallery.map(p=>[p.url,p])).values());const totals=teamSummary(results);const href=teamHref(t);

@@ -9,7 +9,7 @@ Dernière mise à jour : 27 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.8.3 — Carrousel à hauteur fixe, Adresses courtes des équipes, Mur des anciens avec réseaux et retrait par la personne, Réseaux sociaux sur la fiche partenaire, La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
+| Production | v1.8.4 — Adresses lisibles des matchs, partenaires et activités, Carrousel à hauteur fixe, Adresses courtes des équipes, Mur des anciens avec réseaux et retrait par la personne, Réseaux sociaux sur la fiche partenaire, La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -90,9 +90,11 @@ Aucune connue côté tests.
 - Un logo compte quand il reste visible une seconde, une fois par page. `PartnerLogo` le fait seul ; ailleurs, poser `data-stat-partner` (et `data-stat-map` sur une carte) pour compter les clics.
 - Nouveau formulaire : `useFormStats`, et son nom à ajouter dans la fonction SQL. Nouvelle page fixe : l'ajouter à la liste de `ah_site_record_page_view`, sinon elle n'est pas comptée.
 
-## Adresses des équipes (v1.8.2)
+## Adresses lisibles (équipes v1.8.2, matchs, partenaires et activités v1.8.4)
 
-- `/equipes/n3f` : adresse tirée du nom court de l'équipe (`src/lib/teamLinks.js`), sans SQL. Dans le code, toujours passer par `teamHref(équipe)`.
+- `/equipes/n3f` : adresse tirée du nom court de l'équipe (`src/lib/teamLinks.js`), sans SQL. Dans le code, toujours passer par `teamHref`, `partnerHref`, `activityHref`, et `matchHref(m.slug||m.id)`.
+- Match : `/matchs/n3m-martigues-33af77`. Seuls les six derniers caractères désignent la rencontre : un report ou un nom corrigé ne casse pas le lien.
+- Partenaire : tirée du nom. Activité : champ `slug` de la Régie.
 - L'ancien lien avec l'identifiant mène à l'adresse courte et ne périme jamais. Si une équipe change de nom court dans la Régie, son adresse courte change et la précédente ne répond plus.
 - Statistiques : la vue reste enregistrée sous l'identifiant (`api/page-view`), la Régie n'a rien à changer.
 
@@ -131,6 +133,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 29/12/2026 | Claude | v1.8.4 : adresses lisibles des matchs, partenaires et activités, à la demande de Vince. Aucun SQL. |
 | 29/12/2026 | Claude | v1.8.3 : hauteur du carrousel fixe. Les textes des autres bannières sont posés invisibles (`ah-home-hero-ghost`) pour réserver la place du plus haut. Mesuré de 320 à 2560 px. Aucun SQL. Petite modification publiée directement, selon la consigne du responsable. |
 | 29/12/2026 | Claude | v1.8.2 : adresses courtes des équipes, à la demande de Vince. Aucun SQL. |
 | 28/12/2026 | Claude | v1.7.0 sur branche : La Tanière racontée et nouveaux menus. Trois repères d’histoire corrigés dans la Régie. SQL à appliquer. |

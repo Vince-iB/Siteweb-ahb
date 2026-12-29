@@ -23,7 +23,7 @@ export function eventLines(m,dates,origin,now){
  const title=(cancelled?'Annulé · ':pending?'À confirmer · ':'')+m.home_name+' – '+m.away_name;
  return ['BEGIN:VEVENT','UID:'+m.id+'@avignonhandball.fr','DTSTAMP:'+stamp(now),...time,
  'SUMMARY:'+escape(title),'LOCATION:'+escape([m.venue,m.address,m.city].filter(Boolean).join(', ')),
- 'URL:'+origin+'/matchs/'+encodeURIComponent(m.id),'DESCRIPTION:'+escape([m.round_name,m.match_status,clock?'Durée indicative de 90 minutes':'Horaire à confirmer',origin+'/matchs/'+encodeURIComponent(m.id)].filter(Boolean).join('\n')),
+ 'URL:'+origin+'/matchs/'+encodeURIComponent(m.slug||m.id),'DESCRIPTION:'+escape([m.round_name,m.match_status,clock?'Durée indicative de 90 minutes':'Horaire à confirmer',origin+'/matchs/'+encodeURIComponent(m.slug||m.id)].filter(Boolean).join('\n')),
  'STATUS:'+(cancelled?'CANCELLED':pending?'TENTATIVE':'CONFIRMED'),'TRANSP:'+(pending||cancelled?'TRANSPARENT':'OPAQUE'),'END:VEVENT'];
 }
 export function calendar(title,events){

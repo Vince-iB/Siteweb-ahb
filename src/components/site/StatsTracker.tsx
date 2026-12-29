@@ -26,7 +26,7 @@ export function StatsTracker(){
     const p=placeOf(location.pathname,!!link.closest('[data-stat-map]'));
     // « itinéraire » compte comme une prise de contact : le visiteur va chez le partenaire.
     if(kind)stat({k:'partner',i:partner,e:['telephone','email','itineraire'].includes(kind)?'contact':'site',p},false);
-    else if(new URL(link.href).pathname==='/partenaires/'+partner)stat({k:'partner',i:partner,e:'click',p},false);
+    else if(new URL(link.href).pathname.startsWith('/partenaires/'))stat({k:'partner',i:partner,e:'click',p},false);
    }else if(kind)stat({k:'link',i:kind,e:'click'},false);
    // Le visiteur quitte peut-être la page : on n'attend pas.
    if(kind)flushStats();

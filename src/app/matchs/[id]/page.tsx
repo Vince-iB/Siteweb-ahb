@@ -1,11 +1,11 @@
-import {teamHref} from '@/lib/teamLinks';
+import {findMatch,queryString,teamHref} from '@/lib/teamLinks';
 import {MatchPhotos} from '@/components/site/MatchPhotos';
-import {matchReturn} from '@/lib/navigationContext';
+import {matchHref,matchReturn} from '@/lib/navigationContext';
 import type {SiteMatch} from '@/lib/site';
 import BeforeMatch from '@/components/site/BeforeMatch';
 import '@/components/site/season.css';
 import {Suspense} from 'react';
-import {notFound} from 'next/navigation';
+import {notFound,redirect} from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import type {Metadata} from 'next';
@@ -13,13 +13,14 @@ import {getSite,dateLabel,getTravel} from '@/lib/site';
 import {Container} from '@/components/ui/Container';
 import {Crest,MatchFacts,competitionLabel} from '@/components/site/FederalSport';
 
-export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{const {id}=await params;const m=(await getSite('sport')).matches.find(m=>m.id===id);return {title:m?`${m.home_name} – ${m.away_name}`:'Rencontre'};}
+export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{const {id}=await params;const m=findMatch((await getSite('sport')).matches,id);return m?{title:`${m.home_name} – ${m.away_name}`,alternates:{canonical:matchHref(m.slug||m.id)}}:{title:'Rencontre'};}
 async function DeferredFacts({match}:{match:SiteMatch}){const id=match.id;return <MatchFacts match={match} travel={await getTravel(id)}/>;}
-export default async function MatchPage({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{retour?:string}>}){
-  const {id}=await params;const data=await getSite('sport');const m=data.matches.find(m=>m.id===id);if(!m)notFound();
+export default async function MatchPage({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{retour?:string;[key:string]:string|string[]|undefined}>}){
+  const key=(await params).id,query=await searchParams;const data=await getSite('sport');const m=findMatch(data.matches,key);if(!m)notFound();
+  if(key!==(m.slug||m.id))redirect(matchHref(m.slug||m.id)+queryString(query));
   const team=data.teams.find(t=>t.id===m.team_id);
   const scored=m.home_score!=null&&m.away_score!=null;
-  const back=matchReturn((await searchParams).retour,m.team_id,scored,team?.name,team?.slug);
+  const back=matchReturn(query.retour,m.team_id,scored,team?.name,team?.slug);
   return <main id="main-content" className="ah-match-page ah-match-detail-page"><Container className="py-6 sm:py-10 space-y-5">
     <nav className="ah-match-breadcrumb" aria-label="Navigation de la rencontre"><Link href={back.href}><i className="fa-solid fa-arrow-left" aria-hidden="true"/> Retour · {back.label}</Link>{team&&<Link className="ah-match-team-link" href={teamHref(team)}><i className="fa-solid fa-shield-halved" aria-hidden="true"/> {team.name} <i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link>}</nav>
     <article className="ah-match-score clip-corner" aria-labelledby="match-heading">

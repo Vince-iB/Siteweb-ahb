@@ -1,4 +1,5 @@
 "use client";
+import { partnerHref } from "@/lib/teamLinks";
 import Image from "next/image";
 import Link from "next/link";
 import type { Partner } from "@/data/types";
@@ -25,5 +26,5 @@ export function PartnerLogo({ partner, className = "" }: { partner: Partner; cla
       )}
     </div>
   );
-  return partner.id ? <Link ref={seen} data-stat-partner={partner.id} href={`/partenaires/${encodeURIComponent(partner.id)}`} className="block focus-visible:outline-2 focus-visible:outline-club-gold" aria-label={`Découvrir ${partner.name}`}>{logo}</Link> : logo;
+  return partner.id ? <Link ref={seen} data-stat-partner={partner.id} href={partnerHref(partner)} className="block focus-visible:outline-2 focus-visible:outline-club-gold" aria-label={`Découvrir ${partner.name}`}>{logo}</Link> : logo;
 }

@@ -1,6 +1,6 @@
 import {NextResponse} from 'next/server';
 import {getSite} from '@/lib/site';
-import {findTeam} from '@/lib/teamLinks';
+import {findMatch,findTeam} from '@/lib/teamLinks';
 import {metricsPath,botAgent} from '@/lib/pageMetrics';
 const done=(status=204)=>new NextResponse(null,{status,headers:{'Cache-Control':'no-store'}});
 export async function POST(request:Request){
@@ -11,8 +11,12 @@ export async function POST(request:Request){
  if(!p||typeof p.path!=='string'||!['mobile','desktop'].includes(p.device))return done(400);
  let path=p.path==='/matchs?mode=resultats'?p.path:metricsPath(p.path);
  if(!path||path!==p.path)return done(400);
- // Les vues d'une équipe restent comptées sous son identifiant : un changement de nom ne coupe pas ses statistiques.
- if(path.startsWith('/equipes/')){const team=findTeam((await getSite('core')).teams,path.slice(9));if(team)path='/equipes/'+team.id;}
+ // Les vues restent comptées sous l'identifiant : un changement de nom ne coupe pas les statistiques.
+ const [,root,item]=path.split('/');
+ if(item){
+  const found=root==='equipes'?findTeam((await getSite('core')).teams,item):root==='matchs'?findMatch((await getSite('sport')).matches,item):root==='partenaires'?findTeam((await getSite('partners')).partners,item):root==='activites'?findTeam((await getSite('directory')).activities,item):undefined;
+  if(found)path=`/${root}/${found.id}`;
+ }
  const base=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
  const token=process.env.AH_SITE_METRICS_TOKEN,env=process.env.VERCEL_ENV||(process.env.VERCEL_GIT_COMMIT_REF==='preview'?'preview':'');
  // Preview can use a limited anonymous counter; production requires the dedicated server credential.

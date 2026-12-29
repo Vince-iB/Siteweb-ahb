@@ -93,6 +93,7 @@ export interface Partner {
   tier?: "major"|"premium"|"standard";
   featured?: boolean;
   id?: string;
+  slug?: string;
   name: string;
   website?: string;
   /** Not every partner has a logo file yet — falls back to a text badge with the name. */

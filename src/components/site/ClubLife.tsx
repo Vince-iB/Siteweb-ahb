@@ -1,5 +1,5 @@
 'use client';
-import {teamHref} from '@/lib/teamLinks';
+import {activityHref,teamHref} from '@/lib/teamLinks';
 import {DescriptionText} from '@/components/site/DescriptionText';
 import {organisationCategories} from '@/lib/orgCategories';
 import {useRef,useState} from 'react';
@@ -42,7 +42,7 @@ function PersonCard({p,dark=false,data}:{p:Person;dark?:boolean;data:ClubLifeDat
  const teams=data.teams;
  const memberActivities=data.activities.filter(a=>(p.activity_refs||[]).includes(a.id)||data.coaches.some(c=>c.team_id===a.id&&c.name===p.name)&&new Set(data.people.filter(x=>x.name===p.name).map(x=>x.staff_id||x.id)).size===1);
  const memberTeams=teams.filter(t=>(p.team_refs||[]).includes(t.id));return <article className={`ah-person ah-person-uniform ${dark?'ah-person-dark':''}`}>
- <Portrait key={p.photo_url||p.id} photo={p.photo_url} avatar={p.avatar_id} name={p.name}/><div className="ah-person-copy"><h3>{p.name}</h3>{publicTitles(p.titles).map(title=><p className="ah-person-role" key={title}>{title}</p>)}<TeamPanel name={p.name} teams={memberTeams}/>{memberActivities.map(a=><Link className="ah-person-team-trigger ah-person-activity-link" key={a.id} href={/babyhand/i.test(a.name)?"/ahkademie#louveteaux":"/activites/"+encodeURIComponent(a.id)}>{a.name} <span aria-hidden="true">↗</span></Link>)}</div></article>;
+ <Portrait key={p.photo_url||p.id} photo={p.photo_url} avatar={p.avatar_id} name={p.name}/><div className="ah-person-copy"><h3>{p.name}</h3>{publicTitles(p.titles).map(title=><p className="ah-person-role" key={title}>{title}</p>)}<TeamPanel name={p.name} teams={memberTeams}/>{memberActivities.map(a=><Link className="ah-person-team-trigger ah-person-activity-link" key={a.id} href={/babyhand/i.test(a.name)?"/ahkademie#louveteaux":activityHref(a)}>{a.name} <span aria-hidden="true">↗</span></Link>)}</div></article>;
 }
 function PersonRows({data,section,dark=false,staff=false}:{data:ClubLifeData;section:string;dark?:boolean;staff?:boolean}){const original=organisationRows(data.people,section);const members=original.flatMap(r=>r.members);const rows=staff?Array.from({length:Math.ceil(members.length/4)},(_,i)=>({row:i+1,members:members.slice(i*4,i*4+4)})):original;if(!rows.length)return null;return <div className={`ah-person-rows ${staff?'ah-staff-uniform':'ah-org-uniform'}`}>{rows.map(({row,members})=><div key={row} className="ah-person-row">{members.map((p:Person)=><PersonCard key={p.id} p={p} data={data} dark={dark}/>)}</div>)}</div>}
 export function CoachGroups({data,dark=false,staff=false}:{data:ClubLifeData;dark?:boolean;staff?:boolean}){return <PersonRows data={data} section="coaches" dark={dark} staff={staff}/>;}
