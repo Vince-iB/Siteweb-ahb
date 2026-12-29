@@ -9,7 +9,7 @@ Dernière mise à jour : 27 décembre 2026, par Claude.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.10.2 — Corrections de l’audit éditorial, Articles liés aux partenaires et logos de la carte comptés, Bande des partenaires sur les pages d’équipes et de matchs, Adresses lisibles des matchs, partenaires et activités, Carrousel à hauteur fixe, Adresses courtes des équipes, Mur des anciens avec réseaux et retrait par la personne, Réseaux sociaux sur la fiche partenaire, La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
+| Production | v1.10.3 — Corrections de l’audit éditorial, Articles liés aux partenaires et logos de la carte comptés, Bande des partenaires sur les pages d’équipes et de matchs, Adresses lisibles des matchs, partenaires et activités, Carrousel à hauteur fixe, Adresses courtes des équipes, Mur des anciens avec réseaux et retrait par la personne, Réseaux sociaux sur la fiche partenaire, La Tanière racontée et nouveaux menus, statistiques anonymes, La Tanière : photo en grand et partage | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
