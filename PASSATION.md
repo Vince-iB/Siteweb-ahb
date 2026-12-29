@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.12.0 — Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.13.0 — La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| La Tanière : frise réduite et présidents du club | Claude | `claude/taniere-presidents` (Régie **et** site) | Essai à montrer à Vince (site v1.13.0, Régie v0.47.0). Aucun SQL de structure : `content.presidents` dans `ah_taniere_settings` (`key`, `name`, `role`, `from`, `to`, `photo`, `check`). Mettre la Régie en ligne **avant** de saisir des présidents : une version antérieure les effacerait à l’enregistrement. |
+| La Tanière : frise réduite et présidents du club | Claude | `claude/taniere-presidents` (Régie **et** site) | En production (site v1.13.0, Régie v0.47.0), avec l’accord de Vince le 29/12. Aucun SQL de structure : `content.presidents` dans `ah_taniere_settings` (`key`, `name`, `role`, `from`, `to`, `photo`, `check`). |
 | Navigation en cinq menus, méga-menu Clan, Meute et CTA | ChatGPT | `chatgpt/navigation-clan` | v1.11.2 : validation visuelle de la v1.11.1 par Vince, corrections demandées et publication autorisée. 225/225 tests GitHub réussis ; compilation Preview Vercel READY (`75de7cc`). Fiche Spécifique Gardien vérifiée sur le site public. Branches Claude préservées. |
 | Aspect premium, bandeaux bas, sous-liens et bande de bas de page | Claude | `premium-pages` | En production (v1.12.0), avec l’accord de Vince le 29/12. `ClearBand` (bande claire), `PageTrail` et `pageTrail.js` (bande suivant l’ordre de `siteMenu.js`), `projectPillars.ts` (six blocs du projet technique, ajoutés à ceux de la Régie ; un bloc de même titre dans la Régie remplace le nôtre), `HomeHorde`, `ClubStats`, `BeachIntro`. Les champs `historyImage` et `historyCaption` ne s’affichent plus sur Projet club, à la demande de Vince ; encore présents dans le modèle, à retirer du studio. Aucun SQL |
 | Audit éditorial du 29/12 | Claude | `claude/audit-francis` | v1.10.1, à la demande de Vince. Catégorie affichée : `publicCategory()` (`src/lib/academyStage.js`), jamais le groupe de la Régie. Matchs passés sans résultat : `unsettledMatches()`. Aucun SQL de structure ; textes modifiés en base |
@@ -149,6 +149,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 29/12/2026 | Claude | v1.13.0 en production, avec l’accord de Vince : frise de La Tanière réduite, présidents du club à gauche. 229 tests réussis, compilation réussie. La branche `claude/taniere-essai` ne servait qu’à l’essai : ne pas la fusionner. |
 | 29/12/2026 | Claude | v1.12.0 en production, avec l’accord de Vince : retours de Vince page par page sur l’aspect premium. 228 tests réussis, compilation réussie, 12 pages revues et sous-liens cliqués en 1440 et 390 px, bande du bas parcourue sur 29 adresses. Aperçu du studio essayé en local (accueil, projet club, organigramme, conventions, AH’KADÉMIE, beach) : sections, brouillon et sélection fonctionnent. Aucun SQL. |
 | 29/12/2026 | ChatGPT | v1.11.2 : corrections des libellés, ajout de Spécifique Gardien, déplacement de Matchs et Résultats après Le Clan, titre Actualités harmonisé. Aucun SQL ni modification des contenus. 225 tests réussis, compilation Preview READY, publication autorisée par Vince. |
 | 29/12/2026 | ChatGPT | v1.11.1 : navigation en cinq menus et CTA, méga-menus Clan et Meute, source unique `src/lib/siteMenu.js` avec `menuNeighbors`, pied de page partagé. Aucun SQL, aucune modification des URL ni production. 224 tests réussis, Vercel READY sur le commit `418fc82`. Recette navigateur non réalisée : accès protégé. |

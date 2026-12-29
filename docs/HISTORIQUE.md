@@ -9,7 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
-| 1.13.0 | 29/12 | La Tanière : frise plus petite, tronc décalé, présidents du club en bulles rondes à gauche, à leur année de début (essai) |
+| 1.13.0 | 29/12 | La Tanière : frise plus petite, tronc décalé, présidents du club en bulles rondes à gauche, à leur année de début |
 | 1.12.0 | 29/12 | Aspect premium allégé selon les retours de Vince : fond ivoire réservé à quelques blocs, La Horde en noir sur l’accueil, frise et projet technique refaits, chiffres du club, bande page précédente / en cours / suivante |
 | 1.11.2 | 29/12 | Finitions navigation validées par Vince : titres de La Meute, lien spécifique gardien, ordre Clan puis Matchs et Résultats, Écho du Clan harmonisé |
 | 1.11.1 | 29/12 | Navigation en cinq menus, La Meute, En Piste, méga-menu Le Clan, CTA Nous rejoindre et pied de page harmonisé (essai) |
