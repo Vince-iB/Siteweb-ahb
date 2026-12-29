@@ -1,0 +1,196 @@
+{
+ "dates": [
+  {
+   "year": "1992",
+   "text": "40 licenciés et trois équipes féminines : le handball prend son élan, avec M. Montet.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "1998",
+   "text": "160 licenciés au handball.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2010",
+   "text": "Les filles gagnent la Coupe de Provence.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2010",
+   "text": "Le club ouvre une section handisport.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2011",
+   "text": "Les -18 filles championnes en pré-excellence, les -12 garçons champions du Vaucluse.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2014",
+   "text": "250 licenciés et dix-huit collectifs, du babyhand aux loisirs.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2015",
+   "text": "Partenariat avec le collège Roumanille.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2015",
+   "text": "Double victoire en Nationale 3 à Gimard : les filles battent Cagnes 27 à 25, les garçons Le Puy 30 à 23.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2016",
+   "text": "300 licenciés et deux labels or : école de handball et jeunes arbitres.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2017",
+   "text": "Les U14 champions du Vaucluse.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2018",
+   "text": "Quart de finale de Coupe de France régionale pour les filles, perdu de deux buts au Kremlin-Bicêtre (25-27).",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2023",
+   "text": "Carine Blanc prend l’équipe masculine en mars. Le club est repêché en Nationale 2.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2025",
+   "text": "Après trois saisons en Nationale 2, les filles repartent en Nationale 3.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2026",
+   "text": "Les filles qualifiées pour le 4e tour de la Coupe de France régionale.",
+   "major": false,
+   "check": false
+  }
+ ],
+ "recits": [
+  {
+   "key": "site-scoa",
+   "when": "2012",
+   "title": "Le vieux site du S.C.O.A. a parlé",
+   "body": "On le croyait perdu. Des pages de l’ancien site du S.C.O.A. Handball ont été retrouvées dans les archives d’Internet, avec l’écusson de l’époque : un handballeur, du bleu et une courbe rouge.\n\nEn février 2012, on y compte une vingtaine de groupes, du babyhand aux loisirs. Bernard Lorenzi est président, Laurent Kizlik vice-président, Olivier Mereu président d’honneur.\n\nLe site annonçait des centaines de photos : 80 pour Avignon-Ajaccio, 58 pour l’assemblée générale de 2011. Il n’en reste que des miniatures. Si vous avez les originales, elles ont leur place ici.",
+   "source": "Site du S.C.O.A. Handball, pages archivées de 2012 et 2013",
+   "check": false
+  },
+  {
+   "key": "automne-2014",
+   "when": "2014",
+   "title": "L’automne des deux noms",
+   "body": "En octobre 2014, le handball quitte le S.C.O.A. omnisports. La nouvelle association est créée le 13 octobre : l’Olympique Grand Avignon Handball.\n\nPendant quelques semaines, les deux noms cohabitent : le site affiche encore S.C.O.A. en haut, et OGAHB dans les nouvelles.\n\nSur le terrain, la Nationale 3 enchaîne : victoire à Marseille, puis 25 à 21 contre Istres à René-Char, puis 30 à 25 contre Garde. Au club, on prépare Noël, un tournoi entre parents et éducateurs, et des entraînements réservés aux gardiens.",
+   "source": "Sites du S.C.O.A. et de l’OGAHB, pages archivées de 2014",
+   "check": false
+  },
+  {
+   "key": "double-gimard",
+   "when": "2015",
+   "title": "Un samedi double à Gimard",
+   "body": "Le 19 septembre 2015, les deux équipes fanions jouent en Nationale 3 le même soir, à Gimard.\n\nLes filles battent Cagnes 27 à 25. Les garçons enchaînent contre Le Puy, 30 à 23. Personne ne le sait encore, mais ces garçons ne perdront pas un match de la saison.",
+   "source": "Site de l’OGAHB, septembre 2015",
+   "check": false
+  }
+ ],
+ "enigmes": [
+  {
+   "key": "q-presidents",
+   "title": "Qui a présidé le handball avant 2012 ?",
+   "body": "Nous connaissons Roland Montet et Bernard Lorenzi. Olivier Mereu était président d’honneur : a-t-il été président, et quand ?"
+  },
+  {
+   "key": "q-albums",
+   "title": "Qui a gardé les photos de 2010 à 2012 ?",
+   "body": "Avignon-Ajaccio, Prades, Frontignan, le tournoi de Manduel, la finale de Coupe de Provence… Il ne reste que des miniatures."
+  }
+ ],
+ "questions": [
+  {
+   "text": "Les filles gagnent la Coupe de Provence.",
+   "year": 2010,
+   "wrong": [
+    2003,
+    2016
+   ],
+   "after": "L’équipe jouait en Prénationale."
+  },
+  {
+   "text": "Avignon et ses filles jouent en Nationale 3 le même soir à Gimard, et tout le monde gagne.",
+   "year": 2015,
+   "wrong": [
+    2009,
+    2021
+   ],
+   "after": "27 à 25 contre Cagnes, 30 à 23 contre Le Puy."
+  }
+ ],
+ "presidents": [
+  {
+   "name": "Roland Montet",
+   "role": "Président du club omnisports",
+   "from": 1968,
+   "to": 2004,
+   "photo": "",
+   "check": false
+  },
+  {
+   "name": "Bernard Lorenzi",
+   "role": "Président",
+   "from": 2012,
+   "to": null,
+   "photo": "",
+   "check": true
+  },
+  {
+   "name": "Xavier Bourgues",
+   "role": "Co-président",
+   "from": 2016,
+   "to": null,
+   "photo": "",
+   "check": true
+  },
+  {
+   "name": "Gilles Fournier",
+   "role": "Président",
+   "from": 2025,
+   "to": null,
+   "photo": "",
+   "check": true
+  }
+ ],
+ "order": [
+  "le-h",
+  "reine-jeanne",
+  "scoa",
+  "monaco",
+  "u18",
+  "site-scoa",
+  "automne-2014",
+  "double-gimard",
+  "invaincus",
+  "gimard",
+  "paris"
+ ],
+ "removeEnigmes": [
+  "q-logo"
+ ]
+}
