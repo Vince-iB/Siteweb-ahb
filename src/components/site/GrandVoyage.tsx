@@ -1,7 +1,11 @@
 'use client';
+import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
 import {STOPS,LEGS} from '@/data/voyage.js';
 import {position,stage} from '@/lib/voyage.js';
+import {Container} from '@/components/ui/Container';
+import {IvoryCard} from '@/components/ui/IvoryCard';
+import {ClearBand} from '@/components/ui/ClearBand';
 import './horde.css';
 import './voyage.css';
 type Trip={team:string;name:string;date:string;town:string;km:number;est:boolean};
@@ -69,7 +73,7 @@ export function GrandVoyage({data}:{data:VoyageData}){
  }
  const week=weeks[pos],before=week?week.total-week.km:0,at=stage(goal,before),rest=week?.trips.slice(5)||[];
  const caption=week?`${week.future?'À venir, week-end':'Week-end'} du ${label(week.sat)}`:'';
- return <section className="ah-horde ah-voyage">
+ return <><Container className="ah-premium-body"><p className="ah-voyage-back"><Link href="/la-horde">← Sur les traces de la Horde</Link></p><IvoryCard><section className="ah-horde ah-voyage">
   <p className="ah-voyage-lead">Chaque fois qu’une de nos équipes part jouer, ses kilomètres aller-retour s’ajoutent au compteur du club et la meute avance. Des plus jeunes aux seniors, elle va d’Avignon à Sydney en passant par les villes olympiques du handball.</p>
   <div className="ah-voyage-map"><svg ref={svgRef} viewBox="100 0 400 240" role="img" aria-label={`Carte du voyage : la meute a passé ${at.here.name}`}>
    <use className="ah-voyage-land" href="/voyage/monde.svg#terres"/>
@@ -79,8 +83,7 @@ export function GrandVoyage({data}:{data:VoyageData}){
    {STOPS.map(p=><g key={p.name} data-stop transform={`translate(${p.xy.join(' ')})`}><circle r="1"/><text>{p.name} {p.year}</text></g>)}
    <image href="/images/staff-avatars/h1.webp" width="0" height="0"/>
   </svg><button type="button" onClick={()=>setWhole(!whole)}>{whole?'Suivre la meute':'Voir tout le trajet'}</button></div>
-  {!week?<p>La meute attend le premier déplacement de la saison au gymnase André Gimard.</p>:<>
-  <div className="ah-voyage-dash"><div>
+  {!week?<p>La meute attend le premier déplacement de la saison au gymnase André Gimard.</p>:<div className="ah-voyage-dash"><div>
    <p className="ah-voyage-km"><span ref={kmRef}>{nf(data.total)}</span> km</p>
    <p className="ah-voyage-where">{at.reached?`La meute atteint ${at.reached.name} ! `:`Après ${at.here.name}. `}{at.next?`Plus que ${nf(at.left)} km avant ${at.next.name}.`:'Le voyage est bouclé.'}</p>
    {at.here.fact&&<p>{at.here.name} {at.here.fact}</p>}
@@ -90,9 +93,9 @@ export function GrandVoyage({data}:{data:VoyageData}){
    <h2>{caption} : {week.future?'+':''}{nf(week.km)} km</h2>
    <ul className="ah-voyage-trips">{week.trips.slice(0,5).map(t=><li key={t.team+t.date}><span>{t.town}<small>{t.name}</small></span><b>{nf(t.km)} km</b></li>)}
    {rest.length>0&&<li><span>Et {rest.length} autre{s(rest.length)} déplacement{s(rest.length)}</span><b>{nf(rest.reduce((n,t)=>n+t.km,0))} km</b></li>}</ul>
-  </div></div>
-  <h2>Qui fait avancer la meute ?</h2>
+  </div></div>}</section></IvoryCard></Container>
+  {week&&<ClearBand><section className="ah-horde ah-voyage"><h2>Qui fait avancer la meute ?</h2>
   <ul className="ah-voyage-bars">{data.teams.map(t=><li key={t.id}><a href={`/equipes/${t.slug}?onglet=deplacements`}><span>{t.name}</span><b>{nf(t.km)} km</b><i style={{width:`${t.km/data.teams[0].km*100}%`}}/></a></li>)}</ul>
-  <p className="ah-voyage-note">{data.trips} déplacement{s(data.trips)} joué{s(data.trips)} cette saison{data.estimated>0&&`, dont ${data.estimated} avec une distance estimée d’après la ville`}. {data.unknown>0&&`${data.unknown} non compté${s(data.unknown)}, faute de lieu connu. `}Un déplacement compte dès que le résultat est publié. Entre les villes olympiques, le trajet est à vol d’oiseau : ce parcours est symbolique, nos équipes ne l’ont pas réellement effectué.</p></>}
- </section>;
+  <p className="ah-voyage-note">{data.trips} déplacement{s(data.trips)} joué{s(data.trips)} cette saison{data.estimated>0&&`, dont ${data.estimated} avec une distance estimée d’après la ville`}. {data.unknown>0&&`${data.unknown} non compté${s(data.unknown)}, faute de lieu connu. `}Un déplacement compte dès que le résultat est publié. Entre les villes olympiques, le trajet est à vol d’oiseau : ce parcours est symbolique, nos équipes ne l’ont pas réellement effectué.</p></section></ClearBand>}
+ </>;
 }

@@ -52,7 +52,7 @@
 .ah-premium :is(.ah-editorial-surface,.ah-partners-directory,.ah-contact-page){background:none;border:0}
 .ah-ivory .ah-project-history{margin-top:20px}
 .ah-ivory .drop-shadow-\[0_20px_40px_rgba\(0\,0\,0\,0\.55\)\]{filter:drop-shadow(0 8px 12px #101d3555)}
-.ah-ivory .ah-horde{margin:0;width:100%;max-width:none;background:none!important;border:0;padding:0;box-shadow:none}
+.ah-ivory .ah-horde,.ah-clear-band .ah-horde{margin:0;width:100%;max-width:none;background:none!important;border:0;padding:0;box-shadow:none}
 .ah-horde-map-page .ah-horde>header{display:none}
 .ah-premium>.ah-taniere{max-width:none}
 .ah-ivory .ah-den{padding-block:20px;background:linear-gradient(145deg,#172e4a,#0c192c 75%);border:1px solid #b19b69}
@@ -93,11 +93,11 @@
 /* Accueil : bande La Horde et séparation dorée avant « Envie de jouer ». */
 .ah-home-page .ah-home-slot[data-ah-home-slot="native-6"]:has(.ah-home-horde):not(:has(.ah-home-events)){--home-edge:#060606}
 .ah-home-horde{position:relative;overflow:hidden}
-.ah-home-horde>a{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(330px,33vw,470px);padding-block:40px 64px;color:#fff!important;text-decoration:none;background:#060606}
-.ah-home-horde>a::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 46% 78% at 71% 48%,#8d6a10 0%,#3d2e08 45%,transparent 78%)}
+.ah-home-horde>:is(a,div){position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(330px,33vw,470px);padding-block:40px 64px;color:#fff!important;text-decoration:none;background:#060606}
+.ah-home-horde>:is(a,div)::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 46% 78% at 71% 48%,#8d6a10 0%,#3d2e08 45%,transparent 78%)}
 .ah-home-horde img{position:absolute;z-index:-1;left:71%;top:50%;height:138%;width:auto;max-width:none;transform:translate(-50%,-50%);transition:transform .6s}
-.ah-home-horde a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#060606 8%,#060606b0 38%,transparent 62%)}
-.ah-home-horde h2{font:400 clamp(4.4rem,13vw,11.5rem)/.86 var(--font-display),Impact,sans-serif;text-transform:uppercase;color:#f4c726;text-shadow:0 4px 26px #000c}
+.ah-home-horde>:is(a,div)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#060606 8%,#060606b0 38%,transparent 62%)}
+.ah-home-horde :is(h1,h2){font:400 clamp(4.4rem,13vw,11.5rem)/.86 var(--font-display),Impact,sans-serif;text-transform:uppercase;color:#f4c726;text-shadow:0 4px 26px #000c}
 .ah-home-horde p{margin-top:14px;max-width:11.5em;font:400 clamp(1.7rem,3.3vw,2.9rem)/1.06 var(--font-display),Impact,sans-serif;text-transform:uppercase;text-shadow:0 2px 14px #000}
 .ah-home-horde a>div>span{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:11px 22px;border-radius:99px;background:#f4c726;color:#0b0b0b;font-weight:700}
 .ah-home-horde a:focus-visible{outline:3px solid #f4c726;outline-offset:-6px}
@@ -105,7 +105,7 @@
 .ah-home-seam{position:relative;height:0;z-index:2}
 .ah-home-seam::before,.ah-home-seam::after{content:"";position:absolute;inset:calc(-1 * var(--home-seam-height,28px)) 0 auto;height:calc(var(--home-seam-height,28px) + 1px);clip-path:polygon(0 66%,52% 0,100% 58%,100% 100%,0 100%);background:linear-gradient(100deg,#a87d35,#f3d695 50%,#b3883e)}
 .ah-home-seam::after{top:calc(2px - var(--home-seam-height,28px));height:var(--home-seam-height,28px);background:#0a123c}
-@media(max-width:700px){.ah-home-horde>a{min-height:400px;align-items:flex-end;padding-block:30px 56px}.ah-home-horde img{left:62%;top:36%;height:112%}.ah-home-horde>a::before{background:radial-gradient(ellipse 90% 60% at 62% 34%,#8d6a10,#3d2e08 48%,transparent 82%)}.ah-home-horde a::after{background:linear-gradient(0deg,#060606 14%,#060606a8 46%,transparent 74%)}}
+@media(max-width:700px){.ah-home-horde>:is(a,div){min-height:400px;align-items:flex-end;padding-block:30px 56px}.ah-home-horde img{left:62%;top:36%;height:112%}.ah-home-horde>:is(a,div)::before{background:radial-gradient(ellipse 90% 60% at 62% 34%,#8d6a10,#3d2e08 48%,transparent 82%)}.ah-home-horde>:is(a,div)::after{background:linear-gradient(0deg,#060606 14%,#060606a8 46%,transparent 74%)}}
 
 /* Projet club : les grandes dates en cartes, le projet technique en panneaux bleu nuit. */
 .ah-history-path{display:flex;flex-wrap:wrap;gap:26px 14px;margin:0;padding:12px 0 0;list-style:none}
@@ -183,3 +183,13 @@
 .ah-home-partners-more{margin-top:14px}
 .ah-home-page .ah-home-slot[data-ah-home-slot="native-5"]+.ah-home-slot[data-ah-home-slot="native-6"]:has(.ah-home-horde):not(:has(.ah-home-events)){margin-top:0;padding-top:0;clip-path:none}
 .ah-home-page .ah-home-slot[data-ah-home-slot="native-5"]+.ah-home-slot[data-ah-home-slot="native-6"]:has(.ah-home-horde):not(:has(.ah-home-events))::before{height:2px;clip-path:none}
+/* Pages coupées en deux : la première partie en ivoire, la suite sur le fond clair. */
+.ah-match-page .ah-ivory .ah-horde,.ah-match-page .ah-clear-band .ah-horde,.ah-partners-directory .ah-clear-band .ah-horde{padding:0;border:0}
+.ah-clear-band .ah-horde::before{display:none}
+.ah-clear-band .ah-horde>:first-child{margin-top:0}
+.ah-ivory .ah-institutional-band{margin-bottom:0}
+.ah-ivory .ah-partner-tabs:last-child,.ah-ivory .ah-filter-panel{margin-bottom:0!important}
+.ah-voyage-top{padding-top:clamp(24px,3vw,40px)}
+.ah-voyage-top .ah-voyage-banner{width:100%;margin:0}
+.ah-activity-slots>*>*+*{margin-top:18px}
+.ah-clear-band .ah-voyage>h2{margin-top:0}

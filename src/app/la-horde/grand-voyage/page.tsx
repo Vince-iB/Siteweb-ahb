@@ -12,8 +12,8 @@ export default async function GrandVoyagePage(){
  const [data,places]=await Promise.all([getSite('sport'),getMatchPlaces()]);
  // Sans calendrier ou sans lieux, le total serait faux : on préfère ne rien afficher.
  const voyage=data.calendarComplete&&places?seasonVoyage(data,places,today()) as VoyageData:null;
- return <main id="main-content" className="ah-match-page ah-premium"><PageBanner eyebrow="La Horde" title={<>Le Grand Voyage <span>de la Horde</span></>} intro="Tous nos kilomètres mis bout à bout, d’Avignon à Sydney." image="/images/slider5.jpg"/><Container className="ah-premium-body">
+ return <main id="main-content" className="ah-match-page ah-premium"><PageBanner eyebrow="La Horde" title={<>Le Grand Voyage <span>de la Horde</span></>} intro="Tous nos kilomètres mis bout à bout, d’Avignon à Sydney." image="/images/slider5.jpg"/>{voyage?<GrandVoyage data={voyage}/>:<Container className="ah-premium-body">
   <p className="ah-voyage-back"><Link href="/la-horde">← Sur les traces de la Horde</Link></p>
-  <IvoryCard>{voyage?<GrandVoyage data={voyage}/>:<section className="ah-horde"><p role="status">Le calendrier est momentanément indisponible. La meute reprend la route dans quelques minutes.</p></section>}</IvoryCard>
- </Container></main>;
+  <IvoryCard><section className="ah-horde"><p role="status">Le calendrier est momentanément indisponible. La meute reprend la route dans quelques minutes.</p></section></IvoryCard>
+ </Container>}</main>;
 }

@@ -7,6 +7,9 @@ import {weekend,bilan,trips,unique,proximity,hordeWeekends,hordeInitialWeekend} 
 import {travelLinks} from '../../lib/travelModel.js'
 import Atlas from './Atlas'
 import {PartnerSpot} from './PartnerSpot'
+import {Container} from '../ui/Container'
+import {IvoryCard} from '../ui/IvoryCard'
+import {ClearBand} from '../ui/ClearBand'
 import './horde.css'
 const date=d=>new Date(d+'T12:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'})
 const km=n=>n==null?'—':Math.round(n).toLocaleString('fr-FR')+' km'
@@ -60,7 +63,7 @@ export function Horde({rows,day,clock,mode,logo,complete,origin,initialCategory=
  const panel=home?'Sur les traces de la Horde':partners?'Nos partenaires à proximité':'À domicile et en déplacement'
  const known=visible.filter(r=>r.xy)
  const cards=selected.length?visible.filter(r=>selected.includes(r.id)):visible
- return <section className="ah-horde" id={home?'horde':partners?'carte-partenaires':'deplacements'}>
+ const tools=<>
  <header><small>AVIGNON HANDBALL  /  {partners?'PARTENAIRES':team?'SAISON':'LA HORDE'}</small><h2>{panel}</h2></header>
  {home&&<div className="ah-tools">{[['week','Bilan & carte du week-end'],['season','Carte de la saison']].map(([key,title])=><button key={key} aria-pressed={tab===key} onClick={()=>switchTo(key)}>{title}</button>)}</div>}
  {!partners&&!complete&&<p>Certains résultats ou rencontres ne sont pas encore disponibles.</p>}
@@ -77,7 +80,8 @@ export function Horde({rows,day,clock,mode,logo,complete,origin,initialCategory=
  }}>{here?'Annuler le tri':'Autour de moi'}</button>}</div>}
  {partners&&rows.some(r=>r.category==='Restauration')&&<aside className="ah-meal-panel"><button className="ah-meal" aria-pressed={meals} onClick={()=>{reset();choose(meals?'':'Restauration')}}><i className="fa-solid fa-utensils" aria-hidden="true"/> <span>Une petite ou une grande faim ?</span> <b aria-hidden="true">{meals?'×':'→'}</b></button>{meals&&<div className="ah-meal-logos">{rows.filter(r=>r.category==='Restauration').map(r=><PartnerSpot key={r.id} id={r.id} food href={r.site||partnerHref(r)} target={r.site?'_blank':undefined} rel="noreferrer" title={r.name}>{r.crest?<img src={r.crest} alt={r.name}/>:r.name}</PartnerSpot>)}<button onClick={()=>{reset();choose('')}}>Tous les partenaires</button></div>}</aside>}
  {notice&&<p role="status">{notice}</p>}
- {recap&&<section className="ah-horde-recap"><h3>Bilan du week-end</h3><Recap origin={origin} rows={list} all={rows}/></section>}<>
+ </>
+ const content=<>{recap&&<section className="ah-horde-recap"><h3>Bilan du week-end</h3><Recap origin={origin} rows={list} all={rows}/></section>}<>
  {!partners&&<>
  {!recap&&<Figures items={week?[['Matchs',list.length],['Gymnases',unique(list.map(r=>r.xy?.join(',')||r.venue)).length],['Domicile',list.filter(r=>r.side==='home').length],...(full(tally)?[['Km A/R',km(tally.km)]]:[['Extérieur',tally.n]])]:
  [['Victoires',stats.win],['Nuls',stats.draw],['Défaites',stats.loss],...(full(actual)?[['Km A/R',km(actual.km)]]:[['Matchs joués',stats.n]])]}/>}
@@ -91,6 +95,8 @@ export function Horde({rows,day,clock,mode,logo,complete,origin,initialCategory=
  {selected.length>0&&<div className="ah-tools"><button onClick={()=>pick([])}>Tout afficher</button></div>}
  {(!partners||selected.length>0||here||meals)&&<Directory origin={origin} items={cards} partners={partners} food={meals}/>}
  </>}
- </>
- </section>
+ </></>
+ // Page « Sur les traces de la Horde » : les réglages en ivoire, le bilan et la carte sur le fond clair.
+ if(home)return <><Container className="ah-premium-body"><IvoryCard><section className="ah-horde" id="horde">{tools}</section></IvoryCard></Container><ClearBand><section className="ah-horde">{content}</section></ClearBand></>
+ return <section className="ah-horde" id={partners?'carte-partenaires':'deplacements'}>{tools}{content}</section>
 }

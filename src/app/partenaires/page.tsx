@@ -5,7 +5,6 @@ import {VisualPage} from '@/components/site/VisualPage';
 import {PartenairesVisualHero} from '@/components/site/OriginalVisualHeroes';
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import {IvoryCard} from '@/components/ui/IvoryCard';
 import {PartnerDirectory} from "@/components/site/PartnerDirectory";
 import {getSite,partnerItems,pageOf} from "@/lib/site";
 
@@ -20,10 +19,8 @@ export async function generateMetadata():Promise<Metadata>{const page=pageOf(awa
 
 export default async function PartenairesPage({searchParams}:{searchParams:Promise<{vue?:string;secteur?:string}>}) {const params=await searchParams;const vue=params.vue||"tous";const initialCategory=params.secteur==="Restauration"?"Restauration":"";const data=await getSite('partners');const partners=partnerItems(data);const page=pageOf(data,"partenaires");
   return (
-    <VisualPage slug="partenaires" page={page} hero={<PartenairesVisualHero/>} slots={{'native-1':(<div id="nos-partenaires" className="ah-partners-directory ah-premium-body">
-        <Container><IvoryCard>
+    <VisualPage slug="partenaires" page={page} hero={<PartenairesVisualHero/>} slots={{'native-1':(<div id="nos-partenaires" className="ah-partners-directory">
           <PartnerDirectory key={vue+'|'+initialCategory} partners={partners} initialView={vue} previewMap={<Suspense fallback={<p role="status">Chargement de la carte…</p>}><ClubMap data={data} mode="partners" preview/></Suspense>} fullMap={<Suspense fallback={<p role="status">Chargement de la carte…</p>}><ClubMap data={data} mode="partners" initialCategory={initialCategory}/></Suspense>}/>
-        </IvoryCard></Container>
       </div>),
 'native-2':(<section id="devenir-partenaire" className="ah-premium-cta">
         <Container className="relative text-center max-w-2xl">
