@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.10.2 | 29/12 | Fiche équipe : titre « Résultats à confirmer » lisible sur fond sombre |
 | 1.10.1 | 29/12 | Audit éditorial : matchs passés sans résultat mis à part, une seule règle de catégories (U11-U13 Éclaireurs, U15-U18 Chasseurs), fin de la promesse de réponse sous 48 h, textes et vocabulaire harmonisés |
 | 1.10.0 | 29/12 | Articles liés aux partenaires, montrés sur leur fiche ; logos vus sur la carte et la carte restauration. SQL `V0.46.0_BILAN_PARTENAIRE.sql`, dans la Régie |
 | 1.9.0 | 29/12 | Bande « Ils soutiennent le club » en bas des pages d’équipes et de matchs : partenaires de l’équipe d’abord, puis tirage équilibré. SQL `V0.45.0_SPONSORS_BANDE.sql`, dans la Régie |
