@@ -175,3 +175,11 @@
 @media(max-width:640px){.ah-trail-row{gap:4px}.ah-trail-row>*{gap:7px;padding:8px 0;min-height:66px}.ah-trail-row>p{padding-inline:10px;max-width:38vw}.ah-trail small{font-size:.7rem}}
 @media(max-width:640px){.ah-premium .ah-engage-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.ah-premium .ah-engage-stats>div{min-width:0}}
 .ah-match-results h2+p{margin-bottom:18px}
+/* Accueil : partenaires sur moins de hauteur, et La Horde collée au bloc du dessus par un bord droit. */
+.ah-home-page .ah-home-slot[data-ah-home-slot="native-5"] .ah-home-partners{padding:clamp(24px,2.6vw,38px) 0 clamp(20px,2.2vw,32px)}
+.ah-home-page .ah-home-partners .ah-institutional-band{margin:14px 0 12px;padding:clamp(9px,1vw,14px)}
+.ah-home-page .ah-home-partners .ah-home-partners-grid{margin-top:0}
+.ah-home-page .ah-home-partners .ah-institutional-logos .ah-partner-card-logo,.ah-home-page .ah-home-partners .ah-home-partners-grid .ah-partner-card-logo{height:clamp(74px,7.4vw,104px)!important;padding:clamp(7px,.9vw,12px)}
+.ah-home-partners-more{margin-top:14px}
+.ah-home-page .ah-home-slot[data-ah-home-slot="native-5"]+.ah-home-slot[data-ah-home-slot="native-6"]:has(.ah-home-horde):not(:has(.ah-home-events)){margin-top:0;padding-top:0;clip-path:none}
+.ah-home-page .ah-home-slot[data-ah-home-slot="native-5"]+.ah-home-slot[data-ah-home-slot="native-6"]:has(.ah-home-horde):not(:has(.ah-home-events))::before{height:2px;clip-path:none}

@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.13.2 | 29/12 | Accueil : bloc partenaires moins haut, sans titre institutionnel ni flèches, logos tirés au hasard ; La Horde collée au bloc du dessus |
 | 1.13.1 | 29/12 | La Tanière : une petite photo d’archive n’est plus agrandie au point de devenir floue |
 | 1.13.0 | 29/12 | La Tanière : frise plus petite, tronc décalé, présidents du club en bulles rondes à gauche, à leur année de début |
 | 1.12.0 | 29/12 | Aspect premium allégé selon les retours de Vince : fond ivoire réservé à quelques blocs, La Horde en noir sur l’accueil, frise et projet technique refaits, chiffres du club, bande page précédente / en cours / suivante |

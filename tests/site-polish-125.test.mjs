@@ -30,7 +30,7 @@ test('Carrousel, curseur et survol : modifications limitées aux sélecteurs cib
  assert.match(styles,/button:not\(:disabled\).*cursor:pointer/);
  assert.match(styles,/\.ah-home-page \.ah-home-partners-grid\{padding:3px 0;background:transparent;border:0/);
  assert.match(styles,/\.ah-join-page \.ah-join-icon\{color:#f5cf68/);
- assert.match(carousel,/paused \|\| hovering \|\| focused \|\| prefersReducedMotion/);
+ assert.match(carousel,/hovering \|\| focused/);assert.match(carousel,/prefersReducedMotion \? /);
  assert.match(read('src/app/rejoindre/page.tsx'),/ah-join-page/);
  assert.match(read('src/app/un-club-engage/engagement.css'),/\.ah-engage-page\{background:linear-gradient\(116deg,#060e30/);
 });

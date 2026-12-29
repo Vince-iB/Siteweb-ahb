@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.13.1 — La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.13.2 — La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -149,6 +149,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 29/12/2026 | Claude | v1.13.2 en production, à la demande de Vince : partenaires de l’accueil sur moins de hauteur, sans titre institutionnel (gardé sur la page Partenaires) ni flèches ; `src/lib/logoDraw.js` tire les logos au hasard, chacun passe une fois avant de revenir. Bord droit au-dessus de La Horde. 232 tests, compilation réussie, vérifié en 1440, 700 et 390 px. Aucun SQL. |
 | 29/12/2026 | Claude | v1.13.1 en production (petite correction) : agrandissement des photos d’archive limité au double de leur taille. |
 | 29/12/2026 | Claude | v1.13.0 en production, avec l’accord de Vince : frise de La Tanière réduite, présidents du club à gauche. 229 tests réussis, compilation réussie. La branche `claude/taniere-essai` ne servait qu’à l’essai : ne pas la fusionner. |
 | 29/12/2026 | Claude | v1.12.0 en production, avec l’accord de Vince : retours de Vince page par page sur l’aspect premium. 228 tests réussis, compilation réussie, 12 pages revues et sous-liens cliqués en 1440 et 390 px, bande du bas parcourue sur 29 adresses. Aperçu du studio essayé en local (accueil, projet club, organigramme, conventions, AH’KADÉMIE, beach) : sections, brouillon et sélection fonctionnent. Aucun SQL. |
