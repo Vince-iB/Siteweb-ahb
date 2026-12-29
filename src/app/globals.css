@@ -230,6 +230,7 @@ body {
 .ah-partner-card-logo{overflow:hidden;border-radius:10px;box-shadow:0 3px 14px #101d3512;}
 .ah-partner-logo{overflow:hidden;min-width:0;min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);}
 .ah-partner-logo img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;}
+.ah-partner-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ah-partner-social{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border:1px solid #aebdd2;border-radius:99px;background:#fff;color:#102340;font-weight:700}.ah-partner-social:hover{border-color:#b38324;background:#fff8e4}.ah-partner-social:focus-visible{outline:3px solid #bc831b;outline-offset:3px}
 .ah-partner-contact{border-top:1px solid #dce1ea;padding-top:1rem;display:grid;gap:.45rem;}
 .ah-partner-contact a{color:#234c91;font-weight:600;overflow-wrap:anywhere;}
 .ah-map-number{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;letter-spacing:0!important;font-family:Arial,sans-serif!important;font-size:15px!important;font-weight:700!important;width:32px!important;height:32px!important;flex:none!important;text-indent:0!important;padding:0!important;}

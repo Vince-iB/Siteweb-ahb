@@ -9,7 +9,8 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
-| 1.7.1 | 29/12 | Mur des anciens : une seule année suffit, profil Facebook, Instagram ou LinkedIn facultatif avec accord, lien personnel pour retirer sa patte. SQL `V0.41.1_TANIERE_CONTACTS.sql`, dans la Régie |
+| 1.8.1 | 29/12 | Mur des anciens : une seule année suffit, profil Facebook, Instagram ou LinkedIn facultatif avec accord, lien personnel pour retirer sa patte. SQL `V0.41.1_TANIERE_CONTACTS.sql`, dans la Régie |
+| 1.8.0 | 29/12 | Fiche partenaire : boutons Instagram, Facebook et LinkedIn. SQL `V0.42.0_SPONSORS_RESEAUX.sql`, dans la Régie |
 | 1.7.0 | 29/12 | La Tanière : empreintes par année, récits, avis de recherche, jeu, mur des anciens ; menus La Tanière et La Horde. SQL `V0.41.0_TANIERE_ANCIENS.sql`, dans la Régie |
 | 1.6.0 | 28/12 | Statistiques anonymes : visites et provenance, logos de partenaires vus et cliqués, liens sortants, formulaires ouverts, commencés et envoyés. SQL `V0.39.0_STATISTIQUES.sql`, dans la Régie |
 | 1.5.1 | 28/12 | La Tanière : photo en grand, partage par WhatsApp, Facebook ou lien direct vers la photo |
