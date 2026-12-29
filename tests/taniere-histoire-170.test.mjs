@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {allDates,draw,majorDates,pageContent,paws,reply,together,wallEntry} from '../src/lib/taniereHistoire.js'
+import {allDates,draw,majorDates,pageContent,paws,profile,reply,together,wallEntry} from '../src/lib/taniereHistoire.js'
 test('dates : tout dans La Tanière, les grandes dates sûres dans Projet club',()=>{
  const {dates}=pageContent({dates:[{year:'1968',text:'A',major:false},{year:'2016',text:'B',major:true},{year:'2018',text:'C.',major:true,check:true},{year:'',text:'X'}]})
  assert.deepEqual(allDates(dates).map(d=>d.text),['A','B','C. (à confirmer)']);assert.deepEqual(majorDates(dates),[{year:'2016',text:'B'}])
@@ -17,9 +17,16 @@ test('une empreinte par année, de la fondation à aujourd’hui',()=>{
 })
 test('mur des anciens : années remises dans l’ordre, contrôlées, croisées',()=>{
  const me=wallEntry({name:' Léa ',role:'inconnu',from:'2003',to:'1996'},2026)
- assert.deepEqual(me,{name:'Léa',role:'Joueuse ou joueur',from:1996,to:2003})
+ assert.deepEqual(me,{name:'Léa',role:'Joueuse ou joueur',from:1996,to:2003,contact:''})
  assert.deepEqual(together(me,[{from:1990,to:1996},{from:2004,to:2010}]).length,1)
- for(const bad of [{name:''},{name:'x'.repeat(41)},{from:'1900'},{to:'2030'},{to:''}])assert.throws(()=>wallEntry({name:'A',from:'2000',to:'2001',...bad},2026))
+ for(const bad of [{name:''},{name:'x'.repeat(41)},{from:'1900'},{to:'2030'}])assert.throws(()=>wallEntry({name:'A',from:'2000',to:'2001',...bad},2026))
+})
+test('mur : une seule année suffit, profil reconstruit et affiché seulement avec accord',()=>{
+ assert.equal(wallEntry({name:'A',from:'2001',to:''},2026).to,2001)
+ for(const [n,v,out] of [['Instagram','@lea.84','https://www.instagram.com/lea.84'],['Instagram','https://instagram.com/lea.84/?igsh=x','https://www.instagram.com/lea.84'],['Instagram','lea.com','https://www.instagram.com/lea.com'],['Facebook','m.facebook.com/lea.martin','https://www.facebook.com/lea.martin'],['Facebook','https://www.facebook.com/profile.php?id=100012345&x=1','https://www.facebook.com/profile.php?id=100012345'],['LinkedIn','https://fr.linkedin.com/in/lea-m-84/','https://www.linkedin.com/in/lea-m-84'],['','x','']])assert.equal(profile(n,v),out)
+ for(const [n,v] of [['Instagram','https://evil.fr/lea'],['Instagram','https://evilinstagram.com/lea'],['Facebook','0612345678901234567890<'],['LinkedIn','lea'],['LinkedIn','linkedin.com/company/x'],['Facebook','javascript:alert(1)']])assert.throws(()=>profile(n,v))
+ assert.throws(()=>wallEntry({name:'A',from:'2001',network:'Instagram',profile:'lea'},2026),/Cochez/)
+ assert.equal(wallEntry({name:'A',from:'2001',network:'Instagram',profile:'lea',agree:true},2026).contact,'https://www.instagram.com/lea')
 })
 test('réponse à une énigme : sujet connu, texte borné',()=>{
  assert.equal(reply({topic:'q-coupe',body:' Un quart '}).body,'Un quart')

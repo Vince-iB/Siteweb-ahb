@@ -43,5 +43,9 @@
 .ah-histoire-when{font:600 20px var(--font-subtitle,Arial),sans-serif;color:#17469e}.ah-histoire-when small{margin-left:10px;padding:2px 10px;border-radius:12px;background:#fff1cc;color:#6a4700;font-size:15px}
 .ah-histoire-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#e6ecf8;font-size:22px;cursor:pointer}
 @media(max-width:980px){.ah-recits{grid-template-columns:repeat(2,minmax(0,1fr))}.ah-enigmes>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ah-mur li>span a{margin-left:10px;font-size:14px;font-weight:600;color:#17469e;text-decoration:underline;display:inline-block;padding:4px 0}
+.ah-mur form .ah-mur-accord{display:flex;gap:10px;align-items:flex-start;font-weight:400}.ah-mur form .ah-mur-accord input{width:22px;min-height:22px;height:22px;flex:none;margin:1px 0 0}
+.ah-mur-cle{margin:10px 0 18px}.ah-mur-cle button{font:inherit;font-weight:600;color:#17469e;text-decoration:underline;padding:6px 0;cursor:pointer}
+.ah-mur-retrait{margin-top:18px;padding:18px;border-radius:12px;background:#e6ecf8;display:grid;gap:12px;justify-items:start}
 @media(max-width:760px){.ah-mur{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ah-enigmes>div{grid-template-columns:minmax(0,1fr)}.ah-recits{gap:10px}.ah-recits button{min-height:160px;padding:14px}.ah-recits b{font-size:38px}.ah-recits span{font-size:19px}}

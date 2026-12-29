@@ -24,14 +24,37 @@ export function paws(rows,now){
  return Array.from({length:Math.max(0,now-START+1)},(_,i)=>{const year=START+i,r=by.get(year),photos=r?r.frames.reduce((n,f)=>n+f.photos.length,0):0;return {year,photos,state:photos?'photo':r?'known':'empty'}})
 }
 export const ROLES=['Joueuse ou joueur','Coach','Bénévole','Parent']
-/** Contrôle d'une patte posée sur le mur, refait par la base. */
+export const NETWORKS=['Facebook','Instagram','LinkedIn']
+/** Profil public, à partir d'un lien collé ou d'un nom. Le lien rendu est toujours reconstruit. */
+export function profile(network,value){
+ const v=String(value??'').trim();if(!NETWORKS.includes(network)||!v)return ''
+ const bad=()=>Error(network==='Instagram'?'Écrivez votre nom Instagram, par exemple @prenom.nom.':`Collez le lien de votre profil ${network}.`)
+ const site=network.toLowerCase()+'.com',isLink=/^(https?:\/\/|www\.|m\.|[a-z]+\.com\/)/i.test(v)
+ let name=v.replace(/^@/,'')
+ if(isLink){
+  let u;try{u=new URL(/^https?:/i.test(v)?v:'https://'+v)}catch{throw bad()}
+  if(u.hostname!==site&&!u.hostname.endsWith('.'+site))throw bad()
+  if(network==='Facebook'&&u.pathname.replace(/\/$/,'')==='/profile.php'){const id=u.searchParams.get('id')||'';if(!/^\d{5,20}$/.test(id))throw bad();return 'https://www.facebook.com/profile.php?id='+id}
+  const parts=u.pathname.split('/').filter(Boolean)
+  if(network==='LinkedIn'&&parts.shift()!=='in')throw bad()
+  if(parts.length!==1)throw bad()
+  name=parts[0]
+ }else if(network==='LinkedIn')throw bad()
+ if(!{Facebook:/^[A-Za-z0-9.]{3,60}$/,Instagram:/^[A-Za-z0-9._]{1,30}$/,LinkedIn:/^[A-Za-z0-9%_-]{2,150}$/}[network].test(name))throw bad()
+ return `https://www.${site}/${network==='LinkedIn'?'in/':''}${name}`
+}
+/** Réseau d'un lien du mur ; vide si le lien n'est pas un profil attendu. */
+export const networkOf=url=>NETWORKS.find(n=>String(url||'').startsWith(`https://www.${n.toLowerCase()}.com/`))||''
+/** Contrôle d'une patte posée sur le mur, refait par la base. Une seule année suffit. */
 export function wallEntry(v,now=new Date().getFullYear()){
  const name=String(v.name??'').trim(),role=ROLES.includes(v.role)?v.role:ROLES[0]
- let from=Number(v.from),to=Number(v.to)
+ let from=Number(v.from),to=String(v.to??'').trim()?Number(v.to):from
  if(!name||name.length>40)throw Error('Écrivez votre prénom.')
  for(const y of [from,to])if(!Number.isInteger(y)||y<1950||y>now)throw Error(`Indiquez des années entre 1950 et ${now}.`)
  if(from>to)[from,to]=[to,from]
- return {name,role,from,to}
+ const contact=profile(v.network,v.profile)
+ if(contact&&v.agree!==true)throw Error('Cochez la case pour afficher votre profil, ou laissez-le vide.')
+ return {name,role,from,to,contact}
 }
 /** Qui était là en même temps. */
 export const together=(me,wall)=>wall.filter(p=>p.from<=me.to&&p.to>=me.from)
