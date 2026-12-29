@@ -94,7 +94,7 @@ export function GrandVoyage({data}:{data:VoyageData}){
    <ul className="ah-voyage-trips">{week.trips.slice(0,5).map(t=><li key={t.team+t.date}><span>{t.town}<small>{t.name}</small></span><b>{nf(t.km)} km</b></li>)}
    {rest.length>0&&<li><span>Et {rest.length} autre{s(rest.length)} déplacement{s(rest.length)}</span><b>{nf(rest.reduce((n,t)=>n+t.km,0))} km</b></li>}</ul>
   </div></div>}</section></IvoryCard></Container>
-  {week&&<ClearBand><section className="ah-horde ah-voyage"><h2>Qui fait avancer la meute ?</h2>
+  {week&&<ClearBand dark><section className="ah-horde ah-voyage"><h2>Qui fait avancer la meute ?</h2>
   <ul className="ah-voyage-bars">{data.teams.map(t=><li key={t.id}><a href={`/equipes/${t.slug}?onglet=deplacements`}><span>{t.name}</span><b>{nf(t.km)} km</b><i style={{width:`${t.km/data.teams[0].km*100}%`}}/></a></li>)}</ul>
   <p className="ah-voyage-note">{data.trips} déplacement{s(data.trips)} joué{s(data.trips)} cette saison{data.estimated>0&&`, dont ${data.estimated} avec une distance estimée d’après la ville`}. {data.unknown>0&&`${data.unknown} non compté${s(data.unknown)}, faute de lieu connu. `}Un déplacement compte dès que le résultat est publié. Entre les villes olympiques, le trajet est à vol d’oiseau : ce parcours est symbolique, nos équipes ne l’ont pas réellement effectué.</p></section></ClearBand>}
  </>;

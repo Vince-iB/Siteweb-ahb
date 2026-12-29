@@ -52,7 +52,7 @@
 .ah-premium :is(.ah-editorial-surface,.ah-partners-directory,.ah-contact-page){background:none;border:0}
 .ah-ivory .ah-project-history{margin-top:20px}
 .ah-ivory .drop-shadow-\[0_20px_40px_rgba\(0\,0\,0\,0\.55\)\]{filter:drop-shadow(0 8px 12px #101d3555)}
-.ah-ivory .ah-horde,.ah-clear-band .ah-horde{margin:0;width:100%;max-width:none;background:none!important;border:0;padding:0;box-shadow:none}
+.ah-ivory .ah-horde,.ah-night-band .ah-horde{margin:0;width:100%;max-width:none;background:none!important;border:0;padding:0;box-shadow:none}
 .ah-horde-map-page .ah-horde>header{display:none}
 .ah-premium>.ah-taniere{max-width:none}
 .ah-ivory .ah-den{padding-block:20px;background:linear-gradient(145deg,#172e4a,#0c192c 75%);border:1px solid #b19b69}
@@ -183,13 +183,23 @@
 .ah-home-partners-more{margin-top:14px}
 .ah-home-page .ah-home-slot[data-ah-home-slot="native-5"]+.ah-home-slot[data-ah-home-slot="native-6"]:has(.ah-home-horde):not(:has(.ah-home-events)){margin-top:0;padding-top:0;clip-path:none}
 .ah-home-page .ah-home-slot[data-ah-home-slot="native-5"]+.ah-home-slot[data-ah-home-slot="native-6"]:has(.ah-home-horde):not(:has(.ah-home-events))::before{height:2px;clip-path:none}
-/* Pages coupées en deux : la première partie en ivoire, la suite sur le fond clair. */
-.ah-match-page .ah-ivory .ah-horde,.ah-match-page .ah-clear-band .ah-horde,.ah-partners-directory .ah-clear-band .ah-horde{padding:0;border:0}
-.ah-clear-band .ah-horde::before{display:none}
-.ah-clear-band .ah-horde>:first-child{margin-top:0}
+/* Pages coupées en deux : la première partie en ivoire, la suite en bleu foncé. */
+.ah-match-page .ah-ivory .ah-horde,.ah-match-page .ah-night-band .ah-horde,.ah-partners-directory .ah-night-band .ah-horde{padding:0;border:0}
+.ah-night-band .ah-horde::before{display:none}
+.ah-night-band .ah-horde>:first-child{margin-top:0}
 .ah-ivory .ah-institutional-band{margin-bottom:0}
 .ah-ivory .ah-partner-tabs:last-child,.ah-ivory .ah-filter-panel{margin-bottom:0!important}
 .ah-voyage-top{padding-top:clamp(24px,3vw,40px)}
 .ah-voyage-top .ah-voyage-banner{width:100%;margin:0}
 .ah-activity-slots>*>*+*{margin-top:18px}
-.ah-clear-band .ah-voyage>h2{margin-top:0}
+.ah-night-band .ah-voyage>h2{margin-top:0}
+.ah-night-band{--color-ink:#fff5e0;--color-ink-muted:#d3ddec;--color-club-gold:#efc674;padding-block:clamp(28px,3.6vw,52px);background:linear-gradient(180deg,#0a1730,#10264a);border-top:2px solid #d8b15e;color:#fff5e0}
+.ah-night-band :is(.ah-horde p,.ah-horde .ah-route-note,.ah-horde details summary,.ah-horde .ah-horde-status){color:#d9e3f2!important}
+.ah-night-band :is(.ah-horde-recap h3,.ah-horde-map-heading,.ah-voyage>h2){color:#fff5e0}
+.ah-night-band .ah-horde .ah-map-list article p{color:#203b60!important}
+.ah-horde .ah-map-list article .ah-map-name{color:#142c4d}
+.ah-night-band .ah-voyage-bars a{color:#fff5e0}
+.ah-night-band .ah-editorial-date{color:#f5d477!important}
+/* Les cartes claires posées sur le bleu foncé gardent leurs textes foncés. */
+.ah-night-band :is(.bg-white,.ah-partner-card-logo,.ah-facility-card,.ah-map-list article,.ah-highlights>*,.ah-editorial-card,.ah-training-compact section,.ah-training-slot,.ah-training-day){--color-ink:#0f1635;--color-ink-muted:#4c5478;--color-club-gold:#785319}
+.ah-night-band :is(button.bg-white,.ah-partner-card-logo,.ah-facility-detail){color:#102340}

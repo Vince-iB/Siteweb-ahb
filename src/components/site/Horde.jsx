@@ -97,6 +97,6 @@ export function Horde({rows,day,clock,mode,logo,complete,origin,initialCategory=
  </>}
  </></>
  // Page « Sur les traces de la Horde » : les réglages en ivoire, le bilan et la carte sur le fond clair.
- if(home)return <><Container className="ah-premium-body"><IvoryCard><section className="ah-horde" id="horde">{tools}</section></IvoryCard></Container><ClearBand><section className="ah-horde">{content}</section></ClearBand></>
+ if(home)return <><Container className="ah-premium-body"><IvoryCard><section className="ah-horde" id="horde">{tools}</section></IvoryCard></Container><ClearBand dark><section className="ah-horde">{content}</section></ClearBand></>
  return <section className="ah-horde" id={partners?'carte-partenaires':'deplacements'}>{tools}{content}</section>
 }

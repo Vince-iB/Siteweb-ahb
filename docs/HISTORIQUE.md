@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.13.4 | 29/12 | Six pages : la suite sous le cadre ivoire passe du bleu clair au bleu foncé ; noms d’équipes de nouveau lisibles sous la carte des déplacements |
 | 1.13.3 | 29/12 | Fond ivoire réservé à la première partie de six pages (Partenaires, Actualités, Installations, activités, Carte des déplacements, Grand Voyage) ; page La Horde avec la grande tête de loup de l’accueil |
 | 1.13.2 | 29/12 | Accueil : bloc partenaires moins haut, sans titre institutionnel ni flèches, logos tirés au hasard ; La Horde collée au bloc du dessus |
 | 1.13.1 | 29/12 | La Tanière : une petite photo d’archive n’est plus agrandie au point de devenir floue |

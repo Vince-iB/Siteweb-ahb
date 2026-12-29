@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.13.3 — La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.13.4 — La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -149,6 +149,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 29/12/2026 | Claude | v1.13.4 en production, à la demande de Vince : sur les six pages, `<ClearBand dark>` (classe `.ah-night-band`) remplace la bande claire, avec textes clairs et cartes blanches conservées. Organigramme, La Tanière, matchs et statistiques gardent la bande claire. 232 tests, compilation réussie, contrastes mesurés en 1440 et 390 px. Aucun SQL. |
 | 29/12/2026 | Claude | v1.13.3 en production, à la demande de Vince : sur six pages, `IvoryCard` pour la première partie et `ClearBand` pour la suite (le découpage est dans les composants `PartnerDirectory`, `EditorialNews`, `Facilities`, `Horde`, `GrandVoyage`). La page La Horde reprend le bandeau `.ah-home-horde` : l’image du bandeau saisie dans la Régie ne s’affiche plus, les textes oui. 232 tests, compilation réussie, vérifié en 1440, 820 et 390 px. Aucun SQL. |
 | 29/12/2026 | Claude | v1.13.2 en production, à la demande de Vince : partenaires de l’accueil sur moins de hauteur, sans titre institutionnel (gardé sur la page Partenaires) ni flèches ; `src/lib/logoDraw.js` tire les logos au hasard, chacun passe une fois avant de revenir. Bord droit au-dessus de La Horde. 232 tests, compilation réussie, vérifié en 1440, 700 et 390 px. Aucun SQL. |
 | 29/12/2026 | Claude | v1.13.1 en production (petite correction) : agrandissement des photos d’archive limité au double de leur taille. |

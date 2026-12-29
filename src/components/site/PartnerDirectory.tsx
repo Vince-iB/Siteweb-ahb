@@ -26,7 +26,7 @@ export function PartnerDirectory({partners,initialView='tous',previewMap,fullMap
      {tabs.map(({id,label})=><button type="button" aria-pressed={vue===id} onClick={()=>selectView(id)} key={id}>{categories.find(c=>c.id===id)?.color&&<span className="ah-partner-category-dot" style={{backgroundColor:categories.find(c=>c.id===id)?.color}} aria-hidden="true"/>}{label}</button>)}
    </nav>
    {(vue==='tous'||vue==='institutionnels')&&<InstitutionalPartners partners={institutional}/>}</IvoryCard></Container>
-   {rest&&<ClearBand>
+   {rest&&<ClearBand dark>
    {vue==='tous'&&<div className="ah-partners-overview">
      <div className="ah-partners-map-tile">{previewMap}</div>
      <div className="ah-partners-directory-grid ah-partners-logo-mosaic">{visible.slice(0,8).map(logo)}</div>
