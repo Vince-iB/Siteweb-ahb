@@ -44,7 +44,7 @@ function useSeen<T extends Element>(onSeen:()=>void,active:boolean){
  },[active]);
  return ref;
 }
-export function usePartnerSeen<T extends Element>(id:string|undefined,map=false){
+export function usePartnerSeen<T extends Element>(id:string|undefined,map:string|null=null){
  return useSeen<T>(()=>{if(id)stat({k:'partner',i:id,e:'view',p:placeOf(location.pathname,map)})},!!id);
 }
 export type SiteForm='contact'|'liste-attente'|'taniere'|'photos-match';

@@ -4,7 +4,7 @@ import {usePathname} from 'next/navigation';
 import {flushStats,newStatsPage,stat} from '@/lib/stats';
 import {linkKind,placeOf,sourceOf} from '@/lib/statsModel';
 
-/** Arrivées sur le site et clics. Les partenaires sont repérés par data-stat-partner, la carte par data-stat-map. */
+/** Arrivées sur le site et clics. Les partenaires sont repérés par data-stat-partner, la carte par data-stat-map (« restauration » quand elle est filtrée). */
 export function StatsTracker(){
  const pathname=usePathname(),arrived=useRef(false),path=useRef('');
  useEffect(()=>{
@@ -23,7 +23,7 @@ export function StatsTracker(){
    if(!link)return;
    const kind=linkKind(link.href,location.host),partner=link.closest('[data-stat-partner]')?.getAttribute('data-stat-partner');
    if(partner){
-    const p=placeOf(location.pathname,!!link.closest('[data-stat-map]'));
+    const p=placeOf(location.pathname,link.closest('[data-stat-map]')?.getAttribute('data-stat-map')??null);
     // « itinéraire » compte comme une prise de contact : le visiteur va chez le partenaire.
     if(kind)stat({k:'partner',i:partner,e:['telephone','email','itineraire'].includes(kind)?'contact':'site',p},false);
     else if(new URL(link.href).pathname.startsWith('/partenaires/'))stat({k:'partner',i:partner,e:'click',p},false);

@@ -30,9 +30,11 @@ export function linkKind(href,host){
  if(is('waze.com')||(/(^|\.)google\./.test(h)&&/^\/maps/.test(u.pathname))||h.startsWith('maps.'))return 'itineraire';
  return 'autre';
 }
-/** Endroit du site où un partenaire est vu. @param {string} path @param {boolean} [map] */
-export function placeOf(path,map=false){
- if(map)return 'carte';
+/** Endroit du site où un partenaire est vu. `map` : valeur de data-stat-map, '' ou 'restauration'.
+ * @param {string} path @param {string|boolean|null} [map] */
+export function placeOf(path,map=null){
+ if(map==='restauration')return 'restauration';
+ if(typeof map==='string'||map)return 'carte';
  if(path==='/'||path==='/home2')return 'accueil';
  if(path==='/partenaires')return 'partenaires';
  if(path.startsWith('/partenaires/'))return 'fiche';

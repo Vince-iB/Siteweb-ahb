@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.10.0 | 29/12 | Articles liés aux partenaires, montrés sur leur fiche ; logos vus sur la carte et la carte restauration. SQL `V0.46.0_BILAN_PARTENAIRE.sql`, dans la Régie |
 | 1.9.0 | 29/12 | Bande « Ils soutiennent le club » en bas des pages d’équipes et de matchs : partenaires de l’équipe d’abord, puis tirage équilibré. SQL `V0.45.0_SPONSORS_BANDE.sql`, dans la Régie |
 | 1.8.4 | 29/12 | Adresses lisibles des matchs, partenaires et activités ; les anciens liens y mènent |
 | 1.8.3 | 29/12 | Carrousel de l’accueil : même hauteur pour toutes les bannières, quelle que soit la longueur du titre |
