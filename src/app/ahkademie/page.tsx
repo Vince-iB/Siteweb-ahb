@@ -1,3 +1,4 @@
+import {teamHref} from '@/lib/teamLinks';
 import {DescriptionText} from '@/components/site/DescriptionText';
 import {NativeText} from "@/components/site/VisualPage";
 import {VisualPage} from '@/components/site/VisualPage';
@@ -25,7 +26,7 @@ export async function generateMetadata():Promise<Metadata>{const page=pageOf(awa
 
 const QUICK_LINKS = stageDesign.map((stage) => ({ href: `#${stage.slug}`, label: stage.name }));
 
-export default async function AhKademiePage() {const data=await getSite('directory');const page=pageOf(data,"ahkademie");const ahKademieStages=stageDesign.map(stage=>({...stage,categories:[...data.teams.filter(t=>!isSenior(t)&&stage.slug===academyStage(t)),...data.activities.filter(a=>academyStage(a)===stage.slug&&!data.teams.some(t=>/baby/i.test(t.name)&&/baby/i.test(a.name)))].map(t=>({...teamItems([t])[0],shieldUrl:stage.icon,href:t.activity?`/activites/${t.id}`:`/equipes/${t.id}`}))}));
+export default async function AhKademiePage() {const data=await getSite('directory');const page=pageOf(data,"ahkademie");const ahKademieStages=stageDesign.map(stage=>({...stage,categories:[...data.teams.filter(t=>!isSenior(t)&&stage.slug===academyStage(t)),...data.activities.filter(a=>academyStage(a)===stage.slug&&!data.teams.some(t=>/baby/i.test(t.name)&&/baby/i.test(a.name)))].map(t=>({...teamItems([t])[0],shieldUrl:stage.icon,href:t.activity?`/activites/${t.id}`:teamHref(t)}))}));
   return (
     <VisualPage slug="ahkademie" page={page} hero={<AhkademieVisualHero/>} slots={{'native-1':(<div className="relative overflow-hidden py-20 sm:py-28">
         <Watermark word="KADEMIE" />

@@ -9,15 +9,15 @@ export function calendarOrigin({team='',mode='calendrier',week='',period='week',
  return '/matchs?'+q.toString();
 }
 export function matchHref(id,origin){return '/matchs/'+encodeURIComponent(id)+(origin?'?retour='+encodeURIComponent(origin):'');}
-export function matchReturn(origin,teamId,scored,teamName=''){
- const fallback={href:teamOrigin(teamId,scored?'resultats':'prochains'),label:(scored?'Résultats':'Prochains matchs')+(teamName?' · '+teamName:' de l’équipe')};
+export function matchReturn(origin,teamId,scored,teamName='',teamPath=teamId){
+ const fallback={href:teamOrigin(teamPath,scored?'resultats':'prochains'),label:(scored?'Résultats':'Prochains matchs')+(teamName?' · '+teamName:' de l’équipe')};
  if(typeof origin!=='string'||!origin.startsWith('/')||origin.startsWith('//')||/[\\\r\n]/.test(origin))return fallback;
  try{
   const u=new URL(origin,'https://navigation.invalid');if(u.origin!=='https://navigation.invalid')return fallback;
-  if(u.pathname===teamOrigin(teamId)){
+  if(u.pathname===teamOrigin(teamPath)||u.pathname===teamOrigin(teamId)){
    const t=u.searchParams.get('onglet')||'fiche';if(t!=='fiche'&&!teamTabs.has(t))return fallback;
    const labels={fiche:'Fiche équipe',prochains:'Prochains matchs',resultats:'Résultats',classement:'Classements',stats:'Statistiques',deplacements:'Déplacements',infos:'Infos pratiques'};
-   return {href:teamOrigin(teamId,t),label:labels[t]+(teamName?' · '+teamName:'')};
+   return {href:teamOrigin(teamPath,t),label:labels[t]+(teamName?' · '+teamName:'')};
   }
   if(u.pathname==='/matchs'){
    const team=u.searchParams.get('team')||'';if(team&&team!==teamId)return fallback;

@@ -23,7 +23,7 @@ export function voyageWeeks(rows,day,ahead=4){
   if(!r.away||r.skip||!(r.done||r.date>=day))continue
   const place=tripPlace(r);if(!place){if(r.done)unknown++;continue}
   const key=r.team+'|'+r.date,old=trips.get(key),done=r.done||!!old?.done
-  const t={team:r.team,name:r.name,date:r.date,town:place.town,km:place.km*2,est:place.est}
+  const t={team:r.team,slug:r.slug,name:r.name,date:r.date,town:place.town,km:place.km*2,est:place.est}
   trips.set(key,{...(old&&old.km>=t.km?old:t),done})
  }
  const all=[...trips.values()].sort((a,b)=>a.date.localeCompare(b.date))
@@ -36,7 +36,7 @@ export function voyageWeeks(rows,day,ahead=4){
  const played=all.filter(t=>t.done),past=build(played,0,false),now=past.at(-1)?.total||0
  return {weeks:[...past,...build(all.filter(t=>!t.done),now,true).slice(0,ahead)],now:past.length-1,total:now,
   trips:played.length,estimated:played.filter(t=>t.est).length,unknown,
-  teams:Object.values(played.reduce((o,t)=>{(o[t.team]??={id:t.team,name:t.name,km:0}).km+=t.km;return o},{})).sort((a,b)=>b.km-a.km)}
+  teams:Object.values(played.reduce((o,t)=>{(o[t.team]??={id:t.team,slug:t.slug,name:t.name,km:0}).km+=t.km;return o},{})).sort((a,b)=>b.km-a.km)}
 }
 // Équipes en entente (« AVENIR 84 ») : la source laisse parfois le côté inconnu en deuxième phase.
 const ours=v=>/\b(AVIGNON|AVENIR 84)\b/.test(norm(v))

@@ -1,3 +1,4 @@
+import {teamHref} from '@/lib/teamLinks';
 import {MatchPhotos} from '@/components/site/MatchPhotos';
 import {matchReturn} from '@/lib/navigationContext';
 import type {SiteMatch} from '@/lib/site';
@@ -18,9 +19,9 @@ export default async function MatchPage({params,searchParams}:{params:Promise<{i
   const {id}=await params;const data=await getSite('sport');const m=data.matches.find(m=>m.id===id);if(!m)notFound();
   const team=data.teams.find(t=>t.id===m.team_id);
   const scored=m.home_score!=null&&m.away_score!=null;
-  const back=matchReturn((await searchParams).retour,m.team_id,scored,team?.name);
+  const back=matchReturn((await searchParams).retour,m.team_id,scored,team?.name,team?.slug);
   return <main id="main-content" className="ah-match-page ah-match-detail-page"><Container className="py-6 sm:py-10 space-y-5">
-    <nav className="ah-match-breadcrumb" aria-label="Navigation de la rencontre"><Link href={back.href}><i className="fa-solid fa-arrow-left" aria-hidden="true"/> Retour · {back.label}</Link>{team&&<Link className="ah-match-team-link" href={`/equipes/${encodeURIComponent(team.id)}`}><i className="fa-solid fa-shield-halved" aria-hidden="true"/> {team.name} <i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link>}</nav>
+    <nav className="ah-match-breadcrumb" aria-label="Navigation de la rencontre"><Link href={back.href}><i className="fa-solid fa-arrow-left" aria-hidden="true"/> Retour · {back.label}</Link>{team&&<Link className="ah-match-team-link" href={teamHref(team)}><i className="fa-solid fa-shield-halved" aria-hidden="true"/> {team.name} <i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link>}</nav>
     <article className="ah-match-score clip-corner" aria-labelledby="match-heading">
       <h1 id="match-heading" className="sr-only">{m.home_name} – {m.away_name}</h1>
       <p className="ah-match-date"><i className="fa-regular fa-calendar" aria-hidden="true"/> {dateLabel(m.match_date)} <span aria-hidden="true">·</span> {m.match_time?.slice(0,5)||'Horaire à confirmer'}</p>

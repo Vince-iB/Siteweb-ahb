@@ -26,7 +26,7 @@ export default async function ClubMap({data,mode,teamId='',day=today(),preview=f
   <Link className="ah-partners-preview-meal" href="/partenaires?vue=carte&secteur=Restauration#carte-partenaires"><i className="fa-solid fa-utensils" aria-hidden="true"/><span>Une petite ou une grande faim ?</span><span aria-hidden="true">→</span></Link>
   <div className="ah-partners-preview-map"><Atlas rows={rows.filter(r=>r.xy)} partners week={false} selected={[]} logo={safeImage(data.settings.logo||'')} preview/><Link className="ah-partners-preview-map-link" href="/partenaires?vue=carte#carte-partenaires" aria-label="Ouvrir la carte des partenaires"/></div>
  </section>
- return <Horde key={initialCategory} initialCategory={initialCategory} rows={rows} day={day} clock={parisClock()} mode={mode} origin={teamId?teamOrigin(teamId,'deplacements'):mode==='home'?'/la-horde':undefined} logo={safeImage(data.settings.logo||'')} complete={!!data.calendarComplete}/>
+ return <Horde key={initialCategory} initialCategory={initialCategory} rows={rows} day={day} clock={parisClock()} mode={mode} origin={teamId?teamOrigin(data.teams.find(t=>t.id===teamId)?.slug||teamId,'deplacements'):mode==='home'?'/la-horde':undefined} logo={safeImage(data.settings.logo||'')} complete={!!data.calendarComplete}/>
 }
 
 /** @param {{partnerId:string, name:string}} props */

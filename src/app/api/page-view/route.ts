@@ -1,4 +1,6 @@
 import {NextResponse} from 'next/server';
+import {getSite} from '@/lib/site';
+import {findTeam} from '@/lib/teamLinks';
 import {metricsPath,botAgent} from '@/lib/pageMetrics';
 const done=(status=204)=>new NextResponse(null,{status,headers:{'Cache-Control':'no-store'}});
 export async function POST(request:Request){
@@ -7,8 +9,10 @@ export async function POST(request:Request){
  if(!request.headers.get('content-type')?.startsWith('application/json')||Number(request.headers.get('content-length')||0)>512)return done(400);
  let p;try{const raw=await request.text();if(raw.length>512)return done(400);p=JSON.parse(raw)}catch{return done(400)}
  if(!p||typeof p.path!=='string'||!['mobile','desktop'].includes(p.device))return done(400);
- const path=p.path==='/matchs?mode=resultats'?p.path:metricsPath(p.path);
+ let path=p.path==='/matchs?mode=resultats'?p.path:metricsPath(p.path);
  if(!path||path!==p.path)return done(400);
+ // Les vues d'une équipe restent comptées sous son identifiant : un changement de nom ne coupe pas ses statistiques.
+ if(path.startsWith('/equipes/')){const team=findTeam((await getSite('core')).teams,path.slice(9));if(team)path='/equipes/'+team.id;}
  const base=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
  const token=process.env.AH_SITE_METRICS_TOKEN,env=process.env.VERCEL_ENV||(process.env.VERCEL_GIT_COMMIT_REF==='preview'?'preview':'');
  // Preview can use a limited anonymous counter; production requires the dedicated server credential.

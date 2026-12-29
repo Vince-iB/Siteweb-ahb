@@ -1,4 +1,5 @@
 'use client';
+import {teamHref} from '@/lib/teamLinks';
 import {DescriptionText} from '@/components/site/DescriptionText';
 import {organisationCategories} from '@/lib/orgCategories';
 import {useRef,useState} from 'react';
@@ -35,7 +36,7 @@ function TeamPanel({name,teams}:{name:string;teams:ClubLifeData['teams']}){
  if(!count)return null;
  const label=`Voir ${count} équipe${count>1?'s':''}`;
  return <div className="ah-person-teams"><button type="button" className="ah-person-team-trigger" aria-haspopup="dialog" aria-label={`${label} — ${name}`} onClick={()=>dialog.current?.showModal()}>{label}<span aria-hidden="true">⌄</span></button>
- <dialog ref={dialog} className="ah-person-team-dialog" aria-label={`Équipes de ${name}`} onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close();}}><div className="ah-team-dialog-inner"><header className="ah-team-dialog-header"><div><small>ENCADREMENT SPORTIF</small><h3>Équipes de {name}</h3></div><button type="button" aria-label="Fermer la liste des équipes" onClick={()=>dialog.current?.close()}>×</button></header><ul>{teams.map(t=><li key={t.id}><Link className="ah-person-team-link" href={`/equipes/${encodeURIComponent(t.id)}`} onClick={()=>dialog.current?.close()}><span>{t.name}</span><span aria-hidden="true">↗</span></Link></li>)}</ul></div></dialog></div>;
+ <dialog ref={dialog} className="ah-person-team-dialog" aria-label={`Équipes de ${name}`} onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close();}}><div className="ah-team-dialog-inner"><header className="ah-team-dialog-header"><div><small>ENCADREMENT SPORTIF</small><h3>Équipes de {name}</h3></div><button type="button" aria-label="Fermer la liste des équipes" onClick={()=>dialog.current?.close()}>×</button></header><ul>{teams.map(t=><li key={t.id}><Link className="ah-person-team-link" href={teamHref(t)} onClick={()=>dialog.current?.close()}><span>{t.name}</span><span aria-hidden="true">↗</span></Link></li>)}</ul></div></dialog></div>;
 }
 function PersonCard({p,dark=false,data}:{p:Person;dark?:boolean;data:ClubLifeData}){
  const teams=data.teams;
@@ -71,6 +72,6 @@ export function ConventionList({data,teamId}:{data:ClubLifeData;teamId?:string})
  {c.description&&<ConventionDescription description={c.description} fullPage={fullPage}/>}
  {c.clubs.length>0&&<div className={fullPage?'ah-convention-clubs':'mt-7'}><h3 className={fullPage?'ah-convention-clubs-title':'font-display text-2xl uppercase text-club-blue mb-3'}>Les clubs de l’entente</h3><div className={fullPage?'ah-convention-club-grid':'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3'}>{c.clubs.map((x,i)=><ConventionClub key={x.name+'-'+i+'-'+(x.logo_url||'')} club={x} fullPage={fullPage}/>)}</div></div>}
  </div>
- {!teamId&&linkedTeams.length>0&&<div className="ah-convention-actions">{linkedTeams.map(t=><Link className="ah-convention-cta" key={t.id} href={`/equipes/${t.id}`}>Découvrir l’équipe {t.name}</Link>)}</div>}
+ {!teamId&&linkedTeams.length>0&&<div className="ah-convention-actions">{linkedTeams.map(t=><Link className="ah-convention-cta" key={t.id} href={teamHref(t)}>Découvrir l’équipe {t.name}</Link>)}</div>}
  {facilities.length>0&&<div className={fullPage?'ah-convention-facilities':'border-t border-club-blue/10 pt-4 mt-6'}><h3 className={fullPage?'':'font-display text-xl text-club-blue mb-2'}>Installations utilisées</h3><div className={fullPage?'ah-convention-facility-links':undefined}>{facilities.map(f=><Link className={fullPage?'ah-convention-facility-link':'block underline text-sm py-1'} key={f.id} href={`/installations#gymnase-${f.id}`}>{facilityLabel(f)}</Link>)}</div></div>}</article>})}</div>;
 }
