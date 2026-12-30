@@ -149,6 +149,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 30/12/2026 | Claude | Article « La folle journée de la finale 2016 » ajouté, à la demande de Vince (accord pour les photos confirmé par Vince). Neuf photos dans `public/images/finale-2016/`, article dans `ah_site_posts`. Aucun code modifié, aucun SQL de structure. |
 | 30/12/2026 | Claude | Neuf articles de presse ajoutés, à la demande de Vince (accord du journal confirmé par le club). Captures dans `public/images/presse/`, fiches dans `ah_site_posts` avec une adresse relative `/images/presse/…`. Aucun code modifié, aucun SQL de structure. |
 | 29/12/2026 | Claude | v1.13.4 en production, à la demande de Vince : sur les six pages, `<ClearBand dark>` (classe `.ah-night-band`) remplace la bande claire, avec textes clairs et cartes blanches conservées. Organigramme, La Tanière, matchs et statistiques gardent la bande claire. 232 tests, compilation réussie, contrastes mesurés en 1440 et 390 px. Aucun SQL. |
 | 29/12/2026 | Claude | v1.13.3 en production, à la demande de Vince : sur six pages, `IvoryCard` pour la première partie et `ClearBand` pour la suite (le découpage est dans les composants `PartnerDirectory`, `EditorialNews`, `Facilities`, `Horde`, `GrandVoyage`). La page La Horde reprend le bandeau `.ah-home-horde` : l’image du bandeau saisie dans la Régie ne s’affiche plus, les textes oui. 232 tests, compilation réussie, vérifié en 1440, 820 et 390 px. Aucun SQL. |
