@@ -7,7 +7,7 @@ import Link from 'next/link';
 import {projectPillars} from '@/data/projectPillars';
 export function ProjectHistory({rows:given=[],fallback}:{rows?:{year:string;text:string}[];fallback:{year:string;text:string}[]}){
  const data=useNativeContent();const rows:{year:string;text:string}[]=given.length?given:data.historyMilestones??fallback;
- const isRecord=(text:string)=>/\b(palmarès|champion(?:ne|nat)?s? de france|vice.champion|finale|demi.finale|quart|titre|coupe de france|accession|montée|division|nationale|podium|vainqueur|victoire)\b/i.test(text);
+ const isRecord=(text:string)=>/\b(palmarès|champion(?:ne|nat)?s? de france|vice.champion|finale|demi.finale|quart|titre|coupe de (?:france|provence)|accession|montée|division|nationale|podium|vainqueur|victoire)\b/i.test(text);
  return <ol className="ah-history-path">{rows.map((m,i)=>{const record=isRecord(plainRichText(m.text));return <li key={i} data-side={record?'record':'history'}><span><i className={'fa-solid '+(record?'fa-trophy':'fa-paw')} aria-hidden="true"/>{record?'Palmarès':'Histoire'}</span><strong>{m.year}</strong><p><DescriptionText value={m.text}/></p></li>})}</ol>
 }
 export function ProjectGallery({fallback=[]}:{fallback?:string[]}){const data=useNativeContent();return <PhotoGallery images={(data.historyGallery??fallback).map((url:string)=>({url}))} label="Histoire du club"/>}
