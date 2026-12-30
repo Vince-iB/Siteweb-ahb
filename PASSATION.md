@@ -44,6 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
+| Statistiques : parcours, confort de lecture, liens suivis | Claude | `claude/stats-avancees` (Régie **et** site) | Essai du 30/12, en attente de l’accord de Vince (site v1.15.0, Régie v0.50.0). SQL `V0.50.0_PARCOURS_ET_DIAGNOSTIC.sql` (dépôt de la Régie) **à appliquer avant** le site. |
 | Statistiques : visiteurs différents | Claude | `claude/visiteurs` (Régie **et** site) | En production (site v1.14.0, Régie v0.49.0), avec l’accord de Vince le 30/12. SQL `V0.49.0_VISITEURS.sql` (dépôt de la Régie) appliquée le 30/12. |
 | La Tanière : frise réduite et présidents du club | Claude | `claude/taniere-presidents` (Régie **et** site) | En production (site v1.13.0, Régie v0.47.0), avec l’accord de Vince le 29/12. Aucun SQL de structure : `content.presidents` dans `ah_taniere_settings` (`key`, `name`, `role`, `from`, `to`, `photo`, `check`). |
 | Navigation en cinq menus, méga-menu Clan, Meute et CTA | ChatGPT | `chatgpt/navigation-clan` | v1.11.2 : validation visuelle de la v1.11.1 par Vince, corrections demandées et publication autorisée. 225/225 tests GitHub réussis ; compilation Preview Vercel READY (`75de7cc`). Fiche Spécifique Gardien vérifiée sur le site public. Branches Claude préservées. |
@@ -94,6 +95,8 @@ Aucune connue côté tests.
 ## Statistiques (v1.6.0)
 
 - `src/lib/stats.ts` : file d'attente et compteurs, `src/lib/statsModel.js` : règles, `StatsTracker` : arrivées et clics, `api/stats` : envoi à la base (`ah_stats_record`). Totaux par jour, sans cookie ni identifiant.
+- Parcours et confort (v1.15.0) : `ExperienceTracker.tsx` envoie en quittant la page des tranches seulement (temps, part descendue, lenteur, clics sans effet, erreur, lien cassé) et l'enchaînement « page précédente, page suivante ». `src/lib/pagePath.ts` donne le nom compté d'une page. Liens suivis : `?via=code`, le code doit exister dans la Régie. Durée d'affichage des logos : `sendExposure` dans `stats.ts`, 120 secondes au plus par page.
+- Ne pas compter un appareil : `/confidentialite?compter=non` (`compter=oui` pour revenir). Un navigateur piloté (`navigator.webdriver`) n'est jamais compté : pour tester les compteurs, lancer Chrome avec `--disable-blink-features=AutomationControlled` et `--user-agent=…`.
 - Visiteurs différents (v1.14.0) : l'appareil garde ses dates de première et dernière visite (`ah-visite`, 13 mois au plus) et n'envoie que le nombre de jours écoulés, à l'arrivée, une fois par jour. La base en déduit les visiteurs différents sur n'importe quelle période.
 - Un logo compte quand il reste visible une seconde, une fois par page. `PartnerLogo` le fait seul ; ailleurs, poser `data-stat-partner` (et `data-stat-map` sur une carte) pour compter les clics.
 - Nouveau formulaire : `useFormStats`, et son nom à ajouter dans la fonction SQL. Nouvelle page fixe : l'ajouter à la liste de `ah_site_record_page_view`, sinon elle n'est pas comptée.

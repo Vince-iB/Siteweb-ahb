@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef} from 'react';
 import {usePathname} from 'next/navigation';
-import {flushStats,newStatsPage,stat,statVisitor} from '@/lib/stats';
+import {flushExperience,flushStats,newStatsPage,resumeExposure,sendExposure,stat,statVisitor} from '@/lib/stats';
 import {linkKind,placeOf,sourceOf} from '@/lib/statsModel';
 
 /** Arrivées sur le site et clics. Les partenaires sont repérés par data-stat-partner, la carte par data-stat-map (« restauration » quand elle est filtrée). */
@@ -31,9 +31,10 @@ export function StatsTracker(){
    // Le visiteur quitte peut-être la page : on n'attend pas.
    if(kind)flushStats();
   };
-  const leave=()=>{if(document.visibilityState==='hidden')flushStats()};
-  document.addEventListener('click',click,true);document.addEventListener('visibilitychange',leave);window.addEventListener('pagehide',flushStats);
-  return()=>{document.removeEventListener('click',click,true);document.removeEventListener('visibilitychange',leave);window.removeEventListener('pagehide',flushStats)};
+  const quit=()=>{sendExposure();flushExperience();flushStats()};
+  const leave=()=>{if(document.visibilityState==='hidden')quit();else resumeExposure()};
+  document.addEventListener('click',click,true);document.addEventListener('visibilitychange',leave);window.addEventListener('pagehide',quit);
+  return()=>{document.removeEventListener('click',click,true);document.removeEventListener('visibilitychange',leave);window.removeEventListener('pagehide',quit)};
  },[]);
  return null;
 }

@@ -8,6 +8,7 @@ import {Suspense} from "react";
 import {connection} from "next/server";
 import {PageViewTracker} from "@/components/site/PageViewTracker";
 import {StatsTracker} from "@/components/site/StatsTracker";
+import {ExperienceTracker} from "@/components/site/ExperienceTracker";
 import "./globals.css";
 import "./loading.css";
 import {getHorde} from "@/lib/horde";
@@ -109,7 +110,7 @@ export default async function RootLayout({ children }: {children:ReactNode}) {aw
         <Header navigation={data.navigation} logo={data.settings.logo} configured={data.settings.menuConfigured} hordeMenu={horde.hero?.show_menu?horde.hero.title:''}/>
         {!data.available&&<p role="status" className="bg-club-blue text-white text-center px-4 py-3 text-sm">Les données du club sont temporairement indisponibles.</p>}
         {children}
-        <Suspense fallback={null}><PageViewTracker/><StatsTracker/></Suspense>
+        <Suspense fallback={null}><PageViewTracker/><StatsTracker/><ExperienceTracker/></Suspense>
         <Suspense fallback={null}><PageTrail navigation={data.navigation} configured={data.settings.menuConfigured} hordeMenu={horde.hero?.show_menu?horde.hero.title:''}/></Suspense><Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion} hordeMenu={horde.hero?.show_menu?horde.hero.title:undefined} navigation={data.navigation} configured={data.settings.menuConfigured}/>
       </body>
     </html>

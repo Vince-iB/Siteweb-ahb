@@ -1,13 +1,13 @@
 'use client';
 import {useEffect,useRef} from 'react';
 import {usePathname,useSearchParams} from 'next/navigation';
-import {metricsPath,botAgent} from '@/lib/pageMetrics';
+import {metricsPath,botAgent,notCounted} from '@/lib/pageMetrics';
 
 export function PageViewTracker(){
  const pathname=usePathname(),params=useSearchParams(),mode=params.get('mode')||'',studio=params.has('__studio');
  const last=useRef('');
  useEffect(()=>{
-  if(!pathname||studio||window.parent!==window||navigator.doNotTrack==='1'||(navigator as Navigator&{globalPrivacyControl?:boolean}).globalPrivacyControl||botAgent(navigator.userAgent))return;
+  if(!pathname||studio||window.parent!==window||navigator.doNotTrack==='1'||(navigator as Navigator&{globalPrivacyControl?:boolean}).globalPrivacyControl||botAgent(navigator.userAgent)||notCounted())return;
   const path=metricsPath(pathname,mode);
   if(!path||last.current===path)return;
   let timer:ReturnType<typeof setTimeout>|undefined;

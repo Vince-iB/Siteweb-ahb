@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.15.0 | 30/12 | Statistiques : enchaînement des pages, temps de lecture, lenteurs, champs où un formulaire est abandonné, durée d’affichage des logos, liens suivis ; robots de test et appareils volontaires exclus |
 | 1.14.0 | 30/12 | Statistiques : visiteurs différents, en plus des visites, sans cookie ni identifiant |
 | 1.13.4 | 29/12 | Six pages : la suite sous le cadre ivoire passe du bleu clair au bleu foncé ; noms d’équipes de nouveau lisibles sous la carte des déplacements |
 | 1.13.3 | 29/12 | Fond ivoire réservé à la première partie de six pages (Partenaires, Actualités, Installations, activités, Carte des déplacements, Grand Voyage) ; page La Horde avec la grande tête de loup de l’accueil |
