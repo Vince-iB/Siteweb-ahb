@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.17.4 — dates à venir des stages, lien vers le site des clubs des conventions, score de l’équipe qui reçoit en premier partout, galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.17.5 — crédits photos, dates à venir des stages, lien vers le site des clubs des conventions, score de l’équipe qui reçoit en premier partout, galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -155,6 +155,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 30/12/2026 | Claude | v1.17.5 en production, à la demande de Vince (petite modification) : bloc ivoire « Crédits photos » sous les mentions légales (`PhotoCredits.tsx`), lien dans le bas de page vers `/mentions-legales#credits-photos`. Saisie dans la Régie (v0.52.2), rangée dans `layout.nativeContent.photoCredits` de la page `mentions-legales`. 249 tests, compilation réussie, vérifié en 1440 et 390 px sur une base fictive. Aucun SQL. |
 | 30/12/2026 | Claude | v1.17.4 en production, à la demande de Vince : bande `.ah-trail` en noir uni, page en cours en doré, traits verticaux en fondu à la place du pavé bleu. Styles seuls. Tests et compilation réussis, vérifié en 1440, 820 et 390 px. Aucun SQL. |
 | 30/12/2026 | Claude | v1.17.3 en production, à la demande de Vince : saisir « Dates à venir » dans le champ Horaires d’un stage (Régie) masque ses dates partout sur le site (`datesPending` dans `src/lib/stageModel.js`). Les dates de la fiche ne servent alors qu’au classement. Aucun SQL de structure. |
 | 30/12/2026 | Claude | Affiche du stage Hand & Fun des vacances d’hiver ajoutée dans `public/images/stages/`, à la demande de Vince. Affiche coupée avant le bloc de contact, dont l’adresse e-mail semble mal écrite. La fiche est dans `ah_site_stages` (inscription externe Billetweb). Aucun code modifié, aucun SQL de structure. |
