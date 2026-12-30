@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.15.0 — statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.16.0 — galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| Galeries photos : diaporama sur la page de l’équipe, page `/galerie` (mur en mouvement, albums), carrousel sur l’accueil ; transitions dans `src/lib/photoTransitions.js` | Claude | `claude/galeries` (Régie **et** site) | Version d’essai montrée à Vince, pas en production. Données : `ah_site_team_profiles.gallery`, déjà existante, aucun SQL de structure. Règles dans `src/lib/teamAlbums.js`. `claude/galeries-essai` ajoute des photos d’exemple : **ne pas la fusionner**. À la mise en production : ajouter `/galerie` à `ah_site_known_path` pour compter les visites. |
+| Galeries photos : diaporama sur la page de l’équipe, page `/galerie` (mur en mouvement, albums), carrousel sur l’accueil ; transitions dans `src/lib/photoTransitions.js` | Claude | `claude/galeries` (Régie **et** site) | En production (v1.16.0), avec l’accord de Vince le 30/12. Données : `ah_site_team_profiles.gallery`, déjà existante, aucun SQL de structure. Règles dans `src/lib/teamAlbums.js`. `claude/galeries-essai` ajoute des photos d’exemple : **ne pas la fusionner**. `/galerie` est ajoutée aux pages comptées. |
 | Statistiques : parcours, confort de lecture, liens suivis | Claude | `claude/stats-avancees` (Régie **et** site) | En production (site v1.15.0, Régie v0.50.0), avec l’accord de Vince le 30/12. SQL `V0.50.0_PARCOURS_ET_DIAGNOSTIC.sql` (dépôt de la Régie) appliquée le 30/12. |
 | Statistiques : visiteurs différents | Claude | `claude/visiteurs` (Régie **et** site) | En production (site v1.14.0, Régie v0.49.0), avec l’accord de Vince le 30/12. SQL `V0.49.0_VISITEURS.sql` (dépôt de la Régie) appliquée le 30/12. |
 | La Tanière : frise réduite et présidents du club | Claude | `claude/taniere-presidents` (Régie **et** site) | En production (site v1.13.0, Régie v0.47.0), avec l’accord de Vince le 29/12. Aucun SQL de structure : `content.presidents` dans `ah_taniere_settings` (`key`, `name`, `role`, `from`, `to`, `photo`, `check`). |
@@ -155,6 +155,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 30/12/2026 | Claude | v1.16.0 en production, avec l’accord de Vince : galeries photos animées (équipes, `/galerie`, accueil). 242 tests réussis, compilation réussie. |
 | 30/12/2026 | Claude | Article « La folle journée de la finale 2016 » ajouté, à la demande de Vince (accord pour les photos confirmé par Vince). Neuf photos dans `public/images/finale-2016/`, article dans `ah_site_posts`. Aucun code modifié, aucun SQL de structure. |
 | 30/12/2026 | Claude | Neuf articles de presse ajoutés, à la demande de Vince (accord du journal confirmé par le club). Captures dans `public/images/presse/`, fiches dans `ah_site_posts` avec une adresse relative `/images/presse/…`. Aucun code modifié, aucun SQL de structure. |
 | 29/12/2026 | Claude | v1.13.4 en production, à la demande de Vince : sur les six pages, `<ClearBand dark>` (classe `.ah-night-band`) remplace la bande claire, avec textes clairs et cartes blanches conservées. Organigramme, La Tanière, matchs et statistiques gardent la bande claire. 232 tests, compilation réussie, contrastes mesurés en 1440 et 390 px. Aucun SQL. |
