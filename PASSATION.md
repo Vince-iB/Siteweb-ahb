@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.17.4 — dates à venir des stages, lien vers le site des clubs des conventions, score de l’équipe qui reçoit en premier partout, galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.18.0 — fiche d’un stage en version ludique, crédits photos, dates à venir des stages, lien vers le site des clubs des conventions, score de l’équipe qui reçoit en premier partout, galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -44,6 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
+| Fiche d’un stage en version ludique : `stage-fun.css`, `StageScenes` (décors dessinés), `StageWolves`, `src/lib/stageFun.js` | Claude | `claude/stage-fun` | En production (v1.18.0), avec l’accord de Vince le 30/12. Aucun SQL. `stageFun()` lit les textes libres de la Régie (lignes « Semaine 1 : … », « Arrivée … , départ … », puces du programme, « 90 € la semaine », « Renseignements : … ») ; une ligne non reconnue s’affiche telle quelle. |
 | Galeries photos : diaporama sur la page de l’équipe, page `/galerie` (mur en mouvement, albums), carrousel sur l’accueil ; transitions dans `src/lib/photoTransitions.js` | Claude | `claude/galeries` (Régie **et** site) | En production (v1.16.0), avec l’accord de Vince le 30/12. Données : `ah_site_team_profiles.gallery`, déjà existante, aucun SQL de structure. Règles dans `src/lib/teamAlbums.js`. `claude/galeries-essai` ajoute des photos d’exemple : **ne pas la fusionner**. `/galerie` est ajoutée aux pages comptées. |
 | Statistiques : parcours, confort de lecture, liens suivis | Claude | `claude/stats-avancees` (Régie **et** site) | En production (site v1.15.0, Régie v0.50.0), avec l’accord de Vince le 30/12. SQL `V0.50.0_PARCOURS_ET_DIAGNOSTIC.sql` (dépôt de la Régie) appliquée le 30/12. |
 | Statistiques : visiteurs différents | Claude | `claude/visiteurs` (Régie **et** site) | En production (site v1.14.0, Régie v0.49.0), avec l’accord de Vince le 30/12. SQL `V0.49.0_VISITEURS.sql` (dépôt de la Régie) appliquée le 30/12. |
@@ -155,6 +156,8 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 30/12/2026 | Claude | v1.18.0 en production, avec l’accord de Vince : fiche d’un stage refaite. Essayée en 1440, 1024 et 390 px (fermé, ouvert, dates à venir, terminé). Aucun SQL. |
+| 30/12/2026 | Claude | v1.17.5 en production, à la demande de Vince (petite modification) : bloc ivoire « Crédits photos » sous les mentions légales (`PhotoCredits.tsx`), lien dans le bas de page vers `/mentions-legales#credits-photos`. Saisie dans la Régie (v0.52.2), rangée dans `layout.nativeContent.photoCredits` de la page `mentions-legales`. 249 tests, compilation réussie, vérifié en 1440 et 390 px sur une base fictive. Aucun SQL. |
 | 30/12/2026 | Claude | v1.17.4 en production, à la demande de Vince : bande `.ah-trail` en noir uni, page en cours en doré, traits verticaux en fondu à la place du pavé bleu. Styles seuls. Tests et compilation réussis, vérifié en 1440, 820 et 390 px. Aucun SQL. |
 | 30/12/2026 | Claude | v1.17.3 en production, à la demande de Vince : saisir « Dates à venir » dans le champ Horaires d’un stage (Régie) masque ses dates partout sur le site (`datesPending` dans `src/lib/stageModel.js`). Les dates de la fiche ne servent alors qu’au classement. Aucun SQL de structure. |
 | 30/12/2026 | Claude | Affiche du stage Hand & Fun des vacances d’hiver ajoutée dans `public/images/stages/`, à la demande de Vince. Affiche coupée avant le bloc de contact, dont l’adresse e-mail semble mal écrite. La fiche est dans `ah_site_stages` (inscription externe Billetweb). Aucun code modifié, aucun SQL de structure. |

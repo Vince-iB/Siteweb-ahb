@@ -206,3 +206,14 @@
 /* Les cartes claires posées sur le bleu foncé gardent leurs textes foncés. */
 .ah-night-band :is(.bg-white,.ah-partner-card-logo,.ah-facility-card,.ah-map-list article,.ah-highlights>*,.ah-editorial-card,.ah-training-compact section,.ah-training-slot,.ah-training-day){--color-ink:#0f1635;--color-ink-muted:#4c5478;--color-club-gold:#785319}
 .ah-night-band :is(button.bg-white,.ah-partner-card-logo,.ah-facility-detail){color:#102340}
+
+/* Crédits photos, sous les mentions légales. */
+.ah-credits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.ah-credits li{min-width:0;padding:16px 18px;border-left:3px solid #b88a39;background:#fffaf0}
+.ah-credits p{white-space:pre-line;overflow-wrap:anywhere;color:#45506a}
+.ah-credits h3{margin-top:3px;font:400 1.7rem/1.1 var(--font-display),sans-serif;overflow-wrap:anywhere}
+.ah-credits h3 span{font:500 1.05rem/1 var(--font-subtitle),sans-serif;color:#785319}
+.ah-credits div{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px}
+.ah-credits a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:600;color:#19375c;text-decoration:underline;text-underline-offset:3px}
+.ah-credits a:hover{color:#785319}
+.ah-credits a:focus-visible{outline:2px solid #785319;outline-offset:2px}
