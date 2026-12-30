@@ -1,8 +1,8 @@
 'use client';
-// Statistiques anonymes : des totaux, sans cookie, sans stockage dans l'appareil et sans identifiant.
+// Statistiques anonymes : des totaux, sans cookie et sans identifiant. Seule note gardée dans l'appareil : les dates de première et de dernière visite.
 import {useEffect,useRef} from 'react';
 import {botAgent} from './pageMetrics';
-import {placeOf} from './statsModel';
+import {placeOf,visitorOf} from './statsModel';
 type Event={k:string;i:string;e:string;p?:string};
 const queue:Event[]=[];
 let done=new Set<string>(),timer:ReturnType<typeof setTimeout>|undefined;
@@ -23,6 +23,14 @@ export function stat(event:Event,once=true){
  if(once&&done.has(key))return;
  done.add(key);queue.push(event);
  timer??=setTimeout(flushStats,5000);
+}
+/** Visiteur différent : l'appareil dit seulement depuis combien de jours il n'était pas venu. Sans mémoire, il compte comme nouveau. */
+export function statVisitor(){
+ if(!statsAllowed())return;
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris'}).format(new Date());
+ let gap='nouveau';
+ try{const seen=visitorOf(localStorage.getItem('ah-visite'),today);localStorage.setItem('ah-visite',seen.note);gap=seen.gap}catch{}
+ if(gap)stat({k:'visitor',i:gap,e:'entry'});
 }
 /** Nouvelle page : on envoie ce qui attend et les comptes « une fois par page » repartent. */
 export function newStatsPage(){flushStats();done=new Set();}

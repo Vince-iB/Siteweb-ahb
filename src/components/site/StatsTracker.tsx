@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef} from 'react';
 import {usePathname} from 'next/navigation';
-import {flushStats,newStatsPage,stat} from '@/lib/stats';
+import {flushStats,newStatsPage,stat,statVisitor} from '@/lib/stats';
 import {linkKind,placeOf,sourceOf} from '@/lib/statsModel';
 
 /** Arrivées sur le site et clics. Les partenaires sont repérés par data-stat-partner, la carte par data-stat-map (« restauration » quand elle est filtrée). */
@@ -15,7 +15,7 @@ export function StatsTracker(){
   const nav=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined;
   if(nav&&nav.type!=='navigate')return;
   const source=sourceOf(document.referrer,location.host);
-  if(source)stat({k:'visit',i:source,e:'entry'});
+  if(source){stat({k:'visit',i:source,e:'entry'});statVisitor()}
  },[pathname]);
  useEffect(()=>{
   const click=(e:MouseEvent)=>{

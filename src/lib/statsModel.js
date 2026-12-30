@@ -42,6 +42,15 @@ export function placeOf(path,map=null){
  if(path.startsWith('/matchs/'))return 'match';
  return path.startsWith('/actualites/')?'article':'autre';
 }
+/** Jours écoulés depuis la dernière visite : « nouveau », un nombre, ou vide si l'appareil est déjà compté aujourd'hui.
+ * La note gardée dans l'appareil est « première visite/dernière visite » ; elle repart de zéro après 13 mois, même pour un habitué.
+ * @param {string|null} note @param {string} today */
+export function visitorOf(note,today){
+ const [first,last]=/^\d{4}-\d\d-\d\d\/\d{4}-\d\d-\d\d$/.test(note||'')?String(note).split('/'):['',''];
+ const days=/** @param {string} d */d=>Math.round((Date.parse(today)-Date.parse(d))/864e5);
+ if(!first||!(days(first)<=395)||!(days(last)>=0&&days(last)<=days(first)))return {gap:'nouveau',note:today+'/'+today};
+ return days(last)===0?{gap:'',note:String(note)}:{gap:String(days(last)),note:first+'/'+today};
+}
 /** @param {unknown} raw */
 export function cleanEvents(raw){
  if(!Array.isArray(raw))return [];

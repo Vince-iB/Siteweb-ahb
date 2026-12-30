@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-import {sourceOf,linkKind,placeOf,cleanEvents} from '../src/lib/statsModel.js';
+import {sourceOf,linkKind,placeOf,cleanEvents,visitorOf} from '../src/lib/statsModel.js';
 import {metricsPath} from '../src/lib/pageMetrics.js';
 const host='avignonhandball.fr',read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('la provenance est réduite à une famille, jamais une adresse',()=>{
@@ -13,9 +13,18 @@ test('les lots sont nettoyés avant l’envoi à la base',()=>{
  assert.deepEqual(cleanEvents({}),[]);assert.equal(cleanEvents(Array(200).fill({k:'a',i:'b',e:'c'})).length,80);
  assert.equal(placeOf('/'),'accueil');assert.equal(placeOf('/partenaires',''),'carte');assert.equal(placeOf('/partenaires','restauration'),'restauration');assert.equal(placeOf('/partenaires',null),'partenaires');assert.equal(placeOf('/partenaires/a'),'fiche');
 });
-test('aucun stockage dans l’appareil, préférences respectées, pages récentes comptées',()=>{
+test('un appareil est compté une fois par jour, sans identifiant, et repart de zéro après 13 mois',()=>{
+ const day='2026-12-30';
+ assert.deepEqual(visitorOf(null,day),{gap:'nouveau',note:day+'/'+day});
+ assert.deepEqual(visitorOf(day+'/'+day,day),{gap:'',note:day+'/'+day});
+ assert.deepEqual(visitorOf('2026-12-01/2026-12-20',day),{gap:'10',note:'2026-12-01/'+day});
+ assert.equal(visitorOf('2026-03-01/2026-03-28','2026-03-30').gap,'2','changement d’heure');
+ for(const bad of ['2025-11-01/2026-12-29','abc','2027-01-02/2027-01-02','2026-12-20/2026-12-01','2026-99-99/2026-99-99'])assert.equal(visitorOf(bad,day).gap,'nouveau',bad);
+});
+test('dans l’appareil, seulement les dates de visite ; préférences respectées, pages récentes comptées',()=>{
  const code=read('src/lib/stats.ts')+read('src/components/site/StatsTracker.tsx')+read('src/app/api/stats/route.ts');
- assert.doesNotMatch(code,/document\.cookie|localStorage|sessionStorage|x-forwarded-for|x-real-ip/);
+ assert.doesNotMatch(code,/document\.cookie|sessionStorage|randomUUID|x-forwarded-for|x-real-ip/);
+ assert.deepEqual([...new Set(code.match(/localStorage\.\w+\('[^']+'/g))],["localStorage.getItem('ah-visite'","localStorage.setItem('ah-visite'"]);
  assert.match(code,/doNotTrack/);assert.match(code,/globalPrivacyControl/);assert.match(code,/window\.parent===window/);
  for(const p of ['/taniere','/equipes','/rejoindre','/la-horde/grand-voyage'])assert.equal(metricsPath(p),p);
 });

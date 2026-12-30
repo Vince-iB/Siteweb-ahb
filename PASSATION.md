@@ -44,6 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
+| Statistiques : visiteurs différents | Claude | `claude/visiteurs` (Régie **et** site) | Essai (site v1.14.0, Régie v0.49.0), en attente de l’accord de Vince. SQL `V0.49.0_VISITEURS.sql` (dépôt de la Régie) à appliquer avant la publication. |
 | La Tanière : frise réduite et présidents du club | Claude | `claude/taniere-presidents` (Régie **et** site) | En production (site v1.13.0, Régie v0.47.0), avec l’accord de Vince le 29/12. Aucun SQL de structure : `content.presidents` dans `ah_taniere_settings` (`key`, `name`, `role`, `from`, `to`, `photo`, `check`). |
 | Navigation en cinq menus, méga-menu Clan, Meute et CTA | ChatGPT | `chatgpt/navigation-clan` | v1.11.2 : validation visuelle de la v1.11.1 par Vince, corrections demandées et publication autorisée. 225/225 tests GitHub réussis ; compilation Preview Vercel READY (`75de7cc`). Fiche Spécifique Gardien vérifiée sur le site public. Branches Claude préservées. |
 | Aspect premium, bandeaux bas, sous-liens et bande de bas de page | Claude | `premium-pages` | En production (v1.12.0), avec l’accord de Vince le 29/12. `ClearBand` (bande claire), `PageTrail` et `pageTrail.js` (bande suivant l’ordre de `siteMenu.js`), `projectPillars.ts` (six blocs du projet technique, ajoutés à ceux de la Régie ; un bloc de même titre dans la Régie remplace le nôtre), `HomeHorde`, `ClubStats`, `BeachIntro`. Les champs `historyImage` et `historyCaption` ne s’affichent plus sur Projet club, à la demande de Vince ; encore présents dans le modèle, à retirer du studio. Aucun SQL |
@@ -92,7 +93,8 @@ Aucune connue côté tests.
 
 ## Statistiques (v1.6.0)
 
-- `src/lib/stats.ts` : file d'attente et compteurs, `src/lib/statsModel.js` : règles, `StatsTracker` : arrivées et clics, `api/stats` : envoi à la base (`ah_stats_record`). Totaux par jour, sans cookie, sans stockage dans l'appareil, sans identifiant.
+- `src/lib/stats.ts` : file d'attente et compteurs, `src/lib/statsModel.js` : règles, `StatsTracker` : arrivées et clics, `api/stats` : envoi à la base (`ah_stats_record`). Totaux par jour, sans cookie ni identifiant.
+- Visiteurs différents (v1.14.0) : l'appareil garde ses dates de première et dernière visite (`ah-visite`, 13 mois au plus) et n'envoie que le nombre de jours écoulés, à l'arrivée, une fois par jour. La base en déduit les visiteurs différents sur n'importe quelle période.
 - Un logo compte quand il reste visible une seconde, une fois par page. `PartnerLogo` le fait seul ; ailleurs, poser `data-stat-partner` (et `data-stat-map` sur une carte) pour compter les clics.
 - Nouveau formulaire : `useFormStats`, et son nom à ajouter dans la fonction SQL. Nouvelle page fixe : l'ajouter à la liste de `ah_site_record_page_view`, sinon elle n'est pas comptée.
 
