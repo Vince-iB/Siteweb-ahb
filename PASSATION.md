@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.18.0 — fiche d’un stage en version ludique, crédits photos, dates à venir des stages, lien vers le site des clubs des conventions, score de l’équipe qui reçoit en premier partout, galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.19.0 — documents du président exploités, fiche d’un stage en version ludique, crédits photos, dates à venir des stages, lien vers le site des clubs des conventions, score de l’équipe qui reçoit en premier partout, galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -156,6 +156,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 30/12/2026 | Claude | v1.19.0 en production, avec l’accord de Vince : informations tirées des documents du président. Cinq actions ajoutées et deux complétées dans `ah_site_engagements`, dates de 2017, 2018 et 2020 dans `ah_taniere_settings` ; icônes dans `un-club-engage/page.tsx`. `claude/documents-essai` ne servait qu’à l’essai : ne pas la fusionner. Aucun SQL de structure. |
 | 30/12/2026 | Claude | v1.18.0 en production, avec l’accord de Vince : fiche d’un stage refaite. Essayée en 1440, 1024 et 390 px (fermé, ouvert, dates à venir, terminé). Aucun SQL. |
 | 30/12/2026 | Claude | v1.17.5 en production, à la demande de Vince (petite modification) : bloc ivoire « Crédits photos » sous les mentions légales (`PhotoCredits.tsx`), lien dans le bas de page vers `/mentions-legales#credits-photos`. Saisie dans la Régie (v0.52.2), rangée dans `layout.nativeContent.photoCredits` de la page `mentions-legales`. 249 tests, compilation réussie, vérifié en 1440 et 390 px sur une base fictive. Aucun SQL. |
 | 30/12/2026 | Claude | v1.17.4 en production, à la demande de Vince : bande `.ah-trail` en noir uni, page en cours en doré, traits verticaux en fondu à la place du pavé bleu. Styles seuls. Tests et compilation réussis, vérifié en 1440, 820 et 390 px. Aucun SQL. |
