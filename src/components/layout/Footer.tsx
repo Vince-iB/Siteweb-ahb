@@ -63,6 +63,7 @@ export function Footer({slogan,footer,version,hordeMenu,navigation=[],configured
           </div>)}
           <div><p className="uppercase tracking-wide text-club-yellow mb-2">Informations</p><ul className="space-y-1">
             <li><Link href="/mentions-legales" className="hover:text-club-yellow">Mentions légales</Link></li>
+            <li><Link href="/mentions-legales#credits-photos" className="hover:text-club-yellow">Crédits photos</Link></li>
             <li><Link href="/confidentialite" className="hover:text-club-yellow">Confidentialité</Link></li>
           </ul>
           <p className="uppercase tracking-wide text-club-yellow mt-5 mb-3">Nous suivre</p>
