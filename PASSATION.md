@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.13.4 — La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.14.0 — visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -44,7 +44,7 @@ La réservation d'un sujet n'est visible que sur sa branche tant qu'elle n'est p
 
 | Sujet | Assistant | Branche | État |
 |---|---|---|---|
-| Statistiques : visiteurs différents | Claude | `claude/visiteurs` (Régie **et** site) | Essai (site v1.14.0, Régie v0.49.0), en attente de l’accord de Vince. SQL `V0.49.0_VISITEURS.sql` (dépôt de la Régie) à appliquer avant la publication. |
+| Statistiques : visiteurs différents | Claude | `claude/visiteurs` (Régie **et** site) | En production (site v1.14.0, Régie v0.49.0), avec l’accord de Vince le 30/12. SQL `V0.49.0_VISITEURS.sql` (dépôt de la Régie) appliquée le 30/12. |
 | La Tanière : frise réduite et présidents du club | Claude | `claude/taniere-presidents` (Régie **et** site) | En production (site v1.13.0, Régie v0.47.0), avec l’accord de Vince le 29/12. Aucun SQL de structure : `content.presidents` dans `ah_taniere_settings` (`key`, `name`, `role`, `from`, `to`, `photo`, `check`). |
 | Navigation en cinq menus, méga-menu Clan, Meute et CTA | ChatGPT | `chatgpt/navigation-clan` | v1.11.2 : validation visuelle de la v1.11.1 par Vince, corrections demandées et publication autorisée. 225/225 tests GitHub réussis ; compilation Preview Vercel READY (`75de7cc`). Fiche Spécifique Gardien vérifiée sur le site public. Branches Claude préservées. |
 | Aspect premium, bandeaux bas, sous-liens et bande de bas de page | Claude | `premium-pages` | En production (v1.12.0), avec l’accord de Vince le 29/12. `ClearBand` (bande claire), `PageTrail` et `pageTrail.js` (bande suivant l’ordre de `siteMenu.js`), `projectPillars.ts` (six blocs du projet technique, ajoutés à ceux de la Régie ; un bloc de même titre dans la Régie remplace le nôtre), `HomeHorde`, `ClubStats`, `BeachIntro`. Les champs `historyImage` et `historyCaption` ne s’affichent plus sur Projet club, à la demande de Vince ; encore présents dans le modèle, à retirer du studio. Aucun SQL |
