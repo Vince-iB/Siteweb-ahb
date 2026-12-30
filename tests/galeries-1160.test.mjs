@@ -1,7 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
 registerHooks({resolve(s,c,next){return s==='./sitePresentation'?next('./sitePresentation.ts',c):next(s,c);}});
-const {albumFamilies,dailyPhotos,photoSet,teamAlbums,teamPhotos}=await import('../src/lib/teamAlbums.js');
+const {albumFamilies,dailyPhotos,photoSet,smallPhoto,wallRows,teamAlbums,teamPhotos}=await import('../src/lib/teamAlbums.js');
+const {clawFrames,fills,transitionAt}=await import('../src/lib/photoTransitions.js');
 const {siteMenu}=await import('../src/lib/siteMenu.js');
 const teams=[{id:'a',name:'N3F',slug:'n3f',category:'Seniors féminines',photo_url:'/a.jpg',gallery:['/a1.jpg','/a1.jpg','javascript:x','/a.jpg']},{id:'b',name:'U11 Mixte #1',slug:'u11-mixte-1',category:'AH’KADÉMIE · Éclaireurs',gallery:['/b1.jpg','/b2.jpg','/b3.jpg']},{id:'c',name:'U15F',category:'AH’KADÉMIE · Chasseurs',gallery:[]}];
 const posts=[{title:'Loto',category:'Vie du club',team_refs:['a'],gallery:[{url:'/loto.jpg'}]},{title:'Presse',category:'Article de presse',team_refs:['a'],gallery:[{url:'/presse.jpg'}]}];
@@ -23,9 +24,24 @@ test('photos du jour : toutes les équipes d’abord, jamais deux fois la même,
 test('copie réduite seulement pour les images du serveur du club',()=>{
  const base='https://regie-assets.avignonhandball.fr/files/ab/'+'a'.repeat(64)+'/';
  assert.equal(photoSet(base+'web.webp'),`${base}thumb.webp 360w, ${base}web.webp 1920w`);
+ assert.equal(smallPhoto(base+'original.jpg'),base+'thumb.webp');assert.equal(smallPhoto('/images/a.jpg'),'/images/a.jpg');
  assert.equal(photoSet('/images/slider2.jpg'),undefined);
 });
 test('la galerie est dans le menu Actualités, sauf menu réglé dans la Régie',()=>{
  assert.ok(siteMenu().find(i=>i.title==='Actualités').links.some(n=>n.href==='/galerie'));
  assert.ok(!siteMenu({configured:true,navigation:[{title:'Actualités',href:'/actualites'}]}).flatMap(i=>i.links).some(n=>n.href==='/galerie'));
+});
+test('mur : trois rangées pleines même avec peu de photos, chaque photo mène à son album',()=>{
+ const albums=teamAlbums(teams,posts),rows=wallRows(albums);
+ assert.equal(rows.length,3);for(const row of rows){assert.ok(row.length>=7);for(const p of row)assert.equal(albums[p.album].photos[p.photo].url,p.url);}
+ assert.deepEqual(wallRows([]),[]);
+});
+test('transitions : la griffe une fois sur deux, départ caché et arrivée sur la photo entière',()=>{
+ assert.deepEqual([1,2,3,4,5,6,7,8].map(n=>transitionAt(n).name),['griffe','patte','griffe','volet','griffe','zoom','griffe','patte']);
+ const frames=clawFrames(),points=f=>f.clipPath.slice(8,-1).split(',').map(p=>p.split(' ').map(parseFloat));
+ assert.ok(points(frames[0]).every(([,y])=>y===0));
+ const end=points(frames.at(-1)),bottom=end.filter(([,y])=>y===100).map(([x])=>x),top=end.filter(([,y])=>y===0).map(([x])=>x);
+ assert.ok(Math.min(...bottom)<=-18&&Math.max(...bottom)>=100&&Math.min(...top)<=0&&Math.max(...top)>=118);
+ assert.ok(frames.every(f=>points(f).length===points(frames[0]).length));
+ assert.equal(fills(4/3,16/9),true);assert.equal(fills(3/4,16/9),false);assert.equal(fills(4/3,390/844),false);
 });
