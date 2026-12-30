@@ -23,7 +23,7 @@ export default async function EngagementPage(){
  {stats.length>0&&<div className="ah-engage-stats">{stats.map(([value,label],i)=><div key={i}><strong>{value}</strong><span>{label}</span></div>)}</div>}
  {!!a.news?.length&&<div className="ah-engage-news"><h3>À lire aussi</h3>{a.news.map(p=><Link key={p.slug} href={'/actualites/'+encodeURIComponent(p.slug)}>{p.title} →</Link>)}</div>}
  {(!!a.gallery?.length||a.report)&&<Link className="ah-engage-more" href={'/un-club-engage/'+encodeURIComponent(a.slug)}>Découvrir l’action en détail →</Link>}</div></article>})}</div></>}
- <section className="ah-engage-labels"><div><h2>Soutenir une action</h2><p>Un don, du matériel ou un coup de main : chacun peut aider ces projets à continuer.</p></div><Link href="/contact">Contacter le club →</Link></section>
+ <section className="ah-engage-labels"><div><h2>Soutenir une action</h2><p>Un don, du matériel ou un coup de main : chacun peut aider ces projets à continuer.</p></div><Link href="/contact">Contacter le club →</Link></section>
  <section className="ah-engage-labels"><div><h2>Des engagements reconnus</h2><p>Découvrez les labels décernés par la Fédération française de handball.</p></div><Link href="/labels">Nos labels FFHandball →</Link></section>
  </Container></main>;
 }
