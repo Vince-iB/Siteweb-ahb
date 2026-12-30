@@ -8,7 +8,7 @@ function Playing({album,start,intro,onEnd,onClose}:{album:ShowAlbum;start:number
  const show=usePhotoShow(album.photos,{start,playing:!calm(),onEnd}),{index,id,go,setOn}=show,n=album.photos.length;
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='ArrowRight')void go(index+1);else if(e.key==='ArrowLeft')void go(index-1);else if(e.key===' '&&!(e.target as HTMLElement).closest?.('button,a'))setOn(v=>!v);else return;e.preventDefault();};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key);},[go,index,setOn]);
  return <PhotoStage photos={album.photos} show={show} className="ah-stage-screen">
-  <div className="ah-show-top"><ShowBars count={n} index={index} id={id}/><div><p><b>{album.name}</b><span>{index+1} / {n}</span></p>{album.href&&<Link href={album.href} onClick={onClose}>Voir l’équipe</Link>}<button type="button" data-close onClick={onClose} aria-label="Fermer le diaporama"><Icon d="M5 5l14 14M19 5L5 19"/></button></div></div>
+  <div className="ah-show-top"><ShowBars count={n} index={index} id={id}/><div><p><b>{album.name}</b><span>{index+1} / {n}</span></p>{album.href&&<Link href={album.href} onClick={onClose}>{album.href.startsWith('/galerie/')?'Voir la galerie':'Voir l’équipe'}</Link>}<button type="button" data-close onClick={onClose} aria-label="Fermer le diaporama"><Icon d="M5 5l14 14M19 5L5 19"/></button></div></div>
   {intro&&<p className="ah-show-title" aria-hidden="true">{album.name}</p>}
   <div className="ah-show-bottom"><span>{album.photos[index]?.caption}</span><ShowButtons show={show} count={n}/></div>
  </PhotoStage>;

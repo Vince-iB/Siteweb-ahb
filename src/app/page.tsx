@@ -3,7 +3,7 @@ import {getHorde} from '@/lib/horde';
 import {HomePulse} from '@/components/home/HomePulse';
 import {HomeHorde} from '@/components/home/HomeHorde';
 import {HomeGallery} from '@/components/gallery/HomeGallery';
-import {dailyPhotos,teamAlbums} from '@/lib/teamAlbums';
+import {clubAlbums,dailyPhotos,teamAlbums} from '@/lib/teamAlbums';
 import {HomeEvents} from '@/components/home/HomeEvents';
 import {getHomeStages} from '@/lib/stageContent';
 import {parisDay,parisClock,homePulse} from '@/lib/homePulse';
@@ -24,16 +24,16 @@ const defaultMetadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-import {getSite,newsItems,partnerItems,teamItems,pageOf,listMatch} from "@/lib/site";
+import {getClubAlbums,getSite,newsItems,partnerItems,teamItems,pageOf,listMatch} from "@/lib/site";
 export async function generateMetadata():Promise<Metadata>{const p=pageOf(await getSite('home'),"accueil");return {...defaultMetadata,title:p?.seo_title||defaultMetadata.title,description:p?.seo_description||defaultMetadata.description};}
 export default async function Home() {
-  const [data,stages,horde]=await Promise.all([getSite('home'),getHomeStages(),getHorde()]);const now=new Date();const day=parisDay(now);const page=pageOf(data,"accueil");const totals=teamSummary(data.matches);const pulse=homePulse(data.matches,day,parisClock(now));const homeMatches=data.matches.filter(m=>m.match_date&&(m.match_date>=pulse.resultFrom||pulse.results.some(r=>r.id===m.id))).map(listMatch);
+  const [data,stages,horde,free]=await Promise.all([getSite('home'),getHomeStages(),getHorde(),getClubAlbums()]);const now=new Date();const day=parisDay(now);const page=pageOf(data,"accueil");const totals=teamSummary(data.matches);const pulse=homePulse(data.matches,day,parisClock(now));const homeMatches=data.matches.filter(m=>m.match_date&&(m.match_date>=pulse.resultFrom||pulse.results.some(r=>r.id===m.id))).map(listMatch);
   const stageBanners=stages.filter(s=>s.show_in_carousel&&s.ends_on>=day&&s.cover_url).map(s=>({id:'stage-'+s.id,title:s.title,subtitle:s.intro||'Découvrez le stage',image_url:s.cover_url,link_url:'/stages-performance/'+encodeURIComponent(s.slug),button_label:s.registration_open?'S’inscrire':'Découvrir'}));
   return (
     <VisualPage slug="accueil" page={page} hero={<HomeVisualHero settings={data.settings} banners={[...stageBanners,...data.banners]} teamCount={data.teams.length} coachCount={data.coach_count} wins={data.calendarComplete?totals.wins:undefined} goals={data.calendarComplete?totals.goalsFor:undefined}/>} slots={{'native-1':(<CategoriesGrid settings={data.settings} />),
 'native-2':(<NewsSection latestNews={newsItems(data)} quotes={data.quotes.filter(q=>!data.posts.some(p=>p.coach_ref===q.id))} teams={data.teams}/>),
 'native-3':(<><HomePulse matches={homeMatches} teams={data.teams.map(({id,name,flagship})=>({id,name,flagship}))} day={day} clock={parisClock(now)} complete={!!data.calendarComplete}/></>),
-'native-4':(<><FlagshipTeams seniorsTeams={teamItems(data.teams)} /><HomeGallery photos={dailyPhotos(teamAlbums(data.teams),day,9)}/></>),
+'native-4':(<><FlagshipTeams seniorsTeams={teamItems(data.teams)} /><HomeGallery photos={dailyPhotos([...clubAlbums(free),...teamAlbums(data.teams)],day,9)}/></>),
 'native-5':(<PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />),
 'native-6':(<><HomeEvents stages={stages} day={day}/>{horde.hero?.show_home&&<HomeHorde title={horde.hero.title} subtitle={horde.hero.subtitle}/>}<div className="ah-home-seam" aria-hidden="true"/><CtaBanner /></>)}}/>
   );

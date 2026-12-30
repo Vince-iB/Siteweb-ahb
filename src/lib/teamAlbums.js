@@ -2,7 +2,8 @@
 import {safeLink} from './sitePresentation';
 import {teamHref} from './teamLinks.js';
 /** @typedef {{url:string,alt?:string,caption?:string}} Photo */
-/** @typedef {{id:string,name:string,category:string,family:string,href:string,photos:Photo[]}} Album */
+/** @typedef {{id:string,name:string,category:string,family:string,href:string,photos:Photo[],date?:string}} Album */
+/** @typedef {{id:string,slug:string,title:string,event_date?:string|null,gallery:string[],posts:{slug:string,title:string}[]}} ClubAlbum */
 /** @typedef {{id:string,name:string,category?:string,photo_url?:string,gallery?:string[],slug?:string}} Team */
 /** Photos d'une équipe, sans la photo collective ni doublon.
  * @param {Team} team @returns {Photo[]} */
@@ -10,7 +11,7 @@ export function teamPhotos(team){
  const own=(team.gallery||[]).map(url=>({url,alt:`${team.name} en photo`,caption:''}));
  return [...new Map(own.filter(p=>p.url&&safeLink(p.url,'')).map(p=>[p.url,p])).values()];
 }
-const families=[['seniors','Seniors'],['chasseurs','Chasseurs'],['eclaireurs','Éclaireurs'],['louveteaux','Louveteaux'],['loisirs','Loisirs'],['autres','Autres équipes']];
+const families=[['club','La vie du club'],['seniors','Seniors'],['chasseurs','Chasseurs'],['eclaireurs','Éclaireurs'],['louveteaux','Louveteaux'],['loisirs','Loisirs'],['autres','Autres équipes']];
 const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const familyOf=t=>{const text=plain(t.category+' '+t.name);return ['loisirs','chasseurs','eclaireurs','louveteaux','seniors'].find(f=>text.includes(f.replace(/s$/,'')))||'autres';};
 /** Un album par équipe qui a au moins une photo, photo collective en couverture.
@@ -22,6 +23,8 @@ export function teamAlbums(teams){
   return {id:t.id,name:t.name,category:t.category||'',family:familyOf(t),href:teamHref(t),photos};
  }).filter(a=>a.photos.length);
 }
+/** Galeries libres (Loto, tournois, stages…), la plus récente d'abord. @param {ClubAlbum[]} list @returns {Album[]} */
+export const clubAlbums=list=>list.map(a=>({id:a.id,name:a.title,category:'',family:'club',href:'/galerie/'+a.slug,date:a.event_date||'',photos:[...new Set(a.gallery)].filter(url=>safeLink(url,'')).map(url=>({url,alt:`${a.title} en photo`,caption:''}))})).filter(a=>a.photos.length);
 /** Albums rangés par famille, dans l'ordre d'affichage. @param {Album[]} albums */
 export const albumFamilies=albums=>families.map(([id,label])=>({id,label,albums:albums.filter(a=>a.family===id)})).filter(f=>f.albums.length);
 /** Sélection du jour : une photo par équipe avant d'en reprendre une deuxième, différente chaque jour, la même pour tous.
