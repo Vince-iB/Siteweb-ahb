@@ -1,0 +1,89 @@
+{
+ "engagements_nouveaux": [
+  {
+   "slug": "sport-a-l-hopital",
+   "title": "Le handball entre à l’hôpital",
+   "category": "Hôpital",
+   "sort_order": 12,
+   "description": "Avec l’association Premiers de Cordée, nos joueurs et nos éducateurs animent des ateliers pour les enfants hospitalisés au Centre hospitalier d’Avignon. Les jeux sont adaptés à chaque enfant. Le but : bouger, rire et penser à autre chose pendant une heure ou deux.",
+   "key_figures": "Premiers de Cordée | Association partenaire\nCentre hospitalier | Avignon"
+  },
+  {
+   "slug": "dans-les-quartiers",
+   "title": "À la rencontre des quartiers",
+   "category": "Quartiers",
+   "sort_order": 14,
+   "description": "Le club va vers les jeunes qui ne poussent pas encore la porte d’un gymnase. Depuis juillet 2024, un salarié socio-sportif fait le lien avec eux et leur propose de découvrir le handball et d’autres sports, près de chez eux.",
+   "key_figures": "Depuis 2024 | Un salarié socio-sportif"
+  },
+  {
+   "slug": "sport-pour-elles",
+   "title": "Sport pour elles",
+   "category": "Sport féminin",
+   "sort_order": 16,
+   "description": "En janvier 2024, des filles des clubs avignonnais de handball, de volley et de football ont passé un dimanche ensemble. Chacune a fait découvrir son sport et essayé celui des autres.\n\nLa journée a été organisée par des parents des -13 et Carine Blanc, avec l’Avenir Club Avignonnais et Avignon Volley-Ball. L’idée : donner aux adolescentes l’envie de continuer le sport.",
+   "key_figures": "3 sports | Handball, volley et football"
+  },
+  {
+   "slug": "handball-pour-tous",
+   "title": "Une place pour chacun en tribune",
+   "category": "Accès au sport",
+   "sort_order": 18,
+   "description": "Avec l’association Cultures du Cœur 84, nous ouvrons nos matchs à des personnes qui n’ont pas toujours les moyens de sortir. À chaque match du club, celles que l’association nous adresse reçoivent une invitation et une boisson.",
+   "key_figures": "Depuis 2024 | Cultures du Cœur 84"
+  },
+  {
+   "slug": "voyages",
+   "title": "Des voyages qui font grandir",
+   "category": "Voyages",
+   "sort_order": 19,
+   "description": "En juillet 2024, nos -13 filles se sont envolées pour Göteborg, en Suède, et la Partille World Cup, un grand tournoi international de jeunes. Les parents se sont mobilisés toute l’année pour financer le voyage, avec l’aide de sponsors.\n\nVivre ensemble loin de chez soi, rencontrer des équipes d’autres pays : l’aventure compte autant que les matchs.",
+   "key_figures": "Göteborg | Partille World Cup"
+  }
+ ],
+ "engagements_modifies": {
+  "eduquer-par-le-sport": {
+   "description": "Chaque semaine, nos éducateurs font découvrir le handball à des élèves d’Avignon, à l’école, au collège et pendant le temps périscolaire. Les séances leur permettent de bouger, de jouer ensemble et d’apprendre les règles du sport collectif."
+  },
+  "grandes-causes": {
+   "description": "Depuis 2024, le club est partenaire de la Ligue contre le cancer. Pour Octobre Rose, nous tenons des stands à Gimard, avec vente de tee-shirts et dons au profit de la Ligue. Nous relayons aussi Movember, pour la santé masculine, et avons participé aux Motards de Noël en faveur des Restos du Cœur.\n\nEn avril 2024, nous avons accueilli des étudiants de la Fédération nationale des associations étudiantes linguistes, en formation à Avignon sur la lutte contre les discriminations. Ils ont poussé nos filles vers la victoire depuis les tribunes.",
+   "key_figures": "Ligue contre le cancer | Partenaire depuis 2024\nMovember | Santé masculine\nMotards de Noël | Participation solidaire"
+  }
+ },
+ "dates_nouvelles": [
+  {
+   "year": "2017",
+   "text": "Les filles gagnent la Coupe de Provence-Alpes.",
+   "major": true,
+   "check": false
+  },
+  {
+   "year": "2018",
+   "text": "Les -15 filles championnes en Excellence régionale.",
+   "major": false,
+   "check": false
+  },
+  {
+   "year": "2020",
+   "text": "Les -17 filles championnes en Élite.",
+   "major": false,
+   "check": false
+  }
+ ],
+ "dates_modifiees": [
+  {
+   "year": "2018",
+   "avant": "Les filles championnes de Prénationale.",
+   "text": "Les filles championnes de Prénationale : elles montent en Nationale 3.",
+   "major": true,
+   "check": false
+  },
+  {
+   "year": "2020",
+   "avant": "L’équipe masculine remonte en Nationale 2.",
+   "text": "Les garçons vice-champions de Nationale 3 : ils remontent en Nationale 2.",
+   "major": true,
+   "check": false
+  }
+ ]
+}

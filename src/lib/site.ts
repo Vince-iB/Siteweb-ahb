@@ -1,3 +1,4 @@
+import essai from '@/data/essaiDocuments.json';
 import {comparePendingRounds} from './weekModel';
 import {editorialThumbnail} from './editorialModel';
 import {publicCategory} from './academyStage.js';
@@ -75,7 +76,11 @@ export type PublicLabel={id:string;title:string;short_description?:string;descri
 export const getPublicLabels=cache(async ():Promise<{labels:PublicLabel[];logo?:string;certificate?:string}|null>=>{try{const data=await publicRpc('rpc/ah_site_labels_public');return data&&Array.isArray(data.labels)?data:null;}catch{return null;}});
 
 export type PublicEngagement={id:string;slug:string;title:string;category?:string;description?:string;objectives?:string;report?:string;cover_url?:string;gallery?:string[];key_figures?:string;children_count?:number;sessions_count?:number;hours_count?:number;news?:{slug:string;title:string}[]};
-export const getPublicEngagements=cache(async():Promise<PublicEngagement[]|null>=>{try{const rows=await publicRpc('rpc/ah_site_engagements_public');return Array.isArray(rows)?rows:null;}catch{return null;}});
+export const getPublicEngagements=cache(async():Promise<PublicEngagement[]|null>=>{try{const rows=await publicRpc('rpc/ah_site_engagements_public');return Array.isArray(rows)?essaiEngagements(rows):null;}catch{return null;}});
 /** Galeries libres en ligne. Une lecture en échec ne bloque aucune page. */
 export const getClubAlbums=cache(async():Promise<ClubAlbum[]>=>{try{const rows=await publicRpc('rpc/ah_site_albums_public');return Array.isArray(rows)?rows:[];}catch{return [];}});
 export async function getPublicCertificate():Promise<string|null>{try{return await liveRpc('rpc/ah_site_certificate_public');}catch{return null;}}
+
+// Essai seulement : ne pas fusionner.
+function essaiEngagements(rows:PublicEngagement[]):PublicEngagement[]{const mod=essai.engagements_modifies as Record<string,object>;return [...rows.map(r=>({...r,...mod[r.slug]})),...essai.engagements_nouveaux.map(e=>({id:e.slug,...e}) as unknown as PublicEngagement)].sort((a,b)=>rank(a)-rank(b));}
+const rank=(e:PublicEngagement)=>essai.engagements_nouveaux.find(x=>x.slug===e.slug)?.sort_order??({'eduquer-par-le-sport':10,'accompagner-les-talents':20,'grandes-causes':30,'transmettre-et-responsabiliser':40} as Record<string,number>)[e.slug]??99;

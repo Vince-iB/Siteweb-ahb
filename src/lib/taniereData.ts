@@ -1,3 +1,4 @@
+import essai from '@/data/essaiDocuments.json';
 import {cache} from 'react';
 import {cachedRead} from './publicCache';
 import {pageContent} from './taniereHistoire.js';
@@ -23,5 +24,8 @@ export type WallEntry={name:string;role:string;from:number;to:number;contacts?:s
 export type PageContent=ReturnType<typeof pageContent>;
 /** Contenus réglés dans la Régie et mur des anciens. `ready` : la base répond ; sinon la page garde l'arbre et ses photos. */
 export const getTanierePage=cache(async():Promise<{ready:boolean;open:boolean;wall:WallEntry[];content:PageContent}>=>{
- try{const d=await cachedRead('taniere-page',()=>taniereRpc('page'));return {ready:true,open:d?.open===true,wall:Array.isArray(d?.wall)?d.wall:[],content:pageContent(d?.content)};}catch{return {ready:false,open:false,wall:[],content:pageContent(null)};}
+ try{const d=await cachedRead('taniere-page',()=>taniereRpc('page'));return {ready:true,open:d?.open===true,wall:Array.isArray(d?.wall)?d.wall:[],content:pageContent(essaiDates(d?.content))};}catch{return {ready:false,open:false,wall:[],content:pageContent(null)};}
 });
+
+// Essai seulement : ne pas fusionner.
+function essaiDates(c:{dates?:{year:string;text:string}[]}|null){if(!c?.dates)return c;const out:{year:string;text:string}[]=c.dates.map(d=>essai.dates_modifiees.find(m=>m.year===d.year&&m.avant===d.text)||d);for(const n of essai.dates_nouvelles){let i=out.length;while(i>0&&Number(out[i-1].year)>Number(n.year))i--;out.splice(i,0,n);}return {...c,dates:out};}
