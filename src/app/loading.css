@@ -72,3 +72,11 @@
   .ah-club-loader__wolf, .ah-club-loader__track span { animation: none; }
   .ah-club-loader__track span { transform: translateX(65%); }
 }
+
+/* Pendant le chargement, seul le bas de page est déjà là : sans ceci, le navigateur le garde à l'écran quand le contenu
+   arrive au-dessus, et un rafraîchissement se retrouve tout en bas. */
+.ah-club-loader,
+.ah-trail,
+body footer {
+  overflow-anchor: none;
+}
