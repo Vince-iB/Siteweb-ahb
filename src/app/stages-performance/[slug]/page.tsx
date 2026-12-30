@@ -14,7 +14,8 @@ import {StageDates,PublicCoaches,DetailSection,DetailGallery,euro} from '@/compo
 import {StageActions} from '@/components/site/StageActions';
 import {StageRegistration} from '@/components/site/StageRegistration';
 import {StageWolves} from '@/components/site/StageWolves';
-import {Backpack,LunchBox,StageLandscape,StageScene} from '@/components/site/StageScenes';
+import {StageLandscape,StageScene} from '@/components/site/StageScenes';
+import {StageIcon} from '@/components/site/StageIcons';
 import './stage-fun.css';
 const fun=Lilita_One({weight:'400',subsets:['latin'],variable:'--font-fun'});
 const img='/images/stages/fun/';
@@ -23,7 +24,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{const {
 
 const Text=({value}:{value:string})=><p className="whitespace-pre-wrap break-words"><DescriptionText value={value}/></p>;
 const Block=({title,children,id,className=''}:{title:string;children:ReactNode;id?:string;className?:string})=><section id={id} className={'ah-fun-section '+className}><h2>{title}</h2>{children}</section>;
-const perkIcon=(p:string)=>/sac/i.test(p)?<Backpack/>:/go[ûu]ter/i.test(p)?<img src={img+'gouter.webp'} alt="" width={172} height={175}/>:<i className="ah-fun-check" aria-hidden="true"/>;
+const perkIcon=(p:string)=>/sac/i.test(p)?'bag':/go[ûu]ter/i.test(p)?'snack':/patin/i.test(p)?'skate':/cin[ée]/i.test(p)?'cinema':'check';
 
 export default async function StageDetail({params}:Props){
  const {slug}=await params,d=await getStageContent();
@@ -31,7 +32,7 @@ export default async function StageDetail({params}:Props){
  const s=d.stages.find(x=>x.slug===slug);if(!s)notFound();
  const ended=stageState(s,today())==='finished',pending=datesPending(s),url=registrationLink(process.env.REGIE_URL,s.registration_token);
  const f=stageFun(s),theme=stageTheme(s),title=splitTitle(s.title),sleeps=sleepsBefore(s,today()),open=!ended&&s.registration_open,tariffs=(s.tariffs||[]).filter(t=>t.price!=null);
- const steps=f.day?[{icon:<img src={img+'accueil.webp'} alt="" width={178} height={150}/>,name:'On arrive',text:f.day.arrival},...(f.day.picnic?[{icon:<LunchBox/>,name:'Pique-nique',text:'à apporter chaque jour'}]:[]),...(f.day.snack?[{icon:<img src={img+'gouter.webp'} alt="" width={172} height={175}/>,name:'Goûter',text:'offert'}]:[]),{icon:<Backpack/>,name:'On repart',text:f.day.departure}]:[];
+ const steps=f.day?[{icon:'start',name:'On arrive',text:f.day.arrival},...(f.day.picnic?[{icon:'picnic',name:'Pique-nique',text:'à apporter chaque jour'}]:[]),...(f.day.snack?[{icon:'snack',name:'Goûter',text:'offert'}]:[]),{icon:'home',name:'On repart',text:f.day.departure}]:[];
  return <main id="main-content" className={`ah-fun ah-fun-${theme} ${fun.variable}`}>
   <header className={'ah-fun-hero'+(ended?' is-ended':'')}>
    <div className="ah-fun-rays" aria-hidden="true"/><StageLandscape theme={theme}/>
@@ -59,12 +60,12 @@ export default async function StageDetail({params}:Props){
      </ul>
     </div>{s.cover_url?<a className="ah-fun-poster" href={safeImage(s.cover_url)} target="_blank" rel="noopener"><img src={safeImage(s.cover_url)} alt={'Affiche du stage '+s.title}/></a>:<img className="ah-fun-about-wolf" src={img+'gardienne.webp'} alt="" width={422} height={590}/>}</div>
    </IvoryCard>
-   {(f.activities.length>0||f.programme)&&<Block id="programme" title="Au programme">{f.programme&&<div className="ah-fun-card"><Text value={f.programme}/></div>}{f.activities.length>0&&<ul className={'ah-fun-tiles is-'+(f.activities.length%3)}>{f.activities.map((a,i)=><li key={i}><StageScene name={activityScene(a)}/><h3>{a}</h3></li>)}</ul>}</Block>}
-   {!ended&&(f.weeks.length>0||f.price||tariffs.length>0||f.terms)&&<Block title={f.weeks.length>1?'Choisis ta semaine':f.weeks.length?'Ta semaine':f.price||tariffs.length?'Le tarif':'Bon à savoir'} className={f.weeks.length?'has-wolf':''}>{f.weeks.length>0&&<img className="ah-fun-peek" src={img+'gardienne.webp'} alt="" width={422} height={590}/>}<div className="ah-fun-weeks">
-    {f.weeks.map(w=><article key={w.label} className="ah-fun-card ah-fun-week"><h3>{w.label}</h3>{w.days&&<ol aria-hidden="true">{w.days.map(x=><li key={x.day}><small>{x.letter}</small>{x.day}</li>)}</ol>}<p>{w.text}</p></article>)}
-    {(f.price||tariffs.length>0||f.terms||f.perks.length>0)&&<article className="ah-fun-card ah-fun-price"><div className="ah-fun-price-top">{f.price&&<p className="ah-fun-amount"><b>{f.price.amount} €</b>{f.price.unit}</p>}{tariffs.map((t,i)=><p key={i} className="ah-fun-amount"><b>{euro(Number(t.price))}</b>{t.name}</p>)}{f.perks.length>0&&<ul>{f.perks.map(p=><li key={p}>{perkIcon(p)}{p}</li>)}</ul>}</div>{s.capacity!=null&&<p>Capacité : {s.capacity} participants</p>}{f.terms&&<Text value={f.terms}/>}</article>}
-   </div></Block>}
-   {!ended&&(steps.length>0||f.needs)&&<Block title={steps.length?'Ta journée':'À prévoir'}>{steps.length>0&&<ol className="ah-fun-day">{steps.map(x=><li key={x.name} className="ah-fun-card">{x.icon}<h3>{x.name}</h3><p>{x.text}</p></li>)}</ol>}{f.needs&&<div className="ah-fun-card"><Text value={f.needs}/></div>}</Block>}
+   {(f.activities.length>0||f.programme)&&<Block id="programme" title="Au programme">{f.programme&&<div className="ah-fun-card"><Text value={f.programme}/></div>}{f.activities.length>0&&<ul className="ah-fun-tiles" style={{'--n':Math.min(Math.max(f.activities.length,3),6)} as CSSProperties}>{f.activities.map((a,i)=><li key={i}><StageScene name={activityScene(a)}/><h3>{a}</h3></li>)}</ul>}</Block>}
+   {!ended&&(f.weeks.length>0||f.price||tariffs.length>0||f.perks.length>0||f.terms||s.capacity!=null)&&<Block title={f.weeks.length>1?'Choisis ta semaine':f.weeks.length?'Ta semaine':f.price||tariffs.length?'Le tarif':'Bon à savoir'} className={f.weeks.length?'has-wolf':''}>{f.weeks.length>0&&<img className="ah-fun-peek" src={img+'gardienne.webp'} alt="" width={422} height={590}/>}<div className="ah-fun-weeks">
+    {f.weeks.map(w=><article key={w.label} className="ah-fun-card ah-fun-week"><h3>{w.label}</h3>{w.days&&<ol aria-hidden="true">{w.days.map(x=><li key={x.day}><small>{x.letter}</small>{x.day}</li>)}</ol>}<p>{w.text}</p>{s.hours&&!pending&&<p className="ah-fun-hours">{s.hours}</p>}</article>)}
+    {(f.price||tariffs.length>0||f.perks.length>0)&&<article className="ah-fun-card ah-fun-price">{f.price&&<p className="ah-fun-amount"><b>{f.price.amount} €</b>{f.price.unit}</p>}{tariffs.map((t,i)=><p key={i} className="ah-fun-amount"><b>{euro(Number(t.price))}</b>{t.name}</p>)}{f.perks.length>0&&<ul>{f.perks.map(p=><li key={p}><StageIcon name={perkIcon(p)}/>{p}</li>)}</ul>}</article>}
+   </div>{(f.terms||s.capacity!=null)&&<div className="ah-fun-terms">{f.terms&&<Text value={f.terms}/>}{s.capacity!=null&&<p>Capacité : {s.capacity} participants</p>}</div>}</Block>}
+   {!ended&&(steps.length>0||f.needs)&&<Block title={steps.length?'Ta journée':'À prévoir'}>{steps.length>0&&<ol className="ah-fun-day">{steps.map(x=><li key={x.name} className="ah-fun-card"><StageIcon name={x.icon}/><h3>{x.name}</h3><p>{x.text}</p></li>)}</ol>}{f.needs&&<div className="ah-fun-card"><Text value={f.needs}/></div>}</Block>}
    <div className="ah-fun-more"><PublicCoaches coaches={s.coaches}/><DetailSection title="Bilan du stage" text={s.report}/><DetailGallery gallery={s.gallery} label="Galerie du stage"/></div>
   </Container>
   <div className="ah-fun-end"><StageLandscape theme={theme}/><Container>

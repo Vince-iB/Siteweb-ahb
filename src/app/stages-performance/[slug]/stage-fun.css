@@ -1,5 +1,5 @@
 /* Fiche d'un stage : décor de saison, loups du club, blocs blancs façon autocollants. L'ivoire est réservé à la présentation. */
-.ah-fun{--navy:#0b1f4d;--blue:#1c5fd0;--sun:#ffd21f;--pink:#ff3d9a;--ground:#fff;--sky:linear-gradient(#0f3fae,#2f86f2 55%,#8fd0ff);--fun:var(--font-fun),var(--font-display),sans-serif;flex:1;overflow:clip;color:#fff;background:radial-gradient(#ffffff17 2px,transparent 2.5px) 0 0/26px 26px,linear-gradient(#1c5fd0,#1449ad)}
+.ah-fun{--navy:#0b1f4d;--blue:#1c5fd0;--sun:#ffd21f;--pink:#ff3d9a;--ground:#fff;--sky:linear-gradient(#0f3fae,#2f86f2 55%,#8fd0ff);--fun:var(--font-fun),var(--font-display),sans-serif;flex:1;overflow:clip;color:#fff;background:radial-gradient(#ffffff14 1.6px,transparent 2.1px) 0 0/26px 26px,radial-gradient(ellipse 90% 1100px at 50% 700px,#1d3a66,transparent),#0b1930}
 .ah-fun-spring{--sky:linear-gradient(#1f86e8,#6cc4ff 60%,#d4f3ff);--ground:#22975a}
 .ah-fun-summer{--sky:linear-gradient(#0a84e0,#35b8ff 60%,#a5ecff);--ground:#ffcf4a}
 .ah-fun [id]{scroll-margin-top:110px}
@@ -60,78 +60,75 @@
 .ah-fun-poster:hover{transform:rotate(0) scale(1.03)}
 .ah-fun-poster img{display:block;width:100%;height:auto}
 .ah-fun-about-wolf{display:block;width:min(100%,290px);height:auto;margin:auto}
-.ah-fun-section{margin-top:clamp(40px,5.5vw,72px)}
-.ah-fun-section>h2{margin-bottom:22px;font-size:clamp(2.3rem,5vw,3.7rem);line-height:1;color:#fff;-webkit-text-stroke:10px var(--navy);paint-order:stroke fill;transform:rotate(-1.2deg);transform-origin:0 50%}
-.ah-fun-card{border:4px solid var(--navy);border-radius:24px;background:#fff;box-shadow:0 8px 0 var(--navy);color:var(--navy);padding:clamp(18px,2.4vw,28px)}
-.ah-fun-card+.ah-fun-tiles,.ah-fun-day+.ah-fun-card{margin-top:24px}
-.ah-fun-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 22px;margin:0;padding:0;list-style:none}
-.ah-fun-tiles li{grid-column:span 2;overflow:hidden;border:4px solid var(--navy);border-radius:24px;background:#fff;box-shadow:0 8px 0 var(--navy);color:var(--navy);transition:transform .25s}
-.ah-fun-tiles.is-2 li:nth-child(-n+2){grid-column:span 3}
-.ah-fun-tiles.is-1 li:first-child{grid-column:span 6}
-.ah-fun-tiles.is-1 li:first-child svg{aspect-ratio:16/6}
-.ah-fun-tiles svg{display:block;width:100%;aspect-ratio:400/250;border-bottom:4px solid var(--navy)}
-.ah-fun-tiles h3{padding:12px 20px 14px;font-size:clamp(1.6rem,2.5vw,2.1rem);line-height:1.1}
-.ah-fun-weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
-.ah-fun-section.has-wolf{position:relative;isolation:isolate;margin-top:clamp(70px,9vw,120px)}
-.ah-fun-peek{position:absolute;z-index:-1;right:7%;top:-92px;width:250px;height:auto}
-.ah-fun-week h3{font-size:2rem;line-height:1}
-.ah-fun-week ol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:16px 0 14px;padding:0;list-style:none}
-.ah-fun-week li{padding:8px 0 10px;border-radius:14px;background:var(--blue);color:#fff;text-align:center;font:400 clamp(1.5rem,3vw,2.2rem)/1.05 var(--fun)}
-.ah-fun-week:nth-child(even) li{background:#d3136f}
-.ah-fun-week li small{display:block;font-size:1rem;color:#ffe680}
-.ah-fun-week p{font-weight:600;font-size:1.05rem}
-.ah-fun-price{grid-column:1/-1;line-height:1.6}
-.ah-fun-price-top{display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px}
-.ah-fun-price-top+p{margin-top:18px}
-.ah-fun-amount{font:400 1.5rem/1.1 var(--fun)}
-.ah-fun-amount b{display:block;font-weight:400;font-size:clamp(4rem,8vw,6rem);line-height:.95;color:#d3136f}
-.ah-fun-price ul{flex:1 1 280px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px 20px;margin:0;padding:0;list-style:none}
-.ah-fun-price li{display:flex;align-items:center;gap:14px;font:400 1.3rem/1.15 var(--fun)}
-.ah-fun-price li :is(img,svg){flex:none;width:58px;height:58px;object-fit:contain}
-.ah-fun-check{position:relative;flex:none;width:46px;height:46px;margin:6px;border-radius:50%;background:#0d8f5c}
-.ah-fun-check::after{content:"";position:absolute;left:16px;top:9px;width:13px;height:22px;border:solid #fff;border-width:0 6px 6px 0;transform:rotate(42deg)}
-.ah-fun-day{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin:0;padding:0;list-style:none}
-.ah-fun-day li{text-align:center}
-.ah-fun-day :is(img,svg){display:block;width:auto;height:104px;margin:0 auto 12px}
-.ah-fun-day h3{font-size:1.75rem;line-height:1.1}
-.ah-fun-day p{margin-top:4px;font-weight:600}
-.ah-fun-more{display:grid;gap:24px;margin-top:clamp(40px,5vw,64px)}.ah-fun-more:empty{display:none}
-.ah-fun .ah-stage-panel{border:4px solid var(--navy);border-radius:24px;box-shadow:0 8px 0 var(--navy);color:var(--navy)}
+.ah-fun-section{margin-top:clamp(34px,4vw,50px)}
+.ah-fun-section>h2{display:flex;align-items:center;gap:16px;margin-bottom:16px;font-size:clamp(1.65rem,2.8vw,2.15rem);line-height:1.1;color:#fff5e0}
+.ah-fun-section>h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#d8b15e,transparent)}
+.ah-fun-card,.ah-fun-tiles li,.ah-fun .ah-stage-panel{border:0;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #d8b15e,0 12px 26px #050d1c73;color:#0f1f3d}
+.ah-fun-card{padding:20px}
+.ah-fun-day+.ah-fun-card,.ah-fun-card+.ah-fun-tiles{margin-top:16px}
+.ah-fun-tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.ah-fun-tiles li{overflow:hidden;transition:transform .25s}
+.ah-fun-tiles svg{display:block;width:100%;aspect-ratio:6/5;border-bottom:3px solid #d8b15e}
+.ah-fun-tiles h3{padding:11px 8px 13px;font-size:clamp(1.05rem,1.75vw,1.35rem);line-height:1.1;text-align:center}
+.ah-fun-weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr));gap:16px}
+.ah-fun-section.has-wolf{position:relative;isolation:isolate;margin-top:clamp(72px,7vw,92px)}
+.ah-fun-section.has-wolf>h2{padding-right:270px}
+.ah-fun-peek{position:absolute;z-index:-1;right:60px;top:-62px;width:172px;height:auto}
+.ah-fun-week{display:flex;flex-direction:column;justify-content:center}
+.ah-fun-week h3{font-size:1.5rem;line-height:1}
+.ah-fun-week ol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:14px 0 12px;padding:0;list-style:none}
+.ah-fun-week li{padding:7px 0 8px;border-radius:10px;background:linear-gradient(160deg,#27508c,#132848);color:#fff;text-align:center;font:400 1.5rem/1.05 var(--fun)}
+.ah-fun-week li small{display:block;font-size:.85rem;color:#f4d07a}
+.ah-fun-week:nth-child(even) li{background:linear-gradient(160deg,#fbe3a4,#e2b04a);color:#0f1f3d}.ah-fun-week:nth-child(even) li small{color:#6b4710}
+.ah-fun-week p{font-weight:600}.ah-fun-week p.ah-fun-hours{font-weight:400;font-size:.94rem;color:#4c5478}
+.ah-fun-price{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.ah-fun-amount{display:flex;align-items:baseline;gap:10px;font:400 1.15rem/1.1 var(--fun)}
+.ah-fun-amount b{font-weight:400;font-size:2.9rem;line-height:.9;color:#17386b}
+.ah-fun-price ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px 12px;margin:0;padding:0;list-style:none}
+.ah-fun-price li{display:flex;align-items:center;gap:9px;font-weight:600;font-size:.94rem;line-height:1.2}
+.ah-fun-icon{display:block;flex:none}
+.ah-fun-price .ah-fun-icon{width:44px;height:auto}
+.ah-fun-terms{margin-top:16px;color:#e3eaf5;line-height:1.55}
+.ah-fun-day{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.ah-fun-day li{padding:18px 14px;text-align:center}
+.ah-fun-day .ah-fun-icon{width:92px;height:auto;margin:0 auto 10px}
+.ah-fun-day h3{font-size:1.4rem;line-height:1.1}
+.ah-fun-day p{margin-top:3px;font-weight:600;color:#4c5478}
+.ah-fun-more{display:grid;gap:16px;margin-top:clamp(34px,4vw,50px)}.ah-fun-more:empty{display:none}
 
-/* Fin de page. */
-.ah-fun-end{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(40px,7vw,90px) clamp(30px,4vw,54px);background:linear-gradient(#1449ad,#2f86f2 60%,#8fd0ff)}
-.ah-fun-end .ah-fun-land{height:100%}
-.ah-fun-join{position:relative;display:grid;grid-template-columns:1fr minmax(0,640px) 1fr;align-items:end}
-.ah-fun-join>.ah-fun-card{grid-column:2;grid-row:1;text-align:center}
+/* Fin de page : le ciel part du bleu foncé du fond et s'éclaircit derrière les montagnes. */
+.ah-fun-end{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(30px,5vw,64px) clamp(30px,4vw,48px);background:linear-gradient(#0b1930,#17386b 22%,#3a74bd 50%,#a9cdf2 78%)}
+.ah-fun-end .ah-fun-land{height:min(100%,430px);filter:saturate(.78) brightness(.96)}
+.ah-fun-join{position:relative;display:grid;grid-template-columns:1fr minmax(0,600px) 1fr;align-items:end}
+.ah-fun-join>.ah-fun-card{grid-column:2;grid-row:1;padding:26px;text-align:center}
 .ah-fun-join>img{grid-row:1;height:auto;max-width:none}
-.ah-fun-join-a{width:380px;grid-column:1;justify-self:end;margin-right:-54px;z-index:1}
-.ah-fun-join-b{width:140px;grid-column:3;margin-left:-6px;z-index:1}
-.ah-fun-join h2{font-size:clamp(2.2rem,4.6vw,3.2rem);line-height:1.02;margin-bottom:12px}
-.ah-fun-join-main .ah-fun-button{margin:6px 0 18px}
-.ah-fun-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.ah-fun-join-a{width:310px;grid-column:1;justify-self:end;margin-right:-44px;z-index:1}
+.ah-fun-join-b{width:116px;grid-column:3;margin-left:-4px;z-index:1}
+.ah-fun-join h2{font-size:clamp(1.8rem,3.2vw,2.4rem);line-height:1.05;margin-bottom:10px}
+.ah-fun-join-main .ah-fun-button{margin:6px 0 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#fbe3a4,#e9b949);box-shadow:0 5px 14px #6b471055;font-size:1.3rem}
+.ah-fun-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
 .ah-fun-contact p{width:100%}
-.ah-fun-contact a{padding:10px 16px;border-radius:12px;background:#e6f0ff;color:#0f3f9c;font-weight:700;overflow-wrap:anywhere}
-.ah-fun-contact a:hover{background:#d2e4ff}
-.ah-fun-join .ah-stage-panel{padding:0;border:0;box-shadow:none;margin-top:16px}
+.ah-fun-contact a{padding:9px 15px;border-radius:10px;background:#eaf0f9;color:#17386b;font-weight:700;overflow-wrap:anywhere}
+.ah-fun-contact a:hover{background:#dbe6f5}
+.ah-fun-join .ah-stage-panel{padding:0;border:0;box-shadow:none;margin-top:14px}
 .ah-fun-join .ah-stage-panel>.flex{justify-content:center}
 .ah-fun-join form{text-align:left}
 
 @media(max-width:1180px){.ah-fun-join{grid-template-columns:minmax(0,640px);justify-content:center}.ah-fun-join>.ah-fun-card{grid-column:1;grid-row:2;position:relative;z-index:2}.ah-fun-join>img{grid-row:1;grid-column:1;margin:0 0 -34px}.ah-fun-join-a{width:min(56%,290px);justify-self:start}.ah-fun-join-b{width:min(25%,116px);justify-self:end;margin-right:7%!important}}
 @media(max-width:860px){
  .ah-fun-hero-in{grid-template-columns:minmax(0,1fr);gap:58px;padding-top:18px}
- .ah-fun-intro{display:none}.ah-fun-section.has-wolf{margin-top:112px}.ah-fun-peek{width:140px;top:-98px;right:4%}.ah-fun-contact a{font-size:.93rem}
+ .ah-fun-intro{display:none}.ah-fun-contact a{font-size:.93rem}
  .ah-fun-copy{padding-bottom:0}.ah-fun-pack{max-width:460px;width:100%;margin-inline:auto}
  .ah-fun-rays{left:50%;top:76%}.ah-fun-land{height:46%}
  .ah-fun h1{margin:14px 0 16px}.ah-fun h1 span{font-size:clamp(3.4rem,17.5vw,6rem);-webkit-text-stroke-width:11px}
  .ah-fun-about-grid{grid-template-columns:minmax(0,1fr)}
  .ah-fun-poster{max-width:300px;margin-block:14px 10px}
- .ah-fun-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
- .ah-fun-tiles li,.ah-fun-tiles.is-2 li:nth-child(-n+2){grid-column:span 1}
- .ah-fun-tiles li:first-child:nth-last-child(odd){grid-column:1/-1!important}
- .ah-fun-tiles h3{padding:10px 12px 12px;font-size:clamp(1.2rem,5.4vw,1.7rem)}
- .ah-fun-weeks{grid-template-columns:minmax(0,1fr)}
- .ah-fun-day{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.ah-fun-day li{padding:16px 10px}.ah-fun-day :is(img,svg){height:78px}.ah-fun-day h3{font-size:1.4rem}
+ .ah-fun-day{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ah-fun-day li{padding:14px 8px}.ah-fun-day .ah-fun-icon{width:76px}.ah-fun-day h3{font-size:1.25rem}
  .ah-fun-bubble{font-size:1.1rem;padding:7px 12px 8px}
+}
+@media(max-width:640px){
+ .ah-fun-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.ah-fun-tiles li{width:calc(50% - 6px)}.ah-fun-tiles h3{font-size:1.15rem}
+ .ah-fun-section.has-wolf{margin-top:80px}.ah-fun-section.has-wolf>h2{padding-right:104px}.ah-fun-peek{width:112px;top:-44px;right:0}
 }
 @media(prefers-reduced-motion:no-preference){
  .ah-fun-flakes i{animation:ah-fun-fall var(--t) linear var(--w) infinite}
@@ -141,7 +138,7 @@
  .ah-fun-wolf.is-jumping img{animation:ah-fun-hop .85s cubic-bezier(.3,.7,.4,1)}
  .ah-fun-bubble{animation:ah-fun-pop .35s cubic-bezier(.3,1.7,.5,1) both}
  .ah-fun-burst i{animation:ah-fun-burst .95s ease-out both}
- .ah-fun-tiles li:hover{transform:translateY(-6px) rotate(-1.2deg)}.ah-fun-tiles li:nth-child(even):hover{transform:translateY(-6px) rotate(1.2deg)}
+ .ah-fun-tiles li:hover{transform:translateY(-5px)}
 }
 @keyframes ah-fun-fall{to{transform:translate(40px,900px)}}
 @keyframes ah-fun-spin{to{transform:rotate(360deg)}}

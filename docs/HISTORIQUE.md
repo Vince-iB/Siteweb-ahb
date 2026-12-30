@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.18.1 | 30/12 | Fiche d’un stage : fond bleu foncé sous la présentation, titres et blocs réduits, activités sur une ligne, icônes en médaillons bleu et or |
 | 1.18.0 | 30/12 | Fiche d’un stage : décor de saison, loups du club à toucher, activités illustrées, semaines, tarif et journée en images ; ivoire réservé à la présentation |
 | 1.17.5 | 30/12 | Crédits photos sous les mentions légales, avec un lien en bas de page |
 | 1.17.4 | 30/12 | Bande de bas de page en noir, page en cours en doré entre deux traits verticaux en fondu |
