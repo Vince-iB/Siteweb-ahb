@@ -51,12 +51,16 @@ function PersonRows({data,section,dark=false,staff=false}:{data:ClubLifeData;sec
 export function CoachGroups({data,dark=false,staff=false}:{data:ClubLifeData;dark?:boolean;staff?:boolean}){return <PersonRows data={data} section="coaches" dark={dark} staff={staff}/>;}
 /** Le bureau dans le cadre ivoire, les autres groupes sur le fond clair habituel. */
 export function Organisation({data}:{data:ClubLifeData}){const edits=useNativeContent();return <>{organisationCategories(data.settings,data.people,edits.orgOrder||data.settings?.orgOrder||[]).map(({id:key,title})=>{if(!organisationRows(data.people,key).length)return null;const rows=<PersonRows data={data} section={key} dark/>;return key==='bureau'?<Container key={key} className="ah-premium-body"><IvoryCard id={'equipe-'+key} title={title}>{rows}</IvoryCard></Container>:<ClearBand key={key} id={'equipe-'+key}><h2 className="ah-ribbon">{title}</h2>{rows}</ClearBand>})}</>}
-function ConventionClub({club,fullPage}:{club:{name:string;logo_url?:string};fullPage:boolean}){
+function ConventionClub({club,fullPage}:{club:{name:string;logo_url?:string;website?:string|null};fullPage:boolean}){
  const logo=safeImage(club.logo_url,'');const [failed,setFailed]=useState(false);
  const hasLogo=!!logo&&!failed;
- return <div className={fullPage?'ah-convention-club':'flex flex-col items-center justify-start text-center gap-2 min-w-0 p-3 rounded-lg bg-club-blue/5 border border-club-blue/10'}>
+ const site=/^https?:\/\//i.test(club.website||'')?club.website!:'';
+ const look=fullPage?'ah-convention-club':'flex flex-col items-center justify-start text-center gap-2 min-w-0 p-3 rounded-lg bg-club-blue/5 border border-club-blue/10';
+ const content=<>
  {hasLogo?<img src={logo} alt="" className={fullPage?'ah-convention-club-logo':'w-16 h-16 object-contain'} loading="lazy" onError={()=>setFailed(true)}/>:<img src="/images/club-generique.svg" alt="Écusson générique" className={fullPage?'ah-convention-club-logo':'w-16 h-16 object-contain'} loading="lazy"/>}
- <span className={fullPage?'ah-convention-club-name':'text-sm font-semibold text-club-blue-darkest leading-snug break-words'}>{club.name}</span></div>;
+ <span className={fullPage?'ah-convention-club-name':'text-sm font-semibold text-club-blue-darkest leading-snug break-words'}>{club.name}</span>
+ {site&&<span className="ah-convention-club-site">Voir le site <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"/></span>}</>;
+ return site?<a className={look+' ah-convention-club-link'} href={site} target="_blank" rel="noopener noreferrer" aria-label={`${club.name} : voir le site (nouvel onglet)`}>{content}</a>:<div className={look}>{content}</div>;
 }
 function ConventionDescription({description,fullPage}:{description:string;fullPage:boolean}){
  return <div className={fullPage?'ah-convention-copy':'space-y-4 max-w-4xl text-ink leading-relaxed'}>{description.split(/\n\s*\n/).filter(Boolean).map((part,i)=>{

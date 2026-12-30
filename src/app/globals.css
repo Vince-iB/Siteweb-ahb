@@ -701,9 +701,13 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 .ah-convention-clubs {min-width:0;padding:clamp(15px,2.2vw,23px);border-radius:8px;background:linear-gradient(145deg,#e1e9f4,#d1ddea);color:#0c1d39}
 .ah-convention-clubs-title {font-family:var(--font-display),sans-serif;font-size:clamp(1.5rem,2.4vw,1.85rem);line-height:1.15;text-transform:uppercase;margin-bottom:15px;color:#10264b}
 .ah-convention-club-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px;align-items:stretch}
-.ah-convention-club {min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;min-height:94px;padding:3px 4px}
+.ah-convention-club {min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:7px;min-height:94px;padding:3px 4px}
 .ah-convention-club-logo {width:clamp(56px,8vw,82px);height:clamp(56px,8vw,82px);object-fit:contain;display:block}
 .ah-convention-club-name {font-size:clamp(.70rem,1.05vw,.82rem);font-weight:700;line-height:1.28;color:#13294b;overflow-wrap:anywhere}
+.ah-convention-club-link{text-decoration:none;border-radius:8px;transition:background-color .15s}
+.ah-convention-club-link:hover{background:#ffffff80}
+.ah-convention-club-link:focus-visible{outline:2px solid #10264b;outline-offset:2px}
+.ah-convention-club-site{font-size:.74rem;font-weight:600;color:#1f4a86;text-decoration:underline;text-underline-offset:3px}
 .ah-convention-actions{margin-top:clamp(20px,3vw,30px);display:flex;flex-wrap:wrap;gap:12px}
 .ah-convention-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:13px;border-radius:999px;max-width:100%;padding:12px 19px;font-weight:750;font-size:.88rem;color:#101d35;background:var(--color-club-yellow);line-height:1.4}
 .ah-convention-cta:hover{background:#ffdf60;color:#101d35}
