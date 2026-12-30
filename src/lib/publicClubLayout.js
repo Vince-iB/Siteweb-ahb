@@ -5,6 +5,10 @@ export function trainingColor(f){if(/^#[0-9a-f]{6}$/i.test(f?.color||'')){const 
 // The administrative levels control layout, not public job titles.
 export function publicTitles(titles){return [...new Set((titles||[]).map(t=>String(t).trim().replace(/\bcoach(?:s)?\s*(?:[·–—-]\s*)?(?:niveau|niv\.?)\s*[12]\b/gi,'Coach')).filter(t=>t&&!/^(?:niveau|niv\.?)\s*[12]$/i.test(t)))];}
 
+/** Coachs licenciés dans un autre club : une carte par personne et par club, à part des « Coachs » d'Avignon. */
+export const GUEST_SECTION='ententes',GUEST_TITLE='Coachs des ententes';
+export const guestCoaches=people=>(people||[]).filter(p=>p.section===GUEST_SECTION&&p.club_name);
+
 export function organisationRows(people,section){
  const keys=section==='coaches'?['coaches','coach1','coach2']: [section];
  const sorted=people.filter(p=>keys.includes(p.section)).map(p=>({...p,org_row:p.org_row??(p.section==='coach2'?2:1),sort_order:p.sort_order??0})).sort((a,b)=>a.org_row-b.org_row||a.sort_order-b.sort_order||String(a.name).localeCompare(String(b.name),'fr')||String(a.id).localeCompare(String(b.id)));

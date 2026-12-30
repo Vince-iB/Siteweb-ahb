@@ -7,7 +7,7 @@ import {BeachIntro} from '@/components/site/BeachIntro';
 import {PhotoCredits} from '@/components/site/PhotoCredits';
 import {IvoryCard} from '@/components/ui/IvoryCard';
 import {organisationCategories} from '@/lib/orgCategories';
-import {organisationRows} from '@/lib/publicClubLayout';
+import {organisationRows,guestCoaches,GUEST_SECTION,GUEST_TITLE} from '@/lib/publicClubLayout';
 import {VisualPage,EditorialPlaceholder} from '@/components/site/VisualPage';
 import {notFound,permanentRedirect} from 'next/navigation';import type {Metadata} from 'next';import Image from 'next/image';import Link from 'next/link';import {getSite,pageOf,safeImage,safeLink,teamItems} from '@/lib/site';import {Container} from '@/components/ui/Container';import {SectionHero} from '@/components/site/SectionHero';import {TrainingList} from '@/components/site/TrainingList';import {TeamCard} from '@/components/team/TeamCard';
 const routes:Record<string,string>={'installations':'Installations sportives','entrainements':'Entraînements','labels':'Nos labels','beach-hand':'Beach’Hand','loisirs':'Loisirs','organigramme':'Organigramme','conventions':'Conventions sportives','paroles-coachs':'Paroles de coachs','mentions-legales':'Mentions légales','confidentialite':'Politique de confidentialité'};
@@ -16,7 +16,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{const {
 export default async function EditorialPage({params,searchParams}:Props){const {slug}=await params;const query=await searchParams;const studio=query.__studio==='1';const data=await getSite(slug==='paroles-coachs'?'editorial':['installations','entrainements','organigramme','conventions','loisirs','beach-hand','labels'].includes(slug)?'club':'core');const contact=slug==='confidentialite'?await getContactPublic():null;const privacyEmail=publicEmail(data.settings.contactEmail||'contact@avignonhandball.fr');const page=pageOf(data,slug);const redirect=data.redirects.find(r=>r.old_path===`/${slug}`);if(!studio&&redirect&&redirect.new_path!==`/${slug}`&&safeLink(redirect.new_path,'')&&redirect.new_path.startsWith('/'))permanentRedirect(redirect.new_path);if(!page&&!routes[slug]&&!studio)notFound();const teams=slug==='loisirs'?teamItems(data.teams.filter(t=>/loisir/i.test(`${t.name} ${t.category} ${t.group}`))):slug==='beach-hand'?teamItems(data.teams.filter(t=>/beach/i.test(`${t.name} ${t.category} ${t.group}`))):[];
  // Liens du bandeau : uniquement les parties présentes dans la page.
  const life=clubLifeData(data);
- const anchors=slug==='organigramme'?organisationCategories(life.settings,life.people,life.settings?.orgOrder||[]).filter(c=>organisationRows(life.people,c.id).length).map(c=>({id:'equipe-'+c.id,label:c.title}))
+ const anchors=slug==='organigramme'?organisationCategories(life.settings,life.people,life.settings?.orgOrder||[]).flatMap(c=>[...(organisationRows(life.people,c.id).length?[{id:'equipe-'+c.id,label:c.title}]:[]),...(c.id==='coaches'&&guestCoaches(life.people).length?[{id:'equipe-'+GUEST_SECTION,label:GUEST_TITLE}]:[])])
   :slug==='installations'?[{id:'carte',label:'La carte'},{id:'gymnases',label:'Les gymnases'}]
   :slug==='conventions'?data.conventions.map(c=>({id:'convention-'+c.id,label:c.title}))
   :slug==='confidentialite'?[{id:'statistiques',label:'Statistiques'},{id:'taniere',label:'La Tanière'}]:[];
