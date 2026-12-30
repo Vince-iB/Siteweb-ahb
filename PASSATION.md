@@ -155,6 +155,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 30/12/2026 | Claude | Affiche du stage Hand & Fun des vacances d’hiver ajoutée dans `public/images/stages/`, à la demande de Vince. Affiche coupée avant le bloc de contact, dont l’adresse e-mail semble mal écrite. La fiche est dans `ah_site_stages` (inscription externe Billetweb). Aucun code modifié, aucun SQL de structure. |
 | 30/12/2026 | Claude | v1.17.2 en production, à la demande de Vince (petite modification) : sur les conventions, un club dont l’adresse est saisie dans la Régie devient cliquable (nouvel onglet). 246 tests réussis, compilation réussie, vérifié en 1440 et 390 px sur une base fictive. SQL dans le dépôt de la Régie (`V0.52.1`). |
 | 30/12/2026 | Claude | v1.17.1 en production (petite correction demandée par Vince) : le premier chiffre d’un score est toujours celui de l’équipe qui reçoit (fiche équipe, accueil, La Horde, records). Les calculs utilisent `own` et `other` de `ownResult`, jamais le texte affiché. Aucun SQL. |
 | 30/12/2026 | Claude | v1.17.0 en production, à la demande de Vince : galeries libres (`/galerie/<adresse>`, famille « La vie du club »), diaporama dans l’article relié. Lecture `ah_site_albums_public` ; migration dans le dépôt de la Régie. |
