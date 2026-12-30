@@ -35,8 +35,16 @@ export function dailyPhotos(albums,day,count){
   for(const a of turn)if(k<a.photos.length&&out.length<count)out.push({...a.photos[(n+k)%a.photos.length],caption:a.name,team:a.name,href:a.href});
  return out;
 }
-/** Copie réduite (360 px) des images du serveur du club, quand elle existe. @param {string} url @returns {string|undefined} */
-export function photoSet(url){
- const m=/^(https:\/\/regie-assets\.avignonhandball\.fr\/files\/[0-9a-f]{2}\/[0-9a-f]{64}\/)(?:web\.webp|original\.\w+)$/.exec(url);
- return m?`${m[1]}thumb.webp 360w, ${m[1]}web.webp 1920w`:undefined;
+const stored=/^(https:\/\/regie-assets\.avignonhandball\.fr\/files\/[0-9a-f]{2}\/[0-9a-f]{64}\/)(?:web\.webp|original\.\w+)$/;
+/** Copie réduite (360 px) des images du serveur du club, quand elle existe. @param {string} url @returns {string} */
+export const smallPhoto=url=>url.replace(stored,'$1thumb.webp');
+/** @param {string} url @returns {string|undefined} */
+export const photoSet=url=>stored.test(url)?`${smallPhoto(url)} 360w, ${url.replace(stored,'$1web.webp')} 1920w`:undefined;
+/** Mur de la page Galerie : trois rangées, équipes mélangées, au moins sept photos par rangée quitte à en répéter.
+ * @param {Album[]} albums @returns {{url:string,album:number,photo:number}[][]} */
+export function wallRows(albums){
+ const all=[];for(let k=0;k<4;k++)albums.forEach((a,album)=>{if(a.photos[k])all.push({url:a.photos[k].url,album,photo:k});});
+ if(!all.length)return [];
+ const size=Math.min(12,Math.max(7,Math.ceil(all.length/3)));
+ return [0,1,2].map(r=>Array.from({length:size},(_,i)=>all[(r*size+i+(all.length<3*size?r*2:0))%all.length]));
 }
