@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
+import Link from 'next/link';
 import {useFormStats} from '@/lib/stats';
 import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
 import {PhotoGallery,type GalleryImage} from './PhotoGallery';
@@ -21,8 +22,8 @@ export function MatchPhotos({matchId,teamId,existingImages=[]}:{matchId?:string;
  }
  const gallery=[...existingImages,...images.filter(p=>p.image).map(p=>({url:p.image,alt:'Photo de match'}))];
  if(!gallery.length&&!open&&!message)return null;
- return <section className="ah-match-panel ah-collab-photos"><h2><i className="fa-solid fa-camera" aria-hidden="true"/> {matchId?'Les photos du match':'Galerie photos'}</h2>
- {gallery.length>0&&<PhotoGallery images={gallery} label={matchId?'Photos du match':'Photos de l’équipe'}/>}
+ return <section className="ah-match-panel ah-collab-photos">{matchId?<h2><i className="fa-solid fa-camera" aria-hidden="true"/> Les photos du match</h2>:<div className="ah-team-photos-head"><h2><i className="fa-solid fa-camera" aria-hidden="true"/> L’ÉQUIPE EN IMAGES</h2><Link href="/galerie">Toutes les équipes en photos</Link></div>}
+ {gallery.length>0&&<PhotoGallery mosaic={!matchId} images={gallery} label={matchId?'Photos du match':'Photos de l’équipe'}/>}
  {open&&matchId&&<><button className="ah-action" type="button" onClick={()=>setForm(!form)}>Partager mes photos</button>
  {form&&<form ref={statsRef} onInput={statsStart} onSubmit={e=>{e.preventDefault();void send()}}><p>Vos photos seront visibles uniquement après validation par le club.</p><label>Code transmis par votre équipe<input data-stat="code" value={code} onChange={e=>setCode(e.target.value)} maxLength={12} autoComplete="off" required/></label><label>Choisir jusqu’à 5 photos<input type="file" accept="image/*" multiple disabled={busy} onChange={e=>{setFiles(Array.from(e.target.files||[]).slice(0,5));e.target.value=''}}/></label><p>{files.length>1?files.length+' photos sélectionnées':files.length+' photo sélectionnée'}</p><label className="ah-photo-consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} required/> Je dispose des autorisations nécessaires pour transmettre ces photos et permettre leur publication, notamment pour les mineurs. Aucune photo privée ou de vestiaire.</label><button className="ah-action" type="submit" disabled={busy||!files.length||!consent||!code}> {busy?'Envoi en cours…':'Envoyer au club'}</button></form>}</>}
  {message&&<p role="status">{message}</p>}

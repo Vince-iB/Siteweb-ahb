@@ -16,6 +16,7 @@ import "./supporters/horde.css";
 import "./refonte-111.css";
 import "./premium.css";
 import "./navigation-clan.css";
+import "./galerie.css";
 
 const bebasNeue = Bebas_Neue({
   variable: "--font-display",

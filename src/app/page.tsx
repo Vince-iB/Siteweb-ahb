@@ -2,6 +2,8 @@
 import {getHorde} from '@/lib/horde';
 import {HomePulse} from '@/components/home/HomePulse';
 import {HomeHorde} from '@/components/home/HomeHorde';
+import {HomeGallery} from '@/components/home/HomeGallery';
+import {dailyPhotos,teamAlbums} from '@/lib/teamAlbums';
 import {HomeEvents} from '@/components/home/HomeEvents';
 import {getHomeStages} from '@/lib/stageContent';
 import {parisDay,parisClock,homePulse} from '@/lib/homePulse';
@@ -31,7 +33,7 @@ export default async function Home() {
     <VisualPage slug="accueil" page={page} hero={<HomeVisualHero settings={data.settings} banners={[...stageBanners,...data.banners]} teamCount={data.teams.length} coachCount={data.coach_count} wins={data.calendarComplete?totals.wins:undefined} goals={data.calendarComplete?totals.goalsFor:undefined}/>} slots={{'native-1':(<CategoriesGrid settings={data.settings} />),
 'native-2':(<NewsSection latestNews={newsItems(data)} quotes={data.quotes.filter(q=>!data.posts.some(p=>p.coach_ref===q.id))} teams={data.teams}/>),
 'native-3':(<><HomePulse matches={homeMatches} teams={data.teams.map(({id,name,flagship})=>({id,name,flagship}))} day={day} clock={parisClock(now)} complete={!!data.calendarComplete}/></>),
-'native-4':(<FlagshipTeams seniorsTeams={teamItems(data.teams)} />),
+'native-4':(<><FlagshipTeams seniorsTeams={teamItems(data.teams)} /><HomeGallery photos={dailyPhotos(teamAlbums(data.teams,data.posts),day,6)}/></>),
 'native-5':(<PartnersSection partners={partnerItems(data)} seconds={data.settings.partnerSeconds} />),
 'native-6':(<><HomeEvents stages={stages} day={day}/>{horde.hero?.show_home&&<HomeHorde title={horde.hero.title} subtitle={horde.hero.subtitle}/>}<div className="ah-home-seam" aria-hidden="true"/><CtaBanner /></>)}}/>
   );
