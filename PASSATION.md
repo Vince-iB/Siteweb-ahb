@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.16.0 — galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.16.1 — galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -155,6 +155,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 30/12/2026 | Claude | v1.16.1 : les photos des articles n’entrent plus toutes seules dans les galeries, à la demande de Vince. |
 | 30/12/2026 | Claude | v1.16.0 en production, avec l’accord de Vince : galeries photos animées (équipes, `/galerie`, accueil). 242 tests réussis, compilation réussie. |
 | 30/12/2026 | Claude | Article « La folle journée de la finale 2016 » ajouté, à la demande de Vince (accord pour les photos confirmé par Vince). Neuf photos dans `public/images/finale-2016/`, article dans `ah_site_posts`. Aucun code modifié, aucun SQL de structure. |
 | 30/12/2026 | Claude | Neuf articles de presse ajoutés, à la demande de Vince (accord du journal confirmé par le club). Captures dans `public/images/presse/`, fiches dans `ah_site_posts` avec une adresse relative `/images/presse/…`. Aucun code modifié, aucun SQL de structure. |

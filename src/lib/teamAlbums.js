@@ -1,26 +1,24 @@
-// Albums photos des équipes : photos déposées dans la Régie (« Galeries photos »), puis celles des articles liés à l'équipe.
+// Albums photos des équipes : seulement les photos déposées dans la Régie (« Galeries photos »). Celles des articles n'y entrent jamais seules (demande de Vince).
 import {safeLink} from './sitePresentation';
 import {teamHref} from './teamLinks.js';
 /** @typedef {{url:string,alt?:string,caption?:string}} Photo */
 /** @typedef {{id:string,name:string,category:string,family:string,href:string,photos:Photo[]}} Album */
 /** @typedef {{id:string,name:string,category?:string,photo_url?:string,gallery?:string[],slug?:string}} Team */
-/** @typedef {{title:string,category?:string,team_refs:string[],gallery?:Photo[]}} Post */
-/** Photos d'une équipe, sans la photo collective ni doublon. La presse a sa propre rubrique.
- * @param {Team} team @param {Post[]} posts @returns {Photo[]} */
-export function teamPhotos(team,posts){
+/** Photos d'une équipe, sans la photo collective ni doublon.
+ * @param {Team} team @returns {Photo[]} */
+export function teamPhotos(team){
  const own=(team.gallery||[]).map(url=>({url,alt:`${team.name} en photo`,caption:''}));
- const news=posts.filter(p=>p.team_refs?.includes(team.id)&&p.category!=='Article de presse').flatMap(p=>(p.gallery||[]).map(g=>({...g,alt:g?.alt||p.title,caption:g?.caption||p.title})));
- return [...new Map([...own,...news].filter(p=>p.url&&safeLink(p.url,'')).map(p=>[p.url,p])).values()];
+ return [...new Map(own.filter(p=>p.url&&safeLink(p.url,'')).map(p=>[p.url,p])).values()];
 }
 const families=[['seniors','Seniors'],['chasseurs','Chasseurs'],['eclaireurs','Éclaireurs'],['louveteaux','Louveteaux'],['loisirs','Loisirs'],['autres','Autres équipes']];
 const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const familyOf=t=>{const text=plain(t.category+' '+t.name);return ['loisirs','chasseurs','eclaireurs','louveteaux','seniors'].find(f=>text.includes(f.replace(/s$/,'')))||'autres';};
 /** Un album par équipe qui a au moins une photo, photo collective en couverture.
- * @param {Team[]} teams @param {Post[]} posts @returns {Album[]} */
-export function teamAlbums(teams,posts){
+ * @param {Team[]} teams @returns {Album[]} */
+export function teamAlbums(teams){
  return teams.map(t=>{
   const group=t.photo_url&&safeLink(t.photo_url,'')?[{url:t.photo_url,alt:`Photo collective ${t.name}`,caption:''}]:[];
-  const photos=[...group,...teamPhotos(t,posts).filter(p=>p.url!==t.photo_url)];
+  const photos=[...group,...teamPhotos(t).filter(p=>p.url!==t.photo_url)];
   return {id:t.id,name:t.name,category:t.category||'',family:familyOf(t),href:teamHref(t),photos};
  }).filter(a=>a.photos.length);
 }
