@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.20.0 | essai | Page du comité Vaucluse : la sélection en trois saisons, arbre des générations avec les jeunes d’Avignon, formulaire pour retrouver les autres |
 | 1.19.1 | 30/12 | Fiche d’un stage : fond bleu foncé sous la présentation, titres et blocs réduits, activités sur une ligne, icônes en médaillons bleu et or ; rafraîchir une page ne l’envoie plus tout en bas |
 | 1.19.0 | 30/12 | Informations tirées des documents du président : cinq nouvelles actions sur Un club engagé, palmarès complété, travail par poste, école d’arbitrage, saison de beach, stages ouverts à tous |
 | 1.18.0 | 30/12 | Fiche d’un stage : décor de saison, loups du club à toucher, activités illustrées, semaines, tarif et journée en images ; ivoire réservé à la présentation |

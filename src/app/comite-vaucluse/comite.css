@@ -1,0 +1,126 @@
+/* Page du comité Vaucluse : couronnes de photos en relief, arbre des générations. */
+.ah-comite h2{font:400 clamp(2.4rem,5.4vw,4.4rem)/.95 var(--font-display),sans-serif;text-transform:uppercase;color:#fff}
+.ah-comite h2 span{color:#f4c726}
+.ah-comite :is(a,button):focus-visible{outline:3px solid #f4c726;outline-offset:3px}
+
+/* Bandeau. --w : largeur d'une photo ; le rayon en découle pour que la couronne se referme. */
+.ah-ring{--w:clamp(150px,17vw,270px);--r:calc(var(--w)*2.02);position:relative;isolation:isolate;overflow:hidden;height:clamp(600px,88vh,900px);background:radial-gradient(ellipse 62% 52% at 50% 36%,#2b5594 0,#122c55 46%,#060d1c 100%);border-bottom:2px solid #d8b15e}
+.ah-ring-scene{position:absolute;inset:0;z-index:-1;perspective:1500px;perspective-origin:50% 30%}
+.ah-ring-space{position:absolute;inset:0;transform-style:preserve-3d}
+.ah-ring-turn{position:absolute;left:50%;top:calc(4% + var(--w)*.1);width:0;height:0;transform-style:preserve-3d;animation:ah-ring-a 64s linear infinite}
+.ah-ring-turn+.ah-ring-turn{top:calc(4% + var(--w)*.9);animation-name:ah-ring-b}
+@keyframes ah-ring-a{from{transform:rotateZ(-5deg) rotateX(-7deg) rotateY(0)}to{transform:rotateZ(-5deg) rotateX(-7deg) rotateY(-360deg)}}
+@keyframes ah-ring-b{from{transform:rotateZ(-5deg) rotateX(-7deg) rotateY(15deg)}to{transform:rotateZ(-5deg) rotateX(-7deg) rotateY(375deg)}}
+.ah-ring-turn>span{position:absolute;left:calc(var(--w)/-2);top:0;width:var(--w);aspect-ratio:3/2;transform-style:preserve-3d;transform:rotateY(calc(360deg/var(--n)*var(--i))) translateZ(var(--r));background:#0b1930;border:2px solid #d8b15e80}
+/* Dos d'une photo : assombri, pour que l'avant ressorte. */
+.ah-ring-turn>span::after{content:"";position:absolute;inset:-2px;background:#0c1f40d9;transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden}
+.ah-ring-turn img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.ah-ring::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#0b1930 12%,#0b1930d9 32%,transparent 54%),linear-gradient(90deg,#060d1ccc,transparent 22% 78%,#060d1ccc)}
+.ah-ring.is-still .ah-ring-turn{animation-play-state:paused}
+.ah-ring-copy{position:absolute;inset:auto 0 clamp(26px,5vh,56px);padding-inline:20px;display:grid;justify-items:center;text-align:center}
+.ah-ring-eyebrow{font:600 clamp(1rem,1.6vw,1.3rem)/1.2 var(--font-subtitle),sans-serif;color:#f7cf72}
+.ah-ring h1{font:400 clamp(4rem,13vw,11.5rem)/.82 var(--font-display),sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 6px 40px #000c;margin-block:8px 14px}
+.ah-ring h1 span{color:#f4c726}
+.ah-ring-copy>p:not(.ah-ring-eyebrow){max-width:54ch;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.5;color:#e9eef7}
+.ah-ring-go{display:inline-flex;align-items:center;min-height:56px;margin-top:20px;padding:0 30px;border-radius:99px;background:#f4c726;color:#0b1930;font-size:1.1rem;font-weight:800;transition:transform .2s,background .2s}
+.ah-ring-go:hover{transform:scale(1.04);background:#ffdc56}
+@media(min-width:1000px){.ah-ring h1 span{white-space:nowrap}.ah-ring h1{font-size:clamp(5.6rem,10vw,10rem)}}
+
+/* Trois saisons. */
+.ah-steps ol{display:grid;grid-template-columns:1fr 1.12fr 1.26fr;gap:clamp(18px,3vw,44px);margin:clamp(20px,3vw,38px) 0 0;padding:0;list-style:none}
+.ah-steps li{position:relative;border-top:4px solid #f4c726;padding-top:16px}
+.ah-steps li:nth-child(1){border-color:#7a6a3a}.ah-steps li:nth-child(2){border-color:#b8952f}
+.ah-steps li>b{display:flex;align-items:flex-end;height:clamp(5rem,9.4vw,9rem);font:400 clamp(4.4rem,8vw,7rem)/.8 var(--font-display),sans-serif;color:#f4c726;margin-bottom:14px}
+.ah-steps li:nth-child(2)>b{font-size:clamp(5rem,10vw,9rem)}.ah-steps li:nth-child(3)>b{font-size:clamp(5.6rem,12vw,11.5rem)}
+.ah-steps li>p:first-of-type{font-weight:600;color:#f7cf72}
+.ah-steps h3{font:400 clamp(1.9rem,2.8vw,2.5rem)/1 var(--font-display),sans-serif;text-transform:uppercase;color:#fff;margin-block:4px 8px}
+.ah-steps li>p:last-child{color:#e3eaf5;line-height:1.55;max-width:42ch}
+
+/* Arbre. */
+.ah-gen{position:relative;padding-block:clamp(36px,6vw,80px) clamp(34px,5vw,64px);background:radial-gradient(ellipse 70% 40% at 50% 20%,#24508f,transparent),radial-gradient(ellipse 80% 40% at 50% 80%,#1d4177,transparent),#081428;border-block:2px solid #b08a45;overflow:hidden}
+.ah-gen h2,.ah-gen-intro{text-align:center}.ah-gen-intro{max-width:56ch;margin:12px auto 0;color:#e3eaf5;font-size:1.08rem;line-height:1.5}
+.ah-gen-sides{display:grid;grid-template-columns:1fr 1fr;gap:230px;margin-top:clamp(22px,3vw,36px);font:400 clamp(1.6rem,3vw,2.4rem)/1 var(--font-display),sans-serif;text-transform:uppercase;color:#f7cf72}
+.ah-gen-sides span:first-child{text-align:right}
+.ah-gen-tree{--sap:1;position:relative;margin:18px 0 0;padding:14px 0 40px;list-style:none}
+.ah-gen-tree::before,.ah-gen-tree::after{content:"";position:absolute;left:calc(50% - 5px);top:0;bottom:0;width:10px;border-radius:5px;background:#2b4670}
+.ah-gen-tree::after{background:linear-gradient(#fff0b8,#f4c726 30%,#c48c22);transform:scaleY(var(--sap));transform-origin:0 0;box-shadow:0 0 26px #f4c72699}
+.ah-gen-tree>li{position:relative;z-index:1}
+.ah-gen-year{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);align-items:start;padding-block:20px}
+.ah-gen-knot{position:relative;z-index:2;display:grid;place-content:center;justify-items:center;width:152px;height:152px;margin:0 auto;border-radius:50%;background:#0b1930;border:5px solid #f4c726;text-align:center;box-shadow:0 0 0 7px #081428,0 0 40px #f4c72640}
+.ah-gen-knot h3{font:400 3.6rem/.86 var(--font-display),sans-serif;color:#fff}.ah-gen-knot small{display:block;font:600 .84rem/1.3 var(--font-body,Inter),sans-serif;color:#d8e1ef}
+.ah-gen-knot p{margin-top:5px;font-size:.84rem;font-weight:600;color:#f7cf72}
+.ah-gen-year[data-now] .ah-gen-knot{border-style:dashed}
+.ah-gen-side{position:relative;display:flex;flex-wrap:wrap;gap:18px 26px;padding-inline:0 46px;justify-content:flex-end}
+.ah-gen-side[data-side=M]{padding-inline:46px 0;justify-content:flex-start}
+/* La branche : un trait courbe du nœud vers le premier médaillon. */
+.ah-gen-side:not(:empty)::before{content:"";position:absolute;right:-22px;top:76px;width:78px;height:44px;border:solid #f4c726;border-width:0 0 5px;border-radius:0 0 70% 40%;transform:translateY(-34px) rotate(8deg)}
+.ah-gen-side[data-side=M]:not(:empty)::before{right:auto;left:-22px;border-radius:0 0 40% 70%;transform:translateY(-34px) rotate(-8deg)}
+.ah-pepite{position:relative;z-index:1;display:grid;justify-items:center;align-content:start;width:160px;margin:0;text-align:center;color:#fff}
+.ah-pepite>span{display:grid;place-items:center;width:148px;height:148px;margin-top:2px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 28%,#3568b3,#0e2447 75%);border:4px solid #f4c726;box-shadow:0 12px 30px #0009;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.ah-pepite img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.ah-pepite b{font:400 3.6rem/1 var(--font-display),sans-serif;color:#ffe9ae}
+.ah-pepite strong{display:block;margin-top:10px;font:600 1.18rem/1.12 var(--font-subtitle),sans-serif;overflow-wrap:anywhere}
+.ah-pepite small{display:block;margin-top:2px;font-size:.84rem;line-height:1.3;color:#d8e1ef}
+.ah-pepite[data-check]>span{border-style:dashed}
+.ah-pepite-ask{cursor:pointer;width:108px}.ah-pepite-ask>span{width:96px;height:96px;margin-top:28px;border:3px dashed #8fa9d4;background:#0b1930;font:400 2.6rem/1 var(--font-display),sans-serif;color:#f4c726}
+.ah-pepite-ask strong{font-size:1.02rem;color:#d8e1ef}
+.ah-pepite:hover>span{transform:scale(1.07)}
+.ah-gen-facts{grid-column:1/-1;display:grid;justify-items:center;gap:6px;margin-top:16px}
+.ah-gen-facts p{max-width:60ch;padding:9px 20px;border-radius:99px;background:#f4c726;color:#0b1930;font-weight:700;text-align:center;line-height:1.3}
+.ah-gen-gap{display:grid;justify-items:center;padding-block:16px}
+.ah-gen-gap :is(button,p){display:grid;gap:3px;justify-items:center;min-height:56px;padding:12px 24px;border-radius:30px;background:#12294c;border:2px dashed #8fa9d4;color:#e3eaf5;font-weight:600;line-height:1.3;text-align:center}
+.ah-gen-gap button{cursor:pointer;transition:background .2s}.ah-gen-gap button:hover{background:#1c3c6d}.ah-gen-gap b{color:#f7cf72;text-decoration:underline;text-underline-offset:3px}
+.ah-gen-end{text-align:center;font-size:1.15rem;color:#e3eaf5}.ah-gen-end a{font-weight:700;color:#f7cf72;text-decoration:underline;text-underline-offset:3px}
+.ah-gen-tree[data-live] .ah-pepite{opacity:0;transform:scale(.4);transition:opacity .5s,transform .7s cubic-bezier(.2,1.5,.4,1)}
+.ah-gen-tree[data-live] .ah-gen-side::before{clip-path:inset(0 0 0 100%);transition:clip-path .5s}.ah-gen-tree[data-live] .ah-gen-side[data-side=M]::before{clip-path:inset(0 100% 0 0)}
+.ah-gen-tree[data-live] [data-seen] .ah-gen-side::before{clip-path:inset(0)}
+.ah-gen-tree[data-live] [data-seen] .ah-pepite{opacity:1;transform:none;transition-delay:.25s}
+.ah-gen-tree[data-live] [data-seen] .ah-pepite:nth-child(2){transition-delay:.37s}.ah-gen-tree[data-live] [data-seen] .ah-pepite:nth-child(n+3){transition-delay:.49s}
+
+/* Formulaire. */
+.ah-aid{background:#f4c726;color:#0b1930;padding-block:clamp(32px,5vw,64px)}
+.ah-aid>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,5vw,70px);align-items:start}
+.ah-aid h2{color:#0b1930}.ah-aid h2+p{margin-top:12px;font-size:1.12rem;line-height:1.5;max-width:38ch}
+.ah-aid form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.ah-aid-wide{grid-column:1/-1}
+.ah-aid :is(label,legend){font-weight:700}.ah-aid label small{font-weight:500}
+.ah-aid :is(input:not([type=radio],[type=checkbox]),textarea){display:block;width:100%;min-height:50px;margin-top:5px;padding:11px 13px;border:2px solid #0b1930;border-radius:8px;background:#fff;color:#0b1930;font-size:16px;font-weight:500}
+.ah-aid ::placeholder{color:#5b6680}
+.ah-aid fieldset{border:0;margin:0;padding:0;min-width:0}.ah-aid fieldset>div{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.ah-aid fieldset label{position:relative}.ah-aid fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ah-aid fieldset span{display:grid;place-items:center;min-height:50px;border:2px solid #0b1930;border-radius:8px;background:#fff;text-align:center;line-height:1.1}
+.ah-aid fieldset input:checked+span{background:#0b1930;color:#fff}
+.ah-aid :is(input,textarea,button):focus-visible,.ah-aid fieldset input:focus-visible+span{outline:3px solid #0b1930;outline-offset:3px}
+.ah-aid-ok{display:flex;gap:10px;font-weight:500!important}.ah-aid-ok input{flex:none;width:22px;height:22px}
+.ah-aid .ah-action{min-height:54px;background:#0b1930;border-color:#0b1930;color:#fff!important;font-size:1.05rem;cursor:pointer}
+.ah-aid-error{color:#8d0f14;font-weight:700}.ah-aid-trap{position:absolute;left:-9999px}.ah-aid-done p{font-size:1.2rem;font-weight:600;margin-bottom:16px}
+
+/* Le comité. */
+.ah-comite-club h2,.ah-comite-club h3{color:#0b1930}.ah-comite-club{color:#10203f}
+.ah-guide{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin:0 0 clamp(30px,5vw,58px)}
+.ah-guide>span{display:grid;place-items:center;width:clamp(130px,20vw,240px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 28%,#3568b3,#0e2447 75%);border:6px solid #e5ad28}
+.ah-guide img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}.ah-guide b{font:400 clamp(3.4rem,7vw,6rem)/1 var(--font-display),sans-serif;color:#ffe9ae}
+.ah-guide figcaption p{font-size:1.1rem;line-height:1.55;max-width:58ch}.ah-guide figcaption h2+p{font-weight:700;margin-block:4px 8px}
+.ah-comite-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px}
+.ah-comite-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,70px);margin-top:22px}
+.ah-comite-actions article{border-top:3px solid #0b2854;padding-top:12px}
+.ah-comite-actions h3{font:400 1.9rem/1 var(--font-display),sans-serif;margin-bottom:6px}.ah-comite-actions p{line-height:1.55}
+.ah-comite-note{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:28px}.ah-comite-note a{font-weight:700;color:#0b2854;text-decoration:underline;text-underline-offset:3px;padding-block:8px}
+
+@media(max-width:760px){
+ .ah-ring{--w:46vw;height:min(84svh,680px)}.ah-ring-scene{perspective:900px}.ah-ring-turn{top:5%}.ah-ring-turn+.ah-ring-turn{top:calc(5% + var(--w)*.84)}
+ .ah-ring h1{font-size:clamp(3.9rem,20.5vw,6rem)}
+ .ah-steps ol{grid-template-columns:minmax(0,1fr);gap:26px}
+ .ah-steps li{display:grid;grid-template-columns:74px minmax(0,1fr);column-gap:12px}.ah-steps li>b{grid-row:1/4;height:auto;align-items:flex-start;font-size:6rem!important;margin:0}
+ .ah-gen-sides{gap:100px}
+ .ah-gen-year{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:start;padding-block:18px}
+ .ah-gen-knot{width:88px;height:88px;border-width:4px;box-shadow:0 0 0 5px #081428}.ah-gen-knot h3{font-size:2.1rem}.ah-gen-knot small{font-size:.68rem;line-height:1.1}.ah-gen-knot p{font-size:.68rem;margin-top:3px}
+ .ah-gen-side,.ah-gen-side[data-side=M]{flex-direction:column;flex-wrap:nowrap;align-items:center;padding-inline:0;gap:16px}
+ .ah-gen-side:not(:empty)::before{right:-10px;top:44px;width:40px}.ah-gen-side[data-side=M]:not(:empty)::before{left:-10px}
+ .ah-pepite{width:100%;max-width:130px}.ah-pepite>span{width:92px;height:92px;margin-top:0}.ah-pepite b{font-size:2.3rem}.ah-pepite strong{font-size:1.05rem}
+ .ah-pepite-ask>span{width:64px;height:64px;margin-top:12px;font-size:2rem}
+ .ah-gen-facts p{border-radius:18px}
+ .ah-aid>div,.ah-comite-actions{grid-template-columns:minmax(0,1fr)}
+ .ah-guide{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+}
+@media(max-width:420px){.ah-aid form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ah-ring-turn{animation:none;transform:rotateZ(-5deg) rotateX(-7deg)}.ah-ring-turn+.ah-ring-turn{transform:rotateZ(-5deg) rotateX(-7deg) rotateY(15deg)}.ah-pepite>span{transition:none}}
