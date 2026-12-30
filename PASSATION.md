@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.17.0 — galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.17.1 — score de l’équipe qui reçoit en premier partout, galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -155,6 +155,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 30/12/2026 | Claude | v1.17.1 en production (petite correction demandée par Vince) : le premier chiffre d’un score est toujours celui de l’équipe qui reçoit (fiche équipe, accueil, La Horde, records). Les calculs utilisent `own` et `other` de `ownResult`, jamais le texte affiché. Aucun SQL. |
 | 30/12/2026 | Claude | v1.17.0 en production, à la demande de Vince : galeries libres (`/galerie/<adresse>`, famille « La vie du club »), diaporama dans l’article relié. Lecture `ah_site_albums_public` ; migration dans le dépôt de la Régie. |
 | 30/12/2026 | Claude | v1.16.1 : les photos des articles n’entrent plus toutes seules dans les galeries, à la demande de Vince. |
 | 30/12/2026 | Claude | v1.16.0 en production, avec l’accord de Vince : galeries photos animées (équipes, `/galerie`, accueil). 242 tests réussis, compilation réussie. |

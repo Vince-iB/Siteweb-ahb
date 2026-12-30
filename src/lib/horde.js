@@ -15,7 +15,7 @@ export function fixtures(matches,teams,geo,day){
    crest:away?m.home_logo:m.away_logo,club:away?m.away_logo:m.home_logo,
    venue,city,dep:dep?.[1],address:m.address||dest.address,xy,origin,line:origin&&xy&&g.line?.length?[origin,...g.line,xy]:[],
    km:origin&&xy&&g.km!=null&&Number.isFinite(+g.km)&&+g.km>=0?2*Number(g.km):null,
-   score:result?.text,outcome:result?.outcome,done:!!result&&side!=='unknown',future:m.match_date>day,
+   score:result?.text,own:result?.own,other:result?.other,outcome:result?.outcome,done:!!result&&side!=='unknown',future:m.match_date>day,
    skip:/forfait|suspend|arrêt/i.test(m.match_status||'')})
  }
  return out.sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))
@@ -43,7 +43,7 @@ export function bilan(rows,all=rows){
  }
  for(const r of played){
   if(r.outcome!=='win')total[r.outcome]++
-  const [a,b]=r.score.split(' – ').map(Number)
+  const a=r.own,b=r.other
   total.scored+=a;total.against+=b
   if(r.skip)continue
   if(a>b&&a-b>(total.best?.val||0))total.best={...r,val:a-b}

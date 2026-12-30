@@ -78,7 +78,7 @@ export function SeasonPanel({games,groups,team}){
  {mode==='rank'?!data?.history?.length?<Wait value={data}/>:<Plot origin={origin} key={mode+pool} games={data.history} count={data.home.length} mode={mode}/>:list.length?<Plot origin={origin} key={mode+pool} games={list} mode={mode} groups={!pool?groups:[]}/>:<p>Aucun résultat disponible pour cette sélection.</p>}
  </div>
  <aside className="st-records"><h3><i className="fa-solid fa-trophy" aria-hidden="true"/> {pool?'Records de la poule':'Records de la saison'}</h3>
- {records(list).map(item=><div key={item.title}><b>{item.title}</b>{item.links.map(g=><a key={g.id} href={matchHref(g.link||g.id,origin)}><time dateTime={g.date}>{g.date.slice(5).split('-').reverse().join('/')}</time><span>{g.opponent}</span><strong>{g.a} – {g.b}</strong></a>)}</div>)}
+ {records(list).map(item=><div key={item.title}><b>{item.title}</b>{item.links.map(g=><a key={g.id} href={matchHref(g.link||g.id,origin)}><time dateTime={g.date}>{g.date.slice(5).split('-').reverse().join('/')}</time><span>{g.opponent}</span><strong>{g.score}</strong></a>)}</div>)}
  <small>{list.length?'Score d’Avignon en premier. Selon les résultats disponibles, hors forfaits et pénalités.':'Les records apparaîtront dès le premier résultat disponible.'}</small></aside>
  </div></section>
 }

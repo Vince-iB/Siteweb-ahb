@@ -15,7 +15,7 @@ test('les deux résumés et les deux listes équipe partagent le modèle validé
  assert.match(page,/<MatchList summary matches=\{next\}[^>]*origin=\{teamOrigin\(slug,'prochains'\)\}/);
  assert.match(page,/<MatchList summary matches=\{results\}[^>]*origin=\{teamOrigin\(slug,'resultats'\)\}/);
  assert.match(cards,/summary&&focused&&outcome/);
- assert.match(cards,/!summary&&<small>Notre équipe/);
+ assert.match(cards,/!summary&&<small>Équipe qui reçoit/);
  assert.match(cards,/venueLabel\(m.venue\|\|m.city\)/);
  assert.match(cards,/summary&&focused\?" ah-team-summary-match"/);
 });

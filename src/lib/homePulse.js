@@ -65,13 +65,14 @@ export function homeDisplayOrder(order,studio=false){
  return next.filter(x=>x!=='body');
 }
 
+// Le texte suit la règle du handball : le premier chiffre est celui de l’équipe qui reçoit.
 export function ownResult(m){
  if(m.home_score==null||m.away_score==null)return null;
  const h=Number(m.home_score),a=Number(m.away_score);
  if(!Number.isFinite(h)||!Number.isFinite(a))return null;
  const side=resolveHomeSide(m),known=side!=='unknown';
  const own=side==='away'?a:h,other=side==='away'?h:a;
- return {text:own+' – '+other,outcome:!known?'unknown':own>other?'win':own<other?'loss':'draw'};
+ return {text:h+' – '+a,own,other,outcome:!known?'unknown':own>other?'win':own<other?'loss':'draw'};
 }
 
 export function activeStages(stages,day){
