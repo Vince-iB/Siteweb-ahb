@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.17.4 | 30/12 | Bande de bas de page en noir, page en cours en doré entre deux traits verticaux en fondu |
 | 1.17.3 | 30/12 | Stages : « Dates à venir » à la place des dates tant qu’elles ne sont pas confirmées |
 | 1.17.1 | 30/12 | Scores : l’équipe qui reçoit toujours en premier, y compris pour nos matchs à l’extérieur |
 | 1.15.0 | 30/12 | Statistiques : enchaînement des pages, temps de lecture, lenteurs, champs où un formulaire est abandonné, durée d’affichage des logos, liens suivis ; robots de test et appareils volontaires exclus |
