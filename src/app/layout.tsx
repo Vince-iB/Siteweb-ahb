@@ -9,6 +9,7 @@ import {connection} from "next/server";
 import {PageViewTracker} from "@/components/site/PageViewTracker";
 import {StatsTracker} from "@/components/site/StatsTracker";
 import {ExperienceTracker} from "@/components/site/ExperienceTracker";
+import {ESSAI} from "@/lib/galerieEssai";
 import "./globals.css";
 import "./loading.css";
 import {getHorde} from "@/lib/horde";
@@ -112,7 +113,7 @@ export default async function RootLayout({ children }: {children:ReactNode}) {aw
         {!data.available&&<p role="status" className="bg-club-blue text-white text-center px-4 py-3 text-sm">Les données du club sont temporairement indisponibles.</p>}
         {children}
         <Suspense fallback={null}><PageViewTracker/><StatsTracker/><ExperienceTracker/></Suspense>
-        <Suspense fallback={null}><PageTrail navigation={data.navigation} configured={data.settings.menuConfigured} hordeMenu={horde.hero?.show_menu?horde.hero.title:''}/></Suspense><Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion} hordeMenu={horde.hero?.show_menu?horde.hero.title:undefined} navigation={data.navigation} configured={data.settings.menuConfigured}/>
+        <Suspense fallback={null}>{ESSAI&&<p style={{position:'fixed',left:10,bottom:10,zIndex:60,padding:'7px 12px',background:'#f4c726',color:'#0b1930',fontWeight:700,fontSize:13}}>Essai : photos d’exemple, réparties au hasard</p>}<PageTrail navigation={data.navigation} configured={data.settings.menuConfigured} hordeMenu={horde.hero?.show_menu?horde.hero.title:''}/></Suspense><Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion} hordeMenu={horde.hero?.show_menu?horde.hero.title:undefined} navigation={data.navigation} configured={data.settings.menuConfigured}/>
       </body>
     </html>
   );
