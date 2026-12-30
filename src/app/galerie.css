@@ -20,6 +20,7 @@
 .ah-team-photos-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 18px;padding:14px 18px 12px}
 .ah-team-photos-head h2{margin:0;color:#fff4db}
 .ah-team-photos-head a{font-weight:700;color:#f7cf72}.ah-team-photos-head a:hover{text-decoration:underline}
+.ah-collab-photos.ah-team-photos{grid-template-columns:minmax(0,1fr)}.ah-team-show{min-width:0}
 .ah-team-show .ah-stage{aspect-ratio:16/9;max-height:78vh;width:100%}
 .ah-film{position:relative;display:flex;gap:4px;padding:4px 0;overflow-x:auto;scrollbar-width:none}.ah-film::-webkit-scrollbar{display:none}
 .ah-film button{flex:none;height:84px;width:112px;overflow:hidden;opacity:.5;cursor:pointer;transition:opacity .3s,width .3s;border-bottom:4px solid transparent}
@@ -74,7 +75,7 @@ html:has(.ah-show[open]) :is(.ah-wall-row){animation-play-state:paused}
 .ah-pile-photos img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
 .ah-pile [data-place="1"]{transform:rotate(4deg) translate(2%,1%)}.ah-pile [data-place="2"]{transform:rotate(-5deg) translate(-2%,2%)}
 .ah-pile b{display:block;font:400 1.9rem/1 var(--font-display),sans-serif;text-transform:uppercase}.ah-pile small{font-size:.92rem;color:#d8e1ef}
-@media(hover:hover){.ah-pile:hover [data-place="0"]{transform:translateY(-6%) scale(1.03)}.ah-pile:hover [data-place="1"]{transform:rotate(11deg) translate(17%,2%)}.ah-pile:hover [data-place="2"]{transform:rotate(-11deg) translate(-17%,2%)}.ah-pile:hover b{color:#f4c726}}
+@media(hover:hover){.ah-pile:hover [data-place="0"]{transform:translateY(-6%) scale(1.03)}.ah-pile:hover [data-place="1"]{transform:rotate(8deg) translate(16%,-3%)}.ah-pile:hover [data-place="2"]{transform:rotate(-8deg) translate(-16%,-3%)}.ah-pile:hover b{color:#f4c726}}
 .ah-gallery-note{padding-bottom:44px;color:#e3eaf5}.ah-gallery-note a{color:#f7cf72;font-weight:700;text-decoration:underline}
 
 /* Accueil : carrousel en relief. */
