@@ -36,7 +36,7 @@ export function dailyPhotos(albums,day,count){
   for(const a of turn)if(k<a.photos.length&&out.length<count)out.push({...a.photos[(n+k)%a.photos.length],caption:a.name,team:a.name,href:a.href});
  return out;
 }
-const stored=/^(https:\/\/regie-assets\.avignonhandball\.fr\/files\/[0-9a-f]{2}\/[0-9a-f]{64}\/)(?:web\.webp|original\.\w+)$/;
+const stored=/^(https:\/\/(?:regie-assets\.avignonhandball\.fr\/files\/[0-9a-f]{2}\/[0-9a-f]{64}|regie\.avignonhandball\.fr\/images\/selection\/[0-9a-f]{24})\/)(?:web\.webp|original\.\w+)$/;
 /** Copie réduite (360 px) des images du serveur du club, quand elle existe. @param {string} url @returns {string} */
 export const smallPhoto=url=>url.replace(stored,'$1thumb.webp');
 /** @param {string} url @returns {string|undefined} */

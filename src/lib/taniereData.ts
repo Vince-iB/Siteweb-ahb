@@ -22,6 +22,6 @@ export const getTaniere=cache(async():Promise<{open:boolean;photos:TanierePhoto[
 export type WallEntry={name:string;role:string;from:number;to:number;contacts?:string[]};
 export type PageContent=ReturnType<typeof pageContent>;
 /** Contenus réglés dans la Régie et mur des anciens. `ready` : la base répond ; sinon la page garde l'arbre et ses photos. */
-export const getTanierePage=cache(async():Promise<{ready:boolean;open:boolean;wall:WallEntry[];content:PageContent}>=>{
- try{const d=await cachedRead('taniere-page',()=>taniereRpc('page'));return {ready:true,open:d?.open===true,wall:Array.isArray(d?.wall)?d.wall:[],content:pageContent(d?.content)};}catch{return {ready:false,open:false,wall:[],content:pageContent(null)};}
+export const getTanierePage=cache(async():Promise<{ready:boolean;open:boolean;wall:WallEntry[];content:PageContent;selection:unknown}>=>{
+ try{const d=await cachedRead('taniere-page',()=>taniereRpc('page'));return {ready:true,open:d?.open===true,wall:Array.isArray(d?.wall)?d.wall:[],content:pageContent(d?.content),selection:d?.content};}catch{return {ready:false,open:false,wall:[],content:pageContent(null),selection:null};}
 });
