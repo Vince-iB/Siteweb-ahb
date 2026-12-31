@@ -129,7 +129,7 @@
  .ah-pepite{width:100%;max-width:130px}.ah-pepite>span{width:92px;height:92px;margin-top:0}.ah-pepite b{font-size:2.3rem}.ah-pepite strong{font-size:1.05rem}
  /* À plusieurs, les pastilles se rangent par deux, jamais en pile. */
  .ah-gen-side[data-many]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px 4px;padding-inline:0 14px}.ah-gen-side[data-many][data-side=M]{padding-inline:14px 0}
- .ah-gen-side[data-many] .ah-pepite>span{width:clamp(46px,14vw,92px);height:auto;aspect-ratio:1;border-width:3px;margin-top:10px}.ah-gen-side[data-many] .ah-pepite b{font-size:1.7rem}.ah-gen-side[data-many] .ah-pepite strong{font-size:.95rem}.ah-gen-side[data-many] .ah-pepite small{font-size:.76rem;overflow-wrap:anywhere}
+ .ah-gen-side[data-many] .ah-pepite>span{width:clamp(46px,14vw,92px);height:auto;aspect-ratio:1;border-width:3px;margin-top:10px}.ah-gen-side[data-many] .ah-pepite b{font-size:1.7rem}.ah-gen-side[data-many] .ah-pepite strong{font-size:.95rem}.ah-gen-side[data-many] .ah-pepite small{font-size:.74rem;hyphens:auto;overflow-wrap:anywhere}
  .ah-pepite-ask>span{width:64px;height:64px;margin-top:12px;font-size:2rem}
  .ah-gen-facts p{border-radius:18px}
  .ah-aid>div,.ah-comite-actions{grid-template-columns:minmax(0,1fr)}
