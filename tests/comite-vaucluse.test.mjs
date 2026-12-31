@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generations,lastBorn,ringPhotos,seasonOf,selectionContent,selectionReply} from '../src/lib/comite.js';
+import {generations,lastBorn,ringPhotos,ringScale,seasonOf,selectionContent,selectionReply} from '../src/lib/comite.js';
 import {siteMenu,defaultMenu} from '../src/lib/siteMenu.js';
 const player=(name,born,side='M')=>({key:name,name,born,side});
 test('contenus : l’incomplet est ignoré, une adresse douteuse aussi',()=>{
@@ -20,16 +20,21 @@ test('formulaire : message lisible dans la Régie, erreurs claires',()=>{
  assert.deepEqual(selectionReply(v,2015),{topic:'selection-vaucluse',body:'Léa Roux, fille, génération 1998.\nFinale',author:''});
  for(const bad of [{name:''},{side:''},{born:''},{born:'2020'},{more:'x'.repeat(601)}])assert.throws(()=>selectionReply({...v,...bad},2015));
 });
-test('bandeau : les jeunes d’abord, jamais un logo',()=>{
- const p=(image,title)=>({image,title,anecdote:''}),r=ringPhotos([p('s','Seniors'),p('l','Le logo du club'),p('j','Les -14 garçons')],4);
- assert.equal(r[0],'j');assert.equal(r.length,4);assert.ok(!r.includes('l'));assert.deepEqual(ringPhotos([],4),[]);
+test('anneau : photos du club tant que la sélection n’en a pas, jamais un logo',()=>{
+ const p=(image,title)=>({image,title,anecdote:''}),none=selectionContent(null),r=ringPhotos([p('s','Seniors'),p('l','Le logo du club'),p('j','Les -14 garçons'),p('j','Les -14 garçons')],none);
+ assert.deepEqual(r,{photos:[{url:'j',caption:'Les -14 garçons'},{url:'s',caption:'Seniors'}],turn:56});assert.deepEqual(ringPhotos([],none).photos,[]);
+});
+test('anneau : choix, nombre et vitesse réglés dans la Régie',()=>{
+ const shot=(n,o)=>({photo:`https://x.fr/${n}.webp`,...o}),at=a=>selectionContent({selectionPhotos:[shot(1,{born:2005,caption:'Finale'}),shot(2,{ring:false}),...[3,4,5,6].map(n=>shot(n))],selectionAnneau:a});
+ assert.deepEqual(ringPhotos([],at({count:3,speed:'rapide'})),{photos:[{url:'https://x.fr/1.webp',caption:'Génération 2005 : Finale'},{url:'https://x.fr/3.webp',caption:''},{url:'https://x.fr/4.webp',caption:''}],turn:36});
+ assert.deepEqual([undefined,{count:99},{count:'x',speed:'?'}].map(a=>at(a).ring),[{count:7,turn:56},{count:10,turn:56},{count:7,turn:56}]);
+ assert.equal(ringScale(7),1);assert.ok(ringScale(10)<.75);assert.ok(ringScale(3)<=1.15);
 });
 test('menu : la page est dans « Le Club », même avec un menu réglé dans la Régie',()=>{
  for(const o of [{},{configured:true,navigation:defaultMenu.filter(n=>n.href!=='/comite-vaucluse')}])assert.ok(siteMenu(o).find(i=>i.title==='Le Club').links.some(n=>n.href==='/comite-vaucluse'));
 });
-test('photos de la sélection : sur leur branche, et d’abord dans le bandeau ; sans année, le bandeau seulement',()=>{
+test('photos de la sélection : sur leur branche ; sans année, dans l’anneau seulement',()=>{
  const c=selectionContent({selectionPhotos:[{born:'',photo:'https://x.fr/a.webp'},{born:2005,photo:'https://x.fr/b.webp',caption:' Finale '},{born:2005,photo:''}]});
- assert.deepEqual(c.photos,[{born:0,url:'https://x.fr/a.webp',caption:''},{born:2005,url:'https://x.fr/b.webp',caption:'Finale'}]);
+ assert.deepEqual(c.photos,[{born:0,url:'https://x.fr/a.webp',caption:'',ring:true},{born:2005,url:'https://x.fr/b.webp',caption:'Finale',ring:true}]);
  const rows=generations(c,2015).filter(r=>!r.gap);assert.deepEqual(rows.map(r=>[r.born,r.photos.length]),[[2013,0],[2005,1]]);
- assert.deepEqual(ringPhotos([{image:'j',title:'Les -14',anecdote:''}],3,c.photos),['https://x.fr/a.webp','https://x.fr/b.webp','j']);
 });
