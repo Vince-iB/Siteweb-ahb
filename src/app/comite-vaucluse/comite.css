@@ -3,8 +3,9 @@
 .ah-comite h2 span{color:#f4c726}
 .ah-comite :is(a,button):focus-visible{outline:3px solid #f4c726;outline-offset:3px}
 
-/* Bandeau. --w : largeur d'une photo ; --r : rayon de l'anneau ; --d : la planète ; --t : durée d'un tour. */
-.ah-ring{--w:190px;--r:clamp(330px,31vw,470px);--d:clamp(250px,34vh,310px);--t:56s;--tilt:-20deg;--lean:-6deg;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:calc(var(--d) + 222px) auto;background:radial-gradient(ellipse 60% 60% at 50% 30%,#2b5594 0,#122c55 48%,#060d1c 100%);border-bottom:2px solid #d8b15e}
+/* Bandeau. Largeur, inclinaison et nombre de photos (7) sont calculés ensemble : elles ne se chevauchent à aucun moment du tour.
+   --w : largeur d'une photo ; --r : rayon de l'anneau ; --d : la planète ; --t : durée d'un tour. */
+.ah-ring{--r:clamp(300px,28vw,430px);--w:calc(var(--r)*.42);--d:clamp(250px,34vh,310px);--t:56s;--tilt:-27deg;--lean:-6deg;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:calc(var(--d)/2 + var(--r)*.8 + 76px) auto;background:radial-gradient(ellipse 60% 60% at 50% 30%,#2b5594 0,#122c55 48%,#060d1c 100%);border-bottom:2px solid #d8b15e}
 .ah-ring-scene{position:relative;perspective:1500px}
 .ah-ring-space,.ah-ring-tilt,.ah-ring-turn,.ah-ring-turn>span{transform-style:preserve-3d}
 .ah-ring-space{position:absolute;left:50%;top:calc(var(--d)/2 + 62px);width:0;height:0}
@@ -77,10 +78,10 @@
 .ah-gen-gap :is(button,p){display:grid;gap:3px;justify-items:center;min-height:56px;padding:12px 24px;border-radius:30px;background:#12294c;border:2px dashed #8fa9d4;color:#e3eaf5;font-weight:600;line-height:1.3;text-align:center}
 .ah-gen-gap button{cursor:pointer;transition:background .2s}.ah-gen-gap button:hover{background:#1c3c6d}.ah-gen-gap b{color:#f7cf72;text-decoration:underline;text-underline-offset:3px}
 .ah-gen-end{margin-top:8px;text-align:center;font-size:1.15rem;color:#e3eaf5}.ah-gen-end a{font-weight:700;color:#f7cf72;text-decoration:underline;text-underline-offset:3px}
-.ah-gen-tree[data-live] .ah-pepite{opacity:0;transform:scale(.4);transition:opacity .5s,transform .7s cubic-bezier(.2,1.5,.4,1)}
-.ah-gen-tree[data-live] .ah-gen-side::before{clip-path:inset(0 0 0 100%);transition:clip-path .5s}.ah-gen-tree[data-live] .ah-gen-side[data-side=M]::before{clip-path:inset(0 100% 0 0)}
-.ah-gen-tree[data-live] [data-seen] .ah-gen-side::before{clip-path:inset(0)}
-.ah-gen-tree[data-live] [data-seen] .ah-pepite{opacity:1;transform:none;transition-delay:.25s}
+.ah-gen-tree[data-live] .ah-pepite{opacity:0;transform:scale(.4);transition:opacity .35s,transform .35s ease-in}
+.ah-gen-tree[data-live] .ah-gen-side::before{clip-path:inset(0 0 0 100%);transition:clip-path .45s .25s}.ah-gen-tree[data-live] .ah-gen-side[data-side=M]::before{clip-path:inset(0 100% 0 0)}
+.ah-gen-tree[data-live] [data-seen] .ah-gen-side::before{clip-path:inset(0);transition-delay:0s}
+.ah-gen-tree[data-live] [data-seen] .ah-pepite{opacity:1;transform:none;transition:opacity .5s .25s,transform .7s cubic-bezier(.2,1.5,.4,1) .25s}
 .ah-gen-tree[data-live] [data-seen] .ah-pepite:nth-child(2){transition-delay:.37s}.ah-gen-tree[data-live] [data-seen] .ah-pepite:nth-child(n+3){transition-delay:.49s}
 
 /* Formulaire. */
@@ -115,7 +116,7 @@
 .ah-comite-note{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:28px}.ah-comite-note a{font-weight:700;color:#0b2854;text-decoration:underline;text-underline-offset:3px;padding-block:8px}
 
 @media(max-width:760px){
- .ah-ring{--w:98px;--r:min(41vw,190px);--d:min(47vw,200px);--tilt:-34deg;--lean:-9deg;grid-template-rows:calc(var(--d) + 136px) auto}.ah-ring-scene{perspective:900px}.ah-ring-space{top:calc(var(--d)/2 + 42px)}.ah-ring-turn>span>span{border-width:2px}
+ .ah-ring{--r:min(41vw,190px);--w:calc(var(--r)*.48);--d:min(47vw,200px);--tilt:-36deg;grid-template-rows:calc(var(--d)/2 + var(--r)*.95 + 58px) auto}.ah-ring-scene{perspective:900px}.ah-ring-space{top:calc(var(--d)/2 + 42px)}.ah-ring-turn>span>span{border-width:2px}
  .ah-ring h1{font-size:clamp(3.4rem,17.5vw,5.4rem)}.ah-ring h1 span{display:block}
  .ah-gen-knot p span{display:none}
  .ah-steps ol{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -126,6 +127,9 @@
  .ah-gen-side,.ah-gen-side[data-side=M]{flex-direction:column;flex-wrap:nowrap;align-items:center;padding-inline:0;gap:16px}
  .ah-gen-side:not(:empty)::before{right:-10px;top:44px;width:40px}.ah-gen-side[data-side=M]:not(:empty)::before{left:-10px}
  .ah-pepite{width:100%;max-width:130px}.ah-pepite>span{width:92px;height:92px;margin-top:0}.ah-pepite b{font-size:2.3rem}.ah-pepite strong{font-size:1.05rem}
+ /* À plusieurs, les pastilles se rangent par deux, jamais en pile. */
+ .ah-gen-side[data-many]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px 4px;padding-inline:0 14px}.ah-gen-side[data-many][data-side=M]{padding-inline:14px 0}
+ .ah-gen-side[data-many] .ah-pepite>span{width:clamp(46px,14vw,92px);height:auto;aspect-ratio:1;border-width:3px;margin-top:10px}.ah-gen-side[data-many] .ah-pepite b{font-size:1.7rem}.ah-gen-side[data-many] .ah-pepite strong{font-size:.95rem}.ah-gen-side[data-many] .ah-pepite small{font-size:.76rem;overflow-wrap:anywhere}
  .ah-pepite-ask>span{width:64px;height:64px;margin-top:12px;font-size:2rem}
  .ah-gen-facts p{border-radius:18px}
  .ah-aid>div,.ah-comite-actions{grid-template-columns:minmax(0,1fr)}

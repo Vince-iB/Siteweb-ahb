@@ -16,13 +16,13 @@ export function SelectionTree({rows,last,open}:{rows:Rows;last:number;open:boole
  const tree=useRef<HTMLOListElement>(null),aid=useRef<HTMLElement>(null),first=useRef<HTMLInputElement>(null),fileRef=useRef<HTMLInputElement>(null);
  const [form,setForm]=useState(blank),[file,setFile]=useState<File|null>(null),[trap,setTrap]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[done,setDone]=useState('');
  const set=(v:Partial<typeof blank>)=>setForm(f=>({...f,...v}));
- // La sève monte avec la lecture ; une branche s'ouvre quand elle arrive à l'écran.
+ // La sève monte avec la lecture ; une branche s'ouvre quand elle arrive à l'écran et se retire quand on remonte.
  useEffect(()=>{
   const el=tree.current;if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   el.dataset.live='';let frame=0;
   const read=()=>{frame=0;const b=el.getBoundingClientRect();el.style.setProperty('--sap',String(Math.min(1,Math.max(0,(innerHeight*.62-b.top)/b.height))));};
   const onScroll=()=>{frame||=requestAnimationFrame(read);};
-  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(e.target as HTMLElement).dataset.seen='';seen.unobserve(e.target);}}),{rootMargin:'0px 0px -18% 0px'});
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{const li=e.target as HTMLElement;if(e.isIntersecting)li.dataset.seen='';else if(e.boundingClientRect.top>innerHeight/2)delete li.dataset.seen;}),{rootMargin:'0px 0px -18% 0px'});
   el.querySelectorAll('li').forEach(li=>seen.observe(li));read();addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
   return()=>{seen.disconnect();cancelAnimationFrame(frame);removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll);};
  },[]);
@@ -54,9 +54,9 @@ export function SelectionTree({rows,last,open}:{rows:Rows;last:number;open:boole
   <p className="ah-gen-sides"><span>Les filles</span><span>Les garçons</span></p>
   <ol ref={tree} className="ah-gen-tree">{rows.map(r=>r.gap?<li key={'g'+r.gap.from} className="ah-gen-gap">{(()=>{const {from,to}=r.gap,text=from===to?`Génération ${from} : tout reste à retrouver`:`Générations ${to} ${to-from>1?'à':'et'} ${from} : tout reste à retrouver`;return open?<button type="button" onClick={()=>help(from===to?from:undefined)}>{text}<b>J’en connais un</b></button>:<p>{text}</p>;})()}</li>
    :<li key={r.born} className="ah-gen-year" data-now={r.now||undefined}>
-    <div className="ah-gen-side" data-side="F">{r.girls.map(who)}{!r.girls.length&&ask(r.born,'F')}</div>
+    <div className="ah-gen-side" data-side="F" data-many={r.girls.length>1||undefined}>{r.girls.map(who)}{!r.girls.length&&ask(r.born,'F')}</div>
     <div className="ah-gen-knot"><h3><small>génération</small>{r.born}</h3><p><span>année </span>{r.year}</p></div>
-    <div className="ah-gen-side" data-side="M">{r.boys.map(who)}{!r.boys.length&&ask(r.born,'M')}</div>
+    <div className="ah-gen-side" data-side="M" data-many={r.boys.length>1||undefined}>{r.boys.map(who)}{!r.boys.length&&ask(r.born,'M')}</div>
     {r.facts.length>0&&<div className="ah-gen-facts">{r.facts.map(f=><p key={f}>{f}</p>)}</div>}
    </li>)}</ol>
  </Container></section>
