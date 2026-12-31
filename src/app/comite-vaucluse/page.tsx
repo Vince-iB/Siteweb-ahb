@@ -27,10 +27,10 @@ const actions=[
 const links=[['Site internet','https://handball-vaucluse.com/'],['Facebook','https://www.facebook.com/handballvaucluse/'],['Instagram','https://www.instagram.com/comitehandball84']];
 export default async function ComitePage(){
  const [data,{open,photos},page]=await Promise.all([getSite('partners'),getTaniere(),getTanierePage()]);
- const [year,month]=today().split('-').map(Number),last=lastBorn(year,month),content=selectionContent(page.selection),rows=generations(content,last);
+ const [year,month]=today().split('-').map(Number),last=lastBorn(year,month),content=selectionContent(page.selection),rows=generations(content,last),ring=ringPhotos(photos,content);
  const logo=partnerItems(data).find(p=>/comit[ée].*vaucluse/i.test(p.name)),guide=content.guide;
  return <main id="main-content" className="ah-premium ah-comite">
-  <SelectionRing photos={ringPhotos(photos,7,content.photos)} logo={logo?.logoUrl}>
+  <SelectionRing {...ring}>
    <p className="ah-ring-eyebrow">Comité Vaucluse de handball</p>
    <h1>La fabrique <span>des pépites</span></h1>
    <p>Chaque année, le comité réunit les meilleurs jeunes du département. Parmi eux, des Loups et des Louves d’Avignon.</p>
