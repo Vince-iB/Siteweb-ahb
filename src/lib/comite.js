@@ -10,6 +10,8 @@ export const TOPIC='selection-vaucluse'
 export const seasonOf=born=>`${born+13}-${born+14}`
 /** Dernière génération déjà entrée en sélection : 11 ans dans l'année où la saison commence. */
 export const lastBorn=(year,month)=>(month>=9?year:year-1)-11
+/** Haut de l'arbre : la génération qui joue les Intercomités cette saison (nés en 2013 pour 2026-2027). Une plus jeune s'ajoute dès qu'un nom est saisi. */
+export const topBorn=last=>last-2
 /** Contenus saisis dans la Régie. Tout ce qui est incomplet est ignoré.
  * @returns {{players:Player[],facts:{born:number,text:string}[],guide:{name:string,role:string,text:string,photo:string}|null}} */
 export function selectionContent(raw){
@@ -21,24 +23,24 @@ export function selectionContent(raw){
  }
 }
 /** @typedef {{key:string,name:string,born:number,side:'F'|'M',photo:string,note:string,check:boolean}} Player */
-/** @typedef {{born:number,season:string,label:string,now:boolean,girls:Player[],boys:Player[],facts:string[]}} Generation */
+/** @typedef {{born:number,season:string,year:number,now:boolean,girls:Player[],boys:Player[],facts:string[]}} Generation */
 /** @typedef {{from:number,to:number}} Gap */
-/** L'arbre, de la première génération à la dernière : une branche par génération connue, un trou entre deux.
+/** L'arbre, de la dernière génération (en haut) à la première : une branche par génération connue, un trou entre deux.
  * @param {ReturnType<typeof selectionContent>} content @param {number} last @returns {({gap:Gap,born?:undefined}|(Generation&{gap?:undefined}))[]} */
 export function generations({players,facts},last){
- const by=new Map(),at=born=>by.get(born)||by.set(born,{born,season:seasonOf(born),now:born>last-3,label:born>last-2?'en route':seasonOf(born),girls:[],boys:[],facts:[]}).get(born)
+ const by=new Map(),at=born=>by.get(born)||by.set(born,{born,season:seasonOf(born),year:born+14,now:born>=topBorn(last),girls:[],boys:[],facts:[]}).get(born)
  for(const p of players)at(p.born)[p.side==='F'?'girls':'boys'].push(p)
  for(const f of facts)at(f.born).facts.push(f.text)
- for(let b=last-2;b<=last;b++)at(b)
+ at(topBorn(last))
  const out=[],rows=[...by.values()].sort((a,b)=>a.born-b.born);let next=Math.min(FIRST_BORN,rows[0].born)
  for(const r of rows){if(r.born>next)out.push({gap:{from:next,to:r.born-1}});out.push(r);next=r.born+1}
- return out
+ return out.reverse()
 }
 /** Photos du bandeau : les jeunes d'abord, jamais un écusson. @param {{image:string,title:string,anecdote:string}[]} photos @param {number} size */
 export function ringPhotos(photos,size){
  const good=photos.filter(p=>!/logo|écusson/i.test(p.title)),young=good.filter(p=>/-\s?1[0-8]\b|\bU1[0-8]\b|babyhand|Guigou/i.test(p.title+' '+p.anecdote))
  const all=[...new Set([...young,...good].map(p=>p.image))]
- return [0,1].map(r=>all.length?Array.from({length:size},(_,i)=>all[(i*2+r)%all.length]):[])
+ return all.length?Array.from({length:size},(_,i)=>all[i%all.length]):[]
 }
 /** Message envoyé au club, relu dans la Régie avec les réponses de La Tanière. */
 export function selectionReply(v,last){

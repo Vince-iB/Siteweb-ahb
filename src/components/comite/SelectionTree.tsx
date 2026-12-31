@@ -49,23 +49,23 @@ export function SelectionTree({rows,last,open}:{rows:Rows;last:number;open:boole
   {/* eslint-disable-next-line @next/next/no-img-element */}
   {p.photo?<img src={p.photo} alt="" loading="lazy"/>:<b aria-hidden="true">{initials(p.name)}</b>}</span><figcaption><strong>{p.name}</strong>{p.note&&<small>{p.note}</small>}{p.check&&<small>à confirmer</small>}</figcaption></figure>;
  return <><section id="arbre" className="ah-gen"><Container>
-  <h2>L’arbre <span>des générations</span></h2><p className="ah-gen-intro">Une branche par année de naissance. Voici les jeunes d’Avignon que nous avons déjà retrouvés.</p>
+  <h2>L’arbre <span>des générations</span></h2><p className="ah-gen-intro">Les plus jeunes en haut, puis on remonte le temps. Voici les jeunes d’Avignon que nous avons déjà retrouvés.</p>
+  <p className="ah-gen-end">La prochaine pépite ? <Link href="/rejoindre">Elle commence peut-être cette année</Link></p>
   <p className="ah-gen-sides"><span>Les filles</span><span>Les garçons</span></p>
-  <ol ref={tree} className="ah-gen-tree">{rows.map(r=>r.gap?<li key={'g'+r.gap.from} className="ah-gen-gap">{(()=>{const {from,to}=r.gap,text=from===to?`Génération ${from} : tout reste à retrouver`:`Générations ${from} à ${to} : tout reste à retrouver`;return open?<button type="button" onClick={()=>help(from===to?from:undefined)}>{text}<b>J’en connais un</b></button>:<p>{text}</p>;})()}</li>
+  <ol ref={tree} className="ah-gen-tree">{rows.map(r=>r.gap?<li key={'g'+r.gap.from} className="ah-gen-gap">{(()=>{const {from,to}=r.gap,text=from===to?`Génération ${from} : tout reste à retrouver`:`Générations ${to} ${to-from>1?'à':'et'} ${from} : tout reste à retrouver`;return open?<button type="button" onClick={()=>help(from===to?from:undefined)}>{text}<b>J’en connais un</b></button>:<p>{text}</p>;})()}</li>
    :<li key={r.born} className="ah-gen-year" data-now={r.now||undefined}>
     <div className="ah-gen-side" data-side="F">{r.girls.map(who)}{!r.girls.length&&ask(r.born,'F')}</div>
-    <div className="ah-gen-knot"><h3><small>génération</small>{r.born}</h3><p>{r.label}</p></div>
+    <div className="ah-gen-knot"><h3><small>génération</small>{r.born}</h3><p><span>année </span>{r.year}</p></div>
     <div className="ah-gen-side" data-side="M">{r.boys.map(who)}{!r.boys.length&&ask(r.born,'M')}</div>
     {r.facts.length>0&&<div className="ah-gen-facts">{r.facts.map(f=><p key={f}>{f}</p>)}</div>}
    </li>)}</ol>
-  <p className="ah-gen-end">La prochaine pépite ? <Link href="/rejoindre">Elle commence peut-être cette année</Link></p>
  </Container></section>
  <section id="aider" ref={aid} className="ah-aid"><Container><div><h2>Vous y étiez ?</h2><p>Un nom, une année, une photo : dites-nous ce que vous savez. Le club vérifie, puis la branche s’allume.</p></div>
   {!open?<p><Link href="/contact" className="ah-action">Écrire au club</Link></p>:done?<div role="status" className="ah-aid-done"><p>{done}</p><button type="button" className="ah-action" onClick={()=>setDone('')}>Ajouter quelqu’un d’autre</button></div>:
   <form onSubmit={submit} noValidate>
    <label className="ah-aid-wide">Prénom et nom du jeune<input ref={first} maxLength={80} value={form.name} onChange={e=>set({name:e.target.value})}/></label>
    <fieldset><legend>C’est</legend><div>{([['F','Une fille'],['M','Un garçon']] as const).map(([k,l])=><label key={k}><input type="radio" name="c-side" checked={form.side===k} onChange={()=>set({side:k})}/><span>{l}</span></label>)}</div></fieldset>
-   <label>Année de naissance<input type="number" inputMode="numeric" min={1960} max={last} placeholder="1997" value={form.born} onChange={e=>set({born:e.target.value})}/></label>
+   <label>Génération <small>(année de naissance du groupe)</small><input type="number" inputMode="numeric" min={1960} max={last} placeholder="1997" value={form.born} onChange={e=>set({born:e.target.value})}/></label>
    <label className="ah-aid-wide">Un souvenir <small>(facultatif)</small><textarea rows={2} maxLength={600} placeholder="Le tournoi, le résultat, les copains" value={form.more} onChange={e=>set({more:e.target.value})}/></label>
    <label>Une photo <small>(facultatif)</small><input ref={fileRef} type="file" accept="image/*" onChange={e=>setFile(e.target.files?.[0]||null)}/></label>
    <label>Votre prénom <small>(facultatif)</small><input maxLength={40} autoComplete="given-name" value={form.author} onChange={e=>set({author:e.target.value})}/></label>

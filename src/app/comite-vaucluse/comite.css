@@ -1,30 +1,34 @@
-/* Page du comité Vaucluse : couronnes de photos en relief, arbre des générations. */
+/* Page du comité Vaucluse : anneau de photos autour du logo, arbre des générations. */
 .ah-comite h2{font:400 clamp(2.4rem,5.4vw,4.4rem)/.95 var(--font-display),sans-serif;text-transform:uppercase;color:#fff}
 .ah-comite h2 span{color:#f4c726}
 .ah-comite :is(a,button):focus-visible{outline:3px solid #f4c726;outline-offset:3px}
 
-/* Bandeau. --w : largeur d'une photo ; le rayon en découle pour que la couronne se referme. */
-.ah-ring{--w:clamp(150px,17vw,270px);--r:calc(var(--w)*2.02);position:relative;isolation:isolate;overflow:hidden;height:clamp(600px,88vh,900px);background:radial-gradient(ellipse 62% 52% at 50% 36%,#2b5594 0,#122c55 46%,#060d1c 100%);border-bottom:2px solid #d8b15e}
-.ah-ring-scene{position:absolute;inset:0;z-index:-1;perspective:1500px;perspective-origin:50% 30%}
-.ah-ring-space{position:absolute;inset:0;transform-style:preserve-3d}
-.ah-ring-turn{position:absolute;left:50%;top:calc(4% + var(--w)*.1);width:0;height:0;transform-style:preserve-3d;animation:ah-ring-a 64s linear infinite}
-.ah-ring-turn+.ah-ring-turn{top:calc(4% + var(--w)*.9);animation-name:ah-ring-b}
-@keyframes ah-ring-a{from{transform:rotateZ(-5deg) rotateX(-7deg) rotateY(0)}to{transform:rotateZ(-5deg) rotateX(-7deg) rotateY(-360deg)}}
-@keyframes ah-ring-b{from{transform:rotateZ(-5deg) rotateX(-7deg) rotateY(15deg)}to{transform:rotateZ(-5deg) rotateX(-7deg) rotateY(375deg)}}
-.ah-ring-turn>span{position:absolute;left:calc(var(--w)/-2);top:0;width:var(--w);aspect-ratio:3/2;transform-style:preserve-3d;transform:rotateY(calc(360deg/var(--n)*var(--i))) translateZ(var(--r));background:#0b1930;border:2px solid #d8b15e80}
-/* Dos d'une photo : assombri, pour que l'avant ressorte. */
-.ah-ring-turn>span::after{content:"";position:absolute;inset:-2px;background:#0c1f40d9;transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden}
+/* Bandeau. --w : largeur d'une photo ; --r : rayon de l'anneau ; --d : la planète ; --t : durée d'un tour. */
+.ah-ring{--w:190px;--r:clamp(330px,31vw,470px);--d:clamp(250px,34vh,310px);--t:56s;--tilt:-20deg;--lean:-6deg;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:calc(var(--d) + 222px) auto;background:radial-gradient(ellipse 60% 60% at 50% 30%,#2b5594 0,#122c55 48%,#060d1c 100%);border-bottom:2px solid #d8b15e}
+.ah-ring-scene{position:relative;perspective:1500px}
+.ah-ring-space,.ah-ring-tilt,.ah-ring-turn,.ah-ring-turn>span{transform-style:preserve-3d}
+.ah-ring-space{position:absolute;left:50%;top:calc(var(--d)/2 + 62px);width:0;height:0}
+.ah-ring-planet{position:absolute;left:calc(var(--d)/-2);top:calc(var(--d)/-2);display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;background:radial-gradient(circle at 38% 28%,#fff 48%,#dbe6f6 74%,#9db6da 100%);box-shadow:0 0 0 5px #f4c726,0 0 90px #7fb0ff80}
+.ah-ring-planet img{width:80%;height:auto;margin-bottom:16%}.ah-ring-planet b{padding:0 12%;font:400 2.6rem/.95 var(--font-display),sans-serif;text-transform:uppercase;text-align:center;color:#0b2854}
+.ah-ring-tilt{position:absolute;transform:rotateZ(var(--lean)) rotateX(var(--tilt))}
+.ah-ring-tilt>i{position:absolute;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;border:3px solid #f4c726b0;outline:1px solid #f4c72650;outline-offset:16px;transform:rotateX(90deg)}
+.ah-ring-turn{position:absolute;animation:ah-ring-turn var(--t) linear infinite}
+.ah-ring-turn>span{position:absolute;transform:rotateY(calc(360deg/var(--n)*var(--i))) translateZ(var(--r))}
+/* Chaque photo tourne à l'envers de l'anneau : elle reste face au lecteur, jamais de dos. */
+.ah-ring-turn>span>span{position:absolute;left:calc(var(--w)/-2);top:calc(var(--w)/-3);width:var(--w);aspect-ratio:3/2;overflow:hidden;border:3px solid #f4c726;border-radius:6px;background:#0b1930;box-shadow:0 10px 30px #0009;animation:ah-ring-face var(--t) linear infinite}
+.ah-ring-turn>span>span::after{content:"";position:absolute;inset:0;background:#0b1f42;animation:ah-ring-far var(--t) linear infinite;animation-delay:calc(var(--t)/var(--n)*var(--i)*-1)}
 .ah-ring-turn img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
-.ah-ring::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#0b1930 12%,#0b1930d9 32%,transparent 54%),linear-gradient(90deg,#060d1ccc,transparent 22% 78%,#060d1ccc)}
-.ah-ring.is-still .ah-ring-turn{animation-play-state:paused}
-.ah-ring-copy{position:absolute;inset:auto 0 clamp(26px,5vh,56px);padding-inline:20px;display:grid;justify-items:center;text-align:center}
+@keyframes ah-ring-turn{to{transform:rotateY(360deg)}}
+@keyframes ah-ring-face{from{transform:rotateY(calc(-360deg/var(--n)*var(--i))) rotateX(calc(var(--tilt)*-1)) rotateZ(calc(var(--lean)*-1))}to{transform:rotateY(calc(-360deg/var(--n)*var(--i) - 360deg)) rotateX(calc(var(--tilt)*-1)) rotateZ(calc(var(--lean)*-1))}}
+@keyframes ah-ring-far{0%,18%,82%,to{opacity:0}50%{opacity:.62}}
+.ah-ring.is-still :is(.ah-ring-turn,.ah-ring-turn>span>span),.ah-ring.is-still .ah-ring-turn>span>span::after{animation-play-state:paused}
+.ah-ring-copy{padding:0 20px clamp(26px,4vh,44px);display:grid;justify-items:center;text-align:center}
 .ah-ring-eyebrow{font:600 clamp(1rem,1.6vw,1.3rem)/1.2 var(--font-subtitle),sans-serif;color:#f7cf72}
-.ah-ring h1{font:400 clamp(4rem,13vw,11.5rem)/.82 var(--font-display),sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 6px 40px #000c;margin-block:8px 14px}
+.ah-ring h1{font:400 clamp(3.4rem,7.4vw,6.8rem)/.86 var(--font-display),sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 6px 40px #000c;margin-block:8px 14px}
 .ah-ring h1 span{color:#f4c726}
 .ah-ring-copy>p:not(.ah-ring-eyebrow){max-width:54ch;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.5;color:#e9eef7}
-.ah-ring-go{display:inline-flex;align-items:center;min-height:56px;margin-top:20px;padding:0 30px;border-radius:99px;background:#f4c726;color:#0b1930;font-size:1.1rem;font-weight:800;transition:transform .2s,background .2s}
+.ah-ring-go{display:inline-flex;align-items:center;min-height:56px;margin-top:16px;padding:0 30px;border-radius:99px;background:#f4c726;color:#0b1930;font-size:1.1rem;font-weight:800;transition:transform .2s,background .2s}
 .ah-ring-go:hover{transform:scale(1.04);background:#ffdc56}
-@media(min-width:1000px){.ah-ring h1 span{white-space:nowrap}.ah-ring h1{font-size:clamp(5.6rem,10vw,10rem)}}
 
 /* Trois saisons. */
 .ah-steps ol{display:grid;grid-template-columns:1fr 1.12fr 1.26fr;gap:clamp(18px,3vw,44px);margin:clamp(20px,3vw,38px) 0 0;padding:0;list-style:none}
@@ -35,6 +39,8 @@
 .ah-steps li>p:first-of-type{font-weight:600;color:#f7cf72}
 .ah-steps h3{font:400 clamp(1.9rem,2.8vw,2.5rem)/1 var(--font-display),sans-serif;text-transform:uppercase;color:#fff;margin-block:4px 8px}
 .ah-steps li>p:last-child{color:#e3eaf5;line-height:1.55;max-width:42ch}
+.ah-steps-rule{margin-top:clamp(24px,3.4vw,44px);padding:18px 22px;border-radius:14px;background:#12294c}
+.ah-steps-rule h3{margin-top:0}.ah-steps-rule p{color:#e3eaf5;line-height:1.55;max-width:80ch}
 
 /* Arbre. */
 .ah-gen{position:relative;padding-block:clamp(36px,6vw,80px) clamp(34px,5vw,64px);background:radial-gradient(ellipse 70% 40% at 50% 20%,#24508f,transparent),radial-gradient(ellipse 80% 40% at 50% 80%,#1d4177,transparent),#081428;border-block:2px solid #b08a45;overflow:hidden}
@@ -70,7 +76,7 @@
 .ah-gen-gap{display:grid;justify-items:center;padding-block:16px}
 .ah-gen-gap :is(button,p){display:grid;gap:3px;justify-items:center;min-height:56px;padding:12px 24px;border-radius:30px;background:#12294c;border:2px dashed #8fa9d4;color:#e3eaf5;font-weight:600;line-height:1.3;text-align:center}
 .ah-gen-gap button{cursor:pointer;transition:background .2s}.ah-gen-gap button:hover{background:#1c3c6d}.ah-gen-gap b{color:#f7cf72;text-decoration:underline;text-underline-offset:3px}
-.ah-gen-end{text-align:center;font-size:1.15rem;color:#e3eaf5}.ah-gen-end a{font-weight:700;color:#f7cf72;text-decoration:underline;text-underline-offset:3px}
+.ah-gen-end{margin-top:8px;text-align:center;font-size:1.15rem;color:#e3eaf5}.ah-gen-end a{font-weight:700;color:#f7cf72;text-decoration:underline;text-underline-offset:3px}
 .ah-gen-tree[data-live] .ah-pepite{opacity:0;transform:scale(.4);transition:opacity .5s,transform .7s cubic-bezier(.2,1.5,.4,1)}
 .ah-gen-tree[data-live] .ah-gen-side::before{clip-path:inset(0 0 0 100%);transition:clip-path .5s}.ah-gen-tree[data-live] .ah-gen-side[data-side=M]::before{clip-path:inset(0 100% 0 0)}
 .ah-gen-tree[data-live] [data-seen] .ah-gen-side::before{clip-path:inset(0)}
@@ -104,16 +110,19 @@
 .ah-comite-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,70px);margin-top:22px}
 .ah-comite-actions article{border-top:3px solid #0b2854;padding-top:12px}
 .ah-comite-actions h3{font:400 1.9rem/1 var(--font-display),sans-serif;margin-bottom:6px}.ah-comite-actions p{line-height:1.55}
+.ah-comite-follow{margin-top:30px;font:400 1.9rem/1 var(--font-display),sans-serif;text-transform:uppercase}
+.ah-comite-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.ah-comite-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:#0b2854;color:#fff;font-weight:700}.ah-comite-links a:hover{background:#17427f}
 .ah-comite-note{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:28px}.ah-comite-note a{font-weight:700;color:#0b2854;text-decoration:underline;text-underline-offset:3px;padding-block:8px}
 
 @media(max-width:760px){
- .ah-ring{--w:46vw;height:min(84svh,680px)}.ah-ring-scene{perspective:900px}.ah-ring-turn{top:5%}.ah-ring-turn+.ah-ring-turn{top:calc(5% + var(--w)*.84)}
- .ah-ring h1{font-size:clamp(3.9rem,20.5vw,6rem)}
+ .ah-ring{--w:98px;--r:min(41vw,190px);--d:min(47vw,200px);--tilt:-34deg;--lean:-9deg;grid-template-rows:calc(var(--d) + 136px) auto}.ah-ring-scene{perspective:900px}.ah-ring-space{top:calc(var(--d)/2 + 42px)}.ah-ring-turn>span>span{border-width:2px}
+ .ah-ring h1{font-size:clamp(3.4rem,17.5vw,5.4rem)}.ah-ring h1 span{display:block}
+ .ah-gen-knot p span{display:none}
  .ah-steps ol{grid-template-columns:minmax(0,1fr);gap:26px}
  .ah-steps li{display:grid;grid-template-columns:74px minmax(0,1fr);column-gap:12px}.ah-steps li>b{grid-row:1/4;height:auto;align-items:flex-start;font-size:6rem!important;margin:0}
  .ah-gen-sides{gap:100px}
  .ah-gen-year{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:start;padding-block:18px}
- .ah-gen-knot{width:88px;height:88px;border-width:4px;box-shadow:0 0 0 5px #081428}.ah-gen-knot h3{font-size:2.1rem}.ah-gen-knot small{font-size:.68rem;line-height:1.1}.ah-gen-knot p{font-size:.68rem;margin-top:3px}
+ .ah-gen-knot{width:88px;height:88px;border-width:4px;box-shadow:0 0 0 5px #081428}.ah-gen-knot h3{font-size:2.1rem}.ah-gen-knot small{font-size:.68rem;line-height:1.1}.ah-gen-knot p{font-size:.8rem;margin-top:2px}
  .ah-gen-side,.ah-gen-side[data-side=M]{flex-direction:column;flex-wrap:nowrap;align-items:center;padding-inline:0;gap:16px}
  .ah-gen-side:not(:empty)::before{right:-10px;top:44px;width:40px}.ah-gen-side[data-side=M]:not(:empty)::before{left:-10px}
  .ah-pepite{width:100%;max-width:130px}.ah-pepite>span{width:92px;height:92px;margin-top:0}.ah-pepite b{font-size:2.3rem}.ah-pepite strong{font-size:1.05rem}
@@ -123,4 +132,4 @@
  .ah-guide{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 }
 @media(max-width:420px){.ah-aid form{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.ah-ring-turn{animation:none;transform:rotateZ(-5deg) rotateX(-7deg)}.ah-ring-turn+.ah-ring-turn{transform:rotateZ(-5deg) rotateX(-7deg) rotateY(15deg)}.ah-pepite>span{transition:none}}
+@media(prefers-reduced-motion:reduce){.ah-ring-turn>span>span::after,.ah-ring-turn,.ah-ring-turn>span>span{animation-play-state:paused!important}.ah-pepite>span{transition:none}}
