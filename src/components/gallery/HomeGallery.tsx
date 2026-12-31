@@ -3,12 +3,12 @@ import Link from 'next/link';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {Container} from '@/components/ui/Container';
 import {photoSet,type Photo} from '@/lib/teamAlbums';
-import {Icon,calm} from './PhotoStage';
-/** Accueil : carrousel en relief, une photo par équipe, renouvelé chaque jour. Rien ne s'affiche avant trois photos. */
+import {Icon,calm,pace} from './PhotoStage';
+/** Accueil : carrousel en relief, une photo par équipe, renouvelé chaque jour, ou les photos choisies dans la Régie. Rien ne s'affiche avant trois photos. */
 export function HomeGallery({photos}:{photos:(Photo&{team:string})[]}){
  const n=photos.length,[at,setAt]=useState(0),[on,setOn]=useState(true),[seen,setSeen]=useState(false),box=useRef<HTMLElement>(null),from=useRef<number|null>(null),moved=useRef(false);
  useEffect(()=>{if(calm())queueMicrotask(()=>setOn(false));if(!box.current)return;const o=new IntersectionObserver(([e])=>setSeen(e.isIntersecting),{threshold:.3});o.observe(box.current);return()=>o.disconnect();},[]);
- useEffect(()=>{if(!on||!seen||n<3)return;const t=setTimeout(()=>{if(!document.hidden)setAt(a=>a+1);},3200);return()=>clearTimeout(t);},[on,seen,at,n]);
+ useEffect(()=>{if(!on||!seen||n<3)return;const t=setTimeout(()=>{if(!document.hidden)setAt(a=>a+1);},3200*pace());return()=>clearTimeout(t);},[on,seen,at,n]);
  if(n<3)return null;
  const turn=(d:number)=>setAt(a=>a+d);
  return <section ref={box} className="ah-relief" aria-labelledby="home-gallery"><Container className="ah-relief-head"><h2 id="home-gallery">La Meute <span>en images</span></h2><Link href="/galerie">Toute la galerie</Link></Container>

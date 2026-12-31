@@ -5,6 +5,7 @@ import {teamHref,teamSlug,withMatchSlugs,withTeamSlugs} from './teamLinks.js';
 import { cache } from 'react';
 import {cachedRead} from './publicCache';
 import {lightImages} from './vignettes.js';
+import {photoDisplay} from './photoDisplay.js';
 import type {ClubAlbum} from './teamAlbums';
 import type { NewsItem, Partner, TeamSummary } from '@/data/types';
 export type SitePage={id:string;slug:string;title:string;intro?:string;body?:string;cover_url?:string;mobile_cover_url?:string;cover_position?:string;seo_title?:string;seo_description?:string;layout?:unknown};
@@ -76,6 +77,8 @@ export const getPublicLabels=cache(async ():Promise<{labels:PublicLabel[];logo?:
 
 export type PublicEngagement={id:string;slug:string;title:string;category?:string;description?:string;objectives?:string;report?:string;cover_url?:string;gallery?:string[];key_figures?:string;children_count?:number;sessions_count?:number;hours_count?:number;news?:{slug:string;title:string}[]};
 export const getPublicEngagements=cache(async():Promise<PublicEngagement[]|null>=>{try{const rows=await publicRpc('rpc/ah_site_engagements_public');return Array.isArray(rows)?rows:null;}catch{return null;}});
+/** Choix, nombre et vitesse des photos qui défilent. Lecture en échec : réglages d'origine. */
+export const getPhotoDisplay=cache(async()=>photoDisplay(await publicRpc('rpc/ah_site_gallery_display').catch(()=>null)));
 /** Galeries libres en ligne. Une lecture en échec ne bloque aucune page. */
 export const getClubAlbums=cache(async():Promise<ClubAlbum[]>=>{try{const rows=await publicRpc('rpc/ah_site_albums_public');return Array.isArray(rows)?rows:[];}catch{return [];}});
 export async function getPublicCertificate():Promise<string|null>{try{return await liveRpc('rpc/ah_site_certificate_public');}catch{return null;}}

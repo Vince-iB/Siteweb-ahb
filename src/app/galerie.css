@@ -42,14 +42,14 @@
 .ah-show-bottom .ah-show-buttons{position:static;margin-left:auto}
 .ah-show-bars{display:flex;gap:4px}.ah-show-bars i{flex:1;height:3px;overflow:hidden;background:#ffffff4d}
 .ah-show-bars b{display:block;height:100%;background:#f4c726;transform-origin:0 0}
-.ah-show-bars .now{animation:ah-bar 4.6s linear both;animation-play-state:paused}.ah-stage[data-running] .ah-show-bars .now{animation-play-state:running}
+.ah-show-bars .now{animation:ah-bar calc(4.6s*var(--pace,1)) linear both;animation-play-state:paused}.ah-stage[data-running] .ah-show-bars .now{animation-play-state:running}
 @keyframes ah-bar{from{transform:scaleX(0)}}
 .ah-show-title{position:absolute;z-index:5;inset:0;display:grid;place-items:center;margin:0;padding:0 4vw;text-align:center;font:400 clamp(4rem,17vw,15rem)/.9 var(--font-display),sans-serif;text-transform:uppercase;color:#f4c726;text-shadow:0 6px 40px #000c;pointer-events:none;opacity:0}
 
 /* Mur en mouvement. */
 .ah-wall{position:relative;overflow:hidden;height:clamp(440px,68vh,720px);background:#060d1c;border-bottom:2px solid #d8b15e;perspective:1100px}
 .ah-wall-plane{position:absolute;left:-20%;top:50%;width:140%;display:grid;gap:12px;transform:translateY(-50%) rotateX(24deg) rotateZ(-9deg) scale(1.12)}
-.ah-wall-row{display:flex;width:max-content;animation:ah-drift var(--time) linear infinite}
+.ah-wall-row{display:flex;width:max-content;animation:ah-drift calc(var(--time)*var(--pace,1)) linear infinite}
 .ah-wall-row:nth-child(even){animation-direction:reverse}
 @keyframes ah-drift{to{transform:translateX(-50%)}}
 .ah-wall-row button{flex:none;width:clamp(170px,21vw,320px);aspect-ratio:3/2;margin-right:12px;overflow:hidden;cursor:zoom-in}

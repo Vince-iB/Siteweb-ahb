@@ -42,9 +42,10 @@ export const smallPhoto=url=>url.replace(stored,'$1thumb.webp');
 /** @param {string} url @returns {string|undefined} */
 export const photoSet=url=>stored.test(url)?`${smallPhoto(url)} 360w, ${url.replace(stored,'$1web.webp')} 1920w`:undefined;
 /** Mur de la page Galerie : trois rangées, équipes mélangées, au moins sept photos par rangée quitte à en répéter.
- * @param {Album[]} albums @returns {{url:string,album:number,photo:number}[][]} */
-export function wallRows(albums){
- const all=[];for(let k=0;k<4;k++)albums.forEach((a,album)=>{if(a.photos[k])all.push({url:a.photos[k].url,album,photo:k});});
+ * Les photos choisies dans la Régie passent devant.
+ * @param {Album[]} albums @param {{url:string,album:number,photo:number}[]} [first] @returns {{url:string,album:number,photo:number}[][]} */
+export function wallRows(albums,first=[]){
+ const all=first.map(({url,album,photo})=>({url,album,photo})),known=new Set(all.map(p=>p.url));for(let k=0;k<4;k++)albums.forEach((a,album)=>{if(a.photos[k]&&!known.has(a.photos[k].url))all.push({url:a.photos[k].url,album,photo:k});});
  if(!all.length)return [];
  const size=Math.min(12,Math.max(7,Math.ceil(all.length/3)));
  return [0,1,2].map(r=>Array.from({length:size},(_,i)=>all[(r*size+i+(all.length<3*size?r*2:0))%all.length]));
