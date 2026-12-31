@@ -27,3 +27,9 @@ test('bandeau : les jeunes d’abord, jamais un logo',()=>{
 test('menu : la page est dans « Le Club », même avec un menu réglé dans la Régie',()=>{
  for(const o of [{},{configured:true,navigation:defaultMenu.filter(n=>n.href!=='/comite-vaucluse')}])assert.ok(siteMenu(o).find(i=>i.title==='Le Club').links.some(n=>n.href==='/comite-vaucluse'));
 });
+test('photos de la sélection : sur leur branche, et d’abord dans le bandeau ; sans année, le bandeau seulement',()=>{
+ const c=selectionContent({selectionPhotos:[{born:'',photo:'https://x.fr/a.webp'},{born:2005,photo:'https://x.fr/b.webp',caption:' Finale '},{born:2005,photo:''}]});
+ assert.deepEqual(c.photos,[{born:0,url:'https://x.fr/a.webp',caption:''},{born:2005,url:'https://x.fr/b.webp',caption:'Finale'}]);
+ const rows=generations(c,2015).filter(r=>!r.gap);assert.deepEqual(rows.map(r=>[r.born,r.photos.length]),[[2013,0],[2005,1]]);
+ assert.deepEqual(ringPhotos([{image:'j',title:'Les -14',anecdote:''}],3,c.photos),['https://x.fr/a.webp','https://x.fr/b.webp','j']);
+});

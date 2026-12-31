@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import Link from 'next/link';
+import {FullShow} from '@/components/gallery/FullShow';
 import {Container} from '@/components/ui/Container';
 import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
 import {selectionReply,type generations,type Player} from '@/lib/comite.js';
@@ -14,7 +15,8 @@ async function post(url:string,body:FormData|string){
 /** L'arbre des générations : filles à gauche, garçons à droite. Dessous, le formulaire qui aide à combler les trous. */
 export function SelectionTree({rows,last,open}:{rows:Rows;last:number;open:boolean}){
  const tree=useRef<HTMLOListElement>(null),aid=useRef<HTMLElement>(null),first=useRef<HTMLInputElement>(null),fileRef=useRef<HTMLInputElement>(null);
- const [form,setForm]=useState(blank),[file,setFile]=useState<File|null>(null),[trap,setTrap]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[done,setDone]=useState('');
+ const [form,setForm]=useState(blank),[file,setFile]=useState<File|null>(null),[trap,setTrap]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[done,setDone]=useState(''),[show,setShow]=useState<number|null>(null);
+ const album=rows.find(r=>!r.gap&&r.born===show);
  const set=(v:Partial<typeof blank>)=>setForm(f=>({...f,...v}));
  // La sève monte avec la lecture ; une branche s'ouvre quand elle arrive à l'écran et se retire quand on remonte.
  useEffect(()=>{
@@ -57,9 +59,11 @@ export function SelectionTree({rows,last,open}:{rows:Rows;last:number;open:boole
     <div className="ah-gen-side" data-side="F" data-many={r.girls.length>1||undefined}>{r.girls.map(who)}{!r.girls.length&&ask(r.born,'F')}</div>
     <div className="ah-gen-knot"><h3><small>génération</small>{r.born}</h3><p><span>année </span>{r.year}</p></div>
     <div className="ah-gen-side" data-side="M" data-many={r.boys.length>1||undefined}>{r.boys.map(who)}{!r.boys.length&&ask(r.born,'M')}</div>
+    {r.photos.length>0&&<button type="button" className="ah-gen-photos" onClick={()=>setShow(r.born)} aria-label={`Voir les photos de la génération ${r.born}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>{r.photos.length>1?`Voir les ${r.photos.length} photos`:'Voir la photo'}</button>}
     {r.facts.length>0&&<div className="ah-gen-facts">{r.facts.map(f=><p key={f}>{f}</p>)}</div>}
    </li>)}</ol>
  </Container></section>
+ {album&&!album.gap&&<FullShow albums={[{name:`Génération ${album.born}`,photos:album.photos.map(p=>({url:p.url,caption:p.caption,alt:p.caption||`Sélection du Vaucluse, génération ${album.born}`}))}]} at={0} onClose={()=>setShow(null)}/>}
  <section id="aider" ref={aid} className="ah-aid"><Container><div><h2>Vous y étiez ?</h2><p>Un nom, une année, une photo : dites-nous ce que vous savez. Le club vérifie, puis la branche s’allume.</p></div>
   {!open?<p><Link href="/contact" className="ah-action">Écrire au club</Link></p>:done?<div role="status" className="ah-aid-done"><p>{done}</p><button type="button" className="ah-action" onClick={()=>setDone('')}>Ajouter quelqu’un d’autre</button></div>:
   <form onSubmit={submit} noValidate>
