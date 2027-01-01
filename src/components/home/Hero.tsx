@@ -8,9 +8,10 @@ import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 
 
 
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,type CSSProperties,type MouseEvent} from 'react';
 import type {SiteSettings,SiteBanner} from '@/lib/site';
 import {resolveEffect,durationMs,bannerVideo,bannerTime} from '@/lib/bannerTransitions';
+import {bannerLayers,pointerShift} from '@/lib/bannerDepth';
 import {safeImage,safeLink} from '@/lib/sitePresentation';
 const BRIDGE='/images/pont-avignon-coucher-soleil.jpg';
 export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,coverPosition}:{settings?:SiteSettings;banners?:SiteBanner[];teamCount?:number;coachCount?:number;wins?:number;goals?:number;coverPosition?:string}) {
@@ -30,6 +31,9 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
   const image=safeImage(banner?.image_url||settings.heroImage,BRIDGE);
   const chosen=banner?.mobile_image_url||settings.heroMobileImage;
   const mobile=chosen?safeImage(chosen):image===BRIDGE?'/images/pont-avignon-mobile.webp':'';
+  // Relief : l'image de devant est au-dessus du voile, le fond et elle bougent en sens contraire avec la souris.
+  const layers=bannerLayers(banner),front=layers.length>0,room=banners.some(b=>bannerLayers(b).length>0);
+  const follow=(e:MouseEvent<HTMLElement>)=>{if(!front||prefersReducedMotion)return;const el=e.currentTarget,box=el.getBoundingClientRect();el.style.setProperty('--ah-dx',pointerShift(e.clientX,box.left,box.width).toFixed(3));el.style.setProperty('--ah-dy',pointerShift(e.clientY,box.top,box.height).toFixed(3));};
   const initial = prefersReducedMotion ? undefined : { opacity: 0, y: 24 };
   const animate = prefersReducedMotion ? undefined : { opacity: 1, y: 0 };
 
@@ -53,18 +57,23 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
     </div>;};
 
   return (
-    <section className="ah-home-hero relative overflow-hidden" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
+    <section className={`ah-home-hero relative overflow-hidden${room?' ah-hero-room':''}`} onMouseMove={follow} onMouseEnter={()=>setHovered(true)} onMouseLeave={e=>{setHovered(false);e.currentTarget.style.removeProperty('--ah-dx');e.currentTarget.style.removeProperty('--ah-dy');}} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
       <div className="absolute inset-0">
         <AnimatePresence initial={false}><motion.div key={banner?.id||'fixed'} className="absolute inset-0" initial={prefersReducedMotion?false:v.initial} animate={target} exit={prefersReducedMotion?{opacity:0}:v.exit} transition={{duration:prefersReducedMotion?0:durationMs(banner,settings)/1000,ease:'easeInOut'}}>
+        <div className={front?"absolute inset-0 ah-hero-back":"absolute inset-0"}>
         <picture>{mobile&&<source media="(max-width: 639px)" srcSet={mobile}/>}
           <img src={image} alt="" aria-hidden fetchPriority={index===0?'high':'auto'} className="absolute inset-0 h-full w-full object-cover" style={{objectPosition:position}}/>
         </picture>
         {video&&<video key={video} ref={videoRef} className="ah-hero-media" src={video} muted={!sound} playsInline autoPlay preload="metadata" loop={banners.length<2} onPlaying={()=>setPlaying(true)} onError={()=>setVideoFailed(true)} onEnded={()=>{if(banners.length>1&&banner?.play_full!==false)setEnded(index)}} style={{objectPosition:position}}/>}
+        </div>
         </motion.div></AnimatePresence>
         <div
           aria-hidden
           className="absolute inset-0 bg-gradient-to-r from-club-blue-darkest/80 via-club-blue-darkest/45 to-transparent" style={overlay===undefined?undefined:{background:`linear-gradient(90deg,rgba(8,18,53,${overlay}),rgba(8,18,53,${overlay*.45}),transparent)`}}
         />
+        <AnimatePresence initial={false}>{front&&<motion.div key={banner?.id} aria-hidden className="ah-hero-front" initial={prefersReducedMotion?false:{opacity:0,y:60}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:prefersReducedMotion?0:.8,delay:prefersReducedMotion?0:.15,ease:[0.16,1,0.3,1]}}>
+          <div className="ah-hero-scene">{layers.map((l,i)=><img key={i} src={l.src} alt="" className={`${l.alive?'is-alive':''}${l.auto?' is-auto':''}`} style={{'--x':`${l.x}%`,'--y':`${l.y}%`,'--size':`${l.size}%`,'--px':`${l.px}%`,'--py':`${l.py}%`,'--psize':`${l.psize}%`,'--depth':l.depth} as CSSProperties}/>)}</div>
+        </motion.div>}</AnimatePresence>
         <div
           aria-hidden
           className="ah-home-hero-shade absolute inset-0 bg-gradient-to-t from-club-blue-darkest/60 via-transparent to-transparent"

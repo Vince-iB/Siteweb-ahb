@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.27.0 | 01/01/2027 | Carrousel de l’accueil : une ou deux images posées devant le fond, avec ombre, léger mouvement et personnages qui « vivent ». SQL dans le dépôt de la Régie |
 | 1.26.0 | 01/01/2027 | Médiathèque des équipes dans le site (`/mediatheque`, avec code), petite icône sur les matchs qui ont une vidéo ou des photos, signalement d’une vidéo. SQL dans le dépôt de la Régie |
 | 1.25.2 | 01/01/2027 | Page du comité Vaucluse : première saison de la sélection expliquée plus simplement, par les clubs et le comité |
 | 1.25.1 | 01/01/2027 | Page du comité Vaucluse : « Faire briller le Vaucluse » remplace « La fabrique des pépites », pour valoriser tous les jeunes et pas seulement les sélectionnés |
