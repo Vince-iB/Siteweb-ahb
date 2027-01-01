@@ -10,5 +10,10 @@ export function bannerLayers(banner){
  const middle=rows.reduce((n,r)=>n+r.x,0)/(rows.length||1);
  return rows.map((r,i)=>({...r,auto:list[i].psize==null,px:bound(list[i].px,-20,120,bound(50+(r.x-middle)*1.5,0,100,50)),py:bound(list[i].py,-60,100,0),psize:bound(list[i].psize,10,200,86),depth:i+3-rows.length}));
 }
+/** Cadrage du fond, en % : 0 % garde le haut (ou la gauche), 100 % le bas (ou la droite). */
+export function focalPoint(position){
+ const named={center:[50,50],top:[50,0],bottom:[50,100],left:[0,50],right:[100,50]},m=/^(\d+)% (\d+)%$/.exec(position||'');
+ return m?[Number(m[1]),Number(m[2])]:named[position]||[50,50];
+}
 /** Position de la souris dans le carrousel, de -1 à 1. */
 export const pointerShift=(point,start,length)=>length>0?Math.max(-1,Math.min(1,((point-start)/length)*2-1)):0;
