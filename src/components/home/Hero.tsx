@@ -26,17 +26,20 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
   useEffect(()=>{setVideoFailed(false);setPlaying(false);setEnded(null);setSound(false)},[index,mobileView]);
   useEffect(()=>{const el=videoRef.current;if(!el)return;if(paused)el.pause();else el.play().catch(()=>setVideoFailed(true));},[video,paused]);
   useEffect(()=>{if(banners.length<2||stopped)return;if(ended===index){setIndex(i=>i+1);return;}if(video&&playing&&banner?.play_full!==false)return;const t=setTimeout(()=>setIndex(i=>i+1),bannerTime(banner,settings));return()=>clearTimeout(t)},[banners.length,index,banner?.duration,banner?.play_full,settings.heroSeconds,stopped,video,playing,ended]);
-  const effect=resolveEffect(banner,settings,index);const variants= {fade:{initial:{opacity:0},exit:{opacity:0}},slide:{initial:{x:'100%'},exit:{x:'-100%'}},vertical:{initial:{y:'100%'},exit:{y:'-100%'}},zoom:{initial:{scale:1.15,opacity:0},exit:{opacity:0}},crosszoom:{initial:{scale:.8,opacity:0},exit:{scale:1.2,opacity:0}},diagonal:{initial:{clipPath:'polygon(0 0,0 0,0 0)'},exit:{opacity:0}},blur:{initial:{filter:'blur(18px)',opacity:0},exit:{filter:'blur(12px)',opacity:0}},curtain:{initial:{clipPath:'inset(0 50%)'},exit:{opacity:0}}};const v=variants[effect as keyof typeof variants]||variants.fade;const target={opacity:1,x:0,y:0,scale:1,filter:'blur(0px)',clipPath:effect==='diagonal'?'polygon(0 0,200% 0,0 200%)':'inset(0 0)'};
+  // Fondu : l'ancienne image reste pleine dessous pendant que la nouvelle apparaît, deux versions d'un même décor se fondent sans baisse de lumière.
+  const seconds=durationMs(banner,settings)/1000,effect=resolveEffect(banner,settings,index);const variants= {fade:{initial:{opacity:0},exit:{opacity:0}},slide:{initial:{x:'100%'},exit:{x:'-100%'}},vertical:{initial:{y:'100%'},exit:{y:'-100%'}},zoom:{initial:{scale:1.15,opacity:0},exit:{opacity:0}},crosszoom:{initial:{scale:.8,opacity:0},exit:{scale:1.2,opacity:0}},diagonal:{initial:{clipPath:'polygon(0 0,0 0,0 0)'},exit:{opacity:0}},blur:{initial:{filter:'blur(18px)',opacity:0},exit:{filter:'blur(12px)',opacity:0}},curtain:{initial:{clipPath:'inset(0 50%)'},exit:{opacity:0}}};const v=variants[effect as keyof typeof variants]||variants.fade;const target={opacity:1,x:0,y:0,scale:1,filter:'blur(0px)',clipPath:effect==='diagonal'?'polygon(0 0,200% 0,0 200%)':'inset(0 0)'};
+  const leave={out:(hold:number)=>hold?{opacity:0,transition:{delay:hold,duration:.01}}:v.exit};
   const pos=banner?.position||coverPosition;const position=pos&&/^(center|top|bottom|left|right|(?:100|[0-9]{1,2})% (?:100|[0-9]{1,2})%)$/.test(pos)?pos:"center";const overlay=typeof banner?.overlay==='number'?Math.min(90,Math.max(0,banner.overlay))/100:undefined;
   const image=safeImage(banner?.image_url||settings.heroImage,BRIDGE);
   const chosen=banner?.mobile_image_url||settings.heroMobileImage;
   const mobile=chosen?safeImage(chosen):image===BRIDGE?'/images/pont-avignon-mobile.webp':'';
   // Relief : l'image de devant est au-dessus du voile, le fond et elle bougent en sens contraire avec la souris.
+  // Le mouvement du fond est commun à toutes les bannières : d'une image à l'autre, le décor reste exactement à la même place.
   const layers=bannerLayers(banner),front=layers.length>0,room=banners.some(b=>bannerLayers(b).length>0);
   // Proportions du fond : elles disent quelle partie est coupée, pour garder les personnages au même endroit du décor.
   const [ratio,setRatio]=useState(16/9),[fx,fy]=focalPoint(position);
   useEffect(()=>{if(!front)return;let alive=true;const im=new window.Image();im.onload=()=>{if(alive&&im.naturalHeight)setRatio(im.naturalWidth/im.naturalHeight);};im.src=image;return()=>{alive=false;};},[front,image]);
-  const follow=(e:MouseEvent<HTMLElement>)=>{if(!front||prefersReducedMotion)return;const el=e.currentTarget,box=el.getBoundingClientRect();el.style.setProperty('--ah-dx',pointerShift(e.clientX,box.left,box.width).toFixed(3));el.style.setProperty('--ah-dy',pointerShift(e.clientY,box.top,box.height).toFixed(3));};
+  const follow=(e:MouseEvent<HTMLElement>)=>{if(!room||prefersReducedMotion)return;const el=e.currentTarget,box=el.getBoundingClientRect();el.style.setProperty('--ah-dx',pointerShift(e.clientX,box.left,box.width).toFixed(3));el.style.setProperty('--ah-dy',pointerShift(e.clientY,box.top,box.height).toFixed(3));};
   const initial = prefersReducedMotion ? undefined : { opacity: 0, y: 24 };
   const animate = prefersReducedMotion ? undefined : { opacity: 1, y: 0 };
 
@@ -62,18 +65,18 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
   return (
     <section className={`ah-home-hero relative overflow-hidden${room?' ah-hero-room':''}`} onMouseMove={follow} onMouseEnter={()=>setHovered(true)} onMouseLeave={e=>{setHovered(false);e.currentTarget.style.removeProperty('--ah-dx');e.currentTarget.style.removeProperty('--ah-dy');}} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
       <div className="absolute inset-0">
-        <AnimatePresence initial={false}><motion.div key={banner?.id||'fixed'} className="absolute inset-0" initial={prefersReducedMotion?false:v.initial} animate={target} exit={prefersReducedMotion?{opacity:0}:v.exit} transition={{duration:prefersReducedMotion?0:durationMs(banner,settings)/1000,ease:'easeInOut'}}>
-        <div className={front?"absolute inset-0 ah-hero-back":"absolute inset-0"}>
+        <div className={room?"absolute inset-0 ah-hero-back":"absolute inset-0"}>
+        <AnimatePresence initial={false} custom={effect==='fade'?seconds:0}><motion.div key={banner?.id||'fixed'} className="absolute inset-0" variants={leave} initial={prefersReducedMotion?false:v.initial} animate={target} exit={prefersReducedMotion?{opacity:0}:'out'} transition={{duration:prefersReducedMotion?0:seconds,ease:'easeInOut'}}>
         <picture>{mobile&&<source media="(max-width: 639px)" srcSet={mobile}/>}
           <img src={image} alt="" aria-hidden fetchPriority={index===0?'high':'auto'} className="absolute inset-0 h-full w-full object-cover" style={{objectPosition:position}}/>
         </picture>
         {video&&<video key={video} ref={videoRef} className="ah-hero-media" src={video} muted={!sound} playsInline autoPlay preload="metadata" loop={banners.length<2} onPlaying={()=>setPlaying(true)} onError={()=>setVideoFailed(true)} onEnded={()=>{if(banners.length>1&&banner?.play_full!==false)setEnded(index)}} style={{objectPosition:position}}/>}
-        </div>
-        </motion.div></AnimatePresence>
         <div
           aria-hidden
           className="absolute inset-0 bg-gradient-to-r from-club-blue-darkest/80 via-club-blue-darkest/45 to-transparent" style={overlay===undefined?undefined:{background:`linear-gradient(90deg,rgba(8,18,53,${overlay}),rgba(8,18,53,${overlay*.45}),transparent)`}}
         />
+        </motion.div></AnimatePresence>
+        </div>
         <AnimatePresence initial={false}>{front&&<motion.div key={banner?.id} aria-hidden className="ah-hero-front" initial={prefersReducedMotion?false:{opacity:0,y:60}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:prefersReducedMotion?0:.8,delay:prefersReducedMotion?0:.15,ease:[0.16,1,0.3,1]}}>
           <div className="ah-hero-scene" style={{'--r':Math.min(2.8872,ratio),'--fx':fx/100,'--fy':fy/100} as CSSProperties}>{layers.map((l,i)=><img key={i} src={l.src} alt="" className={`${l.alive?'is-alive':''}${l.auto?' is-auto':''}`} style={{'--x':`${l.x}%`,'--y':`${l.y}%`,'--size':`${l.size}%`,'--px':`${l.px}%`,'--py':`${l.py}%`,'--psize':`${l.psize}%`,'--depth':l.depth} as CSSProperties}/>)}</div>
         </motion.div>}</AnimatePresence>
@@ -81,6 +84,7 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
           aria-hidden
           className="ah-home-hero-shade absolute inset-0 bg-gradient-to-t from-club-blue-darkest/60 via-transparent to-transparent"
         />
+        {room&&<div aria-hidden className={`ah-hero-deep absolute inset-0${front?' is-on':''}`}/>}
       </div>
 
       <Container className="ah-home-hero-content relative">
