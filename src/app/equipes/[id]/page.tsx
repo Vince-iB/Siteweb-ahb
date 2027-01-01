@@ -13,7 +13,7 @@ import type {Metadata} from 'next';
 import {notFound,redirect} from 'next/navigation';
 import {findTeam,queryString,teamHref} from '@/lib/teamLinks';
 import Link from 'next/link';
-import {getSite,today,safeLink,dateLabel,clubLifeData} from '@/lib/site';
+import {getSite,getVideoIndex,today,safeLink,dateLabel,clubLifeData} from '@/lib/site';
 import {upcomingMatches,resultMatches,unsettledMatches} from '@/lib/scheduleModel';
 import {Standings,StandingLegend} from '@/components/site/FederalSport';
 import {Container} from '@/components/ui/Container';
@@ -30,7 +30,7 @@ const tabs=[['fiche','fa-id-card','Vue d’ensemble'],['prochains','fa-calendar-
 const family=(a:string)=>a==='resultats'?'prochains':a==='stats'?'classement':a==='deplacements'?'infos':a;
 export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{const t=findTeam((await getSite('core')).teams,(await params).id);return t?{title:t.name,alternates:{canonical:teamHref(t)}}:{};}
 export default async function TeamPage({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{onglet?:string;[key:string]:string|string[]|undefined}>}){
- const key=(await params).id,query=await searchParams;const active=teamTab(query.onglet);const d=await getSite(active==='fiche'||active==='infos'?'team':'sport');const t=findTeam(d.teams,key);if(!t)notFound();const id=t.id,slug=t.slug||id;
+ const key=(await params).id,query=await searchParams;const active=teamTab(query.onglet);const [d,media]=await Promise.all([getSite(active==='fiche'||active==='infos'?'team':'sport'),getVideoIndex()]);const t=findTeam(d.teams,key);if(!t)notFound();const id=t.id,slug=t.slug||id;
  // Ancien lien ou autre écriture : même équipe, à son adresse courte.
  if(key!==slug)redirect(teamHref(t)+queryString(query));
  const matches=d.matches.filter(m=>m.team_id===id);const next=upcomingMatches(matches,today());const results=resultMatches(matches);const unsettled=unsettledMatches(matches,today());const now=today();const year=Number(now.slice(0,4))-(Number(now.slice(5,7))<7?1:0);const seasonKey=String(year)+String(year+1);const standings=d.standings.filter(g=>g.team_id===id).filter(g=>!g.season||g.season.replace(/[^0-9]/g,'')===seasonKey);const games=seasonGames(results);
@@ -45,6 +45,7 @@ export default async function TeamPage({params,searchParams}:{params:Promise<{id
  <section className="ah-team-next-summary">{results[0]&&<div className="ah-match-panel"><h2>DERNIER RÉSULTAT</h2><MatchList summary matches={[results[0]]} teams={[t]} teamContext={id} identityMatches={matches} origin={teamOrigin(slug)}/><Link className="ah-stat-link" href={teamOrigin(slug,'resultats')}>Tous les résultats</Link></div>}{next[0]&&<div className="ah-match-panel"><h2>PROCHAIN MATCH</h2><MatchList summary matches={[next[0]]} teams={[t]} teamContext={id} identityMatches={matches} origin={teamOrigin(slug)}/><Link className="ah-stat-link" href={teamOrigin(slug,'prochains')}>Tous les prochains matchs</Link></div>}</section>
 
  <MatchPhotos teamId={id} teamName={t.name} existingImages={photos}/>
+ {media.teams[id]>0&&<section className="ah-match-panel"><h2><i className="fa-solid fa-circle-play" aria-hidden="true"/> LES MATCHS EN VIDÉO</h2><div className="ah-video-items"><Link href={'/videos?equipe='+encodeURIComponent(slug)}><i className="fa-solid fa-circle-play" aria-hidden="true"/><span>Voir les vidéos et photos</span></Link></div></section>}
 
  {training}
  {posts.length>0&&<section className="ah-team-section"><h2>ACTUALITÉS DE L’ÉQUIPE</h2><div className="ah-team-news">{posts.map(p=>p.category==='Article de presse'?<PressCard key={p.id} slug={p.slug} title={p.title} date={p.published_at||p.created_at} image={p.cover_url} source={p.author_name} excerpt={p.excerpt} pages={p.gallery?.length}/>:<Link href={`/actualites/${p.slug}`} key={p.id} className="ah-news-card">{p.cover_url&&safeLink(p.cover_url,'')&&<img src={safeLink(p.cover_url,'')} alt="" loading="lazy"/>}<div><small>{dateLabel(p.published_at||p.created_at)} {p.category&&` · ${p.category}`}</small><h3>{p.title}</h3>{p.excerpt&&<p><DescriptionText value={p.excerpt}/></p>}<span>Lire l’article <i className="fa-solid fa-chevron-right" aria-hidden="true"/></span></div></Link>)}</div></section>}

@@ -1,5 +1,6 @@
 import {SponsorBand} from '@/components/partners/SponsorBand';
 import {findMatch,queryString,teamHref} from '@/lib/teamLinks';
+import {MatchVideos} from '@/components/site/VideoRoom';
 import {MatchPhotos} from '@/components/site/MatchPhotos';
 import {matchHref,matchReturn} from '@/lib/navigationContext';
 import type {SiteMatch} from '@/lib/site';
@@ -34,6 +35,7 @@ export default async function MatchPage({params,searchParams}:{params:Promise<{i
       </div>
       <p className="ah-match-competition">{[m.match_status,competitionLabel(m.competition_name),m.pool_name,m.round_name].filter(Boolean).join(' · ')}</p>
     </article>
+    {(m.videos||m.photos)?<MatchVideos matchId={m.id}/>:null}
     <div className="ah-match-utility">
       {!scored&&!/annul/i.test(m.match_status||'')&&<div className="ah-options"><a href={'/agenda/'+encodeURIComponent(m.team_id)+'?match='+encodeURIComponent(m.id)}><i className="fa-regular fa-calendar-plus" aria-hidden="true"/> Ajouter ce match à mon agenda (.ics)</a></div>}
       <div className="ah-match-meal-wrap"><Link className="ah-match-meal-link" href="/partenaires?vue=carte&secteur=Restauration#carte-partenaires"><Image src="/images/mascotte-petite-faim.webp" alt="" width={100} height={100} className="ah-match-meal-mascot" unoptimized/><span>Une petite faim avant ou après le match ?</span><i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link></div>
