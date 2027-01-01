@@ -1,0 +1,4 @@
+// ESSAI : rencontres qui ont déjà une vidéo, et textes d'accueil actuels. Ne pas fusionner.
+const v=(photos=0)=>({videos:2,photos});
+export const TRIAL_INDEX:{matches:Record<string,{videos:number,photos:number}>;home:Record<string,string>}={matches:{'c2c50f77-0d87-4dd8-bb0c-725b86f8d2c7':v(),'7eba2232-bba1-429f-9602-63d0d8890b1c':v(),'f152129e-8dfd-41d1-a6ce-516573b7a2a3':v(),'daaa6cad-22a6-47e5-b839-25acc4df28e0':v(),'b38444e4-807d-43ca-ab22-48c762323124':v(1),'d942d71b-d7a4-490b-979e-bc326fd67c31':v(),'d054731b-5a36-4f58-a770-b651067e8742':v()},
+ home:{home_eyebrow:'CONTENUS EXCLUSIFS AVIGNON HANDBALL',home_title:'Revivez les temps forts Saison 2026-2027',home_description:'Entrez votre code d’accès pour afficher votre sélection. (Code de l’essai : ESSAI84)',home_logo_url:'https://zyteqenfbugnjhtoegkc.supabase.co/storage/v1/object/public/video-assets/home/logo-1791130750575.png'}};

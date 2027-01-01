@@ -1,4 +1,5 @@
 import {videoIndex} from './mediatheque';
+import {TRIAL_INDEX} from './videoTrial';
 import {comparePendingRounds} from './weekModel';
 import {editorialThumbnail} from './editorialModel';
 import {publicCategory} from './academyStage.js';
@@ -82,6 +83,6 @@ export const getPublicEngagements=cache(async():Promise<PublicEngagement[]|null>
 export const getPhotoDisplay=cache(async()=>photoDisplay(await publicRpc('rpc/ah_site_gallery_display').catch(()=>null)));
 /** Galeries libres en ligne. Une lecture en échec ne bloque aucune page. */
 /** Matchs qui ont une vidéo ou des photos, et textes d'accueil de la médiathèque ; rien si la lecture échoue. */
-export const getVideoIndex=cache(async()=>videoIndex(await publicRpc('rpc/ah_site_videos_public').catch(()=>null)));
+export const getVideoIndex=cache(async()=>videoIndex(TRIAL_INDEX));
 export const getClubAlbums=cache(async():Promise<ClubAlbum[]>=>{try{const rows=await publicRpc('rpc/ah_site_albums_public');return Array.isArray(rows)?rows:[];}catch{return [];}});
 export async function getPublicCertificate():Promise<string|null>{try{return await liveRpc('rpc/ah_site_certificate_public');}catch{return null;}}
