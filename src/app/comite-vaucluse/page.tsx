@@ -14,7 +14,7 @@ import './comite.css';
 // Des enfants peuvent apparaître : la page se trouve sur Google, pas les images.
 export const metadata:Metadata={title:'Comité Vaucluse de handball, faire briller le Vaucluse',description:'Le comité Vaucluse fait vivre le handball dans tout le département et accompagne ses jeunes. Retrouvez, génération par génération, les joueuses et joueurs d’Avignon passés par la sélection.',alternates:{canonical:'/comite-vaucluse'},robots:{index:true,follow:true,noimageindex:true}};
 const steps=[
- ['1re saison','11-12 ans','On les repère','Un dimanche de novembre, tous les licenciés de l’année sont invités. Les éducateurs regardent le jeu, mais aussi l’envie et l’attitude.'],
+ ['1re saison','11-12 ans','On les repère','Au fil de la saison, les clubs proposent des jeunes et le comité les réunit pour les voir jouer. Un premier groupe se forme ainsi, ensemble. Le jeu compte, l’envie et l’attitude aussi.'],
  ['2e saison','12-13 ans','On les fait grandir','Le groupe se retrouve le dimanche matin, dans les gymnases du département. Pas retenu une année ? On peut être revu la suivante.'],
  ['3e saison','13-14 ans','Ils portent le maillot','La sélection du Vaucluse défie les autres départements aux Intercomités, le grand tournoi des jeunes.'],
 ];
