@@ -787,7 +787,7 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 .ah-hero-scene img.is-alive+img.is-alive{animation-duration:2.1s;animation-delay:-.8s}
 @keyframes ah-hero-alive{50%{transform:scale(1.015,.975)}}
 /* Les chiffres restent lisibles par-dessus les images. */
-.ah-home-page .ah-hero-front+.ah-home-hero-shade{background:linear-gradient(0deg,#101d35f5,#101d35c7 26%,#101d3580 40%,transparent 62%)}
+.ah-hero-deep{opacity:0;transition:opacity .8s;pointer-events:none;background:linear-gradient(0deg,#101d35c7,#101d3580 26%,#101d3552 40%,transparent 62%)}.ah-hero-deep.is-on{opacity:1}
 /* Tous les ordinateurs courants montrent la même partie de l'image : une image de 1920 × 665 y est visible en entier en hauteur. */
 @media(min-width:900px){.ah-home-page .ah-home-hero{display:grid;align-items:end;min-height:min(34.635vw,max(665px,80svh))}.ah-home-page .ah-home-hero-content{width:100%}}
 @media(max-width:899px){

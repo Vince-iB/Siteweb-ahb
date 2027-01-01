@@ -15,3 +15,8 @@ test('le cadre garde les proportions de la Régie et le mouvement s’arrête si
  const css=read('src/app/globals.css');assert.match(css,/--h:min\(var\(--w\)\*\.34635,100cqh\)/);assert.match(css,/min-height:min\(34\.635vw,max\(665px,80svh\)\)/);assert.deepEqual([focalPoint('top'),focalPoint('20% 0%'),focalPoint()],[[50,0],[20,0],[50,50]]);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.ah-hero-back,\.ah-hero-scene img\.is-alive\{animation:none/);
 });
+test('deux versions d’un même décor se fondent sans bouger',()=>{
+ const hero=read('src/components/home/Hero.tsx');
+ assert.ok(hero.indexOf('ah-hero-back')<hero.indexOf("key={banner?.id||'fixed'}"),'le mouvement du fond est commun à toutes les bannières');
+ assert.match(hero,/custom=\{effect==='fade'\?seconds:0\}/);
+});
