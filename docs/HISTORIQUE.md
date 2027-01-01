@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.27.3 | 01/01/2027 | Moins de demandes à la base : lectures gardées 5 min au lieu d’une ; un enregistrement dans la Régie apparaît toujours tout de suite |
 | 1.27.2 | 01/01/2027 | Quand la base est lente, le site garde la dernière version connue et n’insiste plus. SQL dans le dépôt de la Régie |
 | 1.27.1 | 01/01/2027 | Rafraîchir l’accueil le remet tout en haut ; les autres pages reviennent exactement où elles étaient |
 | 1.27.0 | 01/01/2027 | Carrousel de l’accueil : une à trois images posées devant le fond, avec ombre, léger mouvement et personnages qui « vivent ». Sur ordinateur, le carrousel garde les proportions 1920 × 665 : la même partie de l’image se voit partout. SQL dans le dépôt de la Régie |

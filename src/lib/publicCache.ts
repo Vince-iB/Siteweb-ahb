@@ -9,6 +9,6 @@ const steady=createSteady();
 // When the database is slow or down, the last known value is served instead (see steadyRead.js).
 export async function cachedRead<T>(key:string,load:()=>Promise<T>):Promise<T>{
  const once=()=>steady.load(key,load);
- const read=unstable_cache(async():Promise<Entry<T>>=>({at:Date.now(),value:await once()}),['ah-public',key],{revalidate:60,tags:[PUBLIC_TAG]});
+ const read=unstable_cache(async():Promise<Entry<T>>=>({at:Date.now(),value:await once()}),['ah-public',key],{revalidate:300,tags:[PUBLIC_TAG]});
  return steady.serve(key,async keep=>{const entry=await read();keep(entry);return pickRead(entry,Date.now(),once);});
 }

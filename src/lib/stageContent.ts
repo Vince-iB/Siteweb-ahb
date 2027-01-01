@@ -13,7 +13,7 @@ export const getStageContent=cache(async():Promise<{available:boolean;stages:Sta
 }}}catch{/* do not fabricate data */}
  return {available:false,stages:[],engagements:[]};
 });
-// L'accueil n'affiche que l'annonce des stages : lecture gardée 60 s. Les pages de stage et d'inscription restent en direct.
+// L'accueil n'affiche que l'annonce des stages : lecture gardée 5 min. Les pages de stage et d'inscription restent en direct.
 export const getHomeStages=cache(async()=>{
  try{return await cachedRead('home-stages',async()=>{const d=await getStageContent();if(!d.available)throw Error('Stages indisponibles');return d.stages;});}catch{return [];}
 });

@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.27.2 — site stable quand la base est lente, carrousel en relief, médiathèque des équipes, ouverture sur avignonhandball.fr, affichage des galeries réglable, anneau du comité Vaucluse cliquable et réglable, coachs des ententes à part dans l’organigramme, page du comité Vaucluse, bas de la fiche d’un stage plus premium, position gardée au rafraîchissement, documents du président exploités, fiche d’un stage en version ludique, crédits photos, dates à venir des stages, lien vers le site des clubs des conventions, score de l’équipe qui reçoit en premier partout, galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.27.3 — site stable quand la base est lente, carrousel en relief, médiathèque des équipes, ouverture sur avignonhandball.fr, affichage des galeries réglable, anneau du comité Vaucluse cliquable et réglable, coachs des ententes à part dans l’organigramme, page du comité Vaucluse, bas de la fiche d’un stage plus premium, position gardée au rafraîchissement, documents du président exploités, fiche d’un stage en version ludique, crédits photos, dates à venir des stages, lien vers le site des clubs des conventions, score de l’équipe qui reçoit en premier partout, galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -90,14 +90,14 @@ Aucune connue côté tests.
 ## Lecture des données (v1.2.6)
 
 - Les fonctions Vercel tournent à Paris (`vercel.json`), près de la base.
-- Les lectures publiques sont gardées 60 s, partagées entre visiteurs (`src/lib/publicCache.ts`). Une valeur de plus de 10 min est relue avant affichage. Une erreur n'est jamais gardée.
+- Les lectures publiques sont gardées 5 min (v1.27.3, 60 s avant), partagées entre visiteurs (`src/lib/publicCache.ts`). Une valeur de plus de 10 min est relue avant affichage. Une erreur n'est jamais gardée.
 - Base lente ou arrêtée (v1.27.2, `src/lib/steadyRead.js`) : une seule lecture à la fois par sujet, pause de 10 s après un échec, et la dernière valeur connue (24 h au plus) s'affiche. Ajouté après la saturation du 01/01/2027 : les fonctions publiques dépassaient les 3 s permises, rien n'était gardé et chaque visite relançait tout. **Une fonction lue par le site doit rester bien en dessous de 3 s, même sous charge.**
 - Après un enregistrement, la Régie (v0.27.1 et suivantes) appelle `api/rafraichir` : les lectures gardées sont oubliées et le changement apparaît en quelques secondes. Si cet appel échoue, ou pour les imports automatiques FFHandball, le délai reste de 10 min au plus. Stages (sauf leur annonce sur l'accueil), contact, trajets et attestation des labels restent lus en direct.
 
 ## Images réduites (v1.4.2)
 
 - `src/lib/vignettes.js` remplace, à la lecture de la base, les adresses des logos et photos déposés dans la Régie par `/vignettes/…`. La route `src/app/vignettes` en sert une copie WebP réduite, gardée 30 jours par Vercel. Les originaux ne changent pas ; si la copie échoue, l'original s'affiche.
-- Accueil : photo principale chargée en priorité, version téléphone dédiée ; annonces de stages gardées 60 s (`getHomeStages`), pages de stage en direct.
+- Accueil : photo principale chargée en priorité, version téléphone dédiée ; annonces de stages gardées 5 min (`getHomeStages`), pages de stage en direct.
 
 ## Statistiques (v1.6.0)
 
