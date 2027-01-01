@@ -776,7 +776,7 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 .ah-person-club{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 8px;font-size:.8rem;font-weight:700;line-height:1.25;color:#f3cb4a;overflow-wrap:anywhere}
 .ah-person-club img{width:52px;height:52px;object-fit:contain;padding:4px;border-radius:10px;background:#fff}
 
-/* v1.27.0 — carrousel : une ou deux images posées devant le fond, avec effet de relief.
+/* v1.27.0 — carrousel : une à trois images posées devant le fond, avec effet de relief.
    Le cadre .ah-hero-scene garde les proportions 1920 × 665 : une image placée dans la Régie tombe au même endroit du fond. */
 .ah-hero-back{translate:calc(var(--ah-dx,0)*-8px) calc(var(--ah-dy,0)*-4px);transition:translate .5s ease-out;animation:ah-hero-back 16s ease-in-out infinite alternate}
 @keyframes ah-hero-back{from{scale:1.02}to{scale:1.05}}
@@ -784,7 +784,8 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 .ah-hero-scene{--w:max(100cqw,100cqh*var(--r,1.7778));--h:min(var(--w)*.34635,100cqh);position:absolute;width:var(--w);height:var(--h);left:calc((100cqw - var(--w))*var(--fx,.5));top:calc((100cqh - var(--h))*var(--fy,.5))}
 .ah-hero-scene img{position:absolute;left:var(--x);bottom:var(--y);height:var(--size);width:auto;max-width:none;object-fit:contain;object-position:bottom;transform-origin:50% 100%;translate:calc(-50% + var(--ah-dx,0)*var(--depth)*8px) calc(var(--ah-dy,0)*var(--depth)*3px);transition:translate .5s ease-out;filter:drop-shadow(0 18px 22px #0812359e) drop-shadow(0 3px 5px #08123580)}
 .ah-hero-scene img.is-alive{animation:ah-hero-alive 2.6s ease-in-out infinite}
-.ah-hero-scene img.is-alive+img.is-alive{animation-duration:2.1s;animation-delay:-.8s}
+.ah-hero-scene img.is-alive:nth-child(2){animation-duration:2.1s;animation-delay:-.8s}
+.ah-hero-scene img.is-alive:nth-child(3){animation-duration:2.9s;animation-delay:-1.7s}
 @keyframes ah-hero-alive{50%{transform:scale(1.015,.975)}}
 /* Les chiffres restent lisibles par-dessus les images. */
 .ah-hero-deep{opacity:0;transition:opacity .8s;pointer-events:none;background:linear-gradient(0deg,#101d35c7,#101d3580 26%,#101d3552 40%,transparent 62%)}.ah-hero-deep.is-on{opacity:1}

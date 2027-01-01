@@ -5,10 +5,10 @@ const bound=(v,min,max,fallback)=>{const n=v==null||v===''?NaN:Number(v);return 
  * @param {{relief?:unknown}|undefined} banner
  * @returns {{src:string,x:number,y:number,size:number,alive:boolean,auto:boolean,px:number,py:number,psize:number,depth:number}[]} */
 export function bannerLayers(banner){
- const list=(Array.isArray(banner?.relief)?banner.relief:[]).filter(l=>typeof l?.url==='string'&&/^(https:\/\/|\/(?![\/\\]))[^\s\\]+$/.test(l.url)).slice(0,2);
+ const list=(Array.isArray(banner?.relief)?banner.relief:[]).filter(l=>typeof l?.url==='string'&&/^(https:\/\/|\/(?![\/\\]))[^\s\\]+$/.test(l.url)).slice(0,3);
  const rows=list.map(l=>({src:l.url,x:bound(l.x,-20,120,72),y:bound(l.y,-60,100,0),size:bound(l.size,10,200,88),alive:l.alive!==false}));
  const middle=rows.reduce((n,r)=>n+r.x,0)/(rows.length||1);
- return rows.map((r,i)=>({...r,auto:list[i].psize==null,px:bound(list[i].px,-20,120,bound(50+(r.x-middle)*1.5,0,100,50)),py:bound(list[i].py,-60,100,0),psize:bound(list[i].psize,10,200,86),depth:i+3-rows.length}));
+ return rows.map((r,i)=>({...r,auto:list[i].psize==null,px:bound(list[i].px,-20,120,bound(50+(r.x-middle)*1.5,0,100,50)),py:bound(list[i].py,-60,100,0),psize:bound(list[i].psize,10,200,86),depth:rows.length===1?2:i+1}));
 }
 /** Cadrage du fond, en % : 0 % garde le haut (ou la gauche), 100 % le bas (ou la droite). */
 export function focalPoint(position){
