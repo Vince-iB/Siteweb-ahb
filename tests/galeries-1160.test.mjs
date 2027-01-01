@@ -3,6 +3,7 @@ import {registerHooks} from 'node:module';
 registerHooks({resolve(s,c,next){return s==='./sitePresentation'?next('./sitePresentation.ts',c):next(s,c);}});
 const {albumFamilies,clubAlbums,dailyPhotos,photoSet,smallPhoto,wallRows,teamAlbums,teamPhotos}=await import('../src/lib/teamAlbums.js');
 const {clawFrames,fills,transitionAt}=await import('../src/lib/photoTransitions.js');
+const {photoDisplay,pickedPhotos}=await import('../src/lib/photoDisplay.js');
 const {siteMenu}=await import('../src/lib/siteMenu.js');
 const teams=[{id:'a',name:'N3F',slug:'n3f',category:'Seniors féminines',photo_url:'/a.jpg',gallery:['/a1.jpg','/a1.jpg','javascript:x','/a.jpg']},{id:'b',name:'U11 Mixte #1',slug:'u11-mixte-1',category:'AH’KADÉMIE · Éclaireurs',gallery:['/b1.jpg','/b2.jpg','/b3.jpg','/b4.jpg']},{id:'c',name:'U15F',category:'AH’KADÉMIE · Chasseurs',gallery:[]}];
 test('album : photo collective en couverture, sans doublon, ni adresse douteuse',()=>{
@@ -48,4 +49,10 @@ test('galeries libres : première famille, photos douteuses et galeries vides é
  const free=clubAlbums([{id:'l',slug:'loto-2026',title:'Loto 2026',event_date:'2026-12-12',gallery:['/l1.jpg','/l1.jpg','javascript:x'],posts:[]},{id:'v',slug:'vide',title:'Vide',gallery:[],posts:[]}]);
  assert.deepEqual(free.map(a=>[a.name,a.href,a.photos.length]),[['Loto 2026','/galerie/loto-2026',1]]);
  assert.deepEqual(albumFamilies([...teamAlbums(teams),...free]).map(f=>f.label),['La vie du club','Seniors','Éclaireurs']);
+});
+test('réglages d’affichage : valeurs sûres, photos choisies encore en ligne, en tête du mur',()=>{
+ assert.deepEqual(photoDisplay(null),{picks:[],count:9,speed:'normale'});assert.deepEqual(photoDisplay({picks:['/a.jpg',3],count:99,speed:'folle'}),{picks:['/a.jpg'],count:15,speed:'normale'});
+ const albums=teamAlbums(teams),picked=pickedPhotos(albums,['/b2.jpg','/retiree.jpg','/a.jpg']);
+ assert.deepEqual(picked.map(p=>[p.url,p.team]),[['/b2.jpg','U11 Mixte #1'],['/a.jpg','N3F']]);
+ const [row]=wallRows(albums,picked);assert.deepEqual(row.slice(0,2).map(p=>p.url),['/b2.jpg','/a.jpg']);for(const p of row)assert.equal(albums[p.album].photos[p.photo].url,p.url);
 });

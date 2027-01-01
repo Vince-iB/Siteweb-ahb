@@ -2,7 +2,7 @@
 import {activityHref,teamHref} from '@/lib/teamLinks';
 import {DescriptionText} from '@/components/site/DescriptionText';
 import {organisationCategories} from '@/lib/orgCategories';
-import {useRef,useState} from 'react';
+import {Fragment,useRef,useState} from 'react';
 import {staffAvatarUrl} from '@/lib/staffAvatars';
 import Link from 'next/link';
 import type {ClubLifeData,SiteFacility} from '@/lib/site';
@@ -15,7 +15,7 @@ import {IvoryCard} from '@/components/ui/IvoryCard';
 import {ClearBand} from '@/components/ui/ClearBand';
 import {Crest} from './Crest';
 import {useNativeContent} from './VisualPage';
-import {organisationRows,publicTitles} from '@/lib/publicClubLayout';
+import {organisationRows,publicTitles,guestCoaches,GUEST_SECTION,GUEST_TITLE} from '@/lib/publicClubLayout';
 
 export function Facilities({data,overview=false}:{data:ClubLifeData;overview?:boolean}){const [kind,setKind]=useState('all');const all=data.facilities.filter(f=>f.facility_type!=='opponent').sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)||a.name.localeCompare(b.name)).map((f,i)=>({...f,map_number:i+1}));const facilities=all.filter(f=>kind==='all'||(f.facility_type||'club')===kind);const map=<div className="space-y-4">{!overview&&<h2 className="ah-ribbon">Les gymnases du clan</h2>}<p>Les équipes s’entraînent dans trois gymnases avignonnais, sur le terrain de Beach Handball et dans les salles de nos clubs partenaires. Consultez le lieu indiqué sur votre planning avant de vous déplacer.</p><div className="flex gap-2 flex-wrap" role="group" aria-label="Filtrer les installations">{[['all','Toutes'],['club','Club'],['convention','Conventions']].map(([value,label])=><button type="button" key={value} onClick={()=>setKind(value)} aria-pressed={kind===value} className={`rounded-full border border-club-blue px-4 py-2 font-semibold ${kind===value?'bg-club-blue text-white':'bg-white text-club-blue'}`}>{label}</button>)}</div>{facilities.length>0&&<TravelMap key={kind+facilities.map(f=>f.id).join(',')} locations={facilities} initialShown hideLegend/>}</div>,list=<>{!facilities.length&&<p>Aucune installation publiée dans cette sélection.</p>}<div className="grid md:grid-cols-2 gap-6">{facilities.map(f=>overview?<Link key={f.id} href={`/installations#gymnase-${f.id}`} className="ah-facility-overview"><FacilityPhoto key={f.photo_url||f.id} facility={f}/><div className="ah-facility-copy"><h3><span className='ah-map-number' style={{background:f.color|| (f.facility_type==='convention'?'#9a6814':'#234c91')}}>{f.map_number}</span> {f.name}</h3>{f.facility_type==='convention'&&<small className="block text-xs font-medium opacity-80">Entente Avenir 84</small>}<p>{[f.address,f.city].filter(Boolean).join(', ')}</p><span>Voir l’installation <i className="fa-solid fa-chevron-right" aria-hidden="true"/></span></div></Link>:<FacilityCard key={f.id} facility={f} data={data}/>)}</div></>;return overview?<div className="space-y-8">{map}{list}</div>:<><Container className="ah-premium-body"><IvoryCard id="carte">{map}</IvoryCard></Container><ClearBand dark id="gymnases">{list}</ClearBand></>}
 const gymTitle=(f:SiteFacility)=>{const city=f.city?.replace(/^\d{5}\s*/,'').trim();return city&&f.name.toLocaleLowerCase('fr').endsWith(city.toLocaleLowerCase('fr'))?f.name.slice(0,f.name.length-city.length).replace(/[\s–—-]+$/,''):f.name;};
@@ -47,10 +47,23 @@ function PersonCard({p,dark=false,data}:{p:Person;dark?:boolean;data:ClubLifeDat
  const memberTeams=teams.filter(t=>(p.team_refs||[]).includes(t.id));return <article className={`ah-person ah-person-uniform ${dark?'ah-person-dark':''}`}>
  <Portrait key={p.photo_url||p.id} photo={p.photo_url} avatar={p.avatar_id} name={p.name}/><div className="ah-person-copy"><h3>{p.name}</h3>{publicTitles(p.titles).map(title=><p className="ah-person-role" key={title}>{title}</p>)}<TeamPanel name={p.name} teams={memberTeams}/>{memberActivities.map(a=><Link className="ah-person-team-trigger ah-person-activity-link" key={a.id} href={/babyhand/i.test(a.name)?"/ahkademie#louveteaux":activityHref(a)}>{a.name} <span aria-hidden="true">↗</span></Link>)}</div></article>;
 }
+function ClubMark({name,logo}:{name:string;logo?:string|null}){
+ const src=safeImage(logo||'','');const [failed,setFailed]=useState(false);
+ return <div className="ah-person-club"><img src={src&&!failed?src:'/images/club-generique.svg'} alt="" loading="lazy" onError={src&&!failed?()=>setFailed(true):undefined}/><span>{name}</span></div>;
+}
+/** Présentés à part : ils encadrent une équipe d'entente mais restent licenciés dans leur club. */
+function GuestCoaches({data}:{data:ClubLifeData}){
+ const guests=guestCoaches(data.people) as ClubLifeData['people'];if(!guests.length)return null;
+ return <ClearBand id={'equipe-'+GUEST_SECTION}><h2 className="ah-ribbon">{GUEST_TITLE}</h2><p className="ah-guest-note">Licenciés dans leur club, ils encadrent avec nous les équipes des ententes.</p><div className="ah-person-rows ah-org-uniform"><div className="ah-person-row">{guests.map(p=><article key={p.id} className="ah-person ah-person-uniform ah-person-dark ah-person-guest"><Portrait key={p.photo_url||p.id} photo={p.photo_url} avatar={p.avatar_id} name={p.name}/><div className="ah-person-copy"><h3>{p.name}</h3><ClubMark name={p.club_name!} logo={p.club_logo}/><TeamPanel name={p.name} teams={data.teams.filter(t=>p.team_refs?.includes(t.id))}/></div></article>)}</div></div></ClearBand>;
+}
 function PersonRows({data,section,dark=false,staff=false}:{data:ClubLifeData;section:string;dark?:boolean;staff?:boolean}){const original=organisationRows(data.people,section);const members=original.flatMap(r=>r.members);const rows=staff?Array.from({length:Math.ceil(members.length/4)},(_,i)=>({row:i+1,members:members.slice(i*4,i*4+4)})):original;if(!rows.length)return null;return <div className={`ah-person-rows ${staff?'ah-staff-uniform':'ah-org-uniform'}`}>{rows.map(({row,members})=><div key={row} className="ah-person-row">{members.map((p:Person)=><PersonCard key={p.id} p={p} data={data} dark={dark}/>)}</div>)}</div>}
 export function CoachGroups({data,dark=false,staff=false}:{data:ClubLifeData;dark?:boolean;staff?:boolean}){return <PersonRows data={data} section="coaches" dark={dark} staff={staff}/>;}
 /** Le bureau dans le cadre ivoire, les autres groupes sur le fond clair habituel. */
-export function Organisation({data}:{data:ClubLifeData}){const edits=useNativeContent();return <>{organisationCategories(data.settings,data.people,edits.orgOrder||data.settings?.orgOrder||[]).map(({id:key,title})=>{if(!organisationRows(data.people,key).length)return null;const rows=<PersonRows data={data} section={key} dark/>;return key==='bureau'?<Container key={key} className="ah-premium-body"><IvoryCard id={'equipe-'+key} title={title}>{rows}</IvoryCard></Container>:<ClearBand key={key} id={'equipe-'+key}><h2 className="ah-ribbon">{title}</h2>{rows}</ClearBand>})}</>}
+export function Organisation({data}:{data:ClubLifeData}){
+ const edits=useNativeContent();
+ const group=(key:string,title:string)=>{if(!organisationRows(data.people,key).length)return null;const rows=<PersonRows data={data} section={key} dark/>;return key==='bureau'?<Container className="ah-premium-body"><IvoryCard id={'equipe-'+key} title={title}>{rows}</IvoryCard></Container>:<ClearBand id={'equipe-'+key}><h2 className="ah-ribbon">{title}</h2>{rows}</ClearBand>;};
+ return <>{organisationCategories(data.settings,data.people,edits.orgOrder||data.settings?.orgOrder||[]).map(({id,title})=><Fragment key={id}>{group(id,title)}{id==='coaches'&&<GuestCoaches data={data}/>}</Fragment>)}</>;
+}
 function ConventionClub({club,fullPage}:{club:{name:string;logo_url?:string;website?:string|null};fullPage:boolean}){
  const logo=safeImage(club.logo_url,'');const [failed,setFailed]=useState(false);
  const hasLogo=!!logo&&!failed;

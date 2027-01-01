@@ -35,7 +35,8 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-import {getSiteShell,siteUrl} from "@/lib/site";
+import {getPhotoDisplay,getSiteShell,siteUrl} from "@/lib/site";
+import {paces} from "@/lib/photoDisplay";
 import type {CSSProperties,ReactNode} from "react";
 const SITE_URL = siteUrl();
 const SITE_DESCRIPTION =
@@ -85,10 +86,11 @@ const ORGANIZATION_JSON_LD = {
   ],
 };
 
-export default async function RootLayout({ children }: {children:ReactNode}) {await connection();const [data,horde]=await Promise.all([getSiteShell(),getHorde()]);const valid=(s?:string)=>s&&/^#[0-9a-f]{6}$/i.test(s)?s:undefined;const theme={"--color-club-blue":valid(data.settings.primary),"--color-club-yellow":valid(data.settings.accent)} as CSSProperties;
+export default async function RootLayout({ children }: {children:ReactNode}) {await connection();const [data,horde,photos]=await Promise.all([getSiteShell(),getHorde(),getPhotoDisplay()]);const valid=(s?:string)=>s&&/^#[0-9a-f]{6}$/i.test(s)?s:undefined;const theme={"--color-club-blue":valid(data.settings.primary),"--color-club-yellow":valid(data.settings.accent)} as CSSProperties;
   return (
     <html
       lang="fr"
+      style={{"--pace":paces[photos.speed]} as CSSProperties}
       className={`${bebasNeue.variable} ${barlowCondensed.variable} ${inter.variable} h-full antialiased`}
     >
       <head>

@@ -4,6 +4,8 @@ import {clawFrames,fills,transitionAt} from '@/lib/photoTransitions';
 import {photoSet,smallPhoto,type Photo} from '@/lib/teamAlbums';
 export const calm=()=>typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TIME=4600;
+/** Vitesse réglée dans la Régie, posée sur la page par `layout.tsx`. */
+export const pace=()=>Number(getComputedStyle(document.documentElement).getPropertyValue('--pace'))||1;
 function Slide({photo,turn,sizes}:{photo:Photo;turn:number;sizes:string}){
  const img=useRef<HTMLImageElement>(null),[fit,setFit]=useState(true);
  const measure=useCallback(()=>{const i=img.current,box=i?.closest('.ah-stage');if(i?.naturalWidth&&box)setFit(fills(i.naturalWidth/i.naturalHeight,box.clientWidth/box.clientHeight));},[]);
@@ -39,7 +41,7 @@ export function PhotoStage({photos,show,sizes='100vw',children,className=''}:{ph
  const runs=on&&seen&&(photos.length>1||!!onEnd);
  useEffect(()=>{
   if(!runs)return;
-  const timer=setTimeout(()=>{if(document.hidden)return;if(index===photos.length-1&&onEnd)onEnd();else void go(index+1);},TIME);
+  const timer=setTimeout(()=>{if(document.hidden)return;if(index===photos.length-1&&onEnd)onEnd();else void go(index+1);},TIME*pace());
   return()=>clearTimeout(timer);
  },[runs,index,id,photos.length,go,onEnd]);
  return <div ref={root} className={'ah-stage '+className} data-running={runs||undefined} onTouchStart={e=>{touch.current=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;}} onTouchEnd={e=>{const from=touch.current,to=e.changedTouches[0];touch.current=null;if(!from||!to||photos.length<2)return;const x=to.clientX-from.x;if(Math.abs(x)>40&&Math.abs(x)>1.4*Math.abs(to.clientY-from.y))void go(index+(x<0?1:-1));}}>
