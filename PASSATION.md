@@ -9,7 +9,7 @@ Dernière mise à jour : 29 décembre 2026, par ChatGPT.
 
 | | Version | Branche | Commit |
 |---|---|---|---|
-| Production | v1.23.0 — affichage des galeries réglable, anneau du comité Vaucluse cliquable et réglable, coachs des ententes à part dans l’organigramme, page du comité Vaucluse, bas de la fiche d’un stage plus premium, position gardée au rafraîchissement, documents du président exploités, fiche d’un stage en version ludique, crédits photos, dates à venir des stages, lien vers le site des clubs des conventions, score de l’équipe qui reçoit en premier partout, galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
+| Production | v1.24.0 — ouverture sur avignonhandball.fr, affichage des galeries réglable, anneau du comité Vaucluse cliquable et réglable, coachs des ententes à part dans l’organigramme, page du comité Vaucluse, bas de la fiche d’un stage plus premium, position gardée au rafraîchissement, documents du président exploités, fiche d’un stage en version ludique, crédits photos, dates à venir des stages, lien vers le site des clubs des conventions, score de l’équipe qui reçoit en premier partout, galeries libres et reliées aux articles, galeries photos des équipes, statistiques de parcours et liens suivis, visiteurs différents, La Tanière : frise réduite et présidents, Aspect premium allégé, bande de pages en bas, menu v1.11.2 inclus | `main` | dernier commit de `main` |
 
 - Application Next.js, déployée par le projet Vercel `siteweb-ahb`.
 - Les contenus sont administrés dans la Régie. Éviter toute double saisie.
@@ -158,6 +158,7 @@ Aucune n'est autorisée d'avance.
 
 | Date | Assistant | Action |
 |---|---|---|
+| 01/01/2027 | Claude | v1.24.0 en production, avec l’accord de Vince : site sur https://avignonhandball.fr. `SITE_URL` changée, ancienne adresse redirigée en 307 par `src/lib/oldAddress.js` (API et images exceptées). Seule la ligne A du domaine pointe vers Vercel ; e-mails et images restent chez l’hébergeur. Aucun SQL. |
 | 31/12/2026 | Claude | v1.23.0 en production, à la demande de Vince : choix, nombre et vitesse des photos des galeries lus dans la Régie (`src/lib/photoDisplay.js`, lecture `ah_site_gallery_display`, variable `--pace` posée par `layout.tsx`). |
 | 31/12/2026 | Claude | v1.21.0 en production, avec l’accord de Vince : « Coachs des ententes » sous « Coachs », avec le logo et le nom de leur club. Groupe automatique, ni catégorie ni saisie à part. Vérifié en 1440 et 390 px. |
 | 30/12/2026 | Claude | v1.19.1 en production, avec l’accord de Vince : page qui se plaçait tout en bas au rafraîchissement (`overflow-anchor` dans `loading.css`), fond bleu foncé, blocs réduits et icônes en médaillons sur la fiche d’un stage. Aucun SQL. |

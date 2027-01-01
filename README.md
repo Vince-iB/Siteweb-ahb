@@ -2,7 +2,7 @@
 
 Site du club : équipes, matchs, actualités, partenaires, stages et vie du club.
 
-- Adresse actuelle : https://siteweb-ahb-ruby.vercel.app
+- Adresse : https://avignonhandball.fr (`www` et l’ancienne adresse siteweb-ahb-ruby.vercel.app y mènent)
 - Version actuelle : champ `version` de `package.json`
 - Les contenus se gèrent dans la Régie, module **Studio Web**. Aucune double saisie.
 
