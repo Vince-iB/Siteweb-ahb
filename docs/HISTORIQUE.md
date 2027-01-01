@@ -9,7 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
-| 1.26.0 | 01/01/2027 | Vidéos des matchs : icône sur les rencontres, page `/videos` avec code d’accès. SQL dans le dépôt de la Régie |
+| 1.26.0 | 01/01/2027 | Médiathèque des équipes dans le site (`/mediatheque`, avec code), petite icône sur les matchs qui ont une vidéo ou des photos, signalement d’une vidéo. SQL dans le dépôt de la Régie |
 | 1.25.0 | 01/01/2027 | Code du site allégé : images inutilisées retirées, quatre grands fonds servis en version légère |
 | 1.24.0 | 01/01/2027 | Ouverture du site sur avignonhandball.fr ; l’ancienne adresse y mène |
 | 1.22.0 | 31/12 | Page du comité Vaucluse : logo empilé et jeu de lumière dans le rond, photos de l’anneau à ouvrir en grand, choix, nombre et vitesse réglés dans la Régie |

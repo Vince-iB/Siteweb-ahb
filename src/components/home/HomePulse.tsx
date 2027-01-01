@@ -5,8 +5,8 @@ import {useRouter} from 'next/navigation';
 import {Container} from '@/components/ui/Container';
 import {NativeText} from '@/components/site/VisualPage';
 import {matchHref} from '@/lib/navigationContext';
-import {mediaLabel} from '@/lib/matchVideos';
-import '@/components/site/videos.css';
+import {mediaLabel} from '@/lib/mediatheque';
+import {MediaIcon} from '@/components/site/MatchMedia';
 import {Crest} from '@/components/site/Crest';
 import {homePulse,ownResult,parisDay,parisClock} from '@/lib/homePulse';
 import type {SiteMatch,SiteTeam} from '@/lib/site';
@@ -30,7 +30,7 @@ function MatchRow({m,teams,result}:{m:SiteMatch;teams:SiteTeam[];result:boolean}
  return <Link href={matchHref(m.slug||m.id,'/#ah-weekend')} className="ah-weekend-match" aria-label={[team?.name||'Équipe',opponent,result?value+' '+meaning:value,side,...(mediaLabel(m)?[mediaLabel(m)+' disponible']:[]),'Fiche du match'].join(' · ')}>
   <span className="ah-weekend-category">{known&&<span className="ah-weekend-crest"><Crest url={ownLogo} name={ownName}/></span>}<strong>{team?.name||'Équipe'}</strong></span>
   <span className="ah-weekend-opponent">{known&&<span className="ah-weekend-crest"><Crest url={logo} name={opponent}/></span>}<span className="ah-weekend-opponent-text"><strong>{opponent}</strong><small>{result?side:[m.venue||m.city].filter(Boolean).join('')||'Lieu à confirmer'}</small></span></span>
-  <span className={'ah-weekend-value ah-weekend-'+(result?(outcome||'unknown'):'time')}><strong>{value}</strong>{result&&meaning&&<small>{meaning}</small>}{mediaLabel(m)&&<span className="ah-video-badge"><i className={m.videos?'fa-solid fa-circle-play':'fa-solid fa-images'} aria-hidden="true"/> {mediaLabel(m)}</span>}</span>
+  <span className={'ah-weekend-value ah-weekend-'+(result?(outcome||'unknown'):'time')}><strong>{value}</strong>{result&&meaning?<small>{meaning}<MediaIcon match={m}/></small>:<MediaIcon match={m}/>}</span>
  </Link>;
 }
 function Days({matches,teams,result=false}:{matches:SiteMatch[];teams:SiteTeam[];result?:boolean}){

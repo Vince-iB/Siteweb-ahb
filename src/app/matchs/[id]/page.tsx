@@ -1,6 +1,6 @@
 import {SponsorBand} from '@/components/partners/SponsorBand';
 import {findMatch,queryString,teamHref} from '@/lib/teamLinks';
-import {MatchVideos} from '@/components/site/VideoRoom';
+import {MediaLink,MediaReport} from '@/components/site/MatchMedia';
 import {MatchPhotos} from '@/components/site/MatchPhotos';
 import {matchHref,matchReturn} from '@/lib/navigationContext';
 import type {SiteMatch} from '@/lib/site';
@@ -34,8 +34,8 @@ export default async function MatchPage({params,searchParams}:{params:Promise<{i
         <div><Crest url={m.away_logo} name={m.away_name}/><h2 className="font-display text-lg sm:text-4xl break-words leading-tight">{m.away_name}</h2></div>
       </div>
       <p className="ah-match-competition">{[m.match_status,competitionLabel(m.competition_name),m.pool_name,m.round_name].filter(Boolean).join(' · ')}</p>
+      <MediaLink match={m} text/>
     </article>
-    {(m.videos||m.photos)?<MatchVideos matchId={m.id}/>:null}
     <div className="ah-match-utility">
       {!scored&&!/annul/i.test(m.match_status||'')&&<div className="ah-options"><a href={'/agenda/'+encodeURIComponent(m.team_id)+'?match='+encodeURIComponent(m.id)}><i className="fa-regular fa-calendar-plus" aria-hidden="true"/> Ajouter ce match à mon agenda (.ics)</a></div>}
       <div className="ah-match-meal-wrap"><Link className="ah-match-meal-link" href="/partenaires?vue=carte&secteur=Restauration#carte-partenaires"><Image src="/images/mascotte-petite-faim.webp" alt="" width={100} height={100} className="ah-match-meal-mascot" unoptimized/><span>Une petite faim avant ou après le match ?</span><i className="fa-solid fa-chevron-right" aria-hidden="true"/></Link></div>
@@ -43,6 +43,7 @@ export default async function MatchPage({params,searchParams}:{params:Promise<{i
     <Suspense fallback={<p className="ah-match-note ah-match-facts-loading" role="status">Chargement des informations de la rencontre…</p>}><DeferredFacts match={m}/></Suspense>
     {!scored&&<Suspense fallback={null}><BeforeMatch match={m} groups={data.standings}/></Suspense>}
     <MatchPhotos matchId={m.id}/>
+    {scored&&<MediaReport match={m}/>}
     <Suspense fallback={null}><SponsorBand teamId={m.team_id}/></Suspense>
   </Container></main>;
 }

@@ -1,0 +1,29 @@
+/* Médiathèque des équipes : petite icône sur les matchs, signalement d'une vidéo, page /mediatheque. */
+.ah-media-icon{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1}
+.ah-weekend-value small .ah-media-icon{margin-left:4px;font-size:9px;vertical-align:top}
+.ah-match-card-actions a.ah-media-dot{min-width:34px;min-height:34px;justify-content:center;padding:7px 9px!important;background:transparent!important;border-color:#8ba3c5!important;color:#f4c726!important}
+.ah-match-card-actions a.ah-media-dot .ah-media-icon{font-size:13px}
+.ah-media-link{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 4px;color:#f4c726;font-size:.86rem;text-decoration:underline;text-underline-offset:3px}
+.ah-media-report{margin:0;text-align:center;font-size:.8rem;color:#a9bdd3}.ah-media-report button{padding:8px 2px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ah-media-report-form{display:grid;gap:12px;max-width:520px;margin:0 auto;padding:16px;border:1px solid #31506f;border-radius:12px;background:#0d2340;color:#fff}.ah-media-report-form>div{display:flex;gap:8px}
+.ah-media-report-form label,.ah-media-filters label{display:grid;gap:5px;min-width:0}.ah-media-report-form label span,.ah-media-filters label span{font-size:.78rem;font-weight:700;color:#a9bdd3}
+.ah-media-trap{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.ah-media input,.ah-media select,.ah-media-report-form input{width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid #31506f;border-radius:10px;background:#f4f7fb;color:#14213d;font-size:1rem}
+.ah-media button,.ah-media li a,.ah-media-report-form button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border:0;border-radius:10px;background:#f4c726;color:#0b1930;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}
+.ah-media button.ah-media-secondary,.ah-media-report-form .ah-media-secondary{background:#24415f;color:#fff}.ah-media button:hover,.ah-media li a:hover{filter:brightness(1.08)}
+.ah-media :is(button,a,input,select):focus-visible,.ah-media-report button:focus-visible,.ah-media-report-form :is(button,input):focus-visible{outline:3px solid #6aa6f6;outline-offset:2px}
+.ah-media{display:grid;gap:16px;color:#f7fbff}.ah-media p{margin:0}.ah-media h1{margin:4px 0 0;font-family:var(--font-display),sans-serif;font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.08;color:#fff}
+.ah-media .ah-media-eyebrow{color:#f4c726;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.ah-media-hero{display:grid;gap:28px;align-items:center;padding:clamp(22px,4vw,44px);border:1px solid #31506f;border-radius:20px;background:linear-gradient(135deg,#0d2340,#173a5d)}.ah-media-hero>div{display:grid;gap:12px;min-width:0}.ah-media-hero>img{width:100%;max-height:320px;object-fit:contain}
+.ah-media-hero form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-top:12px}.ah-media-hero form input{flex:1 1 200px;width:auto}.ah-media-hero form p{width:100%;color:#ff9eaa;font-weight:700}
+.ah-media>header{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.ah-media button.ah-media-all{justify-self:start;padding:0;background:none;color:#f4c726;gap:8px}
+.ah-media-filters{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;padding:16px;border:1px solid #31506f;border-radius:16px;background:#0d2340}
+.ah-media .ah-media-count{color:#a9bdd3;font-size:.86rem;font-weight:700}.ah-media-list{display:grid;gap:14px}.ah-media .ah-media-empty{padding:32px 16px;text-align:center;color:#a9bdd3}
+.ah-media-event{padding:16px;border:1px solid #31506f;border-radius:16px;background:#0d2340}
+.ah-media-game{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid #31506f}.ah-media-game>div{display:flex;align-items:center;gap:10px;min-width:0}.ah-media-game>div:last-child{justify-content:flex-end;text-align:right}.ah-media-game b{overflow-wrap:anywhere}.ah-media-game strong{font-size:1.35rem;color:#f4c726;white-space:nowrap}.ah-media-game :is(img,svg){width:52px;height:52px;flex:none;object-fit:contain}
+.ah-media-head{display:grid;gap:6px;padding:12px 0}.ah-media-head h3{margin:0;font-size:1.1rem}.ah-media-head p{color:#a9bdd3;font-size:.88rem}.ah-media-head p>span{display:inline-block;margin-right:6px;padding:4px 9px;border-radius:99px;background:#e7f6ff;color:#0a5573;font-size:.76rem;font-weight:800}
+.ah-media-event ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}.ah-media-event li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #31506f;border-radius:12px;background:#0b1c33}.ah-media-event li>div{display:flex;gap:8px}.ah-media-event li>div:first-child{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}.ah-media-event small{color:#a9bdd3}
+@media(min-width:760px){.ah-media-hero.with-logo{grid-template-columns:minmax(0,1fr) minmax(180px,32%)}}
+@media(max-width:980px){.ah-media-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.ah-media-filters label:first-child{grid-column:1/-1}}
+@media(max-width:520px){.ah-media-hero>img{max-height:150px;order:-1}.ah-media-game{gap:8px}.ah-media-game>div,.ah-media-game>div:last-child{flex-direction:column;text-align:center;justify-content:start}.ah-media-game>div:last-child b{order:1}.ah-media-game b{font-size:.84rem}.ah-media-game :is(img,svg){width:42px;height:42px}.ah-media-event{padding:12px}.ah-media-event li{padding:10px}.ah-media-event li a,.ah-media-event li button{padding:9px 12px}}
