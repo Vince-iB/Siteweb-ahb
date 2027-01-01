@@ -9,7 +9,8 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
-| 1.24.0 | 01/01/2027 | Vidéos des matchs : icône sur les rencontres, page `/videos` avec code d’accès. SQL dans le dépôt de la Régie |
+| 1.26.0 | 01/01/2027 | Vidéos des matchs : icône sur les rencontres, page `/videos` avec code d’accès. SQL dans le dépôt de la Régie |
+| 1.24.0 | 01/01/2027 | Ouverture du site sur avignonhandball.fr ; l’ancienne adresse y mène |
 | 1.22.0 | 31/12 | Page du comité Vaucluse : logo empilé et jeu de lumière dans le rond, photos de l’anneau à ouvrir en grand, choix, nombre et vitesse réglés dans la Régie |
 | 1.21.0 | 31/12 | Organigramme : « Coachs des ententes » à part sous « Coachs », avec le logo et le nom de leur club |
 | 1.20.0 | 31/12 | Page du comité Vaucluse : la sélection en trois saisons, arbre des générations avec les jeunes d’Avignon, formulaire pour retrouver les autres |
