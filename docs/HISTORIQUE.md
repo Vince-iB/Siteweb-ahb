@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.27.1 | 01/01/2027 | Rafraîchir l’accueil le remet tout en haut ; les autres pages reviennent exactement où elles étaient |
 | 1.27.0 | 01/01/2027 | Carrousel de l’accueil : une à trois images posées devant le fond, avec ombre, léger mouvement et personnages qui « vivent ». Sur ordinateur, le carrousel garde les proportions 1920 × 665 : la même partie de l’image se voit partout. SQL dans le dépôt de la Régie |
 | 1.26.0 | 01/01/2027 | Médiathèque des équipes dans le site (`/mediatheque`, avec code), petite icône sur les matchs qui ont une vidéo ou des photos, signalement d’une vidéo. SQL dans le dépôt de la Régie |
 | 1.25.2 | 01/01/2027 | Page du comité Vaucluse : première saison de la sélection expliquée plus simplement, par les clubs et le comité |

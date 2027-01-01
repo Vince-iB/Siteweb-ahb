@@ -11,6 +11,7 @@ import {StatsTracker} from "@/components/site/StatsTracker";
 import {ExperienceTracker} from "@/components/site/ExperienceTracker";
 import "./globals.css";
 import "./loading.css";
+import {refreshScript} from "@/lib/refreshPosition";
 import {getHorde} from "@/lib/horde";
 import "./supporters/horde.css";
 import "./refonte-111.css";
@@ -94,6 +95,7 @@ export default async function RootLayout({ children }: {children:ReactNode}) {aw
       className={`${bebasNeue.variable} ${barlowCondensed.variable} ${inter.variable} h-full antialiased`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: refreshScript }} />
         <link
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
