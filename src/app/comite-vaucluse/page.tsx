@@ -12,9 +12,9 @@ import {initials} from '@/lib/taniereHistoire.js';
 import {generations,lastBorn,ringPhotos,selectionContent} from '@/lib/comite.js';
 import './comite.css';
 // Des enfants peuvent apparaître : la page se trouve sur Google, pas les images.
-export const metadata:Metadata={title:'Comité Vaucluse de handball, la fabrique des pépites',description:'Le comité Vaucluse repère et fait grandir les jeunes handballeurs du département. Retrouvez, génération par génération, les joueuses et joueurs d’Avignon passés par la sélection.',alternates:{canonical:'/comite-vaucluse'},robots:{index:true,follow:true,noimageindex:true}};
+export const metadata:Metadata={title:'Comité Vaucluse de handball, faire briller le Vaucluse',description:'Le comité Vaucluse fait vivre le handball dans tout le département et accompagne ses jeunes. Retrouvez, génération par génération, les joueuses et joueurs d’Avignon passés par la sélection.',alternates:{canonical:'/comite-vaucluse'},robots:{index:true,follow:true,noimageindex:true}};
 const steps=[
- ['1re saison','11-12 ans','On les repère','Un dimanche de novembre, tous les licenciés de l’année sont invités. Les éducateurs regardent le jeu, mais aussi l’envie et l’attitude.'],
+ ['1re saison','11-12 ans','On les repère','Au fil de la saison, les clubs proposent des jeunes et le comité les réunit pour les voir jouer. Un premier groupe se forme ainsi, ensemble. Le jeu compte, l’envie et l’attitude aussi.'],
  ['2e saison','12-13 ans','On les fait grandir','Le groupe se retrouve le dimanche matin, dans les gymnases du département. Pas retenu une année ? On peut être revu la suivante.'],
  ['3e saison','13-14 ans','Ils portent le maillot','La sélection du Vaucluse défie les autres départements aux Intercomités, le grand tournoi des jeunes.'],
 ];
@@ -32,8 +32,8 @@ export default async function ComitePage(){
  return <main id="main-content" className="ah-premium ah-comite">
   <SelectionRing {...ring}>
    <p className="ah-ring-eyebrow">Comité Vaucluse de handball</p>
-   <h1>La fabrique <span>des pépites</span></h1>
-   <p>Chaque année, le comité réunit les meilleurs jeunes du département. Parmi eux, des Loups et des Louves d’Avignon.</p>
+   <h1>Faire briller <span>le Vaucluse</span></h1>
+   <p>Le comité fait vivre le handball dans tout le département, des premiers ballons jusqu’à la sélection.</p>
    <a href="#arbre" className="ah-ring-go">Voir les générations</a>
   </SelectionRing>
   <PageAnchors anchors={[{id:'principe',label:'La sélection'},{id:'arbre',label:'L’arbre des générations'},{id:'aider',label:'Vous y étiez ?'},{id:'comite',label:'Le comité'}]}/>

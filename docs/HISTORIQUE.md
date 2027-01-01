@@ -10,6 +10,8 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 | Version | Date | Contenu |
 |---|---|---|
 | 1.26.0 | 01/01/2027 | Médiathèque des équipes dans le site (`/mediatheque`, avec code), petite icône sur les matchs qui ont une vidéo ou des photos, signalement d’une vidéo. SQL dans le dépôt de la Régie |
+| 1.25.2 | 01/01/2027 | Page du comité Vaucluse : première saison de la sélection expliquée plus simplement, par les clubs et le comité |
+| 1.25.1 | 01/01/2027 | Page du comité Vaucluse : « Faire briller le Vaucluse » remplace « La fabrique des pépites », pour valoriser tous les jeunes et pas seulement les sélectionnés |
 | 1.25.0 | 01/01/2027 | Code du site allégé : images inutilisées retirées, quatre grands fonds servis en version légère |
 | 1.24.0 | 01/01/2027 | Ouverture du site sur avignonhandball.fr ; l’ancienne adresse y mène |
 | 1.22.0 | 31/12 | Page du comité Vaucluse : logo empilé et jeu de lumière dans le rond, photos de l’anneau à ouvrir en grand, choix, nombre et vitesse réglés dans la Régie |

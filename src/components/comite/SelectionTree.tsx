@@ -52,7 +52,7 @@ export function SelectionTree({rows,last,open}:{rows:Rows;last:number;open:boole
   {p.photo?<img src={p.photo} alt="" loading="lazy"/>:<b aria-hidden="true">{initials(p.name)}</b>}</span><figcaption><strong>{p.name}</strong>{p.note&&<small>{p.note}</small>}{p.check&&<small>à confirmer</small>}</figcaption></figure>;
  return <><section id="arbre" className="ah-gen"><Container>
   <h2>L’arbre <span>des générations</span></h2><p className="ah-gen-intro">Les plus jeunes en haut, puis on remonte le temps. Voici les jeunes d’Avignon que nous avons déjà retrouvés.</p>
-  <p className="ah-gen-end">La prochaine pépite ? <Link href="/rejoindre">Elle commence peut-être cette année</Link></p>
+  <p className="ah-gen-end">Au club, chacun a sa place. <Link href="/rejoindre">Venez jouer avec nous</Link></p>
   <p className="ah-gen-sides"><span>Les filles</span><span>Les garçons</span></p>
   <ol ref={tree} className="ah-gen-tree">{rows.map(r=>r.gap?<li key={'g'+r.gap.from} className="ah-gen-gap">{(()=>{const {from,to}=r.gap,text=from===to?`Génération ${from} : tout reste à retrouver`:`Générations ${to} ${to-from>1?'à':'et'} ${from} : tout reste à retrouver`;return open?<button type="button" onClick={()=>help(from===to?from:undefined)}>{text}<b>J’en connais un</b></button>:<p>{text}</p>;})()}</li>
    :<li key={r.born} className="ah-gen-year" data-now={r.now||undefined}>
