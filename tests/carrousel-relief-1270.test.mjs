@@ -6,9 +6,10 @@ const url='https://regie-assets.avignonhandball.fr/files/aa/loups/web.webp',read
 test('une bannière sans relief reste une image simple',()=>{
  for(const b of [undefined,{},{relief:null},{relief:[]},{relief:'x'},{relief:[null,{url:'javascript:x'},{url:'//ailleurs.fr/a.png'}]}])assert.deepEqual(bannerLayers(b),[]);
 });
-test('deux images au plus, réglages bornés, téléphone à part',()=>{
- const [a,b,c]=bannerLayers({relief:[{url,x:60,y:0,size:90},{url,x:80,size:900,px:20,psize:120,alive:false},{url}]});
- assert.equal(c,undefined);assert.deepEqual([a.x,a.px,a.psize,a.auto,a.alive,a.depth],[60,35,86,true,true,1]);assert.deepEqual([b.size,b.px,b.psize,b.auto,b.alive,b.depth],[200,20,120,false,false,2]);
+test('trois images au plus, réglages bornés, téléphone à part',()=>{
+ const four=[1,2,3,4].map(()=>({url}));assert.deepEqual(bannerLayers({relief:four}).map(l=>l.depth),[1,2,3]);assert.equal(bannerLayers({relief:[{url}]})[0].depth,2);
+ const [a,b]=bannerLayers({relief:[{url,x:60,y:0,size:90},{url,x:80,size:900,px:20,psize:120,alive:false}]});
+ assert.deepEqual([a.x,a.px,a.psize,a.auto,a.alive,a.depth],[60,35,86,true,true,1]);assert.deepEqual([b.size,b.px,b.psize,b.auto,b.alive,b.depth],[200,20,120,false,false,2]);
 });
 test('souris : de -1 à 1',()=>assert.deepEqual([pointerShift(0,0,100),pointerShift(50,0,100),pointerShift(300,0,100),pointerShift(1,0,0)],[-1,0,1,0]));
 test('le cadre garde les proportions de la Régie et le mouvement s’arrête si la personne le demande',()=>{
