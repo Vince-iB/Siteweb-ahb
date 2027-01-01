@@ -781,17 +781,18 @@ a:focus-visible .ah-partner-card-logo{border-color:#ddb32c!important;box-shadow:
 .ah-hero-back{translate:calc(var(--ah-dx,0)*-8px) calc(var(--ah-dy,0)*-4px);transition:translate .5s ease-out;animation:ah-hero-back 16s ease-in-out infinite alternate}
 @keyframes ah-hero-back{from{scale:1.02}to{scale:1.05}}
 .ah-hero-front{position:absolute;inset:0;pointer-events:none;container-type:size}
-.ah-hero-scene{position:absolute;left:0;right:0;top:50%;height:min(34.64cqw,100cqh);transform:translateY(-50%)}
+.ah-hero-scene{--w:max(100cqw,100cqh*var(--r,1.7778));--h:min(var(--w)*.34635,100cqh);position:absolute;width:var(--w);height:var(--h);left:calc((100cqw - var(--w))*var(--fx,.5));top:calc((100cqh - var(--h))*var(--fy,.5))}
 .ah-hero-scene img{position:absolute;left:var(--x);bottom:var(--y);height:var(--size);width:auto;max-width:none;object-fit:contain;object-position:bottom;transform-origin:50% 100%;translate:calc(-50% + var(--ah-dx,0)*var(--depth)*8px) calc(var(--ah-dy,0)*var(--depth)*3px);transition:translate .5s ease-out;filter:drop-shadow(0 18px 22px #0812359e) drop-shadow(0 3px 5px #08123580)}
 .ah-hero-scene img.is-alive{animation:ah-hero-alive 2.6s ease-in-out infinite}
 .ah-hero-scene img.is-alive+img.is-alive{animation-duration:2.1s;animation-delay:-.8s}
 @keyframes ah-hero-alive{50%{transform:scale(1.015,.975)}}
 /* Les chiffres restent lisibles par-dessus les images. */
 .ah-home-page .ah-hero-front+.ah-home-hero-shade{background:linear-gradient(0deg,#101d35f5,#101d35c7 26%,#101d3580 40%,transparent 62%)}
-@media(min-width:900px){.ah-home-page .ah-hero-room{display:grid;align-items:end;min-height:min(34.64vw,665px)}.ah-hero-room .ah-home-hero-content{width:100%}}
+/* Tous les ordinateurs courants montrent la même partie de l'image : une image de 1920 × 665 y est visible en entier en hauteur. */
+@media(min-width:900px){.ah-home-page .ah-home-hero{display:grid;align-items:end;min-height:min(34.635vw,max(665px,80svh))}.ah-home-page .ah-home-hero-content{width:100%}}
 @media(max-width:899px){
  .ah-home-page .ah-hero-room .ah-home-hero-content{padding-top:calc(26px + min(48vw,310px))}
- .ah-hero-scene{top:0;left:50%;right:auto;width:min(100cqw,640px);height:min(68cqw,435px);transform:translateX(-50%)}
+ .ah-hero-scene{top:0;left:50%;width:min(100cqw,640px);height:min(68cqw,435px);transform:translateX(-50%)}
  .ah-hero-scene img{left:var(--px);bottom:var(--py);height:var(--psize)}
  .ah-hero-scene img.is-auto{max-width:94%}
 }

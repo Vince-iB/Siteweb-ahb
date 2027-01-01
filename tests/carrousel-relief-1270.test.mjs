@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {bannerLayers,pointerShift} from '../src/lib/bannerDepth.js';
+import {bannerLayers,focalPoint,pointerShift} from '../src/lib/bannerDepth.js';
 const url='https://regie-assets.avignonhandball.fr/files/aa/loups/web.webp',read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('une bannière sans relief reste une image simple',()=>{
  for(const b of [undefined,{},{relief:null},{relief:[]},{relief:'x'},{relief:[null,{url:'javascript:x'},{url:'//ailleurs.fr/a.png'}]}])assert.deepEqual(bannerLayers(b),[]);
@@ -12,6 +12,6 @@ test('deux images au plus, réglages bornés, téléphone à part',()=>{
 });
 test('souris : de -1 à 1',()=>assert.deepEqual([pointerShift(0,0,100),pointerShift(50,0,100),pointerShift(300,0,100),pointerShift(1,0,0)],[-1,0,1,0]));
 test('le cadre garde les proportions de la Régie et le mouvement s’arrête si la personne le demande',()=>{
- const css=read('src/app/globals.css');assert.match(css,/\.ah-hero-scene\{[^}]*height:min\(34\.64cqw,100cqh\)/);assert.match(css,/min-height:min\(34\.64vw,665px\)/);
+ const css=read('src/app/globals.css');assert.match(css,/--h:min\(var\(--w\)\*\.34635,100cqh\)/);assert.match(css,/min-height:min\(34\.635vw,max\(665px,80svh\)\)/);assert.deepEqual([focalPoint('top'),focalPoint('20% 0%'),focalPoint()],[[50,0],[20,0],[50,50]]);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.ah-hero-back,\.ah-hero-scene img\.is-alive\{animation:none/);
 });

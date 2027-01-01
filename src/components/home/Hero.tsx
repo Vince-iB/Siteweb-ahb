@@ -11,7 +11,7 @@ import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 import {useEffect,useRef,useState,type CSSProperties,type MouseEvent} from 'react';
 import type {SiteSettings,SiteBanner} from '@/lib/site';
 import {resolveEffect,durationMs,bannerVideo,bannerTime} from '@/lib/bannerTransitions';
-import {bannerLayers,pointerShift} from '@/lib/bannerDepth';
+import {bannerLayers,focalPoint,pointerShift} from '@/lib/bannerDepth';
 import {safeImage,safeLink} from '@/lib/sitePresentation';
 const BRIDGE='/images/pont-avignon-coucher-soleil.jpg';
 export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,coverPosition}:{settings?:SiteSettings;banners?:SiteBanner[];teamCount?:number;coachCount?:number;wins?:number;goals?:number;coverPosition?:string}) {
@@ -33,6 +33,9 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
   const mobile=chosen?safeImage(chosen):image===BRIDGE?'/images/pont-avignon-mobile.webp':'';
   // Relief : l'image de devant est au-dessus du voile, le fond et elle bougent en sens contraire avec la souris.
   const layers=bannerLayers(banner),front=layers.length>0,room=banners.some(b=>bannerLayers(b).length>0);
+  // Proportions du fond : elles disent quelle partie est coupée, pour garder les personnages au même endroit du décor.
+  const [ratio,setRatio]=useState(16/9),[fx,fy]=focalPoint(position);
+  useEffect(()=>{if(!front)return;let alive=true;const im=new window.Image();im.onload=()=>{if(alive&&im.naturalHeight)setRatio(im.naturalWidth/im.naturalHeight);};im.src=image;return()=>{alive=false;};},[front,image]);
   const follow=(e:MouseEvent<HTMLElement>)=>{if(!front||prefersReducedMotion)return;const el=e.currentTarget,box=el.getBoundingClientRect();el.style.setProperty('--ah-dx',pointerShift(e.clientX,box.left,box.width).toFixed(3));el.style.setProperty('--ah-dy',pointerShift(e.clientY,box.top,box.height).toFixed(3));};
   const initial = prefersReducedMotion ? undefined : { opacity: 0, y: 24 };
   const animate = prefersReducedMotion ? undefined : { opacity: 1, y: 0 };
@@ -72,7 +75,7 @@ export function Hero({settings={},banners=[],teamCount=0,coachCount,wins,goals,c
           className="absolute inset-0 bg-gradient-to-r from-club-blue-darkest/80 via-club-blue-darkest/45 to-transparent" style={overlay===undefined?undefined:{background:`linear-gradient(90deg,rgba(8,18,53,${overlay}),rgba(8,18,53,${overlay*.45}),transparent)`}}
         />
         <AnimatePresence initial={false}>{front&&<motion.div key={banner?.id} aria-hidden className="ah-hero-front" initial={prefersReducedMotion?false:{opacity:0,y:60}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:prefersReducedMotion?0:.8,delay:prefersReducedMotion?0:.15,ease:[0.16,1,0.3,1]}}>
-          <div className="ah-hero-scene">{layers.map((l,i)=><img key={i} src={l.src} alt="" className={`${l.alive?'is-alive':''}${l.auto?' is-auto':''}`} style={{'--x':`${l.x}%`,'--y':`${l.y}%`,'--size':`${l.size}%`,'--px':`${l.px}%`,'--py':`${l.py}%`,'--psize':`${l.psize}%`,'--depth':l.depth} as CSSProperties}/>)}</div>
+          <div className="ah-hero-scene" style={{'--r':Math.min(2.8872,ratio),'--fx':fx/100,'--fy':fy/100} as CSSProperties}>{layers.map((l,i)=><img key={i} src={l.src} alt="" className={`${l.alive?'is-alive':''}${l.auto?' is-auto':''}`} style={{'--x':`${l.x}%`,'--y':`${l.y}%`,'--size':`${l.size}%`,'--px':`${l.px}%`,'--py':`${l.py}%`,'--psize':`${l.psize}%`,'--depth':l.depth} as CSSProperties}/>)}</div>
         </motion.div>}</AnimatePresence>
         <div
           aria-hidden
