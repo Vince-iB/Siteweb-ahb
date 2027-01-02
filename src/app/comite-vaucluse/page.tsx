@@ -46,11 +46,11 @@ export default async function ComitePage(){
   <Container className="ah-premium-body"><section id="parcours" className="ah-path"><h2>Le parcours <span>de performance fédéral</span></h2><p>Le renouvellement des filières masculine et féminine vers le haut niveau.</p>
    <div className="ah-path-flow"><h3 className="ah-path-start">Détection départementale</h3>
     <ol>{path.map(([year,many,title,lines])=><li key={year}><p>{year}</p><b>{many} <small>joueurs(ses)</small></b><h3>{title}</h3><ul>{lines.map(l=><li key={l}>{l}</li>)}</ul></li>)}</ol>
-    <div className="ah-path-end"><h3>Sélection régionale</h3><h3>Pôle espoir</h3></div></div>
-   <p className="ah-path-note">L’année N est celle des Intercomités, vers 14 ans.</p></section>
+    <div className="ah-path-end"><h3>Sélection régionale</h3><h3>Pôle espoir</h3></div></div></section>
   <section id="criteres" className="ah-look"><h2>Quels sont les critères <span>de détection ?</span></h2><p>La détection ne repose pas uniquement sur la performance immédiate. Elle s’appuie sur une observation globale du joueur.</p>
    <ul>{criteria.map(([title,text,d])=><li key={title}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d}/></svg><div><h3>{title}</h3><p>{text}</p></div></li>)}</ul>
-   <blockquote className="ah-look-end"><p>Les détections ne cherchent pas le joueur parfait, <strong>mais des profils prometteurs</strong> qui pourraient progresser dans un cadre plus exigeant.</p><footer>Détecter, accompagner, faire grandir !</footer></blockquote></section></Container>
+   <blockquote className="ah-look-end"><p>Les détections ne cherchent pas le joueur parfait, <strong>mais des profils prometteurs</strong> qui pourraient progresser dans un cadre plus exigeant.</p></blockquote>
+   <p className="ah-look-motto">Détecter, accompagner, faire grandir !</p></section></Container>
   <SelectionTree rows={rows} last={last} open={open&&page.open}/>
  </main>;
 }
