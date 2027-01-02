@@ -113,7 +113,7 @@ export function Taniere({milestones,photos,events,open,now,first,recits,videos,p
    </div></fieldset>}
    {!form.into&&<><label htmlFor="t-title">Titre</label><input id="t-title" maxLength={60} placeholder="Un match, un stage, une soirée…" value={form.title} onChange={e=>set('title',e.target.value)}/></>}
    <p className="ah-where" aria-live="polite">{where||'Indiquez une date pour voir où vos photos se placeront.'}</p>
-   <label htmlFor="t-anecdote">L’anecdote <small>(facultatif)</small></label><textarea id="t-anecdote" rows={3} maxLength={600} placeholder="Ce qu’on ne voit pas sur les photos" value={form.anecdote} onChange={e=>set('anecdote',e.target.value)}/>
+   <label htmlFor="t-anecdote">Que voit-on sur ces photos ? <small>(facultatif)</small></label><textarea id="t-anecdote" rows={3} maxLength={600} placeholder="Qui, où, quel match, et l’anecdote que personne ne connaît" value={form.anecdote} onChange={e=>set('anecdote',e.target.value)}/>
    <label htmlFor="t-author">Votre prénom <small>(facultatif, affiché avec les photos)</small></label><input id="t-author" maxLength={40} autoComplete="given-name" value={form.author} onChange={e=>set('author',e.target.value)}/>
    <div className="ah-trap" aria-hidden="true"><label htmlFor="t-site">Ne pas remplir</label><input id="t-site" tabIndex={-1} autoComplete="off" value={trap} onChange={e=>setTrap(e.target.value)}/></div>
    <label className="ah-consent"><input type="checkbox" checked={form.consent} onChange={e=>set('consent',e.target.checked)}/><span>J’ai le droit de partager ces photos et les personnes reconnaissables acceptent leur publication (les parents pour les mineurs). Aucune photo privée ou de vestiaire.</span></label>

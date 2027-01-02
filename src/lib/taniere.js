@@ -26,7 +26,11 @@ export function timeline(milestones,list,others=[]){
 /** Titre court tiré d'un repère du club : « Champion de France — accession » donne « Champion de France ». */
 export function shortTitle(text){
  const t=String(text||'').split(/\s+[—–]\s+|\.\s/)[0].trim().replace(/\.$/,'')
- return t.length<=60?t:t.slice(0,60).replace(/\s+\S*$/,'')
+ if(t.length<=60)return t
+ // Jamais coupé au milieu d'un mot ni sur un petit mot : « les filles repartent en » devient « les filles repartent… ».
+ let cut=t.slice(0,60).replace(/\s+\S*$/,'')
+ while(/\s(?:et|ou|en|à|au|aux|de|du|des|d’|le|la|les|l’|un|une|pour|par|avec|dans|sur)$/i.test(cut))cut=cut.replace(/\s+\S*$/,'')
+ return cut.replace(/[\s,;:]+$/,'').slice(0,59)+'…'
 }
 // Même moment si un titre contient l'autre : « Montée en Nationale 3 » couvre « 1ère montée en Nationale 3 ».
 const same=(a,b)=>{const [x,y]=[a,b].map(t=>t.trim().toLowerCase());return x.includes(y)||y.includes(x)}

@@ -16,7 +16,7 @@ test('l’année propose ses encadrés, puis les repères du club sans photo',()
  assert.deepEqual(choices(2016,rows).frames.map(f=>f.title),['Fête']);assert.deepEqual(choices(2016,rows).ideas,['Champion de France Nationale 3'])
  assert.deepEqual(choices(2010,rows),{frames:[],ideas:['Montée']});assert.deepEqual(choices(1980,rows),{frames:[],ideas:[]})
  assert.deepEqual(choices(2016,timeline([{year:'2016',text:'FÊTE du titre — suite'}],list)).ideas,[])
- assert.ok(shortTitle('mot '.repeat(40)).length<=60);assert.match(placement(2016,rows,2026,list[0]),/Fête.*2 photos/)
+ assert.ok(shortTitle('mot '.repeat(40)).length<=60);assert.equal(shortTitle('Après trois saisons en Nationale 2, les filles repartent en Nationale 3.'),'Après trois saisons en Nationale 2, les filles repartent…');assert.match(placement(2016,rows,2026,list[0]),/Fête.*2 photos/)
 })
 test('dépôt : encadré transmis seulement s’il est choisi',()=>{
  const ok={precision:'year',year:'2016',title:'A',consent:true}
