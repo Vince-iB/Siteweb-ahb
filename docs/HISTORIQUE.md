@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.28.0 | 02/01 | Photos du week-end : page d’envoi et lien en bas de page le week-end |
 | 1.27.5 | 02/01/2027 | La Tanière : « Que voit-on sur ces photos ? » remplace « L’anecdote » dans le formulaire, et les titres proposés ne sont plus coupés au milieu d’une phrase |
 | 1.27.4 | 02/01/2027 | Code du site : retrait des anciennes copies des 35 images désormais servies par le serveur d’images |
 | 1.27.3 | 01/01/2027 | Moins de demandes à la base : lectures gardées 5 min au lieu d’une ; un enregistrement dans la Régie apparaît toujours tout de suite |

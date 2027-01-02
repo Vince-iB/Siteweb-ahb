@@ -7,6 +7,7 @@ import {safeLink} from "@/lib/sitePresentation";
 type Nav={title:string;href:string;group?:string;group_order?:number;sort_order?:number};
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import {WeekendPhotosLink} from "./WeekendPhotosLink";
 import { CircleScribble } from "@/components/ui/CircleScribble";
 import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 
@@ -36,7 +37,7 @@ const SOCIAL_LINKS = [
     : []),
 ];
 
-export function Footer({slogan,footer,version,hordeMenu,navigation=[],configured=false}:{slogan?:string;footer?:string;version:string;hordeMenu?:string;navigation?:Nav[];configured?:boolean}) {
+export function Footer({slogan,footer,version,hordeMenu,navigation=[],configured=false,trial=false}:{slogan?:string;footer?:string;version:string;hordeMenu?:string;navigation?:Nav[];configured?:boolean;trial?:boolean}) {
   const [hoveredSocial, setHoveredSocial] = useState<string | null>(null);
   const prefersReducedMotion = useSafeReducedMotion();
   const groups=footerMenu({navigation,configured,hordeMenu});
@@ -96,6 +97,7 @@ export function Footer({slogan,footer,version,hordeMenu,navigation=[],configured
 
       <div className="border-t border-white/5 py-4">
         <Container>
+          <WeekendPhotosLink always={trial}/>
           <p className="font-subtitle text-xs text-club-text-muted text-center">
             {footer||`© ${new Date().getFullYear()} Avignon Handball. Tous droits réservés.`} · v{version}
           </p>

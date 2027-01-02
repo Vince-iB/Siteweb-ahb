@@ -116,7 +116,7 @@ export default async function RootLayout({ children }: {children:ReactNode}) {aw
         {!data.available&&<p role="status" className="bg-club-blue text-white text-center px-4 py-3 text-sm">Les données du club sont temporairement indisponibles.</p>}
         {children}
         <Suspense fallback={null}><PageViewTracker/><StatsTracker/><ExperienceTracker/></Suspense>
-        <Suspense fallback={null}><PageTrail navigation={data.navigation} configured={data.settings.menuConfigured} hordeMenu={horde.hero?.show_menu?horde.hero.title:''}/></Suspense><Footer slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion} hordeMenu={horde.hero?.show_menu?horde.hero.title:undefined} navigation={data.navigation} configured={data.settings.menuConfigured}/>
+        <Suspense fallback={null}><PageTrail navigation={data.navigation} configured={data.settings.menuConfigured} hordeMenu={horde.hero?.show_menu?horde.hero.title:''}/></Suspense><Footer trial={process.env.VERCEL_ENV!=='production'} slogan={data.settings.slogan} footer={data.settings.footer} version={siteVersion} hordeMenu={horde.hero?.show_menu?horde.hero.title:undefined} navigation={data.navigation} configured={data.settings.menuConfigured}/>
       </body>
     </html>
   );
