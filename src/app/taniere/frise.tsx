@@ -24,5 +24,5 @@ export async function Frise({first}:{first?:string}){
  return <main id="main-content" className="ah-match-page ah-premium"><PageBanner eyebrow="La mémoire du club" title={<>La <span>Tanière</span></>} intro={textes.intro} image="/images/slider4.jpg" anchors={anchors}
   /* eslint-disable-next-line @next/next/no-img-element */
   aside={<img className="ah-banner-mascot" src="/images/staff-avatars/h1.webp" alt="" width={150} height={150}/>}/>
-  <Taniere milestones={milestones} photos={photos} events={events} open={open} now={now} first={first} recits={textes.recits.show?recits:[]} videos={videos} presidents={presidents}/>{page.ready&&<ClearBand className="ah-taniere-suite"><TaniereHistoire open={page.open} wall={page.wall} content={page.content} now={now}/></ClearBand>}</main>;
+  <Taniere milestones={milestones} photos={photos} events={events} open={open} now={now} first={first} recits={textes.recits.show?recits:[]} videos={videos} presidents={presidents} groupes={page.content.groupes}/>{page.ready&&<ClearBand className="ah-taniere-suite"><TaniereHistoire open={page.open} wall={page.wall} content={page.content} now={now}/></ClearBand>}</main>;
 }

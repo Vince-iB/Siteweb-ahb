@@ -5,7 +5,7 @@ import {ClearBand} from '@/components/ui/ClearBand';
 import Link from 'next/link';
 import {useEffect,useMemo,useRef,useState,type FormEvent} from 'react';
 import {compressMatchPhoto} from '@/lib/compressMatchPhoto';
-import {choices,deposit,frames,frameWhen,photoCount,placement,timeline,when,FIRST_YEAR} from '@/lib/taniere.js';
+import {branches,choices,deposit,frames,frameWhen,photoCount,placement,timeline,when,FIRST_YEAR} from '@/lib/taniere.js';
 import type {PageContent,TanierePhoto,TaniereEvent} from '@/lib/taniereData';
 import {useFormStats} from '@/lib/stats';
 import {initials,mandate,paws,START} from '@/lib/taniereHistoire.js';
@@ -14,6 +14,8 @@ import {Patte} from './Patte';
 import './taniere.css';
 type Precision='year'|'day'|'about';
 type Frame={id:string;event:string;year:number;title:string;photos:TanierePhoto[];cover:TanierePhoto;focus:string};
+type Story=PageContent['recits'][number];
+type Branch={key:string;frame:Frame|null;story:Story|null;children:Frame[]};
 type Row={year:number;milestones:string[];frames:Frame[];gap:{from:number;to:number}|null};
 const MAX_FILES=10;
 const s=(n:number)=>n>1?'s':'';
@@ -23,7 +25,7 @@ async function send(body:FormData){
  const r=await fetch('/api/taniere',{method:'POST',body});
  if(!r.ok)throw Error(((await r.json().catch(()=>null)) as {error?:string}|null)?.error||'Envoi impossible pour le moment.');
 }
-export function Taniere({milestones,photos,events,open,now,first,recits,videos,presidents}:{presidents:PageContent['presidents'];recits:PageContent['recits'];videos:PageContent['videos'];milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number;first?:string}){
+export function Taniere({milestones,photos,events,open,now,first,recits,videos,presidents,groupes}:{groupes:Record<string,string>;presidents:PageContent['presidents'];recits:PageContent['recits'];videos:PageContent['videos'];milestones:{year:string;text:string}[];photos:TanierePhoto[];events:TaniereEvent[];open:boolean;now:number;first?:string}){
  const rows=useMemo(()=>timeline(milestones,frames(photos,events),presidents.map(p=>p.from)) as Row[],[milestones,photos,events,presidents]);
  const steps=paws(rows,now),lit=steps.filter(p=>p.photos).length;
  const addRef=useRef<HTMLDialogElement>(null),viewRef=useRef<HTMLDialogElement>(null),fileRef=useRef<HTMLInputElement>(null);
@@ -71,6 +73,11 @@ export function Taniere({milestones,photos,events,open,now,first,recits,videos,p
   try{const body=new FormData();body.set('photo',photo.id);body.set('body',memory.body);body.set('author',memory.author);body.set('site',trap);await send(body);setMemory({body:'',author:''});setNote('Merci ! Votre souvenir apparaîtra après validation par le club.');}
   catch(x){setNote(x instanceof Error?x.message:'Envoi interrompu.')}finally{setBusy('')}
  }
+ // Une feuille de la branche : un encadré de photos, ou un récit.
+  const leaf=(f:Frame)=>{const talks=f.photos.reduce((t,p)=>t+p.memories.length,0),many=f.photos.length;return <button type="button" key={f.id} className="ah-leaf" data-many={many>1||undefined} data-about={f.photos.every(p=>p.precision==='about')||undefined} onClick={()=>view(f)}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+     <span className="ah-leaf-photo"><img src={f.cover.image} alt="" loading="lazy" style={{objectPosition:f.focus}}/>{many>1&&<b>{many} photos</b>}</span><strong>{f.title}</strong><span>{frameWhen(f)}{many===1&&f.photos[0].author&&', par '+f.photos[0].author}</span>{talks>0&&<span>{talks} souvenir{s(talks)}</span>}</button>;};
+  const tale=(x:Story)=><button type="button" key={x.key} className="ah-leaf" onClick={()=>window.dispatchEvent(new CustomEvent('ah-recit',{detail:x.key}))}><span className="ah-leaf-story" data-text={!!x.card||undefined}>{x.card||x.when}</span>{x.card!==x.title&&<strong>{x.title}</strong>}<span>Lire l’histoire</span></button>;
  return <section className="ah-taniere">
   <Container className="ah-premium-body"><IvoryCard id="annees"><div className="ah-den"><header>
   <p className="ah-den-count"><b>{lit}</b> {lit>1?'années ont':'année a'} retrouvé {lit>1?'leurs':'ses'} photos, sur {steps.length}</p>
@@ -88,10 +95,7 @@ export function Taniere({milestones,photos,events,open,now,first,recits,videos,p
    {r.milestones.map(m=><p key={m}>{m}</p>)}
    {!full&&open&&<button type="button" className="ah-tree-ask" onClick={()=>add({year:String(r.year)})}>On cherche des photos de {r.year}</button>}
    {full&&<div className="ah-branch"><svg viewBox="0 0 44 46" aria-hidden="true"><path d="M0 3C2 28 10 43 44 43"/></svg><div className="ah-branch-row" tabIndex={0} role="group" aria-label={'Souvenirs de '+r.year}>
-    {r.frames.map(f=>{const talks=f.photos.reduce((t,p)=>t+p.memories.length,0),many=f.photos.length;return <button type="button" key={f.id} className="ah-leaf" data-many={many>1||undefined} data-about={f.photos.every(p=>p.precision==='about')||undefined} onClick={()=>view(f)}>
-     {/* eslint-disable-next-line @next/next/no-img-element */}
-     <span className="ah-leaf-photo"><img src={f.cover.image} alt="" loading="lazy" style={{objectPosition:f.focus}}/>{many>1&&<b>{many} photos</b>}</span><strong>{f.title}</strong><span>{frameWhen(f)}{many===1&&f.photos[0].author&&', par '+f.photos[0].author}</span>{talks>0&&<span>{talks} souvenir{s(talks)}</span>}</button>})}
-    {told.map(x=><button type="button" key={x.key} className="ah-leaf" onClick={()=>window.dispatchEvent(new CustomEvent('ah-recit',{detail:x.key}))}><span className="ah-leaf-story" aria-hidden="true">{x.when}</span><strong>{x.title}</strong><span>Lire l’histoire</span></button>)}
+    {(branches(r.frames,told,groupes) as Branch[]).map(b=>{const main=b.frame?leaf(b.frame):tale(b.story!);return b.children.length?<div key={b.key} className="ah-sprig" role="group" aria-label={(b.frame||b.story!).title}>{main}<div className="ah-twigs">{b.children.map(leaf)}</div></div>:main})}
     {seen.map(v=><a key={v.href} className="ah-leaf ah-leaf-video" href={v.href} target="_blank" rel="noopener noreferrer"><span className="ah-leaf-play" aria-hidden="true">▶</span><strong>{v.title}</strong><span>{v.detail}</span><span>Voir la vidéo</span></a>)}
     {open&&<button type="button" className="ah-leaf-add" onClick={()=>add({year:String(r.year)})}><b aria-hidden="true">+</b>{n?`J’ai aussi des photos de ${r.year}`:`On cherche des photos de ${r.year}`}</button>}
    </div></div>}</div>

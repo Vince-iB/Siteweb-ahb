@@ -8,7 +8,8 @@ export function pageContent(raw){
  return {
   textes:{intro:str(t.intro),recits:part('recits'),enigmes:part('enigmes'),jeu:part('jeu'),mur:part('mur')},
   dates:list(c.dates).filter(d=>str(d?.year)&&str(d.text)).map(d=>({year:str(d.year),text:str(d.text),major:d.major===true,check:d.check===true})),
-  recits:list(c.recits).filter(r=>str(r?.key)&&str(r.title)).map(r=>({key:str(r.key),when:str(r.when),title:str(r.title),body:str(r.body).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),source:str(r.source),check:r.check===true})),
+  recits:list(c.recits).filter(r=>str(r?.key)&&str(r.title)).map(r=>({key:str(r.key),when:str(r.when),card:str(r.card).trim(),title:str(r.title),body:str(r.body).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),source:str(r.source),check:r.check===true})),
+  groupes:Object.fromEntries(Object.entries(c.groupes&&typeof c.groupes==='object'?c.groupes:{}).filter(([,p])=>/^(recit|encadre):./.test(str(p)))),
   enigmes:list(c.enigmes).filter(e=>str(e?.key)&&str(e.title)).map(e=>({key:str(e.key),title:str(e.title),body:str(e.body)})),
   questions:list(c.questions).filter(q=>str(q?.text)&&Number(q.year)&&list(q.wrong).length===2).map(q=>({text:str(q.text),year:Number(q.year),options:[Number(q.year),...q.wrong.map(Number)].sort((a,b)=>a-b),after:str(q.after)})),
   videos:list(c.videos).filter(v=>str(v?.title)&&/^https:\/\//.test(str(v.href))).map(v=>({year:Number(v.year),title:str(v.title),detail:str(v.detail),href:str(v.href)})),

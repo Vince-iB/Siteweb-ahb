@@ -13,6 +13,20 @@ export function frames(photos,events=[]){
  for(const f of out.values())f.cover=f.photos.find(p=>p.id===known.get(f.event)?.cover)||f.photos[0]
  return [...out.values()]
 }
+/**
+ * Une branche, encadré par encadré. Ceux rattachés au même événement passent en sous-branches de leur parent.
+ * `groups` : encadré vers « recit:clé » ou « encadre:id ». Un seul niveau ; parent absent de l'année : encadré à part.
+ */
+export function branches(list,stories=[],groups={}){
+ const key=f=>'encadre:'+f.id,all=new Set([...list.map(key),...stories.map(x=>'recit:'+x.key)])
+ const parentOf=f=>{const p=Object.hasOwn(groups,f.id)?groups[f.id]:'';return p!==key(f)&&all.has(p)?p:''}
+ const children=new Map(),free=[]
+ for(const f of list){
+  const p=parentOf(f),over=p.startsWith('encadre:')&&list.find(x=>key(x)===p)
+  if(p&&!(over&&parentOf(over)))children.set(p,[...(children.get(p)||[]),f]);else free.push(f)
+ }
+ return [...free.map(f=>({key:key(f),frame:f,story:null})),...stories.map(x=>({key:'recit:'+x.key,frame:null,story:x}))].map(n=>({...n,children:children.get(n.key)||[]}))
+}
 export const photoCount=row=>row.frames.reduce((n,f)=>n+f.photos.length,0)
 /** Années à afficher (repères du club, encadrés, autres années à marquer) et trous de plus de 4 ans entre deux. */
 export function timeline(milestones,list,others=[]){
