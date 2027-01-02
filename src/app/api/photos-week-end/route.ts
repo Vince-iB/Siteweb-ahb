@@ -29,12 +29,12 @@ export async function POST(req:NextRequest){
  // Champ invisible : seul un robot le remplit.
  if(form.get('site'))return json({ok:true});
  const match=String(form.get('match')||''),file=form.get('file');
- if(!uuid.test(match)||form.get('consent')!=='yes')return json({error:'Cochez la case avant d’envoyer.'},400);
+ if(!uuid.test(match))return json({error:'Match inconnu. Actualisez la page.'},400);
  if(!(file instanceof Blob)||!file.size)return json({error:'Choisissez une photo.'},400);
  if(file.size>MAX)return json({error:'Photo trop volumineuse.'},413);
  const data=new Uint8Array(await file.arrayBuffer()),n=data.length;
  if(n<4||data[0]!==255||data[1]!==216||data[n-2]!==255||data[n-1]!==217)return json({error:'Photo non reconnue.'},400);
  if(trial())return json({ok:true,trial:true});
- try{const id=await rpc('reserve',{p_match:match,p_consent:true});if(typeof id!=='string'||!uuid.test(id))throw Error();await sendDeposit('match',id,data);return json({ok:true});}
+ try{const id=await rpc('reserve',{p_match:match});if(typeof id!=='string'||!uuid.test(id))throw Error();await sendDeposit('match',id,data);return json({ok:true});}
  catch(e){return json({error:reason(e)},400);}
 }
