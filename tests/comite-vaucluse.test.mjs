@@ -4,8 +4,8 @@ import {generations,lastBorn,ringPhotos,ringScale,seasonOf,selectionContent,sele
 import {siteMenu,defaultMenu} from '../src/lib/siteMenu.js';
 const player=(name,born,side='M')=>({key:name,name,born,side});
 test('contenus : l’incomplet est ignoré, une adresse douteuse aussi',()=>{
- const c=selectionContent({selection:[player('A B',1997),{name:'',born:1997},{name:'C'},{...player('D',1998,'F'),photo:'javascript:x'}],comite:{name:' R '}});
- assert.deepEqual(c.players.map(p=>[p.name,p.side,p.photo]),[['A B','M',''],['D','F','']]);assert.equal(c.guide.name,'R');assert.equal(selectionContent(null).guide,null);
+ const c=selectionContent({selection:[player('A B',1997),{name:'',born:1997},{name:'C'},{...player('D',1998,'F'),photo:'javascript:x'}],comite:{name:' R ',role:'CTF, responsable'},comiteFilles:{name:'S'}});
+ assert.deepEqual(c.players.map(p=>[p.name,p.side,p.photo]),[['A B','M',''],['D','F','']]);assert.deepEqual(c.guides,[{name:'R',role:['CTF','responsable'],photo:''},{name:'S',role:[],photo:''}]);assert.deepEqual(selectionContent(null).guides,[]);
 });
 test('arbre : les dernières en haut, trous réunis, une génération en cours dès qu’elle a un nom',()=>{
  const rows=generations(selectionContent({selection:[player('A',1997),player('B',1997,'F'),player('C',1982)],selectionFaits:[{born:2009,text:'5es'}]}),2015);

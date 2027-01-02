@@ -13,15 +13,16 @@ export const lastBorn=(year,month)=>(month>=9?year:year-1)-11
 /** Haut de l'arbre : la génération qui joue les Intercomités cette saison (nés en 2013 pour 2026-2027). Une plus jeune s'ajoute dès qu'un nom est saisi. */
 export const topBorn=last=>last-2
 /** Contenus saisis dans la Régie. Tout ce qui est incomplet est ignoré.
- * @returns {{players:Player[],facts:{born:number,text:string}[],photos:TeamPhoto[],ring:{count:number,turn:number},guide:{name:string,role:string,text:string,photo:string}|null}} */
+ * @returns {{players:Player[],facts:{born:number,text:string}[],photos:TeamPhoto[],ring:{count:number,turn:number},guides:{name:string,role:string[],photo:string}[]}} */
 export function selectionContent(raw){
- const c=raw&&typeof raw==='object'?raw:{},g=c.comite||{}
+ const c=raw&&typeof raw==='object'?raw:{},guide=g=>str(g?.name)?{name:str(g.name),role:str(g.role).split(/,\s*/).filter(Boolean),photo:picture(g.photo)}:null
  return {
   players:list(c.selection).filter(p=>str(p?.name)&&Number(p.born)).map((p,i)=>({key:str(p.key)||'p'+i,name:str(p.name),born:Number(p.born),side:p.side==='F'?'F':'M',photo:picture(p.photo),note:str(p.note),check:p.check===true})),
   facts:list(c.selectionFaits).filter(f=>str(f?.text)&&Number(f.born)).map(f=>({born:Number(f.born),text:str(f.text)})),
   photos:list(c.selectionPhotos).filter(p=>picture(p?.photo)).map(p=>({born:Number(p.born)||0,url:picture(p.photo),caption:str(p.caption),ring:p.ring!==false})),
   ring:{count:Math.min(10,Math.max(3,Math.round(Number(c.selectionAnneau?.count))||7)),turn:TURN[c.selectionAnneau?.speed]||TURN.normale},
-  guide:str(g.name)?{name:str(g.name),role:str(g.role),text:str(g.text),photo:picture(g.photo)}:null,
+  // Les deux responsables, garçons puis filles : même présentation.
+  guides:[guide(c.comite),guide(c.comiteFilles)].filter(g=>!!g),
  }
 }
 /** @typedef {{key:string,name:string,born:number,side:'F'|'M',photo:string,note:string,check:boolean}} Player */
