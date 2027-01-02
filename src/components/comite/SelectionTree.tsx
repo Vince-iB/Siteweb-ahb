@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
+import {flushSync} from 'react-dom';
 import Link from 'next/link';
 import {FullShow} from '@/components/gallery/FullShow';
 import {Container} from '@/components/ui/Container';
@@ -15,7 +16,7 @@ async function post(url:string,body:FormData|string){
 /** L'arbre des générations : filles à gauche, garçons à droite. Dessous, le formulaire qui aide à combler les trous. */
 export function SelectionTree({rows,last,open}:{rows:Rows;last:number;open:boolean}){
  const tree=useRef<HTMLOListElement>(null),aid=useRef<HTMLElement>(null),first=useRef<HTMLInputElement>(null),fileRef=useRef<HTMLInputElement>(null);
- const [form,setForm]=useState(blank),[file,setFile]=useState<File|null>(null),[trap,setTrap]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[done,setDone]=useState(''),[show,setShow]=useState<number|null>(null);
+ const [form,setForm]=useState(blank),[file,setFile]=useState<File|null>(null),[trap,setTrap]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[done,setDone]=useState(''),[show,setShow]=useState<number|null>(null),[asked,setAsked]=useState(false);
  const album=rows.find(r=>!r.gap&&r.born===show);
  const set=(v:Partial<typeof blank>)=>setForm(f=>({...f,...v}));
  // La sève monte avec la lecture ; une branche s'ouvre quand elle arrive à l'écran et se retire quand on remonte.
@@ -28,7 +29,7 @@ export function SelectionTree({rows,last,open}:{rows:Rows;last:number;open:boole
   el.querySelectorAll('li').forEach(li=>seen.observe(li));read();addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
   return()=>{seen.disconnect();cancelAnimationFrame(frame);removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll);};
  },[]);
- function help(born?:number,side=''){setDone('');setError('');set({born:born?String(born):'',side});aid.current?.scrollIntoView({block:'start'});first.current?.focus({preventScroll:true});}
+ function help(born?:number,side=''){flushSync(()=>{setAsked(true);setDone('');setError('');set({born:born?String(born):'',side});});aid.current?.scrollIntoView({block:'start'});first.current?.focus({preventScroll:true});}
  async function submit(e:FormEvent){
   e.preventDefault();if(busy)return;setError('');
   try{
@@ -64,8 +65,8 @@ export function SelectionTree({rows,last,open}:{rows:Rows;last:number;open:boole
    </li>)}</ol>
  </Container></section>
  {album&&!album.gap&&<FullShow albums={[{name:`Génération ${album.born}`,photos:album.photos.map(p=>({url:p.url,caption:p.caption,alt:p.caption||`Sélection du Vaucluse, génération ${album.born}`}))}]} at={0} onClose={()=>setShow(null)}/>}
- <section id="aider" ref={aid} className="ah-aid"><Container><div><h2>Vous y étiez ?</h2><p>Un nom, une année, une photo : dites-nous ce que vous savez. Le club vérifie, puis la branche s’allume.</p></div>
-  {!open?<p><Link href="/contact" className="ah-action">Écrire au club</Link></p>:done?<div role="status" className="ah-aid-done"><p>{done}</p><button type="button" className="ah-action" onClick={()=>setDone('')}>Ajouter quelqu’un d’autre</button></div>:
+ <section id="aider" ref={aid} className="ah-aid"><Container><div className="ah-aid-head"><h2>Vous y étiez ?</h2><p>Un nom, une année, une photo : le club vérifie, puis l’ajoute à l’arbre.</p>{open&&!asked&&<button type="button" className="ah-action" onClick={()=>help()}>Ajouter un nom ou une photo</button>}{!open&&<Link href="/contact" className="ah-action">Écrire au club</Link>}</div>
+  {open&&asked&&(done?<div role="status" className="ah-aid-done"><p>{done}</p><button type="button" className="ah-action" onClick={()=>setDone('')}>Ajouter quelqu’un d’autre</button></div>:
   <form onSubmit={submit} noValidate>
    <label className="ah-aid-wide">Prénom et nom du jeune<input ref={first} maxLength={80} value={form.name} onChange={e=>set({name:e.target.value})}/></label>
    <fieldset><legend>C’est</legend><div>{([['F','Une fille'],['M','Un garçon']] as const).map(([k,l])=><label key={k}><input type="radio" name="c-side" checked={form.side===k} onChange={()=>set({side:k})}/><span>{l}</span></label>)}</div></fieldset>
@@ -77,5 +78,6 @@ export function SelectionTree({rows,last,open}:{rows:Rows;last:number;open:boole
    <div className="ah-aid-trap" aria-hidden="true"><label>Ne pas remplir<input tabIndex={-1} autoComplete="off" value={trap} onChange={e=>setTrap(e.target.value)}/></label></div>
    {error&&<p role="alert" className="ah-aid-wide ah-aid-error">{error}</p>}
    <button className="ah-action ah-aid-wide" disabled={busy}>{busy?'Envoi en cours…':'Envoyer au club'}</button>
-  </form>}</Container></section></>;
+  </form>)}
+  <p className="ah-aid-note"><Link href="/contact">Une erreur, un nom ou une photo à retirer ? Écrivez au club</Link></p></Container></section></>;
 }

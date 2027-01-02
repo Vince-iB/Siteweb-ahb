@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.29.0 | essai | Page du comité Vaucluse : textes refaits d’après les affiches du comité (parcours, critères de détection), responsable et liens remontés en haut, formulaire replié sous l’arbre |
 | 1.28.1 | 02/01 | La Tanière : encadrés d’un même événement regroupés en sous-branches ; texte au choix sur l’encadré bleu d’un récit |
 | 1.28.0 | 02/01 | Photos du week-end : page d’envoi et lien en bas de page le week-end |
 | 1.27.5 | 02/01/2027 | La Tanière : « Que voit-on sur ces photos ? » remplace « L’anecdote » dans le formulaire, et les titres proposés ne sont plus coupés au milieu d’une phrase |

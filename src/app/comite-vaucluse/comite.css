@@ -40,17 +40,25 @@
 @media(hover:hover){.ah-ring-turn:has(button:hover) button:hover{border-color:#fff}.ah-ring-turn:has(button:hover),.ah-ring-turn:has(button:hover)>span>button,.ah-ring-turn:has(button:hover)>span>button::after{animation-play-state:paused}}
 .ah-ring-turn:has(:focus-visible),.ah-ring-turn:has(:focus-visible)>span>button,.ah-ring-turn:has(:focus-visible)>span>button::after{animation-play-state:paused}
 
-/* Trois saisons. */
-.ah-steps ol{display:grid;grid-template-columns:1fr 1.12fr 1.26fr;gap:clamp(18px,3vw,44px);margin:clamp(20px,3vw,38px) 0 0;padding:0;list-style:none}
-.ah-steps li{position:relative;border-top:4px solid #f4c726;padding-top:16px}
-.ah-steps li:nth-child(1){border-color:#7a6a3a}.ah-steps li:nth-child(2){border-color:#b8952f}
-.ah-steps li>b{display:flex;align-items:flex-end;height:clamp(5rem,9.4vw,9rem);font:400 clamp(4.4rem,8vw,7rem)/.8 var(--font-display),sans-serif;color:#f4c726;margin-bottom:14px}
-.ah-steps li:nth-child(2)>b{font-size:clamp(5rem,10vw,9rem)}.ah-steps li:nth-child(3)>b{font-size:clamp(5.6rem,12vw,11.5rem)}
-.ah-steps li>p:first-of-type{font-weight:600;color:#f7cf72}
-.ah-steps h3{font:400 clamp(1.9rem,2.8vw,2.5rem)/1 var(--font-display),sans-serif;text-transform:uppercase;color:#fff;margin-block:4px 8px}
-.ah-steps li>p:last-child{color:#e3eaf5;line-height:1.55;max-width:42ch}
-.ah-steps-rule{margin-top:clamp(24px,3.4vw,44px);padding:18px 22px;border-radius:14px;background:#12294c}
-.ah-steps-rule h3{margin-top:0}.ah-steps-rule p{color:#e3eaf5;line-height:1.55;max-width:80ch}
+/* Parcours : les marches montent vers la sélection régionale. */
+.ah-path h2+p,.ah-look h2+p{margin-top:10px;max-width:70ch;font-size:1.08rem;line-height:1.5;color:#e3eaf5}
+.ah-path ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);gap:12px;align-items:end;margin:22px 0 0;padding:0;list-style:none}
+.ah-path li{min-height:276px;padding:16px 18px 18px;border-radius:12px;border-top:4px solid #f4c726;background:#12294c}
+.ah-path li:nth-child(2){min-height:300px}.ah-path li:nth-child(3){min-height:324px}
+.ah-path li>p:first-child{font-weight:600;color:#f7cf72}
+.ah-path li>b{display:block;margin-block:4px 2px;font:400 clamp(2.1rem,3vw,2.8rem)/1 var(--font-display),sans-serif;text-transform:uppercase;color:#fff}
+.ah-path h3,.ah-look h3{font:600 1.16rem/1.25 var(--font-subtitle),sans-serif;color:#fff}
+.ah-path li>h3+p{margin-top:6px;line-height:1.5;color:#e3eaf5}
+.ah-path .ah-path-top{min-height:348px;display:flex;flex-direction:column;background:#f4c726;border-color:#fff}
+.ah-path-top>p:first-child{color:#0b1930!important}.ah-path-top h3{margin-top:12px;font:400 clamp(1.7rem,2.3vw,2.2rem)/1 var(--font-display),sans-serif;text-transform:uppercase;color:#0b1930}
+.ah-path-top h3+h3{padding-top:12px;border-top:2px solid #0b193040}
+
+/* Critères de détection. */
+.ah-look{margin-top:clamp(30px,4.4vw,56px)}
+.ah-look ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin:22px 0 0;padding:0;list-style:none}
+.ah-look svg{width:44px;height:44px;padding:9px;border-radius:50%;background:#f4c726;fill:none;stroke:#0b1930;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ah-look li h3{margin-top:10px}.ah-look li p{margin-top:3px;line-height:1.45;color:#e3eaf5}
+.ah-look-end{margin-top:22px;font:600 clamp(1.15rem,1.8vw,1.4rem)/1.35 var(--font-subtitle),sans-serif;color:#f7cf72}
 
 /* Arbre. */
 .ah-gen{position:relative;padding-block:clamp(36px,6vw,80px) clamp(34px,5vw,64px);background:radial-gradient(ellipse 70% 40% at 50% 20%,#24508f,transparent),radial-gradient(ellipse 80% 40% at 50% 80%,#1d4177,transparent),#081428;border-block:2px solid #b08a45;overflow:hidden}
@@ -95,43 +103,42 @@
 .ah-gen-tree[data-live] [data-seen] .ah-pepite{opacity:1;transform:none;transition:opacity .5s .25s,transform .7s cubic-bezier(.2,1.5,.4,1) .25s}
 .ah-gen-tree[data-live] [data-seen] .ah-pepite:nth-child(2){transition-delay:.37s}.ah-gen-tree[data-live] [data-seen] .ah-pepite:nth-child(n+3){transition-delay:.49s}
 
-/* Formulaire. */
-.ah-aid{background:#f4c726;color:#0b1930;padding-block:clamp(32px,5vw,64px)}
-.ah-aid>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,5vw,70px);align-items:start}
-.ah-aid h2{color:#0b1930}.ah-aid h2+p{margin-top:12px;font-size:1.12rem;line-height:1.5;max-width:38ch}
+/* Vous y étiez ? Une ligne à la suite de l'arbre ; le formulaire ne s'ouvre qu'à la demande. */
+.ah-aid{background:#0b1930;color:#fff;padding-block:clamp(24px,3vw,38px)}
+.ah-aid-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.ah-aid .ah-aid-head h2{font-size:clamp(1.9rem,3vw,2.6rem)}.ah-aid-head p{flex:1 1 300px;line-height:1.5;color:#e3eaf5}
+.ah-aid form,.ah-aid-done{max-width:860px;margin-top:20px}
+.ah-aid-note{margin-top:14px}.ah-aid-note a{display:inline-block;padding-block:8px;color:#f7cf72;text-decoration:underline;text-underline-offset:3px}
 .ah-aid form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.ah-aid-wide{grid-column:1/-1}
 .ah-aid :is(label,legend){font-weight:700}.ah-aid label small{font-weight:500}
-.ah-aid :is(input:not([type=radio],[type=checkbox]),textarea){display:block;width:100%;min-height:50px;margin-top:5px;padding:11px 13px;border:2px solid #0b1930;border-radius:8px;background:#fff;color:#0b1930;font-size:16px;font-weight:500}
+.ah-aid :is(input:not([type=radio],[type=checkbox]),textarea){display:block;width:100%;min-height:50px;margin-top:5px;padding:11px 13px;border:2px solid #8fa9d4;border-radius:8px;background:#fff;color:#0b1930;font-size:16px;font-weight:500}
 .ah-aid ::placeholder{color:#5b6680}
 .ah-aid fieldset{border:0;margin:0;padding:0;min-width:0}.ah-aid fieldset>div{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
 .ah-aid fieldset label{position:relative}.ah-aid fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.ah-aid fieldset span{display:grid;place-items:center;min-height:50px;border:2px solid #0b1930;border-radius:8px;background:#fff;text-align:center;line-height:1.1}
-.ah-aid fieldset input:checked+span{background:#0b1930;color:#fff}
-.ah-aid :is(input,textarea,button):focus-visible,.ah-aid fieldset input:focus-visible+span{outline:3px solid #0b1930;outline-offset:3px}
+.ah-aid fieldset span{display:grid;place-items:center;min-height:50px;border:2px solid #8fa9d4;border-radius:8px;background:#fff;color:#0b1930;text-align:center;line-height:1.1}
+.ah-aid fieldset input:checked+span{background:#f4c726;border-color:#f4c726}
+.ah-aid :is(input,textarea,button):focus-visible,.ah-aid fieldset input:focus-visible+span{outline:3px solid #f4c726;outline-offset:3px}
 .ah-aid-ok{display:flex;gap:10px;font-weight:500!important}.ah-aid-ok input{flex:none;width:22px;height:22px}
-.ah-aid .ah-action{min-height:54px;background:#0b1930;border-color:#0b1930;color:#fff!important;font-size:1.05rem;cursor:pointer}
-.ah-aid-error{color:#8d0f14;font-weight:700}.ah-aid-trap{position:absolute;left:-9999px}.ah-aid-done p{font-size:1.2rem;font-weight:600;margin-bottom:16px}
+.ah-aid .ah-action{min-height:54px;background:#f4c726;border-color:#f4c726;color:#0b1930!important;font-size:1.05rem;cursor:pointer}
+.ah-aid-error{color:#ffb4ad;font-weight:700}.ah-aid-trap{position:absolute;left:-9999px}.ah-aid-done p{font-size:1.2rem;font-weight:600;margin-bottom:16px}
 
-/* Le comité. */
-.ah-comite-club h2,.ah-comite-club h3{color:#0b1930}.ah-comite-club{color:#10203f}
-.ah-guide{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin:0 0 clamp(30px,5vw,58px)}
-.ah-guide>span{display:grid;place-items:center;width:clamp(130px,20vw,240px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 28%,#3568b3,#0e2447 75%);border:6px solid #e5ad28}
-.ah-guide img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}.ah-guide b{font:400 clamp(3.4rem,7vw,6rem)/1 var(--font-display),sans-serif;color:#ffe9ae}
-.ah-guide figcaption p{font-size:1.1rem;line-height:1.55;max-width:58ch}.ah-guide figcaption h2+p{font-weight:700;margin-block:4px 8px}
-.ah-comite-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px}
-.ah-comite-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,70px);margin-top:22px}
-.ah-comite-actions article{border-top:3px solid #0b2854;padding-top:12px}
-.ah-comite-actions h3{font:400 1.9rem/1 var(--font-display),sans-serif;margin-bottom:6px}.ah-comite-actions p{line-height:1.55}
-.ah-comite-follow{margin-top:30px;font:400 1.9rem/1 var(--font-display),sans-serif;text-transform:uppercase}
-.ah-comite-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.ah-comite-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:#0b2854;color:#fff;font-weight:700}.ah-comite-links a:hover{background:#17427f}
-.ah-comite-note{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:28px}.ah-comite-note a{font-weight:700;color:#0b2854;text-decoration:underline;text-underline-offset:3px;padding-block:8px}
+/* Le comité : qui s'en occupe, où le suivre. */
+.ah-comite .ah-comite-club{padding-block:clamp(18px,2.2vw,30px);color:#10203f}
+.ah-comite-club>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}
+.ah-guide{flex:1 1 440px;display:flex;align-items:center;gap:clamp(14px,2vw,26px);margin:0}
+.ah-guide>span{flex:none;display:grid;place-items:center;width:clamp(92px,10vw,132px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 28%,#3568b3,#0e2447 75%);border:4px solid #e5ad28}
+.ah-guide img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}.ah-guide b{font:400 3rem/1 var(--font-display),sans-serif;color:#ffe9ae}
+.ah-guide h2{font-size:clamp(1.8rem,2.8vw,2.5rem);color:#0b1930}.ah-guide figcaption p{line-height:1.45;max-width:62ch}.ah-guide h2+p{font-weight:700;margin-block:2px 4px}
+.ah-comite-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ah-comite-links b{width:100%;color:#0b1930}
+.ah-comite-links a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:#0b2854;color:#fff;font-weight:700}.ah-comite-links a:hover{background:#17427f}
 
+@media(max-width:1000px){.ah-path ol{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.ah-path ol>li{min-height:0!important}.ah-look ul{grid-template-columns:repeat(2,minmax(0,1fr))}.ah-look li{display:flex;gap:14px}.ah-look svg{flex:none}.ah-look li h3{margin-top:0}}
 @media(max-width:760px){
  .ah-ring{--r:min(41vw,190px);--w:calc(var(--r)*.48*var(--k));--d:min(47vw,200px);--tilt:-36deg;grid-template-rows:calc(var(--d)/2 + var(--r)*.95 + 58px) auto}.ah-ring-scene{perspective:900px}.ah-ring-space{top:calc(var(--d)/2 + 42px)}.ah-ring-turn>span>button{border-width:2px}
  .ah-ring h1{font-size:clamp(3.4rem,17.5vw,5.4rem)}.ah-ring h1 span{display:block}
  .ah-gen-knot p span{display:none}
- .ah-steps ol{grid-template-columns:minmax(0,1fr);gap:26px}
- .ah-steps li{display:grid;grid-template-columns:74px minmax(0,1fr);column-gap:12px}.ah-steps li>b{grid-row:1/4;height:auto;align-items:flex-start;font-size:6rem!important;margin:0}
+ .ah-path ol,.ah-look ul{grid-template-columns:minmax(0,1fr)}.ah-look ul{gap:16px}
+ .ah-comite-links a{padding:0 13px;font-size:.94rem}.ah-aid-head .ah-action{width:100%}
  .ah-gen-sides{gap:100px}
  .ah-gen-year{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:start;padding-block:18px}
  .ah-gen-knot{width:88px;height:88px;border-width:4px;box-shadow:0 0 0 5px #081428}.ah-gen-knot h3{font-size:2.1rem}.ah-gen-knot small{font-size:.68rem;line-height:1.1}.ah-gen-knot p{font-size:.8rem;margin-top:2px}
@@ -143,8 +150,6 @@
  .ah-gen-side[data-many] .ah-pepite>span{width:clamp(46px,14vw,92px);height:auto;aspect-ratio:1;border-width:3px;margin-top:10px}.ah-gen-side[data-many] .ah-pepite b{font-size:1.7rem}.ah-gen-side[data-many] .ah-pepite strong{font-size:.95rem}.ah-gen-side[data-many] .ah-pepite small{font-size:.74rem;hyphens:auto;overflow-wrap:anywhere}
  .ah-pepite-ask>span{width:64px;height:64px;margin-top:12px;font-size:2rem}
  .ah-gen-facts p{border-radius:18px}
- .ah-aid>div,.ah-comite-actions{grid-template-columns:minmax(0,1fr)}
- .ah-guide{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 }
 @media(max-width:420px){.ah-aid form{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.ah-ring-planet::before,.ah-ring-planet::after,.ah-ring-turn>span>button::after,.ah-ring-turn,.ah-ring-turn>span>button{animation-play-state:paused!important}.ah-pepite>span{transition:none}}
