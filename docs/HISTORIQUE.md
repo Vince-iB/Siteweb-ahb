@@ -9,6 +9,7 @@ Les notes détaillées d'origine sont dans `archives/documentation/`.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 1.27.4 | 02/01/2027 | Code du site : retrait des anciennes copies des 35 images désormais servies par le serveur d’images |
 | 1.27.3 | 01/01/2027 | Moins de demandes à la base : lectures gardées 5 min au lieu d’une ; un enregistrement dans la Régie apparaît toujours tout de suite |
 | 1.27.2 | 01/01/2027 | Quand la base est lente, le site garde la dernière version connue et n’insiste plus. SQL dans le dépôt de la Régie |
 | 1.27.1 | 01/01/2027 | Rafraîchir l’accueil le remet tout en haut ; les autres pages reviennent exactement où elles étaient |
